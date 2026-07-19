@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿using Content.Shared.Speech.Components;
 
 namespace Content.Server.Speech.Components;
 
@@ -6,7 +6,4 @@ namespace Content.Server.Speech.Components;
 ///     Buzzz!
 /// </summary>
 [RegisterComponent]
-public sealed partial class MothAccentComponent : Component
-{
-
-}
+public sealed partial class MothAccentComponent : BaseAccentComponent;

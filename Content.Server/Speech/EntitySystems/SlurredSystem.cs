@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 
 using System.Text;
-using Content.Server.Speech.Components;
-using Content.Shared.Drunk;
 using Content.Shared.Speech;
+using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -40,7 +40,10 @@ public sealed class SlurredSystem : SharedSlurredSystem
     /// </summary>
     private float GetProbabilityScale(EntityUid uid)
     {
-        if (!_status.TryGetMaxTime<SlurredAccentComponent>(uid, out var time))
+        if (!TryComp<StatusEffectComponent>(uid, out var component) || component.AppliedTo == null)
+            return 0;
+
+        if (!_status.TryGetMaxTime<SlurredAccentComponent>(component.AppliedTo.Value, out var time))
             return 0;
 
         // This is a magic number. Why this value? No clue it was made 3 years before I refactored this.
@@ -49,20 +52,10 @@ public sealed class SlurredSystem : SharedSlurredSystem
         return Math.Clamp(magic / SlurredModifier, 0f, 1f);
     }
 
-    private void OnAccent(Entity<SlurredAccentComponent> entity, ref AccentGetEvent args)
+    // TODO: Make this accent possible to use without a status effect
+    protected override void OnAccent(Entity<SlurredAccentComponent> ent, ref AccentGetEvent args)
     {
-        GetAccent(entity, ref args);
-    }
-
-    private void OnAccentRelayed(Entity<SlurredAccentComponent> entity, ref StatusEffectRelayedEvent<AccentGetEvent> args)
-    {
-        var ev = args.Args;
-        GetAccent(args.Args.Entity, ref ev);
-    }
-
-    private void GetAccent(EntityUid uid, ref AccentGetEvent args)
-    {
-        var scale = GetProbabilityScale(uid);
+        var scale = GetProbabilityScale(ent);
         args.Message = Accentuate(args.Message, scale);
     }
 

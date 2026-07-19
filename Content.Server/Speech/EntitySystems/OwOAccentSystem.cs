@@ -11,42 +11,25 @@ namespace Content.Server.Speech.EntitySystems
     {
         [Dependency] private readonly IRobustRandom _random = default!;
 
-        private static readonly IReadOnlyList<string> Faces = new List<string>{
-            " (•`ω´•)", " ;;w;;", " owo", " UwU", " >w<", " ^w^"
-        }.AsReadOnly();
+    private static readonly IReadOnlyList<string> Faces = new List<string>{
+        " (•`ω´•)", " ;;w;;", " owo", " UwU", " >w<", " ^w^"
+    }.AsReadOnly();
 
-        private static readonly IReadOnlyDictionary<string, string> SpecialWords = new Dictionary<string, string>()
-        {
-            { "you", "wu" },
-        };
+    private static readonly IReadOnlyDictionary<string, string> SpecialWords = new Dictionary<string, string>()
+    {
+        { "you", "wu" },
+    };
 
-        public override void Initialize()
+    public override string Accentuate(string message, Entity<OwOAccentComponent>? ent = null)
+    {
+        foreach (var (word, repl) in SpecialWords)
         {
             SubscribeLocalEvent<OwOAccentComponent, AccentGetEvent>(OnAccent);
             SubscribeLocalEvent<OwOAccentComponent, StatusEffectRelayedEvent<AccentGetEvent>>(OnAccentRelayed);
         }
 
-        public string Accentuate(string message)
-        {
-            foreach (var (word, repl) in SpecialWords)
-            {
-                message = message.Replace(word, repl);
-            }
-
-            return message.Replace("!", _random.Pick(Faces))
-                .Replace("r", "w").Replace("R", "W")
-                .Replace("l", "w").Replace("L", "W");
-        }
-
-        private void OnAccent(Entity<OwOAccentComponent> entity, ref AccentGetEvent args)
-        {
-            args.Message = Accentuate(args.Message);
-        }
-
-        private void OnAccentRelayed(Entity<OwOAccentComponent> entity, ref StatusEffectRelayedEvent<AccentGetEvent> args)
-        {
-            args.Args.Message = Accentuate(args.Args.Message);
-        }
-
+        return message.Replace("!", _random.Pick(Faces))
+            .Replace("r", "w").Replace("R", "W")
+            .Replace("l", "w").Replace("L", "W");
     }
 }

@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+using Content.Shared.Speech.Components;
 
 namespace Content.Server.Speech.Components;
 
 [RegisterComponent]
-public sealed partial class MonkeyAccentComponent : Component {}
+public sealed partial class MonkeyAccentComponent : BaseAccentComponent;

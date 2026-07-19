@@ -11,19 +11,21 @@ namespace Content.Server.Speech.EntitySystems
     {
         [Dependency] private readonly IRobustRandom _random = default!;
 
-        private static readonly IReadOnlyList<string> Barks = new List<string>{
-            " Woof!", " WOOF", " wof-wof"
-        }.AsReadOnly();
+    private static readonly IReadOnlyList<string> Barks = new List<string>{
+        " Woof!", " WOOF", " wof-wof"
+    }.AsReadOnly();
 
-        private static readonly IReadOnlyDictionary<string, string> SpecialWords = new Dictionary<string, string>()
-        {
-            { "ah", "arf" },
-            { "Ah", "Arf" },
-            { "oh", "oof" },
-            { "Oh", "Oof" },
-        };
+    private static readonly IReadOnlyDictionary<string, string> SpecialWords = new Dictionary<string, string>()
+    {
+        { "ah", "arf" },
+        { "Ah", "Arf" },
+        { "oh", "oof" },
+        { "Oh", "Oof" },
+    };
 
-        public override void Initialize()
+    public override string Accentuate(string message, Entity<BarkAccentComponent>? ent = null)
+    {
+        foreach (var (word, repl) in SpecialWords)
         {
             SubscribeLocalEvent<BarkAccentComponent, AccentGetEvent>(OnAccent);
             SubscribeLocalEvent<BarkAccentComponent, StatusEffectRelayedEvent<AccentGetEvent>>(OnAccentRelayed);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿using Content.Shared.Speech.Components;
 
 namespace Content.Server.Speech.Components;
 
@@ -6,7 +6,4 @@ namespace Content.Server.Speech.Components;
 ///     Hiss!
 /// </summary>
 [RegisterComponent]
-public sealed partial class LizardAccentComponent : Component
-{
-
-}
+public sealed partial class LizardAccentComponent : BaseAccentComponent;

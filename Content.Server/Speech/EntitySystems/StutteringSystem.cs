@@ -1,27 +1,62 @@
-// SPDX-License-Identifier: MIT
-
 using System.Text;
 using System.Text.RegularExpressions;
-using Content.Server.Speech.Components;
-using Content.Shared.Speech;
+using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
-using Content.Shared.StatusEffectNew;
 using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems
 {
     public sealed class StutteringSystem : SharedStutteringSystem
     {
-        [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
+        if (refresh)
+            Status.TryUpdateStatusEffectDuration(uid, Stuttering, time);
+        else
+            Status.TryAddStatusEffectDuration(uid, Stuttering, time);
+    }
 
-        // Regex of characters to stutter.
-        private static readonly Regex Stutter = new(@"[b-df-hj-np-tv-wxyz]",
-            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    public override void DoRemoveStutterTime(EntityUid uid, TimeSpan timeRemoved)
+    {
+        Status.TryAddTime(uid, Stuttering, -timeRemoved);
+    }
 
-        public override void Initialize()
+    public override void DoRemoveStutter(EntityUid uid)
+    {
+        Status.TryRemoveStatusEffect(uid, Stuttering);
+    }
+
+    public override string Accentuate(string message, Entity<StutteringAccentComponent>? ent = null)
+    {
+        if (ent == null)
+            return message;
+
+        var length = message.Length;
+
+        var finalMessage = new StringBuilder();
+
+        string newLetter;
+
+        for (var i = 0; i < length; i++)
         {
-            SubscribeLocalEvent<StutteringAccentComponent, AccentGetEvent>(OnAccent);
+            newLetter = message[i].ToString();
+            if (Stutter.IsMatch(newLetter) && _random.Prob(ent.Value.Comp.MatchRandomProb))
+            {
+                if (_random.Prob(ent.Value.Comp.FourRandomProb))
+                {
+                    newLetter = $"{newLetter}-{newLetter}-{newLetter}-{newLetter}";
+                }
+                else if (_random.Prob(ent.Value.Comp.ThreeRandomProb))
+                {
+                    newLetter = $"{newLetter}-{newLetter}-{newLetter}";
+                }
+                else if (_random.Prob(ent.Value.Comp.CutRandomProb))
+                {
+                    newLetter = "";
+                }
+                else
+                {
+                    newLetter = $"{newLetter}-{newLetter}";
+                }
+            }
 
             SubscribeLocalEvent<StutteringAccentComponent, StatusEffectRelayedEvent<AccentGetEvent>>(OnAccent);
         }
@@ -87,3 +122,4 @@ namespace Content.Server.Speech.EntitySystems
         }
     }
 }
+

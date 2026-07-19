@@ -1,9 +1,6 @@
-// SPDX-License-Identifier: MIT
+using Content.Shared.Speech.Components;
 
-namespace Content.Server.Speech.Components
-{
-    [RegisterComponent]
-    public sealed partial class ScrambledAccentComponent : Component
-    {
-    }
-}
+namespace Content.Server.Speech.Components;
+
+[RegisterComponent]
+public sealed partial class ScrambledAccentComponent : BaseAccentComponent;

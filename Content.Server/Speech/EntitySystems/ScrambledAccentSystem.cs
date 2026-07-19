@@ -9,7 +9,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems
 {
-    public sealed class ScrambledAccentSystem : EntitySystem
+    private static readonly Regex RegexLoneI = new(@"(?<=\ )i(?=[\ \.\?]|$)");
+
+    [Dependency] private IRobustRandom _random = default!;
+
+    public override string Accentuate(string message, Entity<ScrambledAccentComponent>? ent = null)
     {
         private static readonly Regex RegexLoneI = new(@"(?<=\ )i(?=[\ \.\?]|$)");
 

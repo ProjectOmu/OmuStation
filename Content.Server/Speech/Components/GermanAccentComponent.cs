@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Shared.Speech.Components;
 
 namespace Content.Server.Speech.Components;
 
 [RegisterComponent]
-public sealed partial class GermanAccentComponent : Component;
+public sealed partial class GermanAccentComponent : BaseAccentComponent;
