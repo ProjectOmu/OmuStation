@@ -1,7 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask; // Goobstation
-using Content.Server.Speech;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -17,6 +15,7 @@ using Content.Shared.Lock;
 using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs; // Goobstation
 using Content.Shared.Speech;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.VoiceMask;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;

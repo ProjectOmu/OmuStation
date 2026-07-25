@@ -2,6 +2,7 @@
 
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Inventory;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -32,8 +33,13 @@ public sealed class BeforeEmoteEvent(EntityUid source, EmotePrototype emote)
 /// Use it to play sound, change sprite or something else.
 /// </summary>
 [ByRefEvent]
-public record struct EmoteEvent(EmotePrototype Emote)
+public record struct EmoteEvent(NetEntity Source, EmotePrototype Emote)
 {
+    /// <summary>
+    /// The entity that performed the emote.
+    /// </summary>
+    public NetEntity Source = Source;
+
     /// <summary>
     /// The used emote.
     /// </summary>
