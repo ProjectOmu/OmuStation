@@ -14,6 +14,7 @@ using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Actions;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Coordinates.Helpers;
@@ -93,6 +94,8 @@ public abstract class SharedMagicSystem : EntitySystem
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly SharedChargesSystem _charges = default!;
     [Dependency] private readonly ExamineSystemShared _examine= default!;
+    
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!; // Omu, upstream out of order.
 
     public override void Initialize()
     {
@@ -244,7 +247,7 @@ public abstract class SharedMagicSystem : EntitySystem
             return;
         }
 
-        if (requiresSpeech && HasComp<MutedComponent>(args.Performer)) // Goob edit
+        if (requiresSpeech && !_actionBlocker.CanSpeak(args.Performer)) // Goob?? // Omu??
             hasReqs = false;
 
         if (hasReqs)

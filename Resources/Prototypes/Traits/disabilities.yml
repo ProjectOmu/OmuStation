@@ -75,9 +75,11 @@
   blacklist:
     components:
       - BorgChassis
-  components:
-    - type: Muted
-  globalCost: -6 # Omustation - Remake EE Traits system - global trait points cost
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - TraitStatusEffectMuted
+    globalCost: -6 # Omustation - Remake EE Traits system - global trait points cost
 
 - type: trait
   id: Paracusia

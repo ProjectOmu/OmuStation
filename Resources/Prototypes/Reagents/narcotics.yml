@@ -567,13 +567,12 @@
   metabolisms:
     Narcotic:
       effects:
-      - !type:GenericStatusEffect
-        conditions:
+      - !type:ModifyStatusEffect # Omu, out of order upstream
+      	conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-        key: Muted
-        component: Muted
+        effectProto: StatusEffectMuted
         type: Add
         time: 10
 
