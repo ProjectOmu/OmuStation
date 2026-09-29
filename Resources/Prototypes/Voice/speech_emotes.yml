@@ -457,8 +457,8 @@
   chatMessages: ["chat-emote-msg-weh"]
   whitelist:
     tags:
-      - HarpyEmotes # Omu, allow harpy to weh
-      - ReptilianEmotes # Goob - restrict wehs to the OG lizz
+    - ReptilianEmotes # Goob - restrict wehs to the OG lizz
+    - HarpyEmotes # Goob - harpy can also weh
   blacklist:
     tags:
     - SiliconEmotes
@@ -517,6 +517,9 @@
     components:
     - Silicon
     - Explosive
+    tags:
+    - SiliconEmotes
+    - HarpyEmotes # Goob - more harpy emotes
   chatTriggers:
     - beep
     - beeps
@@ -535,6 +538,9 @@
       - SiliconEmotes
     components:
     - Silicon
+    tags:
+    - SiliconEmotes
+    - HarpyEmotes # Goob - more harpy emotes
   chatTriggers:
     - chime
     - chimes
@@ -553,6 +559,9 @@
       - SiliconEmotes
     components:
     - Silicon
+    tags:
+    - SiliconEmotes
+    - HarpyEmotes # Goob - more harpy emotes
   chatTriggers:
     - buzztwice
     - buzzstwice
@@ -577,6 +586,9 @@
       - SiliconEmotes
     components:
     - Silicon
+    tags:
+    - SiliconEmotes
+    - HarpyEmotes # Goob - more harpy emotes
   chatTriggers:
     - ping
     - pings

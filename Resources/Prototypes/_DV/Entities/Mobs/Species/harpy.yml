@@ -128,7 +128,36 @@
   - type: Speech
     speechSounds: Harpy
     speechVerb: Harpy
-    allowedEmotes: ['Chirp', 'Trill', 'Warble', 'Wurble', 'Mars', 'Chitter', 'Squeak', 'Flap', 'Scree', 'Awebo', 'Call', 'Squawk', 'Squish', 'Bubble', 'Pop', 'Gnash', 'Thump', 'Yap', 'Squee', 'Snort', 'Gekker', 'Hoot', 'Bagawk'] # Omu (Chitter, Squeak, Flap, 'Scree', 'Awebo', 'Call', 'Squawk', 'Squish', 'Bubble', 'Pop', 'Gnash', 'Thump', 'Hoot', 'Bagawk')
+    allowedEmotes: # omu upstreamer keep this list formatted like this or i die inside
+    - Chirp
+    - Trill
+    - Warble
+    - Wurble
+    - Mars
+    - Chitter
+    - Squeak
+    - Flap
+    - Scree
+    - Awebo
+    - Call
+    - Squawk
+    - Squish
+    - Bubble
+    - Pop
+    - Gnash
+    - Thump
+    - Yap
+    - Squee
+    - Snort
+    - Gekker
+    - Hoot
+    - Bagawk
+    - Belch
+    - Click
+    - Honk
+    - Beep
+    - Buzz
+    
   - type: Vocal
     sounds:
       Male: SoundsHarpyMale
