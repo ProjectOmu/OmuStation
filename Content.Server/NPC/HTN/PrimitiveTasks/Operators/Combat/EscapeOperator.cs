@@ -35,7 +35,9 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var target = blackboard.GetValue<EntityUid>(TargetKey);
 
-        if (_entityStorage.TryOpenStorage(owner, target))
+        // Goob - Fix (non-storage containers)
+        if (!_entManager.HasComponent<EntityStorageComponent>(target)
+            || _entityStorage.TryOpenStorage(owner, target))
         {
             TaskShutdown(blackboard, HTNOperatorStatus.Finished);
             return;
@@ -56,6 +58,12 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
         }
 
         if (!_container.IsEntityInContainer(owner))
+        {
+            return (false, null);
+        }
+
+        // Goob - Fix (non-storage containers)
+        if (!_entManager.HasComponent<EntityStorageComponent>(target))
         {
             return (false, null);
         }
@@ -105,6 +113,10 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
             if (!_container.IsEntityInContainer(owner))
             {
                 status = HTNOperatorStatus.Finished;
+            }
+            else if (!_entManager.HasComponent<EntityStorageComponent>(target)) // Goob - Fix (non-storage containers)
+            {
+                status = HTNOperatorStatus.Failed;
             }
             else
             {
