@@ -640,7 +640,8 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         TryChangelingCopyComp(uid, newEnt, comp);
         // Refer to - ChangelingSystem.Omu.cs for edits
         #region Omu edits - outdated code
-        /*
+	// todo marty2 what the fuuuuuuck???
+	/*
         // exceptional comps check
         // TODO make PolymorphedEvent handlers for all
         List<Type> types = new()
@@ -651,7 +652,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             typeof(Shared.Overlays.ThermalVisionComponent)
         };
         foreach (var type in types)
-            _polymorph.CopyPolymorphComponent(uid, newEnt, nameof(type));
+           _polymorph.CopyPolymorphComponent(uid, newEnt, type);
         */
         // Omu End
         #endregion
