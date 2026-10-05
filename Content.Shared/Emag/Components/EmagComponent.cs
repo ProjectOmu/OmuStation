@@ -7,6 +7,8 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Content.Shared.Whitelist;
 using Content.Shared.Silicons.Laws;
+using Robust.Shared.Serialization;
+using Content.Shared.Whitelist;
 
 namespace Content.Shared.Emag.Components;
 
