@@ -39,6 +39,7 @@ using Content.Shared.Silicons.Laws;
 using Content.Shared.Roles;
 using Content.Server.Silicons.Laws;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
 
 namespace Content.Server.GameTicking
 {

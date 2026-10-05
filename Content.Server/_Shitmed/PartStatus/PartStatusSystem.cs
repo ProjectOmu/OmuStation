@@ -28,6 +28,7 @@ using Robust.Shared.Utility;
 using Content.Shared.HealthExaminable;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
 
 namespace Content.Server._Shitmed.PartStatus;
 
