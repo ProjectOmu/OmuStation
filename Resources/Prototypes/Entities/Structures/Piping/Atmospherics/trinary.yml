@@ -28,6 +28,7 @@
           !type:PipeNode
           nodeGroupID: Pipe
           pipeDirection: South
+    - type: SandboxCopyable
 
 - type: entity
   abstract: true

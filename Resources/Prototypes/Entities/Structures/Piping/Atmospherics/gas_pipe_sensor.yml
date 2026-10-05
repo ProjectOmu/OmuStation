@@ -9,7 +9,11 @@
     mode: AlignAtmosPipeLayers
   components:
   - type: Sprite
-    sprite: Structures/Piping/Atmospherics/gas_pipe_sensor.rsi
+    sprite: !type:CreateVariants
+       values:
+       - Structures/Piping/Atmospherics/gas_pipe_sensor.rsi
+       - Structures/Piping/Atmospherics/gas_pipe_sensor_alt1.rsi
+       - Structures/Piping/Atmospherics/gas_pipe_sensor_alt2.rsi
     drawdepth: BelowFloor
     layers:
     - sprite: Structures/Piping/Atmospherics/pipe.rsi

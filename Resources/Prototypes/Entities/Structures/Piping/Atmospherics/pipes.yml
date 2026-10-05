@@ -115,6 +115,12 @@
         Tertiary: Structures/Piping/Atmospherics/pipe_alt2.rsi
   - type: CrawlableNode # DeltaV
     reachableNodeTypes: [ Content.Server.NodeContainer.Nodes.PipeNode ]
+  - type: SandboxCopyable
+
+- type: entity
+  abstract: true
+  parent: [ GasPipeSansLayers, BaseGasPipeLayers ]
+  id: GasPipeBase
 
 #Note: The PipeDirection of the PipeNode should be the south-facing version, because the entity starts at an angle of 0 (south)
 

@@ -2,6 +2,7 @@
 
 using Content.Client.Administration.Managers;
 using Content.Client.Movement.Systems;
+using Content.Client.Sandbox.Components;
 using Content.Shared.Sandbox;
 using Robust.Client.Console;
 using Robust.Client.Placement;
@@ -96,7 +97,12 @@ namespace Content.Client.Sandbox
                 && TryComp(uid, out MetaDataComponent? comp)
                 && !comp.EntityDeleted)
             {
-                if (comp.EntityPrototype == null || comp.EntityPrototype.HideSpawnMenu || comp.EntityPrototype.Abstract)
+                // Unconditional failures.
+                if (comp.EntityPrototype == null || comp.EntityPrototype.Abstract)
+                    return false;
+
+                // Skippable failures.
+                if (comp.EntityPrototype.HideSpawnMenu && !_sandboxCopyableQuery.HasComp(uid))
                     return false;
 
                 if (_placement.Eraser)

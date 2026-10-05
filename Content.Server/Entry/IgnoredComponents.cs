@@ -28,6 +28,8 @@ namespace Content.Server.Entry
             "ToggleableLightWieldable", // Goobstation
             "HideClothingLayerClothing", // Goobstation
             "ItemSlotRenderer", // WWDP EDIT
+            "DirectionalArrowIndicator",
+            "SandboxCopyable"
         };
     }
 }
