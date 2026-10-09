@@ -17,7 +17,7 @@ using Content.Shared.Damage; //omu
 namespace Content.Shared.Nutrition.EntitySystems;
 
 [UsedImplicitly]
-public sealed class ThirstSystem : EntitySystem
+public sealed partial class ThirstSystem : EntitySystem // Goob
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
@@ -39,6 +39,7 @@ public sealed class ThirstSystem : EntitySystem
         SubscribeLocalEvent<ThirstComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
         SubscribeLocalEvent<ThirstComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ThirstComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<ThirstComponent, ComponentShutdown>(OnShutdown); // Goob
     }
 
     private void OnMapInit(EntityUid uid, ThirstComponent component, MapInitEvent args)
@@ -69,7 +70,7 @@ public sealed class ThirstSystem : EntitySystem
         if (component.CurrentThirstThreshold > ThirstThreshold.Parched) //omu
             return;
         // TODO: This should really be taken care of somewhere else
-        if (_jetpack.IsUserFlying(uid))
+        if (_jetpack.IsUserFlying(uid) || component.LifeStage > ComponentLifeStage.Running) // Goob
             return;
 
         args.ModifySpeed(component.DehydrationSlowdownModifier, component.DehydrationSlowdownModifier); //omu
