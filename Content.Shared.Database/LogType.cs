@@ -522,4 +522,6 @@ public enum LogType
     /// SecretDoublePlus related game interactions.
     /// </summary>
     SecretDoublePlus = 20001, // Omu
+
+    Paint = 10006, // Goobstation
 }
