@@ -241,7 +241,7 @@ public sealed class SlasherSoulStealSystem : EntitySystem
         {
             comp.HasAscended = true;
 
-            RaiseLocalEvent(new SlasherAscendedEvent());
+            RaiseLocalEvent(new SlasherAscendedEvent(user));
 
             // Initialize the light flicker timer when ascending
             comp.NextLightFlicker = _timing.CurTime + comp.LightFlickerInterval;

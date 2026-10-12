@@ -25,6 +25,10 @@ public sealed partial class SlotMachineComponent : Component
     [DataField, AutoNetworkedField]
     public bool IsSpinning;
 
+    
+    [ViewVariables]
+    public EntityUid? Spinner;
+
     /// <summary>
     /// OMU
     /// Prizes for the output when you emag a slot Machine

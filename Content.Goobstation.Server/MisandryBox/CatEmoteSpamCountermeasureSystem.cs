@@ -170,9 +170,21 @@ public sealed class CatEmoteSpamCountermeasureSystem : EntitySystem
     /// <param name="killOverride">Optional override for the kill parameter. If null, uses DrasticMeasures</param>
     private void Smite(EntityUid uid, bool? killOverride = null)
     {
-        _statusEffectNew.TrySetStatusEffectDuration(uid, MuteEffect, MuteDuration); // Omu edit start
+	// todo marty2 this is kind of shit to leave commented out like this and needs clarifying
+	// Omu start
+	/*
+        var kill = killOverride ?? DrasticMeasures;
+        if (kill)
+        {
+            var ev = new EmoteSpamSmitedEvent();
+            RaiseLocalEvent(uid, ref ev);
+        }
+
+        _thunderstrike.Smite(uid, kill: kill);
+	*/
+	_statusEffectNew.TrySetStatusEffectDuration(uid, MuteEffect, MuteDuration); // Omu edit start
         Log.Debug($"Entity {uid.Id} has been muted for {MuteDuration.Seconds} seconds.");
-        //_thunderstrike.Smite(uid, kill: killOverride ?? DrasticMeasures); // Omu edit end
+        // Omu end.
     }
 }
 /// <summary>
