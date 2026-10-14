@@ -13,6 +13,11 @@
   groupBy: "JumpsuitHawaiian" # omu
 
 - type: loadout
+  id: JumpsuitHawaiGreen
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiGreen
+
+- type: loadout
   id: JumpsuitHawaiRed
   equipment:
     jumpsuit: ClothingUniformJumpsuitHawaiRed
