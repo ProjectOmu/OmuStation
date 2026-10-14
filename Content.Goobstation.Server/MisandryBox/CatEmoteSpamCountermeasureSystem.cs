@@ -16,10 +16,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Goobstation.Server.MisandryBox;
 
 // Now that's a mouthful
-public sealed class CatEmoteSpamCountermeasureSystem : EntitySystem
+public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
 {
-    [Dependency] private readonly ThunderstrikeSystem _thunderstrike = default!;
-    [Dependency] private readonly IRobustRandom _rand = default!;
+    [Dependency] private ThunderstrikeSystem _thunderstrike = default!;
+    [Dependency] private IRobustRandom _rand = default!;
 
     // Omu
     [Dependency] private readonly StatusEffectsSystem _statusEffectNew = default!;

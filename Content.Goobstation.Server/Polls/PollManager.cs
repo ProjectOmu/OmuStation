@@ -11,7 +11,7 @@ using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.Polls;
 
-public sealed class PollManager : IPostInjectInit
+public sealed partial class PollManager : IPostInjectInit
 {
     [Dependency] private readonly IServerDbManager _db = null!;
     [Dependency] private readonly IPlayerManager _playerManager = null!;
