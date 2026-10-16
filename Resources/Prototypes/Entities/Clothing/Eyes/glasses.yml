@@ -58,13 +58,14 @@
   parent: [ClothingEyesBase, BaseEngineeringSalvContraband] # goobstation - tider nation - no longer contra # Omu, add BaseEngineeringSalvContraband
   id: ClothingEyesGlassesMeson
   name: meson goggles # goobstation - they're called MESONS!!!!
-  description: Green-tinted goggles using a proprietary polymer that provides protection from eye damage of all types.
+  description: Green-tinted engineering goggles that use THz radiation and mesons to reveal sub-floor infrastructure. # Goob
   components:
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/meson.rsi
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/meson.rsi
-  - type: EyeProtection
+  # todo marty2 redo this meson shit or people will mald.
+  # Goob - EyeProtection removed, mesons are T-ray scanners now
   - type: IdentityBlocker
     coverage: EYES
   - type: Tag
@@ -74,6 +75,14 @@
     - WhitelistChameleon
     - PetWearable # Goobstation?
     - GogglesMeson # Omu - for crafting recipe
+  - type: TrayScanner # Goob
+  - type: TrayScannerToggle # Goob
+    soundOn: # Goob
+      path: /Audio/Items/flashlight_on.ogg # Goob
+    soundOff: # Goob
+      path: /Audio/Items/flashlight_off.ogg # Goob
+  - type: GoggleShader # Goob
+    color: '#5AB43CCC' # Goob
 
 - type: entity
   parent: ClothingEyesBase
