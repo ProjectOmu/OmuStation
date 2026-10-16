@@ -88,8 +88,6 @@ public sealed partial class GoobCVars
         CVarDef.Create("goob.max_drunk_time", 1500f, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-
-    /// <summary>
     ///     DEBUG Cvar - Should pathfinding be disabled globally. For SpawnAndDirty cause we need the mem.
     /// </summary>
     public static readonly CVarDef<bool> DisablePathfinding =
