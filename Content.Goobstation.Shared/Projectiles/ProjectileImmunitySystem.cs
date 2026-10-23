@@ -78,6 +78,10 @@ public sealed partial class ProjectileImmunitySystem : EntitySystem
         if (!ent.Comp.DodgedEntities.Add(projectile))
             return;
 
-        PredictedSpawnAttachedTo(ent.Comp.DodgeEffect.Value, new EntityCoordinates(ent, Vector2.Zero)); // Trauma - predicted
+        if (ent.Comp.StaminaCostPerDodge > 0)
+            _stamina.TakeStaminaDamage(ent, ent.Comp.StaminaCostPerDodge, logDamage: false, ignoreResist: true);
+
+        if (ent.Comp.DodgeEffect != null)
+            PredictedSpawnAttachedTo(ent.Comp.DodgeEffect.Value, new EntityCoordinates(ent, Vector2.Zero)); // Trauma - predicted
     }
 }

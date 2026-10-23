@@ -27,6 +27,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Shadowling.Systems;
 
@@ -41,6 +42,10 @@ public abstract partial class SharedShadowlingSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
+    // <Trauma>
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    // </Trauma>
 
     // <Trauma>
     [Dependency] private SharedStunSystem _stun = default!;

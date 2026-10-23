@@ -29,9 +29,9 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 /// </summary>
 public abstract partial class SharedGunSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly CommonPredictedRandomSystem _predictedRandom = default!; // Omu
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private CommonPredictedRandomSystem _predictedRandom = default!; // Omu
 
     /// <summary>
     /// Get a predicted random instance for an entity, specific to this tick.

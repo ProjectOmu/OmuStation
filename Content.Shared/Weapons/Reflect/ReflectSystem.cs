@@ -3,6 +3,7 @@
 // <Trauma>
 using Content.Shared._Trauma.Projectiles;
 using Content.Shared.Random.Helpers;
+using Robust.Shared.Timing;
 // </Trauma>
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -39,6 +40,7 @@ public sealed class ReflectSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly CommonPredictedRandomSystem _predictedRandom = default!; // Omu
+    [Dependency] private readonly IGameTiming _timing = default!; // Trauma
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ItemToggleSystem _toggle = default!;
@@ -132,7 +134,7 @@ public sealed class ReflectSystem : EntitySystem
         if (reflector.Comp.OverrideAngle is not null)
         {
             var overrideAngle = _transform.GetWorldRotation(reflector) + reflector.Comp.OverrideAngle.Value;
-
+        var rotation = rand.NextAngle(-reflector.Comp.Spread / 2, reflector.Comp.Spread / 2).Opposite(); // Trauma - use predicted random
             var existingVelocity = _physics.GetMapLinearVelocity(projectile, component: physics);
             var relativeVelocity = existingVelocity - _physics.GetMapLinearVelocity(user);
             var speed = relativeVelocity.Length();
@@ -243,6 +245,8 @@ public sealed class ReflectSystem : EntitySystem
         }
 
         // Starlight end
+        var spread = rand.NextAngle(-reflector.Comp.Spread / 2, reflector.Comp.Spread / 2); // Trauma - use predicted random
+        newDirection = -spread.RotateVec(direction);
 
         if (shooter != null)
             _adminLogger.Add(LogType.HitScanHit, LogImpact.Medium, $"{ToPrettyString(user)} reflected hitscan from {ToPrettyString(shotSource)} shot by {ToPrettyString(shooter.Value)}");

@@ -27,8 +27,6 @@ public sealed partial class ShadowlingSystem : SharedShadowlingSystem
     [Dependency] private EntityStorageSystem _entityStorage = default!;
     [Dependency] private CodeConditionSystem _codeCondition = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
-    [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private GameTicker _gameTicker = default!;
