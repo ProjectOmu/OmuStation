@@ -37,6 +37,7 @@ public abstract partial class SharedSealableClothingSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private ActionContainerSystem _actionContainerSystem = default!;
     [Dependency] private ComponentTogglerSystem _componentTogglerSystem = default!;
+    [Dependency] private HideLayerClothingSystem _hideLayer = default!;
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
@@ -80,28 +81,13 @@ public abstract partial class SharedSealableClothingSystem : EntitySystem
     /// <param name="args"></param>
     private void OnPartSealingComplete(Entity<SealableClothingComponent> part, ref ClothingPartSealCompleteEvent args)
     {
+        if (!args.IsSealed)
+            _hideLayer.SetWearerLayersHidden(part, false);
+
         _componentTogglerSystem.ToggleComponent(part, args.IsSealed);
 
-        // look the way we currently yaml the fuckass modsuits is having a hidelayercomp both before and after seal
-        // comptoggler will remove the OLD comp on unseal and not restore it because its not fucking made to change individual comp states on the go
-        // im not touching wizden files rn. enjoy shitcode.
-        if (args.IsSealed || MetaData(part).EntityPrototype is not { } prototype)
-            return;
-
-        foreach (var entry in prototype.Components.Values)
-        {
-            if (entry.Component is not HideLayerClothingComponent hideLayer)
-                continue;
-
-            var liveHideLayer = EnsureComp<HideLayerClothingComponent>(part);
-            liveHideLayer.Layers = new(hideLayer.Layers);
-#pragma warning disable CS0618 // Type or member is obsolete
-            liveHideLayer.Slots = hideLayer.Slots;
-#pragma warning restore CS0618 // Type or member is obsolete
-            liveHideLayer.HideOnToggle = hideLayer.HideOnToggle;
-            Dirty(part, liveHideLayer);
-            break;
-        }
+        if (args.IsSealed)
+            _hideLayer.SetWearerLayersHidden(part, true);
     }
 
     /// <summary>

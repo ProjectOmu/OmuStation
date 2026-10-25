@@ -367,17 +367,9 @@ namespace Content.Client.RoundEnd
             };
             var StationReportLabel = new RichTextLabel();
             var StationReportmessage = new FormattedMessage();
-            // Omu begin - NTR's shouldn't be able to crash the window by submitting a badly formatted report
-            try
-            {
-                StationReportmessage.AddMarkupPermissive(stationReportText);
-            }
-            catch (Exception)
-            {
-                StationReportmessage.AddText(Loc.GetString("round-end-summary-window-station-report-tab-invalid"));
-            }
-            // Omu end
-            StationReportLabel.SetMessage(StationReportmessage, _allowedStationReportTags); // Byrd
+            StationReportmessage.AddMarkupPermissive(stationReportText);
+            StationReportLabel.SetMessage(StationReportmessage,
+	    _allowedStationReportTags); // Byrd
             StationReportContainer.AddChild(StationReportLabel);
 
 
