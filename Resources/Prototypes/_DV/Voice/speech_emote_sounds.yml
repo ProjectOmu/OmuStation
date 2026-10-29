@@ -19,50 +19,10 @@
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-    Click:
-      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Coo: #Floofstation
@@ -77,8 +37,6 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Trill:
       collection: Trill
-    Yip:
-      collection: Yip
     Warble:
       collection: Warble
     Wurble:
@@ -120,6 +78,12 @@
       collection: Pops
     Hew:
       collection: Hew
+    Squawk: 
+      collection: HarpySquawks
+    Quack: 
+      collection: HarpyQuacks
+    Snore: 
+      collection: Snores
 # Goobstation end
 # Omu start
     Awebo:
@@ -159,50 +123,10 @@
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-    Click:
-      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Coo: #Floofstation
@@ -217,14 +141,10 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Trill:
       collection: Trill
-    Yip:
-      collection: Yip
     Warble:
       collection: Warble
     Wurble:
       collection: Wurble
-    Mars:
-      collection: Mars
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
         Belch: # Frontier
@@ -260,6 +180,10 @@
       collection: Pops
     Hew:
       collection: Hew
+    Quack: # Goob
+      collection: HarpyQuacks
+    Snore: # Goob
+      collection: Snores
 # Goobstation end
 # Omu start
     Scree:
@@ -339,6 +263,12 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+#    Belch: # Frontier # Omu don't haave this
+#      collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MaleVulpkanin
@@ -399,6 +329,12 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+#    Belch: # Frontier # Omu dont got it
+#      collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MobDog
@@ -467,6 +403,10 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
+    Belch: # Frontier
+      collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
 
 - type: emoteSounds
   id: FemaleRodentia
@@ -517,6 +457,10 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
+    Belch: # Frontier
+      collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
 
 - type: emoteSounds
   id: UnisexChitinid

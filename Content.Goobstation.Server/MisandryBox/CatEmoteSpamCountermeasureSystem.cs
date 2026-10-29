@@ -16,6 +16,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Goobstation.Server.MisandryBox;
 
 // Now that's a mouthful
+// todo marty2 goob nuked this move elsewhere.
 public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
 {
     [Dependency] private ThunderstrikeSystem _thunderstrike = default!;

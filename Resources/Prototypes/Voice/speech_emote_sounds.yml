@@ -49,6 +49,10 @@
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: MaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_male1.ogg
 
 - type: emoteSounds
   id: FemaleHuman
@@ -99,6 +103,10 @@
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: FemaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_female1.ogg
 
 - type: emoteSounds ## GOOB CONTENT START
   id: MonkeyMode
@@ -199,6 +207,20 @@
       path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_rattle.ogg
     ReptilianScreech: #Omu
       collection: ReptilianScreech
+    Chirp: # Goob
+      collection: ReptilianChirps
+    Gurgle: # Goob
+      collection: ReptilianGurgles
+    Liss: # Goob
+      collection: ReptilianLisses
+    Lurr: # Goob
+      path: /Audio/_Starlight/Voice/Reptilian/lizard_purr.ogg
+    Snicker: # Goob
+      path: /Audio/_Mono/Voice/Reptilian/laugh_1.ogg
+    Sneeze: # Goob
+      collection: MaleSneezes
+    Snore: # Goob
+      collection: Snores
 
 
 - type: emoteSounds
@@ -252,6 +274,20 @@
       path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_rattle.ogg
     ReptilianScreech: #Omu
       collection: ReptilianScreech
+    Chirp: # Goob
+      collection: ReptilianChirps
+    Gurgle: # Goob
+      collection: ReptilianGurgles
+    Liss: # Goob
+      collection: ReptilianLisses
+    Lurr: # Goob
+      path: /Audio/_Starlight/Voice/Reptilian/lizard_purr.ogg
+    Snicker: # Goob
+      path: /Audio/_Mono/Voice/Reptilian/laugh_1.ogg
+    Sneeze: # Goob
+      collection: FemaleSneezes
+    Snore: # Goob
+      collection: Snores
 
 - type: emoteSounds
   id: MaleSlime
@@ -438,6 +474,10 @@
     #  path: /Audio/Effects/Gasp/vox_gasp.ogg
     #DefaultDeathgasp:
     #  path: /Audio/Effects/Gasp/vox_DeathGasp.ogg
+    Chirp: # Goob
+      collection: ResomiChirp
+    Coo: # Goob
+      collection: VoxCoos
   params:
     variation: 0.125
 
@@ -480,6 +520,14 @@
       collection: Dionayawn
     Sigh: #goob
       collection: Dionasigh
+   # Belch: # Frontier # Omu die
+   #   collection: Belch # Frontier
+    Multichirp: # Goob
+      path: /Audio/_Impstation/Effects/Emotes/multichirp.ogg
+    Sneeze: # Goob
+      path: /Audio/Voice/Diona/diona_sneeze.ogg
+    Snore: # Goob
+      collection: Snores
   params:
     variation: 0.125
 
@@ -524,6 +572,16 @@
       path: /Audio/_Starlight/Voice/Arachnid/arachnid_cry.ogg # Omu
     Sigh:
       path: /Audio/_Starlight/Voice/Arachnid/arachnid_sigh.ogg # Omu
+#    Belch: # Frontier # Omu no
+#      collection: Belch # Frontier
+    Hiss: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_hiss.ogg
+    Sneeze: # Goob
+      collection: MaleSneezes
+    Snore: # Goob
+      collection: Snores
+    Whistle: # Goob
+      collection: Whistles
 
 - type: emoteSounds
   id: UnisexDwarf
@@ -572,6 +630,10 @@
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: MaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_male1.ogg
   params:
     variation: 0.125
     pitch: 0.75
@@ -623,6 +685,10 @@
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: FemaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_female1.ogg
   params:
     variation: 0.125
     pitch: 0.75
@@ -932,6 +998,8 @@
       collection: Cracks # Imp
     Blink: # Imp
       collection: Blinks # Imp
+    Stomp: # Goob
+      path: /Audio/Voice/Reptilian/reptilian_tailthump.ogg
 
 - type: emoteSounds
   id: DionaBodyEmotes
@@ -977,6 +1045,8 @@
       collection: Blinks # Imp
 
 # mobs
+    Blink: # Goob
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg
 - type: emoteSounds
   id: Zombie
   sound:
