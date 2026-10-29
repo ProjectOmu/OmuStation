@@ -186,6 +186,7 @@
 
 - type: marking
   id: VoxTail
+  wagging: VoxTailAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
@@ -206,6 +207,7 @@
 
 - type: marking
   id: VoxTailShort
+  wagging: VoxTailShortAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
@@ -226,6 +228,7 @@
 
 - type: marking
   id: VoxTailBig
+  wagging: VoxTailBigAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
@@ -247,6 +250,7 @@
 
 - type: marking
   id: VoxTailSpikes
+  wagging: VoxTailSpikesAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
@@ -267,6 +271,7 @@
 
 - type: marking
   id: VoxTailDocked
+  wagging: VoxTailDockedAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
@@ -287,6 +292,7 @@
 
 - type: marking
   id: VoxTailSplit
+  wagging: VoxTailSplitAnimated # Goob
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vox]
