@@ -3,12 +3,11 @@
   id: XenomorphsInfestation
   components:
   - type: StationEvent
-    weight: 1.5 # Goobstation - was 7.5
+    weight: 1
     duration: null
-    minimumPlayers: 9999 # Goobstation - was 20 # Omu, change the sentinel value to 9999 to really get the point across
-    earliestStart: 30 # Goobstation
-    #reoccurrenceDelay: 50 # Goobstation - no longer needed
-    maxOccurrences: 1 # Goobstation
+    minimumPlayers: 9999
+    earliestStart: 30
+    maxOccurrences: 1
     chaos:
       Hostile: 400
       Medical: 400
