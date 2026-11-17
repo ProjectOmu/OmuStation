@@ -149,8 +149,6 @@
     - id: ClothingNeckGoldmedal
     - id: DoorRemoteService
     - id: HoPIDCard
-    - id: ComputerFundingAllocationFlatpack # Goobstation
-    - id: ComputerCargoRequestServiceFlatpack # Goobstation
     - id: WeaponDisabler
     - id: ClothingEyesHudCommand
     - id: ServiceTechFabCircuitboard # Goobstation - Service Techfab
@@ -158,6 +156,7 @@
     - id: ComputerServiceCommsFlatpack #Omu adds departmental comms board
     - id: BookSecureTerminalManual # Starlight
     #- id: Multitool # Omu
+    - id: ShredderFlatpack # Goob
 
 - type: entity
   id: LockerHeadOfPersonnelFilled
