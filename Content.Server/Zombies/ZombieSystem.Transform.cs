@@ -51,7 +51,8 @@ using Content.Shared.Rejuvenate;
 using Content.Shared.Damage;
 using Content.Shared.Mech.Components;
 using Content.Server.Mech.Systems;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.FixedPoint;
 
 
 namespace Content.Server.Zombies;
