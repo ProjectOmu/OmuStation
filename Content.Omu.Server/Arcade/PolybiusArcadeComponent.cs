@@ -18,6 +18,9 @@ public sealed partial class PolybiusArcadeComponent : Component
     public LocId PlayPopup = "polybius-arcade-play-popup";
 
     [DataField]
+    public LocId RespawnPopup = "polybius-arcade-respawn-popup";
+
+    [DataField]
     public TimeSpan SpiralDuration = TimeSpan.FromSeconds(4);
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
