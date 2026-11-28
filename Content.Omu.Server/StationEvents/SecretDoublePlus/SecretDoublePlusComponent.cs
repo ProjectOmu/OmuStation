@@ -187,6 +187,5 @@ public sealed partial class SecretDoublePlusComponent : Component
     ///   Queued operations that will be applied on the next tick.
     ///   Typically created by admin commands to directly modify the chaos score.
     /// </summary>
-    [ViewVariables]
     public readonly ConcurrentQueue<ChaosOperation> PendingOperations = new();
 }
