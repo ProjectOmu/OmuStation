@@ -86,5 +86,19 @@ namespace Content.Shared.Light.Components
         /// </summary>
         [DataField]
         public TimeSpan UnarmedHitStun = TimeSpan.FromSeconds(5);
+
+        // Omu start
+        /// <summary>
+        /// Whether the light should start blinking
+        /// </summary>
+        [DataField, AutoNetworkedField]
+        public bool StartBlinking = false;
+
+        /// <summary>
+        /// The duration for which the light should blink
+        /// </summary>
+        [AutoNetworkedField]
+        public TimeSpan BlinkDuration = TimeSpan.Zero;
+        // Omu end
     }
 }
