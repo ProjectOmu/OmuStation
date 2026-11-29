@@ -32,7 +32,7 @@ public sealed partial class TimedSpawnerComponent : Component, ISerializationHoo
     /// Length of the interval between spawn attempts.
     /// </summary>
     [DataField]
-    public int IntervalSeconds = 60;
+    public TimeSpan IntervalSeconds = TimeSpan.FromSeconds(60); // Omu RT276.0.6
 
     /// <summary>
     /// The minimum number of entities that can be spawned when an interval elapses.
@@ -45,6 +45,17 @@ public sealed partial class TimedSpawnerComponent : Component, ISerializationHoo
     /// </summary>
     [DataField]
     public int MaximumEntitiesSpawned = 1;
+
+    // Omu start - RT276.0.6
+    /// <summary>
+    /// Timer for spawning.
+    /// </summary>
+    public TimeSpan Timer = TimeSpan.Zero;
+
+    /// <summary>
+    /// Boolean control for the spawner.
+    /// </summary>
+    public bool Enabled = true; // Omu end - RT276.0.6
 
     public CancellationTokenSource? TokenSource;
 

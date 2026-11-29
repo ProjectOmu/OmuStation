@@ -24,7 +24,7 @@ public sealed partial class DungeonJob
                 if (fill.AllowedTiles != null && !fill.AllowedTiles.Contains(tileDef.ID))
                     continue;
 
-                if (!_anchorable.TileFree(_grid, tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
+                if (!_anchorable.TileFree(_gridUid, _grid, tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask)) // Omu RT276.0.6
                     continue;
 
                 var gridPos = _maps.GridTileToLocal(_gridUid, _grid, tile);

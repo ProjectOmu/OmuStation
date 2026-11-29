@@ -22,13 +22,20 @@ public sealed partial class MatchstickComponent : Component
     /// How long will matchstick last in seconds.
     /// </summary>
     [DataField]
-    public int Duration = 10;
+    public TimeSpan Duration = TimeSpan.FromSeconds(10); // Omu RT276.0.6
 
     /// <summary>
     /// Sound played when you ignite the matchstick.
     /// </summary>
     [DataField(required: true)]
     public SoundSpecifier IgniteSound = default!;
+
+    // Omu start - RT276.0.6
+    /// <summary>
+    /// Determines whether the matchstick will be burnt after Duration
+    /// </summary>
+    public bool StartBurnt = false;
+    // Omu end - RT276.0.6
 }
 
 // Shitmed Change End

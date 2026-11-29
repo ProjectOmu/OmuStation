@@ -43,7 +43,7 @@ public sealed class RustSpreaderSystem : EntitySystem
     private void OnInit(Entity<RustSpreaderComponent> ent, ref MapInitEvent args)
     {
         var coords = _xform.GetMapCoordinates(ent.Owner);
-        if (!_mapManager.TryFindGridAt(coords, out var gridUid, out var grid))
+        if (!_mapManager.TryFindGridAt(coords, out var gridUid, out var grid)) // Omu RT276.0.6
         {
             QueueDel(ent);
             return;

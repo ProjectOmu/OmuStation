@@ -19,11 +19,36 @@ public sealed class SpawnerSystem : EntitySystem
         SubscribeLocalEvent<TimedSpawnerComponent, ComponentShutdown>(OnTimedSpawnerShutdown);
     }
 
+    // Omu start - RT276.0.6
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var timerQuery = EntityQueryEnumerator<TimedSpawnerComponent, TransformComponent>();
+        while (timerQuery.MoveNext(out var uid, out var spawner, out var transform))
+        {
+            if (!spawner.Enabled)
+                continue;
+            spawner.Timer += TimeSpan.FromSeconds(frameTime);
+            if (spawner.Timer < spawner.IntervalSeconds)
+                continue;
+            spawner.Timer -= spawner.IntervalSeconds;
+            // Reset the timer and spawn entities
+            spawner.TokenSource?.Cancel();
+            spawner.TokenSource = new CancellationTokenSource();
+            OnTimerFired(uid, spawner);
+        }
+    }
+    // Omu end - RT276.0.6
+
     private void OnSpawnerInit(EntityUid uid, TimedSpawnerComponent component, ComponentInit args)
     {
-        component.TokenSource?.Cancel();
-        component.TokenSource = new CancellationTokenSource();
-        uid.SpawnRepeatingTimer(TimeSpan.FromSeconds(component.IntervalSeconds), () => OnTimerFired(uid, component), component.TokenSource.Token);
+        // Omu start - RT276.0.6
+        //component.TokenSource?.Cancel();
+        //component.TokenSource = new CancellationTokenSource();
+        //uid.SpawnRepeatingTimer(TimeSpan.FromSeconds(component.IntervalSeconds), () => OnTimerFired(uid, component), component.TokenSource.Token);
+        component.Enabled = true;
+        // Omu end - RT276.0.6
     }
 
     private void OnTimerFired(EntityUid uid, TimedSpawnerComponent component)

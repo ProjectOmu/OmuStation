@@ -20,7 +20,10 @@ namespace Content.Server.Power.Nodes
             if (!xform.Anchored || grid == null)
                 yield break;
 
-            var gridIndex = grid.TileIndicesFor(xform.Coordinates);
+            // Omu start - RT276.0.6
+            if (xform.GridUid == null)
+                yield break;
+            var gridIndex = _mapSystem.TileIndicesFor(xform.GridUid.Value, grid, xform.Coordinates); // Omu end - RT276.0.6
 
             var nodes = NodeHelpers.GetCardinalNeighborNodes(nodeQuery, grid, gridIndex, includeSameTile: false);
             foreach (var (dir, node) in nodes)

@@ -10,6 +10,7 @@ namespace Content.Shared.NodeContainer;
 [ImplicitDataDefinitionForInheritors]
 public abstract partial class Node
 {
+    [Dependency] public readonly SharedMapSystem _mapSystem = default!; // Omu RT276.0.6
     /// <summary>
     ///     An ID used as a criteria for combining into groups. Determines which <see cref="INodeGroup"/>
     ///     implementation is used as a group, detailed in <see cref="INodeGroupFactory"/>.

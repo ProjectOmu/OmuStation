@@ -10,6 +10,8 @@ namespace Content.Shared.Random.Rules;
 
 public sealed partial class NearbyTilesPercentRule : RulesRule
 {
+    [Dependency] private readonly SharedMapSystem _sharedMap = default!; // Omu RT276.0.6
+
     /// <summary>
     /// If there are anchored entities on the tile do we ignore the tile.
     /// </summary>
@@ -47,7 +49,7 @@ public sealed partial class NearbyTilesPercentRule : RulesRule
             // Only consider collidable anchored (for reasons some subfloor stuff has physics but non-collidable)
             if (IgnoreAnchored)
             {
-                var gridEnum = grid.GetAnchoredEntitiesEnumerator(tile.GridIndices);
+                var gridEnum = _sharedMap.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, tile.GridIndices); // Omu RT276.0.6
                 var found = false;
 
                 while (gridEnum.MoveNext(out var ancUid))

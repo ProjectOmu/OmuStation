@@ -56,6 +56,36 @@ public abstract class SharedPoweredLightSystem : EntitySystem
         SubscribeLocalEvent<PoweredLightComponent, EmpPulseEvent>(OnEmpPulse);
     }
 
+    // Omu start - RT276.0.6
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var _curTime = GameTiming.CurTime;
+
+        var lights = EntityQueryEnumerator<PoweredLightComponent, SharedApcPowerReceiverComponent>();
+        while (lights.MoveNext(out var uid, out var light, out var powerReceiver))
+        {
+            if (!light.StartBlinking)
+                continue;
+
+            if (light.BlinkDuration > TimeSpan.Zero && _curTime > light.BlinkDuration)
+            {
+                ToggleBlinkingLight(uid, light, false);
+                light.BlinkDuration = TimeSpan.Zero;
+                light.StartBlinking = false;
+            }
+
+            ToggleBlinkingLight(uid, light, true);
+            light.BlinkDuration = _curTime + light.GhostBlinkingTime;
+        }
+    }
+
+    public void SetBlinking(Entity<PoweredLightComponent> uid, bool blinking)
+    {
+        uid.Comp.StartBlinking = blinking;
+    }
+    // Omu end - RT276.0.6
+
     private void OnInit(EntityUid uid, PoweredLightComponent light, ComponentInit args)
     {
         light.LightBulbContainer = ContainerSystem.EnsureContainer<ContainerSlot>(uid, LightBulbContainer);
