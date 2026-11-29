@@ -10694,3 +10694,13 @@ Entries:
         mid-round events.
   id: 1364
   time: '2026-11-28T23:47:24.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        The new arcade cabinet's order approval no longer pops up at every
+        department's request console.
+    - type: Tweak
+      message: You cannot refuse the new arcade cabinet.
+  id: 1365
+  time: '2026-11-29T00:15:21.0000000+00:00'
