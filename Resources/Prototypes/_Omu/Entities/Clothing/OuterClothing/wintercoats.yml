@@ -40,7 +40,6 @@
       graph: ClothingOuterWinterCoatArachnid
       node: end
 
-
 - type: entity
   parent: ClothingOuterStorageBase
   id: ClothingOuterCoatComfySweater
@@ -67,9 +66,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypridesweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypridesweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -81,9 +77,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfymlmsweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfymlmsweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -95,9 +88,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfywlwsweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfywlwsweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -109,9 +99,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfybisweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfybisweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -123,9 +110,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyacesweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyacesweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -137,9 +121,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyarosweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyarosweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -151,9 +132,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyaroacesweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyaroacesweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -165,9 +143,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypansweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypansweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -179,9 +154,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfytranssweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfytranssweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -193,9 +165,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyenbysweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyenbysweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -207,9 +176,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyfluidsweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyfluidsweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -221,9 +187,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyqueersweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyqueersweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -235,9 +198,6 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyomnisweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfyomnisweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterCoatComfySweater
@@ -249,7 +209,3 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypluralsweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypluralsweater.rsi
-    - type: TemperatureProtection
-      heatingCoefficient: 0.1
-      coolingCoefficient: 0.1
-      
