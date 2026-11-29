@@ -23,7 +23,7 @@ namespace Content.Shared.Construction
             if (!canBuildInImpassable)
                 return null;
 
-            if (!_mapManager.TryFindGridAt(coords, out var gridUid, out var grid))
+            if (!_mapManager.TryFindGridAt(coords, out var gridUid, out var grid)) // Omu RT276.0.6
                 return null;
 
             var ignored = _sharedMap.GetAnchoredEntities(gridUid, grid, coords).ToHashSet(); // Omu RT276.0.6
