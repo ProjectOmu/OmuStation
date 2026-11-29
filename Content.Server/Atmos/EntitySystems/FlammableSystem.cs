@@ -479,8 +479,8 @@ namespace Content.Server.Atmos.EntitySystems
         {
             // Omu start - RT276.0.6
             // Take care of resists first in loop
-            var query = EntityQueryEnumerator<FlammableComponent>();
-            while (query.MoveNext(out var uid, out var flammable))
+            var queryFlammable = EntityQueryEnumerator<FlammableComponent>();
+            while (queryFlammable.MoveNext(out var uid, out var flammable))
             {
                 if (!flammable.ResistingStart)
                     continue;
