@@ -2,6 +2,7 @@
   id: VoidPortalBase
   abstract: true
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Transform
     anchored: True

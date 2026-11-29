@@ -241,6 +241,12 @@
           - !type:PlaySoundBehavior
             sound:
               path: /Audio/_Goobstation/Wraith/ghostrespawn.ogg
+          - !type:SpawnEntitiesBehavior # Omu edit start
+            spawn:
+              ShadowKudzuWeak: # while this does have kudzu in the name. this does not spread
+                min: 1
+                max: 1 # Omu edit end
+
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -306,6 +312,25 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHeavySuit
+  - type: Destructible # Omu edit start
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ScrapSteel:
+            min: 0
+            max: 1
+          MaterialBiomass:
+            min: 0
+            max: 8 # Omu edit end
 
 - type: entity
   id: MobMonstrosityBody
@@ -377,7 +402,15 @@
             acts: [ "Destruction" ]
           - !type:PlaySoundBehavior
             sound:
-              path: /Audio/Effects/gib1.ogg
+              collection: MetalBreak # Omu edit start
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              ScrapSteel:
+                min: 0
+                max: 1
+              MaterialBiomass:
+                min: 0
+                max: 18 # Omu edit end
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -434,6 +467,22 @@
   - type: Tag
     tags:
     - DoorBumpOpener
+  - type: Destructible # Omu edit start
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBiomass:
+            min: 10
+            max: 30 # Omu edit end
 
 - type: entity
   id: MobAncientRepairBot # This mob is supposed to be a drone that auto-repairs stuff, but out of scope, and olny for adventure zones anyway.
@@ -515,6 +564,11 @@
           - !type:PlaySoundBehavior
             sound:
               collection: MetalBreak
+          - !type:SpawnEntitiesBehavior # Omu edit start
+            spawn:
+              ScrapGlass:
+                min: 0
+                max: 1 # Omu edit end
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -550,6 +604,11 @@
           - !type:PlaySoundBehavior
             sound:
               collection: MetalBreak
+          - !type:SpawnEntitiesBehavior # Omu edit start
+            spawn:
+              ScrapGlass:
+                min: 0
+                max: 1 # Omu edit end
 
 - type: entity
   id: MobAncientRobot1
@@ -608,6 +667,11 @@
           - !type:PlaySoundBehavior
             sound:
               collection: MetalBreak
+          - !type:SpawnEntitiesBehavior # Omu edit start
+            spawn:
+              ScrapSteel:
+                min: 0
+                max: 1 # Omu edit end
   - type: TileMovement
   - type: PointLight
     enabled: true
@@ -940,6 +1004,22 @@
     factions:
     - Wraith
   - type: VoidSummoned
+  - type: Destructible # Omu edit start
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBiomass:
+            min: 10
+            max: 30 # Omu edit end
 
 - type: entity
   id: MobBrullbarWraith
@@ -961,6 +1041,22 @@
     factions:
     - Wraith
   - type: VoidSummoned
+  - type: Destructible # Omu edit start
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBiomass:
+            min: 10
+            max: 30 # Omu edit end
 
 - type: entity
   id: MobBGunbotWraith
@@ -995,8 +1091,8 @@
               collection: MetalBreak
           - !type:SpawnEntitiesBehavior
             spawn:
-              SheetSteel1:
-                min: 1
+              ScrapSteel: # Omu edit
+                min: 0 # Omu edit
                 max: 1
 
 - type: entity
@@ -1032,6 +1128,6 @@
               collection: MetalBreak
           - !type:SpawnEntitiesBehavior
             spawn:
-              SheetSteel1:
-                min: 1
+              ScrapSteel: # Omu edit
+                min: 0 # Omu edit
                 max: 1
