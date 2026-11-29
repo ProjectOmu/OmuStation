@@ -36,6 +36,7 @@ public sealed partial class AnchorableSystem : EntitySystem
     [Dependency] private   readonly TagSystem _tagSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
+    [Dependency] private readonly SharedMapSystem _sharedMap = default!; // Omu RT276.0.6
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
@@ -307,17 +308,17 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var tileIndices = grid.TileIndicesFor(coordinates);
-        return TileFree(grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask);
+        var tileIndices = _sharedMap.TileIndicesFor(gridUid.Value, grid, coordinates); // Omu RT276.0.6
+        return TileFree(gridUid.Value, grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask);
     }
 
     /// <summary>
     /// Returns true if no hard anchored entities match the collision layer or mask specified.
     /// </summary>
     /// <param name="grid"></param>
-    public bool TileFree(MapGridComponent grid, Vector2i gridIndices, int collisionLayer = 0, int collisionMask = 0)
+    public bool TileFree(EntityUid gridUid, MapGridComponent grid, Vector2i gridIndices, int collisionLayer = 0, int collisionMask = 0) // Omu RT276.0.6
     {
-        var enumerator = grid.GetAnchoredEntitiesEnumerator(gridIndices);
+        var enumerator = _sharedMap.GetAnchoredEntitiesEnumerator(gridUid, grid, gridIndices); // Omu RT276.0.6
 
         while (enumerator.MoveNext(out var ent))
         {
@@ -356,7 +357,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var enumerator = grid.GetAnchoredEntitiesEnumerator(grid.LocalToTile(location));
+        var enumerator = _sharedMap.GetAnchoredEntitiesEnumerator(gridUid.Value, grid, _sharedMap.LocalToTile(gridUid.Value, grid, location));
 
         while (enumerator.MoveNext(out var entity))
         {
