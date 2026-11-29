@@ -47,6 +47,14 @@ public sealed class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxCloneRuleComp
         {
             Log.Info("Could not find any alive players to create a paradox clone from! Ending gamerule.");
             ForceEndSelf(uid, gameRule);
+            // Omu start
+            var query = EntityQueryEnumerator<GhostRoleComponent>();
+            while (query.MoveNext(out var next, out var ghostRole))
+            {
+                if (ghostRole.MindRoles.Contains("MindRoleParadoxClone"))
+                    _ghost.UnregisterGhostRole((next, ghostRole));
+            }
+            // Omu end
         }
     }
 
