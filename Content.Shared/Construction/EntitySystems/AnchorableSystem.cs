@@ -309,7 +309,7 @@ public sealed partial class AnchorableSystem : EntitySystem
             return false;
 
         var tileIndices = _sharedMap.TileIndicesFor(gridUid.Value, grid, coordinates); // Omu RT276.0.6
-        return TileFree(gridUid.Value, grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask);
+        return TileFree(gridUid.Value, grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask); // Omu RT276.0.6
     }
 
     /// <summary>
@@ -357,7 +357,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var enumerator = _sharedMap.GetAnchoredEntitiesEnumerator(gridUid.Value, grid, _sharedMap.LocalToTile(gridUid.Value, grid, location));
+        var enumerator = _sharedMap.GetAnchoredEntitiesEnumerator(gridUid.Value, grid, _sharedMap.LocalToTile(gridUid.Value, grid, location)); // Omu RT276.0.6
 
         while (enumerator.MoveNext(out var entity))
         {

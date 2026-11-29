@@ -56,6 +56,7 @@ public abstract class SharedPoweredLightSystem : EntitySystem
         SubscribeLocalEvent<PoweredLightComponent, EmpPulseEvent>(OnEmpPulse);
     }
 
+    // Omu start - RT276.0.6
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -83,6 +84,7 @@ public abstract class SharedPoweredLightSystem : EntitySystem
     {
         uid.Comp.StartBlinking = blinking;
     }
+    // Omu end - RT276.0.6
 
     private void OnInit(EntityUid uid, PoweredLightComponent light, ComponentInit args)
     {

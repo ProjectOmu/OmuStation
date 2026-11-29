@@ -87,7 +87,7 @@ namespace Content.Shared.Light.Components
         [DataField]
         public TimeSpan UnarmedHitStun = TimeSpan.FromSeconds(5);
 
-        // Omu start
+        // Omu start - RT276.0.6
         /// <summary>
         /// Whether the light should start blinking
         /// </summary>
@@ -99,6 +99,6 @@ namespace Content.Shared.Light.Components
         /// </summary>
         [AutoNetworkedField]
         public TimeSpan BlinkDuration = TimeSpan.Zero;
-        // Omu end
+        // Omu end - RT276.0.6
     }
 }
