@@ -46,6 +46,8 @@
     - id: UtilityLineRupture # Funky Station
     - id: LightsOutMajor # Omu
     - id: LightsOutMinor # Omu
+    - id: CrewletOmen # Omu
+    - id: Polybius # Omu
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -94,7 +96,7 @@
     #TODO when midrounds are "reviewed" by the chudmins add them back
     #TODO When Slasher is Ready - id: SlasherSpawn # Goobstation - The Slasher
     #- id: WizardSpawn # Goob. Unless?
-    - id: LoneXenomorph # Omu
+    #- id: LoneXenomorph # Omu -- Mason Mald Pr, Take lone xeno out back
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 
