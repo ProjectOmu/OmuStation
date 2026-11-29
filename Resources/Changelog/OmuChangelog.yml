@@ -10667,3 +10667,40 @@ Entries:
         cargo drops are more common than before.
   id: 1361
   time: '2026-11-27T17:55:38.0000000+00:00'
+- author: Aureu-K
+  changes:
+    - type: Tweak
+      message: Removed Natural Lone Xeno Spawns
+    - type: Tweak
+      message: Halved chance of Colossus appearing
+    - type: Add
+      message: Mason Mald Pr fulfilled
+  id: 1362
+  time: '2026-11-28T21:26:54.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: >-
+        Added billiards tables and cues. Build them from wood and green carpet
+        and have fun with five game types!
+  id: 1363
+  time: '2026-11-28T23:37:30.0000000+00:00'
+- author: Andyspins
+  changes:
+    - type: Add
+      message: >-
+        Admins can now directly modify the chaos score when using
+        SecretDoublePlus, allowing them to influence the likely severity of
+        mid-round events.
+  id: 1364
+  time: '2026-11-28T23:47:24.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        The new arcade cabinet's order approval no longer pops up at every
+        department's request console.
+    - type: Tweak
+      message: You cannot refuse the new arcade cabinet.
+  id: 1365
+  time: '2026-11-29T00:15:21.0000000+00:00'
