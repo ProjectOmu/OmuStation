@@ -10712,3 +10712,15 @@ Entries:
       message: Diona now has a new eye-variant for the Vine Short/Long marking.
   id: 1366
   time: '2026-11-29T04:35:30.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Add
+      message: Reenabled naturally spawning paradox clones.
+    - type: Fix
+      message: >-
+        Paradox clones spawned on disconnected players will no longer cause
+        infinite mitosis.
+    - type: Tweak
+      message: Paradox clones can additionally no longer target AFK (SSD) players.
+  id: 1367
+  time: '2026-11-29T23:03:16.0000000+00:00'
