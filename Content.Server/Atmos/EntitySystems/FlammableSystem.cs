@@ -464,16 +464,38 @@ namespace Content.Server.Atmos.EntitySystems
             _stunSystem.KnockdownOrStun(uid, TimeSpan.FromSeconds(2f));
 
             // TODO FLAMMABLE: Make this not use TimerComponent...
-            uid.SpawnTimer(2000, () =>
-            {
-                flammable.Resisting = false;
-                flammable.FireStacks -= flammable.FirestackFade * 10f; // EE Plasmamen Change
-                UpdateAppearance(uid, flammable);
-            });
+            // Omu start - RT276.0.6
+            //uid.SpawnTimer(2000, () =>
+            //{
+            //    flammable.Resisting = false;
+            //    flammable.FireStacks -= flammable.FirestackFade * 10f; // EE Plasmamen Change
+            //    UpdateAppearance(uid, flammable);
+            //});
+            flammable.ResistingStart = true;
+            // Omu end - RT276.0.6
         }
 
         public override void Update(float frameTime)
         {
+            // Omu start - RT276.0.6
+            // Take care of resists first in loop
+            var query = EntityQueryEnumerator<FlammableComponent>();
+            while (query.MoveNext(out var uid, out var flammable))
+            {
+                if (!flammable.ResistingStart)
+                    continue;
+
+                flammable.ResistingTime += TimeSpan.FromSeconds(frameTime);
+                if (flammable.ResistingTime >= flammable.ResistingDuration)
+                {
+                    flammable.Resisting = false;
+                    flammable.ResistingStart = false;
+                    flammable.FireStacks -= flammable.FirestackFade * 10f; // EE Plasmamen Change
+                    UpdateAppearance(uid, flammable);
+                }
+            }
+            // Omu end - RT276.0.6
+
             // process all fire events
             foreach (var (flammable, deltaTemp) in _fireEvents)
             {
