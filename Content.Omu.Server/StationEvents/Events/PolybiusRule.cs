@@ -1,18 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
+using Content.Omu.Server.Arcade;
 using Content.Omu.Server.StationEvents.Components;
 using Content.Server.Arcade.BlockGame;
 using Content.Server.Arcade.SpaceVillain;
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
+using Content.Server.Construction;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.StationEvents.Events;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Doors.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Maps;
+using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Station.Components;
+using Content.Shared.VendingMachines;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Omu.Server.StationEvents.Events;
@@ -23,6 +31,16 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+
+    private static readonly Direction[] VendingMachineSides =
+        [Direction.North, Direction.East, Direction.South, Direction.West];
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<PolybiusArcadeComponent, ConstructionChangeEntityEvent>(OnArcadeTakenApart);
+    }
 
     protected override void Started(EntityUid uid, PolybiusRuleComponent comp, GameRuleComponent gameRule,
         GameRuleStartedEvent args)
@@ -36,7 +54,7 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
         if (deliverFirst && TryDeliver(station.Value, comp))
             return;
 
-        if (!TrySwapArcade(station.Value, comp) && !deliverFirst)
+        if (!TrySwapArcade(station.Value, comp.Prototype) && !deliverFirst)
             TryDeliver(station.Value, comp);
     }
 
@@ -100,9 +118,11 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
         EntityUid? radioSource = null;
 
         using var consoles = EntityQueryEnumerator<CargoOrderConsoleComponent, TransformComponent>();
-        while (consoles.MoveNext(out var console, out _, out var xform))
+        while (consoles.MoveNext(out var console, out var consoleComp, out var xform))
         {
-            if (StationSystem.GetOwningStation(console, xform) != station)
+            if (consoleComp.Account != comp.Account
+                || !xform.Anchored
+                || StationSystem.GetOwningStation(console, xform) != station)
                 continue;
 
             Audio.PlayPvs(comp.ApprovalSound, console);
@@ -122,7 +142,53 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
             escapeMarkup: false);
     }
 
-    private bool TrySwapArcade(EntityUid station, PolybiusRuleComponent comp)
+    private void OnArcadeTakenApart(Entity<PolybiusArcadeComponent> ent, ref ConstructionChangeEntityEvent args)
+    {
+        var xform = Transform(ent);
+        if (StationSystem.GetOwningStation(ent, xform) is not { } station
+            || MetaData(ent).EntityPrototype is not { } prototype)
+            return;
+
+        if (!TrySwapArcade(station, prototype.ID) && !TrySpawnBesideVendingMachine(station, prototype.ID))
+            return;
+
+        QueueDel(args.New);
+        _popup.PopupCoordinates(Loc.GetString(ent.Comp.RespawnPopup), xform.Coordinates, PopupType.Medium);
+    }
+
+    private bool TrySpawnBesideVendingMachine(EntityUid station, EntProtoId prototype)
+    {
+        var spots = new List<(EntityCoordinates Coordinates, Angle Rotation)>();
+
+        using var query = EntityQueryEnumerator<VendingMachineComponent, TransformComponent>();
+        while (query.MoveNext(out var vending, out _, out var xform))
+        {
+            if (!xform.Anchored || StationSystem.GetOwningStation(vending, xform) != station)
+                continue;
+
+            foreach (var side in VendingMachineSides)
+            {
+                var coordinates = xform.Coordinates.Offset(side.ToVec());
+                if (!_turf.TryGetTileRef(coordinates, out var tile)
+                    || _turf.IsSpace(tile.Value)
+                    || _turf.GetContentTileDefinition(tile.Value).IsSubFloor
+                    || _turf.IsTileBlocked(tile.Value, CollisionGroup.MobMask)
+                    || _turf.GetEntitiesInTile(coordinates).Any(HasComp<DoorComponent>))
+                    continue;
+
+                spots.Add((coordinates, xform.LocalRotation));
+            }
+        }
+
+        if (spots.Count == 0)
+            return false;
+
+        var (spot, rotation) = RobustRandom.Pick(spots);
+        SpawnAttachedTo(prototype, spot, rotation: rotation);
+        return true;
+    }
+
+    private bool TrySwapArcade(EntityUid station, EntProtoId prototype)
     {
         var arcades = new List<EntityUid>();
         AddStationArcades<BlockGameArcadeComponent>(station, arcades);
@@ -137,7 +203,7 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
         var rotation = xform.LocalRotation;
 
         Del(arcade);
-        SpawnAttachedTo(comp.Prototype, coordinates, rotation: rotation);
+        SpawnAttachedTo(prototype, coordinates, rotation: rotation);
         return true;
     }
 
