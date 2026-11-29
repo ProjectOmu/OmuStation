@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Server.Administration;
+using Content.Server.Botany;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.StationEvents.Components;
@@ -14,6 +14,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
 using Robust.Shared.Toolshed.TypeParsers;
 using Robust.Shared.Utility;
+using System.Linq;
 
 namespace Content.Server.StationEvents
 {
@@ -77,6 +78,8 @@ namespace Content.Server.StationEvents
     [ToolshedCommand, AdminCommand(AdminFlags.Debug)]
     public sealed class StationEventCommand : ToolshedCommand
     {
+        [Dependency] private readonly IPrototypeManager _proto = default!; // Omu RT276.0.6
+
         private EventManagerSystem? _stationEvent;
         private EntityTableSystem? _entityTable;
         private IComponentFactory? _compFac;
@@ -97,7 +100,7 @@ namespace Content.Server.StationEvents
         ///     to even exist) so I think it's fine.
         /// </remarks>
         [CommandImplementation("simulate")]
-        public IEnumerable<(string, float)> Simulate([CommandArgument] Prototype<EntityPrototype> eventSchedulerProto, [CommandArgument] int rounds, [CommandArgument] int playerCount, [CommandArgument] float roundEndMean, [CommandArgument] float roundEndStdDev)
+        public IEnumerable<(string, float)> Simulate([CommandArgument] ProtoId<EntityPrototype> eventSchedulerProto, [CommandArgument] int rounds, [CommandArgument] int playerCount, [CommandArgument] float roundEndMean, [CommandArgument] float roundEndStdDev)
         {
             _stationEvent ??= GetSys<EventManagerSystem>();
             _entityTable ??= GetSys<EntityTableSystem>();
@@ -111,9 +114,11 @@ namespace Content.Server.StationEvents
                 occurrences.Add(ev.Key.ID, 0);
             }
 
-            eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            // Omu start - RT276.0.6
+            //eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            _proto.TryIndex(eventSchedulerProto, out EntityPrototype? eventScheduler);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (eventScheduler == null || !eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac)) // Omu end - RT276.0.6
             {
                 return occurrences.Select(p => (p.Key, (float)p.Value)).OrderByDescending(p => p.Item2);
             }
@@ -150,14 +155,16 @@ namespace Content.Server.StationEvents
         }
 
         [CommandImplementation("lsprob")]
-        public IEnumerable<(string, float)> LsProb([CommandArgument] Prototype<EntityPrototype> eventSchedulerProto)
+        public IEnumerable<(string, float)> LsProb([CommandArgument] ProtoId<EntityPrototype> eventSchedulerProto)
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
 
-            eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            // Omu start - RT276.0.6
+            //eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            _proto.TryIndex(eventSchedulerProto, out EntityPrototype? eventScheduler);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (eventScheduler == null || !eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac)) // Omu end - RT276.0.6
                 yield break;
 
             var available = _stationEvent.AvailableEvents();
@@ -173,14 +180,16 @@ namespace Content.Server.StationEvents
         }
 
         [CommandImplementation("lsprobtheoretical")]
-        public IEnumerable<(string, float)> LsProbTime([CommandArgument] Prototype<EntityPrototype> eventSchedulerProto, [CommandArgument] int playerCount, [CommandArgument] float time)
+        public IEnumerable<(string, float)> LsProbTime([CommandArgument] ProtoId<EntityPrototype> eventSchedulerProto, [CommandArgument] int playerCount, [CommandArgument] float time) // Omu RT276.0.6
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
 
-            eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            // Omu start - RT276.0.6
+            //eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            _proto.TryIndex(eventSchedulerProto, out EntityPrototype? eventScheduler);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (eventScheduler == null || !eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac)) // Omu end - RT276.0.6
                 yield break;
 
             var timemins = time * 60;
@@ -200,14 +209,17 @@ namespace Content.Server.StationEvents
         }
 
         [CommandImplementation("prob")]
-        public float Prob([CommandArgument] Prototype<EntityPrototype> eventSchedulerProto, [CommandArgument] string eventId)
+        public float Prob([CommandArgument] ProtoId<EntityPrototype> eventSchedulerProto, [CommandArgument] string eventId)
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
 
-            eventSchedulerProto.Deconstruct(out EntityPrototype eventScheduler);
+            // Omu start - RT276.0.6
+            //EntityPrototype eventScheduler = eventSchedulerProto;
+            _proto.TryIndex(eventSchedulerProto, out EntityPrototype? eventScheduler);
+            // Omu end - RT276.0.6
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (eventScheduler == null || !eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac)) // Omu end - RT276.0.6
                 return 0f;
 
             var available = _stationEvent.AvailableEvents();
