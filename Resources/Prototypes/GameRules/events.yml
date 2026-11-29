@@ -390,7 +390,7 @@
   id: ParadoxCloneSpawn
   components:
   - type: StationEvent
-    weight: 10 # OMU change - Make paradox more likely
+    weight: 2 # Omu - balance for midrounds
     duration: null
     earliestStart: 20
     reoccurrenceDelay: 20
@@ -398,7 +398,7 @@
     eventType: Chaotic # Goobstation
   # Goobstation
   - type: GameRule
-    chaosScore: 80
+    chaosScore: 150 # Omu - balance for midrounds
   - type: ParadoxCloneRule
     objectiveBlacklist:
       tags:
