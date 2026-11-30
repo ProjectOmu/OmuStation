@@ -92,7 +92,7 @@ public sealed partial class CCVars
     ///     Whether to play a sound when a highlighted message is received.
     /// </summary>
     public static readonly CVarDef<bool> ChatHighlightSound =
-        CVarDef.Create("chat.highlights_sound", true, CVar.ARCHIVE | CVar.CLIENTONLY); // Omu
+        CVarDef.Create("chat.highlights_sound", true, CVar.ARCHIVE | CVar.CLIENTONLY); //  Omu 
 
     /// <summary>
     ///     Volume of the highlight sound when a highlighted message is received.
