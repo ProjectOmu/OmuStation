@@ -166,7 +166,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
             return;
 
         if (gun.NextFire > component.NextAttack
-            && !gun.isGunBlade)
+            && !gun.isGunBlade) // Omu, if you set the timing here for gunblades melee gets fucked on shoot.
         {
             component.NextAttack = gun.NextFire;
             DirtyField(uid, component, nameof(MeleeWeaponComponent.NextAttack));
