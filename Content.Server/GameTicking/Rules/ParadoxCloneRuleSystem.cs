@@ -7,10 +7,13 @@ using Content.Server.Cloning;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Medical.SuitSensors;
 using Content.Server.Objectives.Components;
+using Content.Server.Ghost.Roles;
+using Content.Server.Ghost.Roles.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Medical.SuitSensor;
 using Content.Shared.Mind;
+using Content.Shared.SSDIndicator;
 using Content.Shared.Whitelist;
 using Robust.Shared.Random;
 
@@ -24,6 +27,7 @@ public sealed class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxCloneRuleComp
     [Dependency] private readonly CloningSystem _cloning = default!;
     [Dependency] private readonly SuitSensorSystem _sensor = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation
+    [Dependency] private readonly GhostRoleSystem _ghost = default!; // Omu
 
     public override void Initialize()
     {
@@ -40,11 +44,20 @@ public sealed class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxCloneRuleComp
         // check if we got enough potential cloning targets, otherwise cancel the gamerule so that the ghost role does not show up
         var allHumans = _mind.GetAliveHumans();
         allHumans.RemoveWhere(human => _whitelist.IsWhitelistPass(component.TargetBlacklist, human)); // Goobstation
+        allHumans.RemoveWhere(human => TryComp<SSDIndicatorComponent>(human.Comp.OwnedEntity, out var ssd) && ssd.IsSSD); // Omu
 
         if (allHumans.Count == 0)
         {
             Log.Info("Could not find any alive players to create a paradox clone from! Ending gamerule.");
             ForceEndSelf(uid, gameRule);
+            // Omu start
+            var query = EntityQueryEnumerator<GhostRoleComponent>();
+            while (query.MoveNext(out var next, out var ghostRole))
+            {
+                if (ghostRole.MindRoles.Contains("MindRoleParadoxClone"))
+                    _ghost.UnregisterGhostRole((next, ghostRole));
+            }
+            // Omu end
         }
     }
 
@@ -68,6 +81,7 @@ public sealed class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxCloneRuleComp
             // get possible targets
             var allAliveHumanoids = _mind.GetAliveHumans();
             allAliveHumanoids.RemoveWhere(human => _whitelist.IsWhitelistPass(ent.Comp.TargetBlacklist, human)); // Goobstation
+            allAliveHumanoids.RemoveWhere(human => TryComp<SSDIndicatorComponent>(human.Comp.OwnedEntity, out var ssd) && ssd.IsSSD); // Omu
 
             // we already checked when starting the gamerule, but someone might have died since then.
             if (allAliveHumanoids.Count == 0)
