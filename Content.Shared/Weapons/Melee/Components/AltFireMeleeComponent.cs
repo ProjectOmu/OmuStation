@@ -12,6 +12,15 @@ public sealed partial class AltFireMeleeComponent : Component
 {
     [DataField, AutoNetworkedField]
     public AltFireAttackType AttackType = AltFireAttackType.Light;
+
+
+    /// <summary>
+    /// Omustation
+    ///
+    /// If true, weapon can also use light melee attacks. Extremely specific usecase, i.e. gunblade. See `isGunBlade` field in GunComponent.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool AllowLightMelee;
 }
 
 

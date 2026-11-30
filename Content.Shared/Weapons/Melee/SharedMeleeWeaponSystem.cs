@@ -165,7 +165,8 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         if (!TryComp<GunComponent>(uid, out var gun))
             return;
 
-        if (gun.NextFire > component.NextAttack)
+        if (gun.NextFire > component.NextAttack
+            && !gun.isGunBlade)
         {
             component.NextAttack = gun.NextFire;
             DirtyField(uid, component, nameof(MeleeWeaponComponent.NextAttack));

@@ -33,6 +33,11 @@
       path: /Audio/Weapons/bladeslice.ogg
     angle: 60
     animation: WeaponArcThrust
+  - type: BasicEntityAmmoProvider
+    proto: BulletDisablerSmgSpread
+    fireCost: 100
+    capacity: 1 # i dont know why but it makes a no ammo click without these
+    count: 1 # i dont know why but it makes a no ammo click without these
   - type: ItemSwitch
     needsPower: true
     defaultState: off
@@ -70,6 +75,7 @@
           soundGunshot: /Audio/Effects/radpulse7.ogg
           fireRate: 0.5
           useKey: false
+          isGunBlade: true
         - type: Wieldable
         - type: GunRequiresWield
         - type: MeleeWeapon
@@ -95,11 +101,9 @@
           rechargeCooldown: 1.5
           rechargeSound:
           path: /Audio/Magic/Cults/ClockCult/steam_whoosh.ogg
-        - type: BasicEntityAmmoProvider
-          proto: BulletDisablerSmgSpread
-          fireCost: 100
-          capacity: 1 # i dont know why but it makes a no ammo click without these
-          count: 1 # i dont know why but it makes a no ammo click without these
+        - type: AltFireMelee
+          attackType: Heavy
+          allowLightMelee: true
 
       ion: !type:ItemSwitchState
         verb: ion

@@ -317,6 +317,12 @@ public sealed partial class GunComponent : Component
     /// </summary>
     [DataField]
     public float DamageModifier = 1f;
+
+    /// <summary>
+    /// Used with AltFireMeleeComponent, if true, can heavy melee and shoot at the same time
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool isGunBlade;
     // Omu end
 }
 
