@@ -168,3 +168,29 @@
   - type: Construction
     graph: MakeshiftJuicer
     node: incompleteJuicer
+
+- type: entity
+  name: food bag
+  parent: BaseStorageItem
+  id: FoodBag
+  description: A bag for chefs to store plenty of yummy food in.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi
+    state: icon
+  - type: Item
+    storedRotation: -90
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+  - type: Storage
+    grid:
+    - 0,0,7,4
+    maxItemSize: Normal
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      components:
+        - Edible
+  - type: Dumpable

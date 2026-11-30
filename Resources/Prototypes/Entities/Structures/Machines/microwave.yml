@@ -211,7 +211,7 @@
 - type: entity
   id: BorgMicrowave
   parent: [BaseItem]
-  name: "intenral microwave"
+  name: "internal microwave"
   description: An internal microwave built into a cyborg's chest. It's still magic.
   components:
   - type: Microwave
