@@ -117,6 +117,12 @@ namespace Content.Server.Kitchen.Components
         [DataField]
         public bool CanMicrowaveIdsSafely = true;
 
+        /// <summary>
+        /// If this microwaves requires power to function.
+        /// </summary>
+        [DataField]
+        public bool RequiresPower = true;
+
         // Frontier: recipe type
         /// <summary>
         /// the types of recipes that this "microwave" can handle.
