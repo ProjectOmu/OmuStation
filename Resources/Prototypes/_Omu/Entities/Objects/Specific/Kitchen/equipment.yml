@@ -1,21 +1,17 @@
 - type: entity
-  name: food bag
+  name: internal food storage
   parent: BaseStorageItem
   id: FoodBag
-  description: A bag for chefs to store plenty of yummy food in.
+  description: An internal storage for chef-borgs to store plenty of yummy food in.
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi
-    state: icon
+    sprite: Objects/Specific/Kitchen/food_carts.rsi
+    state: icon-hot
   - type: Item
     storedRotation: -90
-  - type: Clothing
-    quickEquip: false
-    slots:
-    - belt
   - type: Storage
     grid:
-    - 0,0,7,4
+    - 0,0,6,3
     maxItemSize: Normal
     quickInsert: true
     areaInsert: true

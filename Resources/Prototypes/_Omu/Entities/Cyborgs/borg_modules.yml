@@ -35,6 +35,7 @@
     layers:
     - state: service
     - state: icon-chef
+      sprite: _Omu/Objects/Specific/Robotics/borgmodule.rsi
   - type: ItemBorgModule
     hands:
     - item: ButchCleaver
@@ -54,4 +55,4 @@
     - item: BorgMicrowave
     - item: FoodBag
   - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: chef-module }
+    icon: { sprite: _Omu/Interface/Actions/actions-borg.rsi, state: chef-module }
