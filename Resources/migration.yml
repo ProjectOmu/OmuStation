@@ -946,7 +946,6 @@ ClothingHeadHelmetInsulated: null
 ClothingHeadHoodBrown: null
 ClothingHeadTechPriest: null
 ClothingOuterChiefJustice: null
-ClothingOuterCoatHyenhSweater: null
 ClothingOuterCoatLettermanRed: null
 ClothingOuterRobeBrown: null
 ClothingOuterRobeTechPriest: null
@@ -1145,3 +1144,6 @@ PlushieXiOmuStaff: PlushieBenryOmuCrew
 
 # 2026-10-27 HOS formal mantle - Omu
 ClothingNeckMantleHOS: ClothingNeckMantleHOSFormal
+
+# 2026-11-01 commenting out old Hyneh sweater sprites from Nyanotrasen
+ClothingOuterCoatHyenhSweater: ClothingOuterCoatComfySweater
