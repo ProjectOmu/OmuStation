@@ -24,3 +24,34 @@
           - DiseasePen
   - type: BorgModuleIcon
     icon: { sprite: _Omu/Interface/Actions/actions-borg.rsi, state: viro-module }
+
+- type: entity
+  id: BorgModuleChef
+  parent: [ BaseBorgModuleService, BaseProviderBorgModule ]
+  name: chef cyborg module
+  description: A module containing all the things a cyborg needs to create a delicious meal.
+  components:
+  - type: Sprite
+    layers:
+    - state: service
+    - state: icon-chef
+  - type: ItemBorgModule
+    hands:
+    - item: ButchCleaver
+    - item: RollingPin
+    - hand:
+        emptyRepresentative: FoodBurgerPlain
+        emptyLabel: borg-slot-edible-empty
+        whitelist:
+          components:
+          - Edible
+    - hand:
+        emptyRepresentative: LargeBeaker
+        emptyLabel: borg-slot-beakers-empty
+        whitelist:
+          tags:
+          - GlassBeaker
+    - item: BorgMicrowave
+    - item: FoodBag
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: chef-module }

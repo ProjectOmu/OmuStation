@@ -638,7 +638,8 @@ namespace Content.Server.Kitchen.EntitySystems
         /// </summary>
         /// <param name="uid">EntityUid</param>
         /// <param name="microwave">MicrowaveComponent</param>
-        /// <returns></returns>
+        /// <returns>Returns true if the device has power or power is not required, otherwise returns false</returns>
+        //  Omu Start
         private bool HasPower(EntityUid uid, MicrowaveComponent microwave)
         {
             if (!microwave.RequiresPower) return true;
@@ -646,6 +647,7 @@ namespace Content.Server.Kitchen.EntitySystems
             return TryComp<ApcPowerReceiverComponent>(uid, out var apc) && apc.Powered;
 
         }
+        // Omu End
 
         public static (FoodRecipePrototype, int) CanSatisfyRecipe(MicrowaveComponent component, FoodRecipePrototype recipe, Dictionary<string, int> solids, Dictionary<string, FixedPoint2> reagents)
         {
