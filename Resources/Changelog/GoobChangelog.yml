@@ -26766,3 +26766,13 @@ Entries:
       message: Your ass now obeys Newton's Third Law of Motion
   id: 3053
   time: '2026-11-26T17:37:14.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        PTL has been heavily reworked to have parity with it's 13 counterpart.
+        Tuning on the spesos rate is not final.
+    - type: Fix
+      message: Fixed a bug with firelocks causing movement mispredicts
+  id: 3056
+  time: '2026-12-02T01:17:09.0000000+00:00'
