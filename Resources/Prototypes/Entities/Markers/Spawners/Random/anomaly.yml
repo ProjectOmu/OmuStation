@@ -32,7 +32,7 @@
     - id: AnomalyShadow # Goobstation - Make shadow anom rarer
       weight: .2
     - id: AnomalyTech
-    # - id: AnomalySanta #omu edit 
+     - id: AnomalySanta #omu edit: comment out again after December is over
     #   weight: .4
     - id: RandomAnomalyInjectorSpawner # formerly rareChance 0.3, 30% chance of spawning. keep similar
       weight: 3.97 # (1/12*3.97)-(0.4/13) is very close to 30%
@@ -87,5 +87,5 @@
     - id: AnomalyTrapGravity
     - id: AnomalyTrapTech
     - id: AnomalyTrapRock
-    # - id: AnomalyTrapSanta #omu edit 
+    - id: AnomalySanta #omu edit: comment out again after December is over
     #   weight: .4
