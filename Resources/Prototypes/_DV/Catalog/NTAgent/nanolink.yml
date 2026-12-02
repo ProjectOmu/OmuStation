@@ -244,7 +244,13 @@
   name: nanolink-ntstamp-name
   description: nanolink-ntstamp-desc
   productEntity: RubberStampNTAgent
-  cost:
-    NanoCoin: 1
+  #omu start - made stamp free and limiting stock
+  #cost:
+  # NanoCoin: 0
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 1
+  #omu end - made stamp free and limitng stock
   categories:
   - NanolinkPointless
+

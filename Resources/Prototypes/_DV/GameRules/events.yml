@@ -122,6 +122,7 @@
     definitions:
     - min: 1
       max: 2
+      jobAntagImmunityOverride: [ CargoBosun, EngineeringForeman, MedicalMedicus, ScienceProfessor ] # Omu
       pickPlayer: true
       briefing:
         text: NTAgent-role-greeting-human
@@ -132,7 +133,7 @@
       components:
       - type: AutoImplant
         implants:
-        - RadioImplantCentcomm
+        - RadioImplantInternalAffairs #Omu, swapping to IA radio
         - NanolinkSubImplant # Omu, give them nanolink as well.
 
 # nt agent sleeper event
@@ -143,7 +144,7 @@
   - type: StationEvent
     earliestStart: 15
     minimumPlayers: 25
-    weight: 3
+    weight: 7.5 # Omu, make NT sleeper agents a bit more common
     maxOccurrences: 1
     startAnnouncement: station-event-communication-interception
     startAudio:
@@ -162,6 +163,7 @@
     - prefRoles: [ NTAgent ]
       min: 1
       max: 2
+      jobAntagImmunityOverride: [ CargoBosun, EngineeringForeman, MedicalMedicus, ScienceProfessor ] # Omu
       playerRatio: 10
       pickPlayer: true
       blacklist:
@@ -176,7 +178,7 @@
       components:
       - type: AutoImplant
         implants:
-        - RadioImplantCentcomm
+        - RadioImplantInternalAffairs #Omu, swaping to IA radio
         - NanolinkSubImplant
 
 - type: entity
