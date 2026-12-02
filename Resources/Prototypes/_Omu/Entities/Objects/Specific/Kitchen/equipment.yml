@@ -88,6 +88,11 @@
     intensitySlope: 2.5
     canCreateVacuum: false
     deleteAfterExplosion: true
+  - type: ContainerContainer
+    containers:
+      microwave_entity_container: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
   - type: GuideHelp
     guides:
     - Chef
