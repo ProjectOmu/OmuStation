@@ -52,7 +52,7 @@ public sealed class SlaughterDevourBodySystem : EntitySystem
 
         if (eatHeart ? hearts.Count == 0 : limbs.Count == 0)
         {
-            _popup.PopupEntity(Loc.GetString("slaughter-devour-nothing-left"), ent, args.Devourer);
+            _popup.PopupClient(Loc.GetString("slaughter-devour-nothing-left"), ent, args.Devourer);
             args.Cancelled = true;
             return;
         }
