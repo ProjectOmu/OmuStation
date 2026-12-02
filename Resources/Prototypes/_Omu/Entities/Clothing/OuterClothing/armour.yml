@@ -94,3 +94,14 @@
     sprite: _Omu/Clothing/OuterClothing/Longcoats/blueshield.rsi
   - type: Clothing
     sprite: _Omu/Clothing/OuterClothing/Longcoats/blueshield.rsi
+
+- type: entity
+  parent: [ClothingOuterArmorWarden, ClothingOuterStorageBase, BaseWardenContraband]
+  id: ClothingOuterArmorWardenRigVest
+  name: warden's rig
+  description: A specialized rig for wardens.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/OuterClothing/Armour/wardenrig.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/OuterClothing/Armour/wardenrig.rsi
