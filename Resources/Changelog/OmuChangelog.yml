@@ -10774,3 +10774,17 @@ Entries:
       message: Fixed Aghosts being treated as convertible by coscult.
   id: 1374
   time: '2026-12-01T18:35:51.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: >-
+        Lots of existing items work as cues and cue balls now, have fun
+        experimenting. Also added a syndicate billiards table, built with red
+        carpet.
+    - type: Tweak
+      message: >-
+        The billiards window can be resized, you can spectate a game by clicking
+        on the table without a cue, breaks and racks have very slight physics
+        rng.
+  id: 1375
+  time: '2026-12-02T19:57:59.0000000+00:00'
