@@ -108,14 +108,12 @@
 - type: storeCategory
   id: UplinkJob
   name: store-category-job
-  # priority: 9 # Omu
-  priority: 10 # Omu
+  priority: 10 # Omu 9 -> 11
 
 - type: storeCategory
   id: UplinkPointless
   name: store-category-pointless
-  # priority: 10 # Omu
-  priority: 11 # Omu
+  priority: 11 # Omu 10 -> 11
 
 - type: storeCategory
   id: DiscountedItems

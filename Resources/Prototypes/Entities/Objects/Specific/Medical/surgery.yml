@@ -231,8 +231,7 @@
 - type: entity
   name: metal saw
   id: Saw
-  # parent: BaseToolSurgery # Omu
-  parent: [ BaseToolSurgery, BaseMedicalSkill ] # Omu
+  parent: [ BaseToolSurgery, BaseMedicalSkill ] # Omu skill sys
   description: For cutting wood and other objects to pieces. Or sawing bones, in case of emergency.
   components:
   - type: Sharp

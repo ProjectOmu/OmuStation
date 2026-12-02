@@ -65,11 +65,9 @@
       Glass: 37
       Gold: 37
   - type: Scalpel
-    # speed: 3 # Omu
-    speed: 1.5 # Omu
+    speed: 1.5 # Omu 3 - 1.5
   - type: BoneSaw
-    # speed: 3 # Omu
-    speed: 1.5 # Omu
+    speed: 1.5 # Omu 3 - 1.5
   - type: ItemSwitch
     showLabel: true
     state: scalpel
@@ -82,11 +80,9 @@
           state: e-scalpel
         components:
           - type: Scalpel
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
           - type: BoneSaw
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -100,8 +96,7 @@
           state: e-scalpel-on
         components:
         - type: Drill
-          # speed: 3 # Omu
-          speed: 1.5 # Omu
+          speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -138,8 +133,7 @@
       Glass: 37
       Silver: 37
   - type: Retractor
-    # speed: 3 # Omu
-    speed: 1.5 # Omu
+    speed: 1.5 # Omu 3 - 1.5
   - type: ItemSwitch
     showLabel: true
     state: retractor
@@ -151,8 +145,7 @@
           state: adv-retractor
         components:
           - type: Retractor
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -166,14 +159,11 @@
           state: adv-retractor-on
         components:
           - type: Hemostat
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
           - type: Tweezers
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
           - type: Tending
-            # speed: 3 # Omu
-            speed: 1.5 # Omu
+            speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -210,8 +200,7 @@
       Glass: 37
       Plasma: 37
   - type: Cautery
-    # speed: 3 # Omu
-    speed: 1.5 # Omu
+    speed: 1.5 # Omu 3 - 1.5
   - type: ItemSwitch
     showLabel: true
     state: cautery
@@ -238,8 +227,7 @@
           state: e-cautery-on
         components:
         - type: Stitches # should be unlimited when the actual stitches become limited
-          # speed: 3 # Omu
-          speed: 1.5 # Omu
+          speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -277,8 +265,7 @@
       Glass: 37
       Plasma: 37
   - type: BoneGel # should be unlimited when the actual bone gel becomes limited
-    # speed: 3 # Omu
-    speed: 1.5 # Omu
+    speed: 1.5 # Omu 3 - 1.5
   - type: ItemSwitch
     showLabel: true
     state: bonegel
@@ -290,8 +277,7 @@
           state: e-bone-gel
         components:
         - type: BoneGel # should be unlimited when the actual bone gel becomes limited
-          # speed: 3 # Omu
-          speed: 1.5 # Omu
+          speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
@@ -305,8 +291,7 @@
           state: e-bone-gel-on
         components:
         - type: BoneSetter
-          # speed: 3 # Omu
-          speed: 1.5 # Omu
+          speed: 1.5 # Omu 3 - 1.5
         soundStateActivate:
           collection: sparks
           params:
