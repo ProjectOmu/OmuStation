@@ -13,6 +13,19 @@ public sealed class PolybiusLightFlickerSystem : EntitySystem
     [Dependency] private readonly SharedPointLightSystem _light = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<PolybiusLightFlickerComponent, ComponentShutdown>(OnShutdown);
+    }
+
+    private void OnShutdown(Entity<PolybiusLightFlickerComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.LightBefore is { } before && !TerminatingOrDeleted(ent))
+            _light.SetEnabled(ent, before);
+    }
+
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
