@@ -256,26 +256,3 @@
               doAfter: 4
             - tool: Anchoring
               doAfter: 1
-<<<<<<< HEAD
-
-    # Omu - start
-    - node: reinforcedBananiumWindow
-      entity: ReinforcedBananiumWindow
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: MaterialBananium1
-              amount: 2
-            - !type:GivePrototype
-              prototype: SheetRGlass1
-              amount: 2
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Prying
-              doAfter: 3
-            - tool: Welding
-              doAfter: 10
-    # Omu - end
-=======
->>>>>>> 2729e84bd69f46bab051f4e17c7ba6a5caf57ac0
