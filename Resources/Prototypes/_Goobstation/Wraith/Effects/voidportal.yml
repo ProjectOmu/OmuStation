@@ -57,6 +57,7 @@
   id: VoidPortalSkeletonGoonWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -70,6 +71,7 @@
   id: VoidPortalCrunchedWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -83,6 +85,7 @@
   id: VoidPortalShadeWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -96,6 +99,7 @@
   id: VoidPortalMonstrosityHeadWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -109,6 +113,7 @@
   id: VoidPortalMonstrosityBodyWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -122,6 +127,7 @@
   id: VoidPortalLionWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -135,6 +141,7 @@
   id: VoidPortalAncientRepairBotWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -148,6 +155,7 @@
   id: VoidPortalAncientGuardBotWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -161,6 +169,7 @@
   id: VoidPortalAncientRobot1Wraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -174,6 +183,7 @@
   id: VoidPortalAncientRobot2Wraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -187,6 +197,7 @@
   id: VoidPortalAncientRobot3Wraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -200,6 +211,7 @@
   id: VoidPortalAncientLegsWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -213,6 +225,7 @@
   id: VoidPortalBearGoonWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -226,6 +239,7 @@
   id: VoidPortalBrullbarWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -239,6 +253,7 @@
   id: VoidPortalBGunbotWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
@@ -252,6 +267,7 @@
   id: VoidPortalNukebotWraith
   parent: VoidPortalBase
   name: Harbinger portal
+  categories: [ HideSpawnMenu ] # Omu edit
   components:
   - type: Timer
   - type: TimedSpawner
