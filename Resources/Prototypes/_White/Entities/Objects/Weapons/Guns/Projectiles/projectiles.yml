@@ -7,7 +7,7 @@
   - type: StaminaDamageOnCollide
     damage: 65
   - type: StunBorgsOnHit
-    paralyzeDuration: 2
+    paralyzeDuration: 0.75
   - type: Projectile
     damage:
       types:
