@@ -132,7 +132,9 @@
       groups:
         Brute: -0.2
       types:
-        Burn: -0.1 # they don't heal caustic nor holy damage
+        Heat: -0.1
+        Cold: -0.1
+        Shock: -0.1 # they don't heal caustic nor holy damage
   - type: WeakToHoly
     alwaysTakeHoly: true # Omu edit end
 

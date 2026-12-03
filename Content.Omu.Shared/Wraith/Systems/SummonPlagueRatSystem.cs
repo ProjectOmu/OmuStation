@@ -43,7 +43,7 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
     public override void Update(float frameTime)
     {
         var curTime = _timing.CurTime;
-        var query = EntityQueryEnumerator<SummonPlagueRatComponent>();
+        using var query = EntityQueryEnumerator<SummonPlagueRatComponent>();
 
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -52,7 +52,7 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
             if (curTime < comp.EndTimer)
                 continue;
             comp.EndTimer = TimeSpan.Zero;
-            if (_net.IsServer)
+            if (_net.IsServer && !TerminatingOrDeleted(comp.Target))
             {
                 RemComp<JitteringComponent>(comp.Target);
                 Spawn(comp.RatProto, Transform(comp.Target).Coordinates);
