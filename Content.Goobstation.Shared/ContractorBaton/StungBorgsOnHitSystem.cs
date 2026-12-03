@@ -3,6 +3,7 @@
 using System.Linq;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Jittering;
+using Content.Shared.Projectiles;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
@@ -20,6 +21,7 @@ public sealed class StungBorgsOnHitSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<StunBorgsOnHitComponent, MeleeHitEvent>(OnHit);
+        SubscribeLocalEvent<StunBorgsOnHitComponent, ProjectileHitEvent>(OnProjectileHit); // Omu
     }
 
     private void OnHit(Entity<StunBorgsOnHitComponent> ent, ref MeleeHitEvent args)
@@ -33,4 +35,12 @@ public sealed class StungBorgsOnHitSystem : EntitySystem
             _jitter.DoJitter(borg, ent.Comp.ParalyzeDuration, true);
         }
     }
+    private void OnProjectileHit(Entity<StunBorgsOnHitComponent> ent, ref ProjectileHitEvent args) // Omu start
+    {
+        if (!HasComp<BorgChassisComponent>(args.Target))
+            return;
+        _stun.TryUpdateParalyzeDuration(args.Target, ent.Comp.ParalyzeDuration);
+        _jitter.DoJitter(args.Target, ent.Comp.ParalyzeDuration, true);
+    } // Omu end
 }
+

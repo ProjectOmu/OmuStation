@@ -6,8 +6,9 @@
   components:
   - type: StaminaDamageOnCollide
     damage: 65
+  - type: StunBorgsOnHit
   - type: Projectile
     damage:
       types:
         Caustic: 1
-        Ion: 10 #OMU | Stamina damage doesn't matter against borgs, who can cheese xenos.
+        Ion: 15 #OMU
