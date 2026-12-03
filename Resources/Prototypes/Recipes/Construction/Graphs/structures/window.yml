@@ -55,23 +55,12 @@
             - material: ReinforcedGlass
               amount: 2
               doAfter: 4
-
+        
         - to: clockworkWindow
           steps:
             - material: ClockworkGlass
               amount: 2
               doAfter: 3
-
-        # Omu - start
-        - to: reinforcedBananiumWindow
-          steps:
-            - material: ReinforcedGlass
-              amount: 2
-              doAfter: 3
-            - material: Bananium
-              amount: 2
-              doAfter: 3
-        # Omu - end
 
     - node: window
       entity: Window
@@ -236,7 +225,7 @@
               doAfter: 2
             - tool: Anchoring
               doAfter: 3
-
+    
     - node: shuttleWindow
       entity: ShuttleWindow
       edges:
@@ -267,6 +256,7 @@
               doAfter: 4
             - tool: Anchoring
               doAfter: 1
+<<<<<<< HEAD
 
     # Omu - start
     - node: reinforcedBananiumWindow
@@ -287,3 +277,5 @@
             - tool: Welding
               doAfter: 10
     # Omu - end
+=======
+>>>>>>> 2729e84bd69f46bab051f4e17c7ba6a5caf57ac0

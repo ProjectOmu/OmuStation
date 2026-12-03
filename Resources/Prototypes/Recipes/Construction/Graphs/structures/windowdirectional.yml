@@ -48,17 +48,6 @@
               amount: 1
               doAfter: 3
 
-        # Omu - start
-        - to: BananiumReinforcedWindowDirectional
-          steps:
-            - material: ReinforcedGlass
-              amount: 1
-              doAfter: 2
-            - material: Bananium
-              amount: 1
-              doAfter: 2
-        # Omu - start
-
     - node: windowDirectional
       entity: WindowDirectional
       edges:
@@ -186,6 +175,7 @@
               doAfter: 2
             - tool: Anchoring
               doAfter: 3
+<<<<<<< HEAD
 
     # Omu - start
     - node: BananiumReinforcedWindowDirectional
@@ -206,3 +196,5 @@
             - tool: Welding
               doAfter: 10
     # Omu - end
+=======
+>>>>>>> 2729e84bd69f46bab051f4e17c7ba6a5caf57ac0

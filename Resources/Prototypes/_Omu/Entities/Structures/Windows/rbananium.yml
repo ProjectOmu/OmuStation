@@ -7,9 +7,9 @@
   components:
   - type: Sprite
     drawdepth: WallTops
-    sprite: Structures/Windows/reinforced_bananium_window.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_window.rsi
   - type: Icon
-    sprite: Structures/Windows/reinforced_bananium_window.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_window.rsi
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: RGlass
@@ -44,7 +44,7 @@
   - type: IconSmooth
     base: rbwindow
   - type: Construction
-    graph: Window
+    graph: WindowBananium
     node: reinforcedBananiumWindow
   - type: Appearance
   - type: DamageVisuals
@@ -71,13 +71,13 @@
     - Window
   components:
   - type: Sprite
-    sprite: Structures/Windows/directional.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_directional.rsi
     state: bananium_reinforced_window
   - type: Icon
-    sprite: Structures/Windows/directional.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_directional.rsi
     state: bananium_reinforced_window
   - type: Construction
-    graph: WindowDirectional
+    graph: WindowDirectionalBananium
     node: BananiumReinforcedWindowDirectional
   - type: Appearance
   - type: DamageVisuals
@@ -132,7 +132,7 @@
   components:
   - type: Sprite
     drawdepth: WallTops
-    sprite: Structures/Windows/reinforced_bananium_diagonal.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_diagonal.rsi
     state: state0
   - type: Tag
     tags:
@@ -143,7 +143,7 @@
     key: windows
     base: state
   - type: Icon
-    sprite: Structures/Windows/reinforced_bananium_diagonal.rsi
+    sprite: _Omu/Structures/Windows/reinforced_bananium_diagonal.rsi
     state: state0
   - type: Fixtures
     fixtures:
@@ -167,5 +167,5 @@
     damageOverlay:
       sprite: Structures/Windows/cracks_diagonal.rsi
   - type: Construction
-    graph: WindowDiagonal
+    graph: WindowDiagonalBananium
     node: reinforcedBananiumWindowDiagonal
