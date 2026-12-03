@@ -10788,3 +10788,11 @@ Entries:
         rng.
   id: 1375
   time: '2026-12-02T19:57:59.0000000+00:00'
+- author: Andyspins
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Blob's chaos calculation during rounds using SecretDoublePlus,
+        which should lead to more balanced mid-rounds when blob does roll.
+  id: 1376
+  time: '2026-12-02T22:00:21.0000000+00:00'
