@@ -167,7 +167,6 @@
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
   # Omu start
-  - type: StationEvent
     weight: 2 # higher since high value
   - type: GameRule
     chaosScore: -200 # higher since high value
