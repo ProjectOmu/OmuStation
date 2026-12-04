@@ -55,7 +55,7 @@
         layer:
           - MobLayer
   - type: Damageable
-    damageContainer: Inorganic
+    damageContainer: InorganicMetaphysical
     damageModifierSet: Skeleton
   - type: NoSlip
   - type: Pullable
@@ -92,6 +92,8 @@
   - type: SkeletonAccent
   - type: TypingIndicator
     proto: skeleton
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobCrunched
@@ -467,22 +469,6 @@
   - type: Tag
     tags:
     - DoorBumpOpener
-  - type: Destructible # Omu edit start
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 40
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          path: /Audio/Effects/gib1.ogg
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          MaterialBiomass:
-            min: 10
-            max: 30 # Omu edit end
 
 - type: entity
   id: MobAncientRepairBot # This mob is supposed to be a drone that auto-repairs stuff, but out of scope, and olny for adventure zones anyway.
@@ -654,7 +640,7 @@
     footstepSoundCollection:
       collection: FootstepHeavySuit
   - type: Damageable
-    damageContainer: Inorganic
+    damageContainer: InorganicMetaphysical
     damageModifierSet: HeavyArmorSyndi
   - type: Destructible
     thresholds:
@@ -764,6 +750,11 @@
   - type: TriggerOnSpawn
   - type: SpawnOnTrigger
     proto: VoidPortalEmpty
+  - type: Damageable
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: Skeleton
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobSkeletonGoonWraith
@@ -782,6 +773,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: Skeleton
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobCrunchedWraith
@@ -803,6 +799,8 @@
     factions:
     - Wraith
   - type: VoidSummoned
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobShadeWraith
@@ -839,6 +837,8 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobMonstrosityBodyWraith
@@ -857,6 +857,8 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: WeakToHoly # Omu edit
+    alwaysTakeHoly: true
 
 - type: entity
   id: MobLionWraith
@@ -875,6 +877,27 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: BiologicalMetaphysical
+    damageModifierSet: ManifestedSpirit
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBiomass:
+            min: 10
+            max: 30
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientRepairBotWraith
@@ -893,6 +916,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientGuardBotWraith
@@ -911,6 +939,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientRobot1Wraith
@@ -929,6 +962,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientRobot2Wraith
@@ -947,6 +985,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientRobot3Wraith
@@ -965,6 +1008,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobAncientLegsWraith
@@ -983,6 +1031,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
+  - type: Damageable # Omu edit start
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: HeavyArmorSyndi
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobBearGoonWraith
@@ -1019,7 +1072,9 @@
         spawn:
           MaterialBiomass:
             min: 10
-            max: 30 # Omu edit end
+            max: 30
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobBrullbarWraith
@@ -1056,7 +1111,9 @@
         spawn:
           MaterialBiomass:
             min: 10
-            max: 30 # Omu edit end
+            max: 30
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobBGunbotWraith
@@ -1091,9 +1148,14 @@
               collection: MetalBreak
           - !type:SpawnEntitiesBehavior
             spawn:
-              ScrapSteel: # Omu edit
-                min: 0 # Omu edit
+              ScrapSteel: # Omu edit start
+                min: 0
                 max: 1
+  - type: Damageable
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: Metallic
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
 
 - type: entity
   id: MobNukebotWraith
@@ -1128,6 +1190,11 @@
               collection: MetalBreak
           - !type:SpawnEntitiesBehavior
             spawn:
-              ScrapSteel: # Omu edit
-                min: 0 # Omu edit
+              ScrapSteel: # Omu edit start
+                min: 0
                 max: 1
+  - type: Damageable
+    damageContainer: InorganicMetaphysical
+    damageModifierSet: Metallic
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu edit end
