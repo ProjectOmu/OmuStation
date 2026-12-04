@@ -769,3 +769,5 @@
         reagents:
         - ReagentId: JuiceThatMakesYouWeh
           Quantity: 60
+  - type: Injector # Omu, since these are obtainable, they should only inject 5u at a time
+    currentTransferAmount: 5 # Omu
