@@ -134,27 +134,31 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         }
 
         // If the gun has AltFireComponent, it can be used to attack.
-        if (TryComp<GunComponent>(weaponUid, out var gun) && gun.UseKey)
+        if (TryComp<GunComponent>(weaponUid, out var gun) && (gun.UseKey
+                                                              || gun.isGunBlade)) // Omustation
         {
-            if (!TryComp<AltFireMeleeComponent>(weaponUid, out var altFireComponent) || altDown != BoundKeyState.Down)
+            if (!TryComp<AltFireMeleeComponent>(weaponUid, out var altFireComponent)
+                // || altDown != BoundKeyState.Down // Omustation move this down because of fucking gunblades. I hate this.
+                )
                 return;
 
-            switch (altFireComponent.AttackType)
-            {
-                case AltFireAttackType.Light:
-                    ClientLightAttack(entity, mousePos, coordinates, weaponUid, weapon);
-                    break;
+            if (altDown == BoundKeyState.Down) // Omu
+                switch (altFireComponent.AttackType)
+                {
+                    case AltFireAttackType.Light:
+                        ClientLightAttack(entity, mousePos, coordinates, weaponUid, weapon);
+                        break;
 
-                case AltFireAttackType.Heavy:
-                    ClientHeavyAttack(entity, coordinates, weaponUid, weapon);
-                    break;
+                    case AltFireAttackType.Heavy:
+                        ClientHeavyAttack(entity, coordinates, weaponUid, weapon);
+                        break;
 
-                case AltFireAttackType.Disarm:
-                    ClientDisarm(entity, mousePos, coordinates);
-                    break;
-            }
-
-            return;
+                    case AltFireAttackType.Disarm:
+                        ClientDisarm(entity, mousePos, coordinates);
+                        break;
+                }
+            if (!altFireComponent.AllowLightMelee) // Omu AAAAAAAAAAAAAAA
+                return;
         }
 
         // Heavy attack.
