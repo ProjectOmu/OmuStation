@@ -180,13 +180,13 @@ accent-medieval-words-replace-42 = bellytimber
 accent-medieval-words-43 = bet
 accent-medieval-words-replace-43 = warrant
 
-# OMU EDIT START | a'walk sounds jokey
+# OMU START | a'walk sounds jokey
 accent-medieval-words-44 = go
 accent-medieval-words-replace-44 = travel
 
 accent-medieval-words-45 = going
 accent-medieval-words-replace-45 = travelling
-# OMU EDIT END
+# OMU END
 
 accent-medieval-words-46 = the
 accent-medieval-words-replace-46 = yon
@@ -419,7 +419,7 @@ accent-medieval-words-replace-120 = alchemist
 accent-medieval-words-121 = bar
 accent-medieval-words-replace-121 = pub
 
-# OMU EDIT | Tavern feels better than pub
+# OMU | Tavern feels better than pub
 accent-medieval-words-122 = bartender
 accent-medieval-words-replace-122 = tavernkeep
 
@@ -429,7 +429,7 @@ accent-medieval-words-replace-123 = spirits
 accent-medieval-words-124 = beer
 accent-medieval-words-replace-124 = ale
 
-# OMU EDIT | "Jester" is way too confusing with a clown on station
+# OMU | "Jester" is way too confusing with a clown on station
 accent-medieval-words-126 = HoP
 accent-medieval-words-replace-126 = Seneschal
 
@@ -553,7 +553,7 @@ accent-medieval-words-replace-165 = Witch
 accent-medieval-words-166 = atmos
 accent-medieval-words-replace-166 = Witches
 
-# OMU EDIT | Change "ward" to quarters to avoid setting off auto highlight for warden players
+# OMU | Change "ward" to quarters to avoid setting off auto highlight for warden players
 accent-medieval-words-167 = departments
 accent-medieval-words-replace-167 = quarters
 
