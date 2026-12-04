@@ -12,6 +12,7 @@ uniform highp float stage;
 uniform highp float background;
 uniform highp float meterPower;
 uniform highp vec3 meterColor;
+uniform highp float hideCueBall;
 
 const highp float BALL = 0.03125;
 const highp float CELL = 0.0125;
@@ -150,7 +151,7 @@ void fragment() {
         highp float shadowed = 0.0;
         for (int i = 0; i < 16; i++) {
             highp vec2 cell = floor((p - balls[i] - vec2(CELL, -CELL)) / CELL + 0.5);
-            if (balls[i].x > -0.5 && dot(cell, cell) < 5.5)
+            if (balls[i].x > -0.5 && (i > 0 || hideCueBall < 0.5) && dot(cell, cell) < 5.5)
                 shadowed = 1.0;
         }
 
@@ -161,7 +162,7 @@ void fragment() {
 
         for (int i = 0; i < 16; i++) {
             highp vec2 cell = floor((p - balls[i]) / CELL + 0.5);
-            if (balls[i].x < -0.5 || dot(cell, cell) > 5.5)
+            if (balls[i].x < -0.5 || (i == 0 && hideCueBall > 0.5) || dot(cell, cell) > 5.5)
                 continue;
 
             highp vec2 local = cell / 2.5;
