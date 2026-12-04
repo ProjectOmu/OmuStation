@@ -2,13 +2,22 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Shared.Climbing.Systems;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.DragDrop;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
 using Content.Shared.SSDIndicator;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.Billiards;
@@ -18,8 +27,11 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly SharedUserInterfaceSystem UserInterface = default!;
     [Dependency] protected readonly SharedPopupSystem Popup = default!;
+    [Dependency] protected readonly ItemSlotsSystem ItemSlots = default!;
+    [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly ItemToggleSystem _toggle = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
 
@@ -27,12 +39,23 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
 
     private const float MinAimLength = 0.001f;
 
+    private readonly Dictionary<EntProtoId, List<EntProtoId>> _ancestry = new();
+
+    private (EntityUid Item, EntityUid? User) _loading;
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<BilliardsTableComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<BilliardsTableComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<BilliardsTableComponent, InteractUsingEvent>(OnInteractUsing,
+            before: [typeof(ItemSlotsSystem)]);
+        SubscribeLocalEvent<BilliardsTableComponent, ItemSlotInsertAttemptEvent>(OnBallInsertAttempt);
+        SubscribeLocalEvent<BilliardsTableComponent, ItemSlotEjectAttemptEvent>(OnBallEjectAttempt);
+        SubscribeLocalEvent<BilliardsTableComponent, EntInsertedIntoContainerMessage>(OnBallInserted);
+        SubscribeLocalEvent<BilliardsTableComponent, CanDropTargetEvent>(OnCanDropBall, before: [typeof(ClimbSystem)]);
+        SubscribeLocalEvent<BilliardsTableComponent, DragDropTargetEvent>(OnDropBall, before: [typeof(ClimbSystem)]);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         Subs.BuiEvents<BilliardsTableComponent>(BilliardsUiKey.Key, subs =>
         {
@@ -86,15 +109,25 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         };
     }
 
-    public bool HoldsCue(EntityUid user)
+    public EntityUid? HeldCue(BilliardsTableComponent table, EntityUid user)
     {
-        return _hands.EnumerateHeld(user).Any(HasComp<BilliardsCueComponent>);
+        EntityUid? itemCue = null;
+        foreach (var held in _hands.EnumerateHeld(user))
+        {
+            if (HasComp<BilliardsCueComponent>(held))
+                return held;
+
+            if (itemCue == null && TryGetCueTip(table, held, out _))
+                itemCue = held;
+        }
+
+        return itemCue;
     }
 
     public bool CanShoot(Entity<BilliardsTableComponent> ent, EntityUid user)
     {
         var table = ent.Comp;
-        if (table.ShotEnd != null || table.Balls.Count != BilliardsSimulation.BallCount || !HoldsCue(user))
+        if (table.ShotEnd != null || table.Balls.Count != BilliardsSimulation.BallCount || HeldCue(table, user) == null)
             return false;
 
         if (table.Mode == BilliardsMode.Freeplay)
@@ -113,7 +146,7 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
     {
         var table = ent.Comp;
         return table.ShotEnd == null
-               && HoldsCue(user)
+               && HeldCue(table, user) != null
                && (table.Players.Count == 0 || IsPlaying(table, user) || IsIdle(table));
     }
 
@@ -125,7 +158,9 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
     public bool CanJoin(Entity<BilliardsTableComponent> ent, EntityUid user)
     {
         var table = ent.Comp;
-        return table.Players.Count < PlayerLimit(table.Mode) && HoldsCue(user) && !IsPlaying(table, user);
+        return table.Players.Count < PlayerLimit(table.Mode)
+               && HeldCue(table, user) != null
+               && !IsPlaying(table, user);
     }
 
     public bool CanLeave(Entity<BilliardsTableComponent> ent, EntityUid user)
@@ -185,6 +220,67 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         return BilliardsSimulation.MaxSeconds;
     }
 
+    protected System.Random TableRandom(EntityUid table, EntityUid? user = null)
+    {
+        var seed = SharedRandomExtensions.HashCodeCombine((int) Timing.CurTick.Value,
+            GetNetEntity(table).Id,
+            GetNetEntity(user)?.Id ?? 0);
+        return new System.Random(seed);
+    }
+
+    protected bool TryGetCueTip(BilliardsTableComponent table, EntityUid item, out Angle tip)
+    {
+        if (TryComp<BilliardsCueComponent>(item, out var cue))
+        {
+            tip = cue.Tip;
+            return !cue.DrawStick;
+        }
+
+        tip = Angle.Zero;
+        var ancestry = Ancestry(item);
+        if (!_toggle.IsActivated(item) && ancestry.Any(table.ActivatedCues.Contains))
+            return false;
+
+        foreach (var id in ancestry)
+        {
+            if (table.CueTips.TryGetValue(id, out tip))
+                return true;
+        }
+
+        return false;
+    }
+
+    protected SoundSpecifier? ListedBallSound(BilliardsTableComponent table, EntityUid item)
+    {
+        foreach (var id in Ancestry(item))
+        {
+            if (table.BallSounds.TryGetValue(id, out var sound))
+                return sound;
+        }
+
+        return null;
+    }
+
+    private bool IsListed(EntityUid item, List<EntProtoId> ids)
+    {
+        return Ancestry(item).Any(ids.Contains);
+    }
+
+    private List<EntProtoId> Ancestry(EntityUid item)
+    {
+        if (MetaData(item).EntityPrototype is not { } proto)
+            return [];
+
+        if (_ancestry.TryGetValue(proto.ID, out var ancestry))
+            return ancestry;
+
+        ancestry = _prototype.EnumerateAllParents<EntityPrototype>(proto.ID, true)
+            .Select(parent => new EntProtoId(parent.id))
+            .ToList();
+        _ancestry[proto.ID] = ancestry;
+        return ancestry;
+    }
+
     private static bool TryReadAim(Vector2 direction, float power, out Vector2 aim, out float strength)
     {
         var length = direction.Length();
@@ -214,17 +310,81 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         if (ent.Comp.Balls.Count == BilliardsSimulation.BallCount)
             return;
 
-        ent.Comp.Balls = BilliardsSimulation.Rack();
+        ent.Comp.Balls = BilliardsSimulation.Rack(TableRandom(ent));
         Dirty(ent);
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<EntityPrototype>())
+            _ancestry.Clear();
     }
 
     private void OnInteractUsing(Entity<BilliardsTableComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !HasComp<BilliardsCueComponent>(args.Used))
+        if (args.Handled)
             return;
 
-        UserInterface.TryOpenUi(ent.Owner, BilliardsUiKey.Key, args.User, predicted: true);
+        if (args.Used == ItemSlots.GetItemOrNull(ent, ent.Comp.BallSlot))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        if (!HasComp<BilliardsCueComponent>(args.Used) && !TryGetCueTip(ent.Comp, args.Used, out _))
+            return;
+
+        UserInterface.TryOpenUi(ent.Owner, BilliardsUiKey.Key, args.User);
         args.Handled = true;
+    }
+
+    private void OnBallInsertAttempt(Entity<BilliardsTableComponent> ent, ref ItemSlotInsertAttemptEvent args)
+    {
+        if (args.Slot.ID != ent.Comp.BallSlot)
+            return;
+
+        if (ent.Comp.ShotEnd != null
+            || (!HasComp<BilliardsCueBallComponent>(args.Item) && !IsListed(args.Item, ent.Comp.BallItems)))
+        {
+            args.Cancelled = true;
+            return;
+        }
+
+        _loading = (args.Item, args.User);
+    }
+
+    private void OnBallEjectAttempt(Entity<BilliardsTableComponent> ent, ref ItemSlotEjectAttemptEvent args)
+    {
+        if (args.Slot.ID == ent.Comp.BallSlot && ent.Comp.ShotEnd != null)
+            args.Cancelled = true;
+    }
+
+    private void OnCanDropBall(Entity<BilliardsTableComponent> ent, ref CanDropTargetEvent args)
+    {
+        if (args.Handled
+            || !ItemSlots.TryGetSlot(ent, ent.Comp.BallSlot, out var slot)
+            || !ItemSlots.CanInsert(ent, args.Dragged, args.User, slot))
+        {
+            return;
+        }
+
+        args.CanDrop = true;
+        args.Handled = true;
+    }
+
+    private void OnDropBall(Entity<BilliardsTableComponent> ent, ref DragDropTargetEvent args)
+    {
+        if (!args.Handled)
+            args.Handled = ItemSlots.TryInsert(ent, ent.Comp.BallSlot, args.Dragged, args.User, excludeUserAudio: true);
+    }
+
+    private void OnBallInserted(Entity<BilliardsTableComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID != ent.Comp.BallSlot)
+            return;
+
+        ent.Comp.Loader = _loading.Item == args.Entity ? _loading.User : null;
+        _loading = default;
     }
 
     private void OnUiClosed(Entity<BilliardsTableComponent> ent, ref BoundUIClosedEvent args)
@@ -287,8 +447,18 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         }
 
         var table = ent.Comp;
+        if (table.AwaitingBreak)
+        {
+            var random = TableRandom(ent, args.Actor);
+            direction = new Angle(table.BreakAimSpread * random.NextFloat(-1f, 1f)).RotateVec(direction);
+            power = Math.Clamp(power * (1f + random.NextFloat(-table.BreakPowerSpread, table.BreakPowerSpread)),
+                MinShotPower,
+                1f);
+        }
+
         table.ShotVelocity = direction * (power * BilliardsSimulation.MaxSpeed);
         table.Shots++;
+        table.Shooter = args.Actor;
         table.Aimer = null;
         table.AimPower = 0f;
         table.BallInHand = false;
@@ -334,7 +504,7 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         table.Finished = false;
         table.Winner = -1;
         table.LastActivity = Timing.CurTime;
-        table.Balls = BilliardsSimulation.Rack();
+        table.Balls = BilliardsSimulation.Rack(TableRandom(ent, args.Actor));
         table.AwaitingBreak = true;
         Dirty(ent);
         UpdateUi(ent);
