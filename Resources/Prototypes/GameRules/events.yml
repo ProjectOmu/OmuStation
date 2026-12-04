@@ -58,6 +58,7 @@
     # - id: RevenantSpawn # Goob
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
+    - id: ReplicatorSpawn # imp
 
 - type: entityTable
   id: ModerateAntagEventsTable
@@ -99,6 +100,7 @@
     #- id: LoneXenomorph # Omu -- Mason Mald Pr, Take lone xeno out back
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
+    - id: ReplicatorSpawn # imp
 
 - type: entityTable
   id: DerelictBorgEventTable #For Derelict Borg spawns
