@@ -696,7 +696,7 @@ accent-medieval-words-replace-212 = addle
 accent-medieval-words-213 = rotted
 accent-medieval-words-replace-213 = desicrated
 
-# OMU START| Nobody knows what these words mean, and they come up too often in conversation
+# OMU START | Nobody knows what these words mean, and they come up too often in conversation
 # accent-medieval-words-214 = busy
 # accent-medieval-words-replace-214 = rapt
 
