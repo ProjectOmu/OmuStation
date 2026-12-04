@@ -1299,9 +1299,16 @@
   id: HumanHairUnkept
   bodyPart: Hair
   markingCategory: Hair
+  layering:
+    unkept_back: Chest
+    unkept_front: Hair
+  colorLinks:
+    unkept_front: unkept_back
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
-      state: unkept
+      state: unkept_back
+    - sprite: Mobs/Customization/human_hair.rsi
+      state: unkept_front
 - type: marking
   id: HumanHairUpdo
   bodyPart: Hair
