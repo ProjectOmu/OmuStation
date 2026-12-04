@@ -50,7 +50,7 @@ public sealed class SkillSystem : SharedSkillSystem
         SubscribeLocalEvent<SkillHaulingComponent, PullStoppedMessage>(OnPullStopped);
         SubscribeLocalEvent<SkillBodyComponent, ExaminedEvent>(OnBodyExamined);
 
-        Subs.CVar(_cfg, OmuCVars.SkillSystemEffectToggle, value => _skill_system_effect_toggle = false, true);
+        Subs.CVar(_cfg, OmuCVars.SkillSystemEffectToggle, value => _skill_system_effect_toggle = true, false);
     }
 
     private void OnRoleAdded(RoleAddedEvent ev)
