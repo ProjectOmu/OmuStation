@@ -69,3 +69,20 @@
       params:
         variation: 0.09
         volume: -6
+
+- type: entity
+  parent: ClothingShoesBootsJackAdvanced
+  id: ClothingShoesBootsCowboyHos
+  name: head of security's spurred jackboots
+  description: A fancy pair of jackboots fitted with golden spurs!
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Shoes/Boots/cowboyhosboots.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Shoes/Boots/cowboyhosboots.rsi
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepSpurs
+      params:
+        variation: 0.09
+        volume: -6
