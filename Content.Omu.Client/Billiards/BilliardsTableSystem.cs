@@ -4,7 +4,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Omu.Client.Billiards.UI;
 using Content.Omu.Shared.Billiards;
+using Content.Shared.Humanoid;
 using Content.Shared.Popups;
+using Content.Shared.Sound.Components;
+using Content.Shared.Speech;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -22,7 +25,15 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
     private const float Rail = 0.2f;
     private const float TableLength = BilliardsSimulation.Length + Rail * 2f;
     private const float ContactSoundInterval = 0.08f;
+    private const float ItemSoundInterval = 0.3f;
+    private const float ItemSoundVariation = 0.04f;
     private const float SpriteMargin = 1.35f;
+    private const float SpritePixelsPerUnit = 40f;
+    private const float MetersPerUnit = SpritePixelsPerUnit / EyeManager.PixelsPerMeter;
+    private const float ItemSize = 0.375f;
+    private const float CueLength = 0.95f;
+    private const float CueTipGap = BilliardsSimulation.BallRadius + 0.015f;
+    private const float CueDrawBack = 0.35f;
 
     public static readonly Vector2 SpriteSize = new(TableLength, TableLength + Apron);
 
@@ -39,9 +50,12 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private readonly IOverlayManager _overlay = default!;
 
     private readonly Dictionary<EntityUid, Display> _displays = [];
     private readonly HashSet<EntityUid> _rolling = [];
+
+    private BilliardsItemOverlay _items = default!;
 
     public override void Initialize()
     {
@@ -49,14 +63,25 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
 
         SubscribeLocalEvent<BilliardsTableComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<BilliardsTableComponent, AfterAutoHandleStateEvent>(OnState);
+
+        _items = new BilliardsItemOverlay();
+        _overlay.AddOverlay(_items);
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        _overlay.RemoveOverlay(_items);
     }
 
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
 
-        using var query = EntityQueryEnumerator<BilliardsTableComponent, SpriteComponent>();
-        while (query.MoveNext(out var uid, out var table, out var sprite))
+        _items.Sprites.Clear();
+        using var query = EntityQueryEnumerator<BilliardsTableComponent, SpriteComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var table, out var sprite, out var xform))
         {
             if (!_displays.TryGetValue(uid, out var display))
             {
@@ -74,15 +99,80 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
                 _sprite.LayerSetScale((uid, sprite), layer, BallLayerScale);
             }
 
+            display.BallItem = ItemSlots.GetItemOrNull(uid, table.BallSlot);
             Animate((uid, table), display, frameTime);
 
-            var facing = (_transform.GetWorldRotation(uid) + _eye.CurrentEye.Rotation).GetCardinalDir();
+            var (position, rotation) = _transform.GetWorldPositionRotation(xform);
+            var facing = (rotation + _eye.CurrentEye.Rotation).GetCardinalDir();
             var feltShift = (-facing.ToAngle()).RotateVec(new Vector2(0f, Apron / 2f));
             display.Shader.SetParameter("origin", new Vector2(-SpriteMargin) - feltShift);
 
+            var cueBall = display.Balls[BilliardsSimulation.CueBall];
+            if (display.BallItem is { } ball && cueBall != Hidden)
+            {
+                _items.Sprites.Add(new BilliardsItemSprite(ball,
+                    xform.MapID,
+                    position + rotation.RotateVec(ToLocal(cueBall, feltShift)),
+                    null,
+                    rotation + display.Heading.ToWorldAngle(),
+                    BallScale(ball) * MetersPerUnit));
+            }
+
             var pull = IsAiming((uid, table)) ? table.AimPower : -1f;
+            if (pull >= 0f
+                && table.Aimer is { } aimer
+                && TryGetItemCue(table, aimer, out var cue, out var tip))
+            {
+                var center = CueCenter(cueBall, table.AimDirection, pull);
+                var turn = rotation + table.AimDirection.ToAngle() - tip;
+                _items.Sprites.Add(new BilliardsItemSprite(cue,
+                    xform.MapID,
+                    position + rotation.RotateVec(ToLocal(center, feltShift)),
+                    turn,
+                    turn,
+                    CueScale(cue, tip) * MetersPerUnit));
+                pull = -1f;
+            }
+
             ApplyShader(display, display.Shader, display.Balls, table.AimDirection, pull, 0f);
         }
+    }
+
+    public static Vector2 CueCenter(Vector2 cueBall, Vector2 direction, float pull)
+    {
+        return cueBall - direction * (CueTipGap + pull * CueDrawBack + CueLength / 2f);
+    }
+
+    public bool TryGetBallItem(EntityUid uid, out EntityUid item, out Direction facing)
+    {
+        item = EntityUid.Invalid;
+        facing = Direction.South;
+        if (_displays.GetValueOrDefault(uid) is not { BallItem: { } ball } display)
+            return false;
+
+        item = ball;
+        facing = display.Heading.ToWorldAngle().GetDir();
+        return true;
+    }
+
+    public bool TryGetItemCue(BilliardsTableComponent table, EntityUid user, out EntityUid cue, out Angle tip)
+    {
+        cue = HeldCue(table, user) ?? EntityUid.Invalid;
+        tip = Angle.Zero;
+        return cue.IsValid() && TryGetCueTip(table, cue, out tip);
+    }
+
+    public float BallScale(EntityUid item)
+    {
+        var bounds = SpriteBounds(item);
+        return ItemSize / MathF.Max(bounds.Width, bounds.Height);
+    }
+
+    public float CueScale(EntityUid item, Angle tip)
+    {
+        var bounds = SpriteBounds(item);
+        var axis = tip.ToVec();
+        return CueLength / (MathF.Abs(axis.X) * bounds.Width + MathF.Abs(axis.Y) * bounds.Height);
     }
 
     public bool TryGetBalls(EntityUid uid, [NotNullWhen(true)] out Vector2[]? balls)
@@ -124,6 +214,41 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
         shader.SetParameter("cueDirection", direction);
         shader.SetParameter("cuePull", pull);
         shader.SetParameter("guideLength", guide);
+        shader.SetParameter("hideCueBall", display.BallItem != null ? 1f : 0f);
+    }
+
+    private static Vector2 ToLocal(Vector2 point, Vector2 feltShift)
+    {
+        return (point - Felt / 2f + feltShift) * MetersPerUnit;
+    }
+
+    private Box2 SpriteBounds(EntityUid item)
+    {
+        if (!TryComp<SpriteComponent>(item, out var sprite))
+            return Box2.UnitCentered;
+
+        var bounds = _sprite.GetLocalBounds((item, sprite));
+        return bounds.Width > 0f && bounds.Height > 0f ? bounds : Box2.UnitCentered;
+    }
+
+    private SoundSpecifier? BallSound(BilliardsTableComponent table, EntityUid item)
+    {
+        if (CompOrNull<BilliardsCueBallComponent>(item)?.Sound is { } chosen)
+            return chosen;
+
+        if (ListedBallSound(table, item) is { } listed)
+            return listed;
+
+        if (HasComp<HumanoidAppearanceComponent>(item))
+            return table.BodySound;
+
+        if (CompOrNull<EmitSoundOnThrowComponent>(item)?.Sound is { } thrown)
+            return thrown;
+
+        if (CompOrNull<SpeechComponent>(item)?.SpeechSounds is { } voice)
+            return _prototype.Index(voice).SaySound;
+
+        return CompOrNull<EmitSoundOnUseComponent>(item)?.Sound;
     }
 
     private static void Roll(Display display, int ball, Vector2 travel)
@@ -212,17 +337,23 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
             return;
         }
 
-        if (display.Simulation is not { } simulation || display.Shots != table.Shots)
+        if (display.Simulation is not { } simulation
+            || display.Shots != table.Shots
+            || display.Velocity != table.ShotVelocity)
         {
             var seenFromStart = display.Shots != table.Shots;
             simulation = new BilliardsSimulation(table.Balls, table.ShotVelocity);
             display.Simulation = simulation;
             display.Shots = table.Shots;
-            display.Contacts = 0;
+            display.Velocity = table.ShotVelocity;
             display.NextContactSound = 0f;
+            display.NextItemSound = 0f;
             display.Elapsed = seenFromStart || table.ShotStart is not { } start
                 ? 0f
                 : (float) (Timing.CurTime - start).TotalSeconds;
+            simulation.AdvanceTo(display.Elapsed);
+            display.Contacts = simulation.Contacts;
+            display.CueContacts = simulation.CueContacts;
         }
 
         display.Elapsed += frameTime;
@@ -236,10 +367,26 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
                 continue;
             }
 
+            var travel = simulation.Positions[ball] - display.Balls[ball];
             if (display.Balls[ball] != Hidden)
-                Roll(display, ball, simulation.Positions[ball] - display.Balls[ball]);
+                Roll(display, ball, travel);
+
+            if (ball == BilliardsSimulation.CueBall && display.Balls[ball] != Hidden && travel != Vector2.Zero)
+                display.Heading = travel;
 
             display.Balls[ball] = simulation.Positions[ball];
+        }
+
+        if (simulation.CueContacts != display.CueContacts)
+        {
+            display.CueContacts = simulation.CueContacts;
+            if (display.Elapsed >= display.NextItemSound
+                && display.BallItem is { } item
+                && BallSound(table, item) is { } sound)
+            {
+                display.NextItemSound = display.Elapsed + ItemSoundInterval;
+                _audio.PlayEntity(sound, Filter.Local(), ent, false, sound.Params.WithVariation(ItemSoundVariation));
+            }
         }
 
         if (simulation.Contacts == display.Contacts)
@@ -261,10 +408,15 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
         public readonly Vector2[] SpinAxis = new Vector2[BilliardsSimulation.BallCount];
         public readonly Vector2[] SpinTurn = new Vector2[BilliardsSimulation.BallCount];
         public BilliardsSimulation? Simulation;
+        public EntityUid? BallItem;
+        public Vector2 Heading = -Vector2.UnitY;
+        public Vector2 Velocity;
         public int Shots;
         public int Contacts;
+        public int CueContacts;
         public float Elapsed;
         public float NextContactSound;
+        public float NextItemSound;
 
         public Display(ShaderInstance shader, int shots)
         {

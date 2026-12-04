@@ -3,6 +3,7 @@
 using System.Numerics;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Omu.Shared.Billiards;
@@ -62,8 +63,20 @@ public sealed partial class BilliardsTableComponent : Component
     [DataField]
     public TimeSpan IdleReset = TimeSpan.FromMinutes(2);
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool AwaitingBreak;
+
+    [DataField]
+    public Angle BreakAimSpread = Angle.FromDegrees(0.4);
+
+    [DataField]
+    public float BreakPowerSpread = 0.04f;
+
+    [ViewVariables]
+    public EntityUid? Shooter;
+
+    [ViewVariables]
+    public EntityUid? Loader;
 
     [DataField]
     public int KillerLives = 3;
@@ -76,4 +89,22 @@ public sealed partial class BilliardsTableComponent : Component
 
     [DataField]
     public SoundSpecifier ContactSound = new SoundCollectionSpecifier("Dice");
+
+    [DataField]
+    public SoundSpecifier BodySound = new SoundPathSpecifier("/Audio/Effects/hit_kick.ogg");
+
+    [DataField]
+    public string BallSlot = "ball";
+
+    [DataField]
+    public Dictionary<EntProtoId, Angle> CueTips = [];
+
+    [DataField]
+    public List<EntProtoId> ActivatedCues = [];
+
+    [DataField]
+    public List<EntProtoId> BallItems = [];
+
+    [DataField]
+    public Dictionary<EntProtoId, SoundSpecifier> BallSounds = [];
 }

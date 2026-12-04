@@ -5,6 +5,7 @@ using Content.Client.UserInterface.Systems;
 using Content.Omu.Shared.Billiards;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Shared.Prototypes;
@@ -23,12 +24,13 @@ public sealed class BilliardsTableControl : Control
     private const float FallAcceleration = 5f;
 
     private static readonly ProtoId<ShaderPrototype> Shader = "BilliardsBalls";
-    private static readonly Vector2 Origin = new(-Gutter);
+    private static readonly Vector2 TableCenter = new(BilliardsSimulation.Length / 2f, BilliardsSimulation.Width / 2f);
     private static readonly Vector2 Extent =
         new Vector2(BilliardsSimulation.Length, BilliardsSimulation.Width) + new Vector2(Gutter * 2f);
 
     [Dependency] private readonly IEntityManager _entity = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private readonly IPlayerManager _player = default!;
 
     private readonly BilliardsTableSystem _billiards;
     private readonly ProgressColorSystem _progressColor;
@@ -65,6 +67,8 @@ public sealed class BilliardsTableControl : Control
     public event Action<Vector2>? OnPlace;
 
     public EntityUid? Table { get; set; }
+
+    public float UnitSize => MathF.Max(PixelsPerUnit, FitScale(Size));
 
     public void SetTurn(bool canAim, bool ballInHand)
     {
@@ -132,6 +136,18 @@ public sealed class BilliardsTableControl : Control
         }
     }
 
+    protected override Vector2 ArrangeOverride(Vector2 finalSize)
+    {
+        var view = Extent * FitScale(finalSize);
+        var box = UIBox2.FromDimensions((finalSize - view) / 2f, view);
+        foreach (var child in Children)
+        {
+            child.Arrange(box);
+        }
+
+        return finalSize;
+    }
+
     protected override void Draw(DrawingHandleScreen handle)
     {
         if (Table is not { } uid
@@ -147,11 +163,13 @@ public sealed class BilliardsTableControl : Control
         var power = aimed ? table.AimPower : 0f;
         var guide = 0f;
         var struck = Vector2.Zero;
+        var cueUser = aimed ? table.Aimer : null;
 
         if (_canAim && _placing)
         {
             pull = -1f;
             power = 0f;
+            cueUser = null;
         }
         else if (_canAim && _aiming)
         {
@@ -159,13 +177,25 @@ public sealed class BilliardsTableControl : Control
             pull = _power;
             power = _power;
             guide = Guide(balls, direction, out struck);
+            cueUser = _player.LocalEntity;
         }
+
+        EntityUid? itemCue = null;
+        var tip = Angle.Zero;
+        if (cueUser is { } user && _billiards.TryGetItemCue(table, user, out var cue, out tip))
+            itemCue = cue;
+
+        var scale = FitScale(PixelSize);
+        var extent = PixelSize / scale;
+        _stage.SetParameter("origin", TableCenter - extent / 2f);
+        _stage.SetParameter("extent", extent);
+        _shader.SetParameter("origin", TableCenter - extent / 2f);
+        _shader.SetParameter("extent", extent);
 
         handle.UseShader(_stage);
         handle.DrawTextureRect(Texture.White, PixelSizeBox);
         handle.UseShader(null);
 
-        var scale = PixelSize / Extent;
         var center = PixelSize / 2f + new Vector2(0f, BilliardsTableSystem.Apron / 2f) * scale;
         var half = BilliardsTableSystem.SpriteSize / 2f * scale;
         if (_entity.GetComponentOrNull<SpriteComponent>(uid)?.Icon?.Default is { } texture)
@@ -180,7 +210,7 @@ public sealed class BilliardsTableControl : Control
             _drawn[ball] = new Vector2(TubeX, _returnHeight[ball]);
         }
 
-        if (!_billiards.TryApplyShader(uid, _shader, _drawn, direction, pull, guide))
+        if (!_billiards.TryApplyShader(uid, _shader, _drawn, direction, itemCue == null ? pull : -1f, guide))
             return;
 
         var meter = _progressColor.GetProgressColor(1f - power);
@@ -191,6 +221,20 @@ public sealed class BilliardsTableControl : Control
         handle.UseShader(_shader);
         handle.DrawTextureRect(Texture.White, PixelSizeBox);
         handle.UseShader(null);
+
+        var cueBall = _drawn[BilliardsSimulation.CueBall];
+        if (cueBall.X >= 0f && _billiards.TryGetBallItem(uid, out var ballItem, out var facing))
+            DrawItem(handle, ballItem, cueBall, Angle.Zero, facing, _billiards.BallScale(ballItem));
+
+        if (itemCue is { } stick && pull >= 0f)
+        {
+            DrawItem(handle,
+                stick,
+                BilliardsTableSystem.CueCenter(cueBall, direction, pull),
+                direction.ToAngle() - tip,
+                null,
+                _billiards.CueScale(stick, tip));
+        }
     }
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
@@ -277,6 +321,11 @@ public sealed class BilliardsTableControl : Control
         args.Handle();
     }
 
+    private static float FitScale(Vector2 size)
+    {
+        return MathF.Min(size.X / Extent.X, size.Y / Extent.Y);
+    }
+
     private static float SlotHeight(int slot)
     {
         return BilliardsSimulation.BallRadius * (1 + slot * 2);
@@ -323,8 +372,6 @@ public sealed class BilliardsTableControl : Control
     private ShaderInstance CreateShader(bool background)
     {
         var shader = _prototype.Index(Shader).InstanceUnique();
-        shader.SetParameter("origin", Origin);
-        shader.SetParameter("extent", Extent);
         shader.SetParameter("flipped", 1f);
         shader.SetParameter("stage", 1f);
         shader.SetParameter("background", background ? 1f : 0f);
@@ -333,8 +380,28 @@ public sealed class BilliardsTableControl : Control
 
     private Vector2 ToTable(Vector2 pixelPosition)
     {
-        var uv = new Vector2(pixelPosition.X / PixelWidth, 1f - pixelPosition.Y / PixelHeight);
-        return Origin + uv * Extent;
+        var offset = (pixelPosition - PixelSize / 2f) / FitScale(PixelSize);
+        return TableCenter + new Vector2(offset.X, -offset.Y);
+    }
+
+    private Vector2 ToPixel(Vector2 tablePosition)
+    {
+        var offset = (tablePosition - TableCenter) * FitScale(PixelSize);
+        return PixelSize / 2f + new Vector2(offset.X, -offset.Y);
+    }
+
+    private void DrawItem(DrawingHandleScreen handle,
+        EntityUid item,
+        Vector2 tablePosition,
+        Angle rotation,
+        Direction? facing,
+        float size)
+    {
+        if (!_entity.TryGetComponent(item, out SpriteComponent? sprite))
+            return;
+
+        var scale = size * FitScale(PixelSize) / EyeManager.PixelsPerMeter;
+        handle.DrawEntity(item, ToPixel(tablePosition), new Vector2(scale), rotation, Angle.Zero, facing, sprite);
     }
 
     private void BeginPlacing()
