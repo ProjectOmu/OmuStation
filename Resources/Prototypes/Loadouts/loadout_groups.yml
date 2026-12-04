@@ -1498,6 +1498,7 @@
   - HeadofSecurityBeret
   - HeadofSecuritySpecialBeret # Goobstation
   - HosHeadHatKepi # Omu
+  - HosHeadHatCowboy # Omu
 
 - type: loadoutGroup
   id: HeadofSecurityJumpsuit
@@ -1559,6 +1560,7 @@
   - WardenHead
   - WardenBeret
   - WardenHeadHatKepi # Omu
+  - WardenHeadHatCowboy # Omu
 
 - type: loadoutGroup
   id: WardenJumpsuit
@@ -1603,6 +1605,8 @@
   - TrooperHat
   - SecoffHeadHatKepi # Omu
   - SecoffSeniorHeadHatKepi # Omu
+  - SecoffHeadHatCowboy # Omu
+  - SecoffSeniorHeadHatCowboy # Omu
 
 - type: loadoutGroup
   id: SecurityJumpsuit
@@ -1663,6 +1667,7 @@
   - JackBoots
   - CombatBoots # Goobstation
   - SecurityWinterBoots
+  - SecurityCowboyBoots # Omu
 
 - type: loadoutGroup
   id: SecurityPDA
