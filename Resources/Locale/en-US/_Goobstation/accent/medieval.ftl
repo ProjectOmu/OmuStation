@@ -553,6 +553,7 @@ accent-medieval-words-replace-165 = Witch
 accent-medieval-words-166 = atmos
 accent-medieval-words-replace-166 = Witches
 
+# OMU EDIT | Change "ward" to quarters to avoid setting off auto highlight for warden players
 accent-medieval-words-167 = departments
 accent-medieval-words-replace-167 = quarters
 
