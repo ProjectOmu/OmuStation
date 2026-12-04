@@ -1,6 +1,7 @@
 polybius-arcade-title = Polybius
 polybius-arcade-play = PLAY
 polybius-arcade-play-popup = Huh?
+polybius-arcade-respawn-popup = Do not refuse delivery.
 polybius-silicon-diagnostic-start = RUNNING EMERGENCY SYSTEM DIAGNOSTICS
 polybius-silicon-diagnostic-end = DIAGNOSTICS COMPLETE. YOU WILL NOT REMEMBER THIS
 polybius-silicon-unlock-popup = You feel your chassis unlock!
