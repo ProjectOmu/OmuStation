@@ -51,7 +51,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      200: Dead
+      250: Dead # OMU | FORMERLY 200
   - type: MeleeWeapon
     altDisarm: false
     soundHit:
@@ -62,6 +62,12 @@
       types:
         Slash: 12
         Piercing: 8
+    #OMU START
+        Structural: 10
+      woundSeverityMultipliers:
+        Slash: 1.25
+        Piercing: 1.25
+    # OMU END
   - type: Body
     prototype: RatKing # Goobstation?
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
@@ -108,7 +114,7 @@
   - type: Rummager
   - type: RatKing
     hungerPerArmyUse: 25
-    hungerPerDomainUse: 50
+    hungerPerDomainUse: 35 # Omu | Ability barely does anything anyways
   - type: MobsterAccent
   - type: Speech
     speechVerb: SmallMob
@@ -271,7 +277,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      15: Dead #goob
+      18: Dead # OMU | was 15
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -281,7 +287,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 15
+        damage: 18 # Omu | was 15
       behaviors:
       - !type:GibBehavior
         gibContents: Skip # goob - rat servants dont spawn organs.
