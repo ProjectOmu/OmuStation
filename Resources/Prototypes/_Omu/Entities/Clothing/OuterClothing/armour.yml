@@ -98,8 +98,8 @@
 - type: entity
   parent: [ClothingOuterArmorWarden, ClothingOuterStorageBase, BaseWardenContraband]
   id: ClothingOuterArmorWardenRigVest
-  name: warden's rig
-  description: A specialized rig for wardens.
+  name: warden's combat rig
+  description: A rig complete of a built tough combat vest and pads, made for guardians of the brig and the armory.
   components:
   - type: Sprite
     sprite: _Omu/Clothing/OuterClothing/Armour/wardenrig.rsi
