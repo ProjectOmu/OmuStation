@@ -22,3 +22,73 @@
   clothingVisuals:
   head-allulalo:
     - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardPurple
+  categories: [ HideSpawnMenu ]
+  name: purple leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/purpleleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/purpleleopardhood.rsi
+  clothingVisuals:
+  head-allulalo:
+    - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardBlue
+  categories: [ HideSpawnMenu ]
+  name: blue leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blueleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blueleopardhood.rsi
+  clothingVisuals:
+  head-allulalo:
+    - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardGreen
+  categories: [ HideSpawnMenu ]
+  name: green leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/greenleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/greenleopardhood.rsi
+  clothingVisuals:
+  head-allulalo:
+    - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardWhite
+  categories: [ HideSpawnMenu ]
+  name: white leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/whiteleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/whiteleopardhood.rsi
+  clothingVisuals:
+  head-allulalo:
+    - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardBlack
+  categories: [ HideSpawnMenu ]
+  name: black leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blackleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blackleopardhood.rsi
+  clothingVisuals:
+  head-allulalo:
+    - state: equipped-HELMET-allulalo
