@@ -51,7 +51,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      200: Dead
+      250: Dead # OMU | FORMERLY 200
   - type: MeleeWeapon
     altDisarm: false
     soundHit:
@@ -62,6 +62,12 @@
       types:
         Slash: 12
         Piercing: 8
+    #OMU START
+        Structural: 10
+      woundSeverityMultipliers:
+        Slash: 1.25
+        Piercing: 1.25
+    # OMU END
   - type: Body
     prototype: RatKing # Goobstation?
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
@@ -107,8 +113,8 @@
   - type: NoSlip
   - type: Rummager
   - type: RatKing
-    hungerPerArmyUse: 25
-    hungerPerDomainUse: 50
+    hungerPerArmyUse: 20 # Omu | now that rats gib on death, build up is less likely to lag the server.
+    hungerPerDomainUse: 40 # Omu | A little cheaper to prolong the kings rule
   - type: MobsterAccent
   - type: Speech
     speechVerb: SmallMob
@@ -154,6 +160,10 @@
       groups:
         Brute: -0.3
         Burn: -0.3
+  - type: Prying # OMU | TG parity broh
+    pryPowered: true
+    instaPry: true
+    speedModifier: 0.3 #little rat arms
 
 - type: entity
   id: MobRatKingBuff
