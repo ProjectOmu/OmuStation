@@ -160,7 +160,7 @@ public sealed partial class CosmicCultRuleComponent : Component
 
     [DataField] public EntProtoId WarpVFX = "CosmicBlankAbilityVFX";
 
-    [DataField] public MapId CultMap; // Omu
+    [DataField] public MapId? CultMap; // Omu
 }
 
 public enum WinType : byte
