@@ -98,4 +98,5 @@ names-rat-servant-dataset-97 = Nori
 names-rat-servant-dataset-98 = Rory
 names-rat-servant-dataset-99 = Amos
 names-rat-servant-dataset-100 = Nell
+names-rat-servant-dataset-100 = Rabies Ronnie
 
