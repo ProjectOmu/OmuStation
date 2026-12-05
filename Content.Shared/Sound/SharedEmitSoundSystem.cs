@@ -134,6 +134,7 @@ public abstract class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnPickup(EntityUid uid, EmitSoundOnPickupComponent component, GotEquippedHandEvent args)
     {
+        // Omu Start --------------
         if (HasComp<BorgChassisComponent>(args.User)) /// Omu edit: Cyborgs no longer make a ton of noise when switching modules.
             return;
 
@@ -143,6 +144,7 @@ public abstract class SharedEmitSoundSystem : EntitySystem
             return;
 
         TryEmitSound(uid, component, args.User);
+        // Omu End --------------
     }
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)
