@@ -48,8 +48,6 @@ public sealed partial class SummonPortalEvent : InstantActionEvent;
 public sealed partial class SummonVoidCreatureEvent : InstantActionEvent;
 
 public sealed partial class MakeRevenantEvent : EntityTargetActionEvent;
-[Serializable, NetSerializable] // Omu edit start
-public sealed partial class AbsorbCorpseHarbingerDoAfterEvent : SimpleDoAfterEvent; // Omu edit end
 
 #endregion
 
