@@ -59,6 +59,8 @@
         soulOwnedNotDevil: true
       - type: SurgerySpeedModifier #Omu Change
         speedModifier: 1.25 #Same as Paramedic and Corpsman
+      - type: StartingMindRole # Omu, NT mindrole for Dignitaries
+        mindRole: MindRoleBlueshieldOfficer
 
 - type: startingGear
   id: BlueshieldOfficerGear
