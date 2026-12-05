@@ -361,6 +361,10 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesRatServant
+    nameFormat: name-format-rat-servant
 
 - type: entityTable
   id: RatKingLoot
