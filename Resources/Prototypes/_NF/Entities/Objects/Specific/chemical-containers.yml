@@ -8,7 +8,7 @@
       inHandsMaxFillLevels: 4
     - type: SolutionContainerManager
       solutions:
-        beaker:
+        drink: # Omu
           maxVol: 400
     - type: Sprite
       sprite: _NF/Objects/Specific/Chemistry/reinforced_jug.rsi
@@ -61,7 +61,7 @@
   components:
     - type: SolutionContainerManager
       solutions:
-        beaker:
+        drink: # Omu
           maxVol: 1000
     - type: Sprite
       sprite: _NF/Objects/Specific/Chemistry/jug_bluespace.rsi
