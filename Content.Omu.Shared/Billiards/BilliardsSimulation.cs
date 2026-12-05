@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
+using Robust.Shared.Random;
 
 namespace Content.Omu.Shared.Billiards;
 
@@ -29,6 +30,7 @@ public sealed class BilliardsSimulation
     private const float BallBounce = 0.96f;
     private const float RackSpacing = BallRadius * 2f + 0.001f;
     private const float RackRowSpacing = RackSpacing * 0.8660254f;
+    private const float RackJitter = (RackSpacing - Reach) / 2f;
     private const int RackRows = 5;
 
     private static readonly (Vector2 Position, float Radius)[] Pockets =
@@ -65,9 +67,11 @@ public sealed class BilliardsSimulation
 
     public int Contacts { get; private set; }
 
+    public int CueContacts { get; private set; }
+
     public float Elapsed => _steps * StepSeconds;
 
-    public static List<BilliardsBall> Rack()
+    public static List<BilliardsBall> Rack(System.Random random)
     {
         var balls = new BilliardsBall[BallCount];
         balls[CueBall] = new BilliardsBall(HeadSpot, false);
@@ -78,7 +82,8 @@ public sealed class BilliardsSimulation
             for (var column = 0; column <= row; column++)
             {
                 var offset = new Vector2(row * RackRowSpacing, (column - row / 2f) * RackSpacing);
-                balls[RackOrder[slot++]] = new BilliardsBall(FootSpot + offset, false);
+                var nudge = random.NextPolarVector2(0f, RackJitter);
+                balls[RackOrder[slot++]] = new BilliardsBall(FootSpot + offset + nudge, false);
             }
         }
 
@@ -202,20 +207,20 @@ public sealed class BilliardsSimulation
             Pocketed[ball] = true;
             PocketOrder.Add(ball);
             _velocities[ball] = Vector2.Zero;
-            Contacts++;
+            Touch(ball);
             return;
         }
 
         if ((position.X < BallRadius && velocity.X < 0f) || (position.X > Length - BallRadius && velocity.X > 0f))
         {
             velocity.X *= -CushionBounce;
-            Contacts++;
+            Touch(ball);
         }
 
         if ((position.Y < BallRadius && velocity.Y < 0f) || (position.Y > Width - BallRadius && velocity.Y > 0f))
         {
             velocity.Y *= -CushionBounce;
-            Contacts++;
+            Touch(ball);
         }
 
         position.X = Math.Clamp(position.X, BallRadius, Length - BallRadius);
@@ -260,10 +265,17 @@ public sealed class BilliardsSimulation
             var impulse = normal * (closing * (1f + BallBounce) / 2f);
             _velocities[first] -= impulse;
             _velocities[second] += impulse;
-            Contacts++;
+            Touch(first);
         }
 
         Positions[first] += _velocities[first] * rewind;
         Positions[second] += _velocities[second] * rewind;
+    }
+
+    private void Touch(int ball)
+    {
+        Contacts++;
+        if (ball == CueBall)
+            CueContacts++;
     }
 }

@@ -23,6 +23,8 @@ public sealed class BilliardsBallRow : Control
     private readonly Vector2[] _spinTurn = new Vector2[BilliardsSimulation.BallCount];
     private readonly List<int> _shown = [];
 
+    private float _unitSize;
+
     public BilliardsBallRow()
     {
         IoCManager.InjectDependencies(this);
@@ -38,7 +40,13 @@ public sealed class BilliardsBallRow : Control
         Array.Fill(_spinTurn, Vector2.UnitY);
         _shader.SetParameter("spinAxis", _spinAxis);
         _shader.SetParameter("spinTurn", _spinTurn);
-        MinHeight = Radius * 2f * BilliardsTableControl.PixelsPerUnit;
+        SetUnitSize(BilliardsTableControl.PixelsPerUnit);
+    }
+
+    public void SetUnitSize(float unitSize)
+    {
+        _unitSize = unitSize;
+        MinSize = new Vector2(Radius * 2f * unitSize);
     }
 
     public void SetBalls(int balls)
@@ -63,7 +71,7 @@ public sealed class BilliardsBallRow : Control
         if (_shown.Count == 0)
             return;
 
-        var extent = Size / BilliardsTableControl.PixelsPerUnit;
+        var extent = Size / _unitSize;
         var step = _shown.Count > 1 ? MathF.Min(Radius * 2f, (extent.X - Radius * 2f) / (_shown.Count - 1)) : 0f;
 
         Array.Fill(_balls, Hidden);

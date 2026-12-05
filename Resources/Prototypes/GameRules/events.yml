@@ -408,6 +408,7 @@
       components:
       - BorgBrain # No copying the AI or borgs.
       - AntagImmune # No copying people who are immune to antags. (Gemini Hologram, Ghost bar, etcetera.)
+      - TargetObjectiveImmune # omu prevents the NTR and BSO from getting targeted by paradox clones
 
   - type: AntagObjectives
     objectives:
