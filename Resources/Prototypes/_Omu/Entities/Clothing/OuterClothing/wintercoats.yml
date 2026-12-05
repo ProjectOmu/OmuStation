@@ -220,6 +220,9 @@
       sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
+      clothingVisuals:
+      head-allulalo:
+        - state: equipped-HELMET-allulalo
     - type: TemperatureProtection
       heatingCoefficient: 1.1
       coolingCoefficient: 0.1 
