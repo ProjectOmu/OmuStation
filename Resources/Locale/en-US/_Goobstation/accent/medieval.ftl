@@ -323,11 +323,13 @@ accent-medieval-words-replace-88 = nightsoil
 accent-medieval-words-89 = those
 accent-medieval-words-replace-89 = yon
 
+# OMU | Ease of reading, wherefore -> forwhy
 accent-medieval-words-90 = why
-accent-medieval-words-replace-90 = wherefore
+accent-medieval-words-replace-90 = forwhy
 
-accent-medieval-words-91 = based
-accent-medieval-words-replace-91 = joly
+# OMU | I have no clue why this word replacement is what it is
+# accent-medieval-words-91 = based
+# accent-medieval-words-replace-91 = joly
 
 accent-medieval-words-92 = cargo tech
 accent-medieval-words-replace-92 = merchant
@@ -775,3 +777,11 @@ accent-medieval-words-replace-237 = dost
 
 accent-medieval-prefix-238 = know
 accent-medieval-words-replace-238 = knoweth
+
+# OMU START
+accent-medieval-words-239 = Blueshield
+accent-medieval-words-replace-239 = Kingsguard
+
+accent-medieval-words-240 = Blue shield
+accent-medieval-words-replace-240 = Kingsguard
+# OMU END
