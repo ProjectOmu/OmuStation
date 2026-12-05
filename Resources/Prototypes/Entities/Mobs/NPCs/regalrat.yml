@@ -361,7 +361,7 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: RandomMetadata
+  - type: RandomMetadata # OMU | Add random servant names
     nameSegments:
     - NamesRatServant
     nameFormat: name-format-rat-servant
