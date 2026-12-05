@@ -469,7 +469,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
             break;
         }
 
-        sm.Damage = Math.Max(Math.Min(sm.DamageArchived + sm.DamageHardcap * sm.DelaminationPoint, totalDamage), 0f);
+        sm.Damage = Math.Max(Math.Min(sm.DamageArchived + sm.DamageHardcap * sm.DelaminationPoint, totalDamage), 0f); //Omu
 
         // Return the manipulated gas back to the mix
         _atmosphere.Merge(mix, absorbedGas);
