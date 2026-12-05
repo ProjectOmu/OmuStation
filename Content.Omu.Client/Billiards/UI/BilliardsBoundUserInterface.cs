@@ -63,6 +63,7 @@ public sealed class BilliardsBoundUserInterface(EntityUid owner, Enum uiKey)
         _window.SetPlayers(table.Players, groupBalls, lifeSlots, table.Turn);
         _window.SetActions(SharedBilliardsTableSystem.PlayerLimit(table.Mode) > 0,
             table.Players.Any(player => player.Entity == netUser),
+            billiards.HeldCue(table, user) != null,
             billiards.CanJoin(ent, user),
             billiards.CanLeave(ent, user),
             billiards.CanSkip(ent, user),
@@ -93,7 +94,7 @@ public sealed class BilliardsBoundUserInterface(EntityUid owner, Enum uiKey)
 
         var billiards = EntMan.System<BilliardsTableSystem>();
         var idle = billiards.IsIdle(table);
-        var holdingCue = billiards.HoldsCue(user);
+        var holdingCue = billiards.HeldCue(table, user) != null;
         var canSkip = billiards.CanSkip((Owner, table), user);
         if (idle == _wasIdle && holdingCue == _wasHoldingCue && canSkip == _couldSkip)
             return;
