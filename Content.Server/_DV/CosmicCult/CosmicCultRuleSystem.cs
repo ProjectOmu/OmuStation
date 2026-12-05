@@ -444,18 +444,14 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
         if (!_mind.TryGetMind(player, out var mind, out _) || _mobStateSystem.IsDead(player)
             || Transform(player).MapID != cultRule.CultMap) // Omu
             return;
-        if (cultRule.Cultists.Contains(player))
-        {
-            var mob = Spawn(cultRule.CosmicAscended, spawnTgt);
-            _mind.TransferTo(mind, mob);
-            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ascendant", ("name", player))); //Renames cultists' ascendant forms to "[CharacterName], Ascendant"
-        }
-        else
-        {
-            var mob = Spawn(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
-            _mind.TransferTo(mind, mob);
-            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames non-cultists to "[CharacterName], Malign"
-        }
+
+        bool isCultist = cultRule.Cultists.Contains(player);
+        var mob = Spawn(isCultist? cultRule.CosmicAscended : _rand.Pick(cultRule.CosmicMobs), spawnTgt);
+        _mind.TransferTo(mind, mob);
+        // Renames cultists' ascendant forms to "[CharacterName], Ascendant"
+        // Renames non-cultists to "[CharacterName], Malign"
+        _metaData.SetEntityName(mob, Loc.GetString(isCultist? "cosmiccult-astral-ascendant" : "cosmiccult-astral-minion", ("name", player)));
+
         Spawn(cultRule.WarpVFX, spawnTgt);
         Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
