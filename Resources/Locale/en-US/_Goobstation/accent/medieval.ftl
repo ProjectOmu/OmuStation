@@ -177,12 +177,12 @@ accent-medieval-words-replace-42 = bellytimber
 accent-medieval-words-43 = bet
 accent-medieval-words-replace-43 = warrant
 
-# OMU START | a'walk sounds jokey
-accent-medieval-words-44 = go
-accent-medieval-words-replace-44 = travel
+# OMU START | a'walk sounds jokey, no good medieval replacement for both going as in travelling, and going as in going to do something.
+# accent-medieval-words-44 = go
+# accent-medieval-words-replace-44 = travel
 
-accent-medieval-words-45 = going
-accent-medieval-words-replace-45 = travelling
+# accent-medieval-words-45 = going
+# accent-medieval-words-replace-45 = faring
 # OMU END
 
 accent-medieval-words-46 = the
@@ -206,8 +206,9 @@ accent-medieval-words-replace-51 = prithee
 accent-medieval-words-52 = ok
 accent-medieval-words-replace-52 = agreed
 
+# OMU | Makes more sense in the context of asking if someone is okay, but also works when affirming.
 accent-medieval-words-53 = okay
-accent-medieval-words-replace-53 = as you will
+accent-medieval-words-replace-53 = very well
 
 accent-medieval-words-54 = is
 accent-medieval-words-replace-54 = be
