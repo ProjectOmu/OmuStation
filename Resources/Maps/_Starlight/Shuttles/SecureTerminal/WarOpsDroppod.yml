@@ -4150,7 +4150,6 @@ entities:
           occludes: True
           ents:
           - 521
-          - 517
           - 516
           - 511
           - 525
@@ -4166,7 +4165,6 @@ entities:
           - 518
           - 519
           - 520
-          - 527
         paper_label: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -5619,24 +5617,6 @@ entities:
     - type: Transform
       pos: -1.5,-2.5
       parent: 1
-- proto: SpeedLoaderMagnumAP
-  entities:
-  - uid: 517
-    components:
-    - type: Transform
-      parent: 509
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 509
-  - uid: 527
-    components:
-    - type: Transform
-      parent: 509
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 509
 - proto: SpeedLoaderMagnum
   entities:
   - uid: 518
