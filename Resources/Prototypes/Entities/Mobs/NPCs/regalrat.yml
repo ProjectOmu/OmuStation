@@ -113,8 +113,8 @@
   - type: NoSlip
   - type: Rummager
   - type: RatKing
-    hungerPerArmyUse: 25
-    hungerPerDomainUse: 35 # Omu | Ability barely does anything anyways
+    hungerPerArmyUse: 20 # Omu | now that rats gib on death, build up is less likely to lag the server.
+    hungerPerDomainUse: 40 # Omu | A little cheaper to prolong the kings rule
   - type: MobsterAccent
   - type: Speech
     speechVerb: SmallMob
@@ -160,6 +160,10 @@
       groups:
         Brute: -0.3
         Burn: -0.3
+  - type: Prying # OMU | TG parity broh
+    pryPowered: true
+    instaPry: true
+    speedModifier: 0.3 #little rat arms
 
 - type: entity
   id: MobRatKingBuff
@@ -277,7 +281,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      18: Dead # OMU | was 15
+      15: Dead
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -287,7 +291,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 18 # Omu | was 15
+        damage: 15
       behaviors:
       - !type:GibBehavior
         gibContents: Skip # goob - rat servants dont spawn organs.
