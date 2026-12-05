@@ -209,3 +209,20 @@
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypluralsweater.rsi
     - type: Clothing
       sprite: _Omu/Clothing/OuterClothing/WinterCoats/comfypluralsweater.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintPink
+  name: pink leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
+    - type: TemperatureProtection
+      heatingCoefficient: 1.1
+      coolingCoefficient: 0.1 
+    - type: ToggleableClothing
+      clothingPrototypes:
+      head: ClothingHeadHatHoodLeopardPink

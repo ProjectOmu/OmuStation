@@ -8,3 +8,14 @@
     sprite: _Omu/Clothing/Head/Hoods/Coat/hoodcommand.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Hoods/Coat/hoodcommand.rsi
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLeopardPink
+  categories: [ HideSpawnMenu ]
+  name: pink leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/pinkleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/pinkleopardhood.rsi
