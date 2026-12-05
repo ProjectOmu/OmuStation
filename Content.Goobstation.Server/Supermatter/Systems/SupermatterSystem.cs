@@ -420,7 +420,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
         var absorbedGas = mix.Remove(sm.GasEfficiency * mix.TotalMoles);
         var moles = absorbedGas.TotalMoles;
 
-        var totalDamage = sm.Damage;
+        var totalDamage = sm.Damage; //Omu
 
         var tempThreshold = Atmospherics.T0C + sm.HeatPenaltyThreshold;
 
