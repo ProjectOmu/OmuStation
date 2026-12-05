@@ -366,7 +366,7 @@ namespace Content.Server.Kitchen.EntitySystems
         {
             if (args.Handled)
                 return;
-            if (!(TryComp<ApcPowerReceiverComponent>(ent, out var apc) && apc.Powered))
+            if (!HasPower(ent.Owner, ent.Comp))
             {
                 _popupSystem.PopupEntity(Loc.GetString("microwave-component-interact-using-no-power"), ent, args.User);
                 return;
@@ -527,7 +527,9 @@ namespace Content.Server.Kitchen.EntitySystems
         /// </remarks>
         public void Wzhzhzh(EntityUid uid, MicrowaveComponent component, EntityUid? user)
         {
-            if (!HasContents(component) || HasComp<ActiveMicrowaveComponent>(uid) || !(TryComp<ApcPowerReceiverComponent>(uid, out var apc) && apc.Powered))
+            if (!HasContents(component)
+            || HasComp<ActiveMicrowaveComponent>(uid)
+            || !HasPower(uid, component))
                 return;
 
             var solidsDict = new Dictionary<string, int>();
@@ -629,6 +631,23 @@ namespace Content.Server.Kitchen.EntitySystems
                 RemCompDeferred<ActivelyMicrowavedComponent>(solid);
             }
         }
+
+        /// <summary>
+        /// Checks if the microwave has power.
+        /// If RequiresPower == false, it will return true by default.
+        /// </summary>
+        /// <param name="uid">EntityUid</param>
+        /// <param name="microwave">MicrowaveComponent</param>
+        /// <returns>Returns true if the device has power or power is not required, otherwise returns false</returns>
+        //  Omu Start
+        private bool HasPower(EntityUid uid, MicrowaveComponent microwave)
+        {
+            if (!microwave.RequiresPower) return true;
+
+            return TryComp<ApcPowerReceiverComponent>(uid, out var apc) && apc.Powered;
+
+        }
+        // Omu End
 
         public static (FoodRecipePrototype, int) CanSatisfyRecipe(MicrowaveComponent component, FoodRecipePrototype recipe, Dictionary<string, int> solids, Dictionary<string, FixedPoint2> reagents)
         {
@@ -755,7 +774,9 @@ namespace Content.Server.Kitchen.EntitySystems
 
         private void OnSelectTime(Entity<MicrowaveComponent> ent, ref MicrowaveSelectCookTimeMessage args)
         {
-            if (!HasContents(ent.Comp) || HasComp<ActiveMicrowaveComponent>(ent) || !(TryComp<ApcPowerReceiverComponent>(ent, out var apc) && apc.Powered))
+            if (!HasContents(ent.Comp)
+            || HasComp<ActiveMicrowaveComponent>(ent)
+            || !HasPower(ent.Owner, ent.Comp))
                 return;
 
             // some validation to prevent trollage
