@@ -1,0 +1,38 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadMiscBase
+  components:
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - MouseWearable 
+    - WhitelistChameleon
+  - type: PhysicalComposition 
+    materialComposition:
+      Cloth: 25
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairRibbon
+  name: hair ribbon
+  description: TBA
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/fullribbon.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/fullribbon.rsi
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairIceCream
+  name: ice cream cone
+  description: TBA
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/ice_creamcone.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/ice_creamcone.rsi

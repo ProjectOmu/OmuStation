@@ -986,3 +986,38 @@
   parent: BaseNeckClothingRecipe
   id: ClothingNeckScarfStripedPurple
   result: ClothingNeckScarfStripedPurple
+
+# Omu - Earmuffs
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingEarmuffsPink
+  result: ClothingEarmuffsPink
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingEarmuffsBlue
+  result: ClothingEarmuffsBlue
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingEarmuffsGreen
+  result: ClothingEarmuffsGreen
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingEarmuffsBlack
+  result: ClothingEarmuffsBlack
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingEarmuffsWhite
+  result: ClothingEarmuffsWhite
+
+# Omu - Miscellaneous
+
+- type: latheRecipe
+  parent: BaseHatRecipe
+  id: ClothingHatHairRibbon
+  result: ClothingHatHairRibbon
+

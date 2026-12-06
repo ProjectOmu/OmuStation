@@ -182,11 +182,13 @@
   id: ClothingNeckCloakPlural
   equipment:
     neck: ClothingNeckCloakPlural
+  groupBy: "pin"
 
 - type: loadout
   id: ClothingNeckScarfStripedPlural
   equipment:
     neck: ClothingNeckScarfStripedPlural
+  groupBy: "pin" 
 
 - type: loadout
   id: BarberScissors
@@ -243,3 +245,52 @@
   storage:
     back:
     - MysteryStaffPlushieBox
+
+-type: loadout
+  id: ClothingEarmuffsPink
+  storage:
+    back:
+    - blah
+groupBy: "earmuffs"
+
+-type: loadout
+  id: ClothingEarmuffsBlue
+  storage:
+    back:
+    - blah
+groupBy: "earmuffs"
+
+-type: loadout
+  id: ClothingEarmuffsGreen
+  storage:
+    back:
+    - blah
+groupBy: "earmuffs"
+
+-type: loadout
+  id: ClothingEarmuffsBlack
+  storage:
+    back:
+    - blah
+groupBy: "earmuffs"
+
+-type: loadout
+  id: ClothingEarmuffsWhite
+  storage:
+    back:
+    - blah
+groupBy: "earmuffs"
+
+-type: loadout
+  id: ClothingHatHairIceCream
+  storage:
+    back:
+    - ClothingHatHairIceCream
+groupBy: "hats"
+
+-type: loadout
+  id: ClothingHatHairRibbon
+  storage:
+    back:
+    - ClothingHatHairRibbon
+groupBy: "hats"
