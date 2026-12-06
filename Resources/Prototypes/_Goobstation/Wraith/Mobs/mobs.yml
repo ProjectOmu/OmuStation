@@ -750,11 +750,11 @@
   - type: TriggerOnSpawn
   - type: SpawnOnTrigger
     proto: VoidPortalEmpty
-  - type: Damageable
+  - type: Damageable # Omu start
     damageContainer: InorganicMetaphysical
     damageModifierSet: Skeleton
-  - type: WeakToHoly # Omu edit
-    alwaysTakeHoly: true
+  - type: WeakToHoly 
+    alwaysTakeHoly: true # Omu end
 
 - type: entity
   id: MobSkeletonGoonWraith
