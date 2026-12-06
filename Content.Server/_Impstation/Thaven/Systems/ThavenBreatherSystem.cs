@@ -8,6 +8,8 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Drunk;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Atmos.Components;
+using Content.Shared.Body.Systems;
 
 namespace Content.Server._Impstation.Thaven.Systems;
 
@@ -105,18 +107,41 @@ public sealed class ThavenBreatherSystem : EntitySystem
             _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
             return;
         }
-
-        if (_respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp)))
+        //Hideko: incorporates the new breathing check
+        if (CanBreatheCurrentAir(ent, lung.Comp1))
         {
             args.Cancelled = true;
             return;
         }
-
         // No adequate atmosphere - drain saturation so normal suffocation kicks in.
         // Skip the needs-air check to avoid recursively re-raising the same event.
         _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
     }
+    // Hideko: So now instead of taking an real ass gulp of air from the tank just to check if the air is breathable it now creates clone and then takes a gulp from
+    // that one to check if the air is breathable.
+    private bool CanBreatheCurrentAir(Entity<RespiratorComponent> ent, ThavenBreatherComponent lung)
+    {
+        if (TryComp<InternalsComponent>(ent, out var internals))
+        {
+            if (internals.GasTankEntity == null)
+            {
+                return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
+            }
+            var tank = Comp<GasTankComponent>(internals.GasTankEntity.Value);
+            var preview = tank.Air.Clone();
+            var molesToTake = tank.OutputPressure * ent.Comp.BreathVolume
+                            / (Atmospherics.R * preview.Temperature);
 
+            preview = preview.Remove(molesToTake);
+            preview.Volume = ent.Comp.BreathVolume;
+
+            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp), preview);
+        }
+        else
+        {
+            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
+        }
+    }
     private bool TryGetActiveThavenLung(
         EntityUid uid,
         [NotNullWhen(true)] out Entity<ThavenBreatherComponent, OrganComponent> lung)
