@@ -59,6 +59,8 @@
         type: SolarControlConsoleBoundUserInterface
       enum.CommunicationsConsoleUiKey.Key:
         type: CommunicationsConsoleBoundUserInterface
+      enum.SecureCommandTerminalUiKey.Key: # STARLIGHT
+        type: SecureCommandTerminalBui
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
       enum.CargoConsoleUiKey.Orders:
@@ -89,6 +91,8 @@
     delay: 10
     initialDelay: 0
     global: true
+  - type: SecureCommandTerminalConsole
+    admin: true
   - type: RadarConsole
     followEntity: true
   - type: CargoOrderConsole
@@ -132,7 +136,8 @@
   - type: ExplosionResistance
     damageCoefficient: 0
   - type: InteractionToggleable # CD
-  - type: ShowCriminalRecordIcons # Omu start, give aghosts more hud
+  - type: SeeHereticFixtures # Omu start
+  - type: ShowCriminalRecordIcons # Omu - give aghosts more hud
   - type: ShowJobIcons
   - type: ShowMindShieldIcons
   - type: ShowSyndicateIcons

@@ -40,7 +40,7 @@ desc = "Come join us on Omu Station! A roleplay-centric game focus with the adde
 lobbyduration = 300 # Default is 150, raised.
 role_timers = true # Reverted to true on 25/09/2025 @ 16:50 EDT
 maxcharacterslots = 30
-soft_max_players = 85
+soft_max_players = 100 # Default was 85, changed to 100 after staff vote
 
 # Panic Bunker
 panic_bunker.custom_reason = "The panic bunker is currently enabled, and you do not meet the time requirements to join this server. You may join the Discord and check to see if anyone is able to let you in."
