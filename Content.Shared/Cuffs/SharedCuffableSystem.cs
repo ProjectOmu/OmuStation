@@ -771,7 +771,7 @@ namespace Content.Shared.Cuffs
                     if (shoved)
                     {
                         _popup.PopupClient(Loc.GetString("cuffable-component-remove-cuffs-push-success-message",
-                            ("otherName", Identity.Name(user.Value, EntityManager, user))),
+                            ("otherName", Identity.Name(target, EntityManager, user))), // Omu
                             user.Value,
                             user.Value);
                     }
