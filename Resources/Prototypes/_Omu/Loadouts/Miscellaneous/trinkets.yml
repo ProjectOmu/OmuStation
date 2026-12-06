@@ -246,51 +246,51 @@
     back:
     - MysteryStaffPlushieBox
 
--type: loadout
+- type: loadout
   id: ClothingEarmuffsPink
   storage:
     back:
-    - blah
-groupBy: "earmuffs"
+    - ClothingEarmuffsPink
+  groupBy: "earmuffs"
 
--type: loadout
+- type: loadout
   id: ClothingEarmuffsBlue
   storage:
     back:
-    - blah
-groupBy: "earmuffs"
+    - ClothingEarmuffsBlue
+  groupBy: "earmuffs"
 
--type: loadout
+- type: loadout
   id: ClothingEarmuffsGreen
   storage:
     back:
-    - blah
-groupBy: "earmuffs"
+    - ClothingEarmuffsGreen
+  groupBy: "earmuffs"
 
--type: loadout
+- type: loadout
   id: ClothingEarmuffsBlack
   storage:
     back:
-    - blah
-groupBy: "earmuffs"
+    - ClothingEarmuffsBlack
+  groupBy: "earmuffs"
 
--type: loadout
+- type: loadout
   id: ClothingEarmuffsWhite
   storage:
     back:
-    - blah
-groupBy: "earmuffs"
+    - ClothingEarmuffsWhite
+  groupBy: "earmuffs"
 
--type: loadout
+- type: loadout
   id: ClothingHatHairIceCream
   storage:
     back:
     - ClothingHatHairIceCream
-groupBy: "hats"
+  groupBy: "hats"
 
--type: loadout
+- type: loadout
   id: ClothingHatHairRibbon
   storage:
     back:
     - ClothingHatHairRibbon
-groupBy: "hats"
+  groupBy: "hats"
