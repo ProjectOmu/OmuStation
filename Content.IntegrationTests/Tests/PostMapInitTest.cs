@@ -88,6 +88,7 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Goobstation/cluster.yml",
             "/Maps/_Goobstation/amber.yml",
             "/Maps/_Goobstation/kettle.yml",
+            "/Maps/_Goobstation/submarine.yml",
             "/Maps/_Goobstation/lambda.yml",
             "/Maps/_Goobstation/leonid.yml",
             "/Maps/_Goobstation/Nonstations/wizden.yml", // Obviously
@@ -154,6 +155,7 @@ namespace Content.IntegrationTests.Tests
             //"Serpentcrest", // omu serpentcrest kil
 			"Shoukou",
             "Snowball",
+            "Submarine",
             "TestTeg",        // Dev map
             "Train",           // Not in pool
             // Goob end
@@ -199,6 +201,7 @@ namespace Content.IntegrationTests.Tests
             "Reach",
             "Saltern",
             "Shoukou",
+            "Submarine",
             //"Serpentcrest",  // Not in Pool
             //"Snowball",      // Not in Pool
             //"TestTeg",       // Not in Pool

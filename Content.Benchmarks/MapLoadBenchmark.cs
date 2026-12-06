@@ -57,7 +57,8 @@ public class MapLoadBenchmark
         "Delta", "Amber", "Chloris", "Cog", "Glacier", "Serpentcrest", //Goobstation, readds maps
         "Tram2", // Omu - Port tramstation from wizden
         "Crystal", // Omu - Adds Crystal
-        "Shoukou"
+        "Shoukou", // Goob
+	"Submarine" // Goob
         }; 
 
     [ParamsSource(nameof(MapsSource))]
