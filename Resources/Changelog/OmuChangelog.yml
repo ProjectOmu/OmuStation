@@ -10796,3 +10796,29 @@ Entries:
         which should lead to more balanced mid-rounds when blob does roll.
   id: 1376
   time: '2026-12-02T22:00:21.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Add
+      message: >-
+        Ported the Secure Command Terminal from starlight, read its guidebook
+        page for more info.
+    - type: Tweak
+      message: Code Amber now requires a vote through the Secure command Terminal.
+    - type: Tweak
+      message: Shuttle windows are now delta p immune.
+  id: 1377
+  time: '2026-12-05T22:11:48.0000000+00:00'
+- author: Aureu-K
+  changes:
+    - type: Tweak
+      message: Coscult no longer gibs entities outside the monuments map
+  id: 1378
+  time: '2026-12-05T22:22:45.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Add
+      message: >-
+        Added spawn points and role slots for Foreman, Bosun, Medicus,
+        Professor, and Logistics assistant to Leonid Station
+  id: 1379
+  time: '2026-12-05T23:59:30.0000000+00:00'
