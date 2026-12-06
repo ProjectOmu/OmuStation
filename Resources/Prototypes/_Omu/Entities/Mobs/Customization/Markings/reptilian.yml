@@ -18,20 +18,10 @@
   - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
     state: doomed_antennae_1
 
-
 - type: marking
   id: LizardBugEyesFace
-  bodyPart: Face  # Face markings render OVER glasses
+  bodyPart: Face
   markingCategory: Face
-  speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy] # most species have eyes in the same place
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Reptilian/face_markings.rsi
-    state: bug_eyes
-
-- type: marking
-  id: LizardBugEyesHead
-  bodyPart: Head  # Head markings appear UNDER glasses
-  markingCategory: Head
   speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy] # most species have eyes in the same place
   sprites:
   - sprite: _Omu/Mobs/Customization/Reptilian/face_markings.rsi

@@ -493,7 +493,7 @@
 
 - type: marking
   id: VulpBigEyeLeft
-  markingCategory: Face # Face markings render OVER glasses
+  markingCategory: Face
   bodyPart: Face
   speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy] # most species have eyes in the same place
   sprites:
@@ -507,29 +507,6 @@
   id: VulpBigEyeRight
   markingCategory: Face
   bodyPart: Face
-  speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
-    state: big_eye_r
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
-    state: big_eye_r_pupil
-
-- type: marking
-  id: VulpBigEyeLeftHead
-  markingCategory: Head # Head markings render UNDER glasses
-  bodyPart: Head
-  speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
-    state: big_eye_l
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
-    state: big_eye_l_pupil
-
-
-- type: marking
-  id: VulpBigEyeRightHead
-  markingCategory: Head
-  bodyPart: Head
   speciesRestriction: [Human, Dwarf, Oni, Reptilian, SlimePerson, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie, Feroxi, Harpy]
   sprites:
   - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
