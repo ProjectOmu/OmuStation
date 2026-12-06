@@ -18,6 +18,7 @@ using Content.Shared.Physics;
 using Content.Shared.StatusEffect;
 using Robust.Shared.Physics.Systems;
 using Content.Shared.Revenant.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 
@@ -153,7 +154,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
             _popup.PopupClient(Loc.GetString("revenant-in-solid"), ent.Owner, ent.Owner, PopupType.MediumCaution);
             args.Cancelled = true;
         }
-        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, ent.Comp.CorporealEffect, TimeSpan.FromSeconds(10), true); //I tried using the new effects system but could not get it to play nice with corporeal
+        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, new EntProtoId("Corporeal"), TimeSpan.FromSeconds(10), true); //I tried using the new effects system but could not get it to play nice with corporeal
         PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates);
         args.Handled = true;
     }  // Omu edit end
