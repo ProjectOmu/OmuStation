@@ -8,3 +8,5 @@ wraith-banishment = I'm whole, for the final time.
 wraith-action-generic-fail = Not enough points to use this action!
 
 whitelist-action-generic-fail = You do not have the requirements to use this action.
+# Omu edit
+wraith-action-corpses-required-fail = You need to absorb more corpses to use this action.
