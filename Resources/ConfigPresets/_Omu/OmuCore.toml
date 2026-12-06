@@ -157,3 +157,5 @@ wounding_multiplier = 1 # from 2.5
 [playtest]
 explosion_damage_modifier = 0.7 # from 1
 
+[surgery]
+can_operate_on_self = false
