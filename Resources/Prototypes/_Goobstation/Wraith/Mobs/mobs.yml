@@ -55,7 +55,7 @@
         layer:
           - MobLayer
   - type: Damageable
-    damageContainer: InorganicMetaphysical
+    damageContainer: InorganicMetaphysical # Omu
     damageModifierSet: Skeleton
   - type: NoSlip
   - type: Pullable
