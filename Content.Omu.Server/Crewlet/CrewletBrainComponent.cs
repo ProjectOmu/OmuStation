@@ -494,7 +494,7 @@ public sealed partial class CrewletBrainComponent : Component
     public int LearnAfter = 2;
 
     [DataField]
-    public int MaxHabits = 6;
+    public int MaxHabits = 10;
 
     [DataField]
     public int MaxCandidates = 24;
