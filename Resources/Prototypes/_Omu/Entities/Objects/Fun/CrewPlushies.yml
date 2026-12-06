@@ -651,7 +651,7 @@
   parent: BasePlushie
   id: PlushieYessaOmuCrew
   name: yessa plushie
-  description: Atmos bird, and failed Tessa clone. Smells of frezon, and has a strong hatred for shoes. You feel like you should throw her into a burn chamber.
+  description: Atmos bird, failed Tessa clone, smells of frezon, and has a strong hatred for shoes. You feel like you should throw her into a burn chamber.
   components:
   - type: Sprite
     sprite: _Omu/Objects/Fun/Plushies/yessa.rsi
@@ -677,6 +677,7 @@
   - type: Edible
     useSound:
       collection: Yip
+    requiresSpecialDigestion: true
   - type: MeleeWeapon
     soundHit:
       collection: HydrakinDeathgasp
