@@ -31,12 +31,12 @@
   - type: Armor # so zombification resistance shows up
     modifiers:
       coefficients: { }
-  # - type: GroupExamine
-  # - type: HideLayerClothing
-  #  slots:
-  #  - Hair
-  #  - HeadTop
-  #  - HeadSide
+  - type: GroupExamine
+  - type: HideLayerClothing
+  slots:
+  # - Hair
+  - HeadTop
+  - HeadSide
 
 
 - type: entity
