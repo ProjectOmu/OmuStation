@@ -19,20 +19,26 @@
   parent: ClothingHeadMiscBase
   id: ClothingHatHairRibbon
   name: hair ribbon
-  description: TBA
+  description: A beautiful bow for your pretty little head. 
   components:
   - type: Sprite
     sprite: _Omu/Clothing/Head/Accessories/fullribbon.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/fullribbon.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
 
 - type: entity
   parent: ClothingHeadMiscBase
   id: ClothingHatHairIceCream
   name: ice cream cone
-  description: TBA
+  description: Mmm... Strawberry! 
   components:
   - type: Sprite
     sprite: _Omu/Clothing/Head/Accessories/ice_creamcone.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/ice_creamcone.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo

@@ -27,6 +27,9 @@
     sprite: _Omu/Clothing/Head/Accessories/pink_earmuffs.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/pink_earmuffs.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
 
 - type: entity
   parent: ClothingHeadEarmuffsBase
@@ -37,6 +40,9 @@
     sprite: _Omu/Clothing/Head/Accessories/blue_earmuffs.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/blue_earmuffs.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
 
 - type: entity
   parent: ClothingHeadEarmuffsBase
@@ -47,6 +53,9 @@
     sprite: _Omu/Clothing/Head/Accessories/green_earmuffs.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/green_earmuffs.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
 
 - type: entity
   parent: ClothingHeadEarmuffsBase
@@ -57,6 +66,9 @@
     sprite: _Omu/Clothing/Head/Accessories/black_earmuffs.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/black_earmuffs.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
 
 - type: entity
   parent: ClothingHeadEarmuffsBase
@@ -67,3 +79,6 @@
     sprite: _Omu/Clothing/Head/Accessories/white_earmuffs.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Accessories/white_earmuffs.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
