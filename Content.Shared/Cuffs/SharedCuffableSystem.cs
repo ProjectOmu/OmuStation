@@ -63,6 +63,7 @@ namespace Content.Shared.Cuffs
         [Dependency] private readonly UseDelaySystem _delay = default!;
         [Dependency] private readonly SharedHulkSystem _hulk = default!;
         [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
+        [Dependency] private readonly SharedStunSystem _stun = default!; // Omu
 
         public override void Initialize()
         {
@@ -755,14 +756,13 @@ namespace Content.Shared.Cuffs
                 }
             }
 
-            var shoved = false;
-            // if combat mode is on, shove the person.
-            if (_combatMode.IsInCombatMode(user) && target != user && user != null)
-            {
-                var eventArgs = new DisarmedEvent(target, user.Value, 1f);
-                RaiseLocalEvent(target, ref eventArgs);
-                shoved = true;
-            }
+            // Omu start: re-add shoving when uncuffing with harm intent
+            var shoved = user is { } uncuffer
+                && uncuffer != target
+                && cuffable.CuffedHandCount == 0
+                && _combatMode.IsInCombatMode(uncuffer)
+                && _stun.TryKnockdown(target, TimeSpan.FromSeconds(2), drop: false);
+            // Omu end
 
             if (cuffable.CuffedHandCount == 0)
             {
@@ -771,7 +771,7 @@ namespace Content.Shared.Cuffs
                     if (shoved)
                     {
                         _popup.PopupClient(Loc.GetString("cuffable-component-remove-cuffs-push-success-message",
-                            ("otherName", Identity.Name(user.Value, EntityManager, user))),
+                            ("otherName", Identity.Name(target, EntityManager, user))), // Omu
                             user.Value,
                             user.Value);
                     }
