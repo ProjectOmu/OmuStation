@@ -57,5 +57,8 @@
 # Boots
 - type: loadout
   id: HoSCowboyBoots
+  effects:
+    - !type:GroupLoadoutEffect
+      proto: MasterHoS
   equipment:
     shoes: ClothingShoesBootsCowboyHos
