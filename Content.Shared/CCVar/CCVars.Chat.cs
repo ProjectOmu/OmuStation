@@ -78,7 +78,7 @@ public sealed partial class CCVars
     /// An option to toggle the automatic filling of the highlights with the character's info, if available.
     /// </summary>
     public static readonly CVarDef<bool> ChatAutoFillHighlights =
-        CVarDef.Create("chat.auto_fill_highlights", false, CVar.CLIENTONLY | CVar.ARCHIVE, "Toggles automatically filling the highlights with the character's information.");
+        CVarDef.Create("chat.highlights_auto_fill", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Toggles automatically filling the highlights with the character's information."); // Omu
 
     /// <summary>
     /// The color in which the highlights will be displayed.
@@ -92,7 +92,7 @@ public sealed partial class CCVars
     ///     Whether to play a sound when a highlighted message is received.
     /// </summary>
     public static readonly CVarDef<bool> ChatHighlightSound =
-        CVarDef.Create("chat.highlight_sound", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+        CVarDef.Create("chat.highlights_sound", true, CVar.ARCHIVE | CVar.CLIENTONLY); //  Omu 
 
     /// <summary>
     ///     Volume of the highlight sound when a highlighted message is received.
