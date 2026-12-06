@@ -773,11 +773,11 @@
   - type: GhostTakeoverAvailable
   - type: WraithMinion
   - type: VoidSummoned
-  - type: Damageable
+  - type: Damageable # Omu start
     damageContainer: InorganicMetaphysical
     damageModifierSet: Skeleton
-  - type: WeakToHoly # Omu edit
-    alwaysTakeHoly: true
+  - type: WeakToHoly
+    alwaysTakeHoly: true # Omu end
 
 - type: entity
   id: MobCrunchedWraith
