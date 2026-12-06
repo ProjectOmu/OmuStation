@@ -363,7 +363,7 @@
     event: !type:MakeRevenantEvent
   - type: ActionWraithPoints
     wpConsume: 1000
-    corpsesRequired: 4
+    corpsesRequired: 4 # Omu
 
 # Plaguebringer Actions
 
