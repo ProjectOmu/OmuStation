@@ -40,6 +40,7 @@
             AtmosphericTechnician: [ 3, 3 ]
             StationEngineer: [ 5, 5 ]
             TechnicalAssistant: [ 4, 4 ]
+            EngineeringForeman: [ 1, 1 ] # Omu
             #medical
             ChiefMedicalOfficer: [ 1, 1 ]
             Chemist: [ 3, 3 ]
@@ -47,11 +48,13 @@
             Paramedic: [ 2, 2 ]
             MedicalIntern: [ 4, 4 ]
             Virologist: [ 1, 1 ]
+            MedicalMedicus: [ 1, 1 ] #Omu
             #science
             ResearchDirector: [ 1, 1 ]
             Scientist: [ 5, 5 ]
             ResearchAssistant: [ 6, 6 ]
             Roboticist: [ 2, 2 ] #Omu
+            ScienceProfessor: [ 1, 1 ] # Omu
             #security
             HeadOfSecurity: [ 1, 1 ]
             Warden: [ 1, 1 ]
@@ -68,6 +71,8 @@
             #ShaftMiner: [ 3, 3 ] # Omu 
             CargoTechnician: [ 4, 4 ]
             Courier: [ 2, 2 ] #Omu
+            CargoBosun: [ 1, 1 ] # Omu
+            LogisticsAssistant: [ 6, 6 ] # Omu
             #civilian
             Passenger: [ -1, -1 ]
             Clown: [ 1, 1 ]
