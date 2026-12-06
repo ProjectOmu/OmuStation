@@ -1186,7 +1186,7 @@
         maxAmount: 5
         maxRange: 5
       spawns:
-      - PresentRandomUnsafe
+      #- PresentRandomUnsafe # *Sobs with holiday cheer*
       - PresentRandom
       - PresentRandomCoal
       - PresentRandomCash
@@ -1198,7 +1198,10 @@
         maxAmount: 20
         maxRange: 6
       spawns:
-      - PresentRandomInsane
+      #- PresentRandomInsane # Omu edit start: Santa is dead guys. Christmas stocks have never been lower
+      - PresentRandom
+      - PresentRandomCoal
+      - PresentRandomCash # Omu edit end
   - type: ProjectileAnomaly
     projectilePrototype: DrinkLemonLimeCranberryCan
     minProjectiles: 1
