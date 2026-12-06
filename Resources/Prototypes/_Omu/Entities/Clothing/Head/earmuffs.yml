@@ -1,0 +1,69 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadEarmuffsBase
+  name: earmuffs
+  description: Fluffy and warm for your ears (or earlobes).
+  components:
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - MouseWearable 
+    - WhitelistChameleon
+  - type: PhysicalComposition 
+    materialComposition:
+      Cloth: 25
+
+
+- type: entity
+  parent: ClothingHeadEarmuffsBase
+  id: ClothingEarmuffsPink
+  name: pink earmuffs
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/pink_earmuffs.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/pink_earmuffs.rsi
+
+- type: entity
+  parent: ClothingHeadEarmuffsBase
+  id: ClothingEarmuffsBlue
+  name: blue earmuffs
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/blue_earmuffs.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/blue_earmuffs.rsi
+
+- type: entity
+  parent: ClothingHeadEarmuffsBase
+  id: ClothingEarmuffsGreen
+  name: green earmuffs
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/green_earmuffs.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/green_earmuffs.rsi
+
+- type: entity
+  parent: ClothingHeadEarmuffsBase
+  id: ClothingEarmuffsBlack
+  name: black earmuffs
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/black_earmuffs.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/black_earmuffs.rsi
+
+- type: entity
+  parent: ClothingHeadEarmuffsBase
+  id: ClothingEarmuffsWhite
+  name: white earmuffs
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/white_earmuffs.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/white_earmuffs.rsi
