@@ -10,7 +10,37 @@
     sprite: _Omu/Clothing/Head/Hoods/Coat/hoodcommand.rsi
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  abstract: true
+  id: ClothingHeadHatHoodLeopardBase
+  name: base leopard coat hood
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: icon
+  - type: Clickable
+  - type: Clothing
+    equipSound: /Audio/Effects/rustle1.ogg
+    unequipSound: /Audio/Effects/rustle2.ogg
+    quickEquip: false
+    slots: [ HEAD ]
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.7
+  - type: ZombificationResistance
+    zombificationResistanceCoefficient: 0.90
+  - type: Armor # so zombification resistance shows up
+    modifiers:
+      coefficients: { }
+  # - type: GroupExamine
+  # - type: HideLayerClothing
+  #  slots:
+  #  - Hair
+  #  - HeadTop
+  #  - HeadSide
+
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardPink
   categories: [ HideSpawnMenu ]
   name: pink leopard coat hood
@@ -24,7 +54,7 @@
     - state: equipped-HELMET-allulalo
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardPurple
   categories: [ HideSpawnMenu ]
   name: purple leopard coat hood
@@ -38,7 +68,7 @@
     - state: equipped-HELMET-allulalo
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardBlue
   categories: [ HideSpawnMenu ]
   name: blue leopard coat hood
@@ -52,7 +82,7 @@
     - state: equipped-HELMET-allulalo
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardGreen
   categories: [ HideSpawnMenu ]
   name: green leopard coat hood
@@ -66,7 +96,7 @@
     - state: equipped-HELMET-allulalo
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardWhite
   categories: [ HideSpawnMenu ]
   name: white leopard coat hood
@@ -80,7 +110,7 @@
     - state: equipped-HELMET-allulalo
 
 - type: entity
-  parent: ClothingHeadHatHoodWinterBase
+  parent: ClothingHeadHatHoodLeopardBase
   id: ClothingHeadHatHoodLeopardBlack
   categories: [ HideSpawnMenu ]
   name: black leopard coat hood
