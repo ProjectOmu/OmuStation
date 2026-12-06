@@ -31,3 +31,12 @@
     color: "#BF40BF"
     isEquipment: true
     toggleAction: ToggleThermalVision
+
+- type: entity
+  parent: ClothingMaskGasExplorer
+  id: ClothingMaskGasHECU
+  name: HECU gas mask
+  description: A military-grade gas mask wired into the squad radio.
+  components:
+  - type: SpeechSoundsReplacer
+    speechSounds: HECURadio
