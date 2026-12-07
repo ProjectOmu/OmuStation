@@ -10834,3 +10834,9 @@ Entries:
       message: Max pop changed from 100 -> 85
   id: 1381
   time: '2026-12-06T20:29:51.0000000+00:00'
+- author: NikVolkov
+  changes:
+    - type: Fix
+      message: Slaughter demon notification popups are now functional again.
+  id: 1382
+  time: '2026-12-07T13:04:02.0000000+00:00'
