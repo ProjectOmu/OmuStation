@@ -655,6 +655,7 @@
         orGroup: GiftPool
       - id: BoxFolderCentComClipboard
         prob: 1
+        orGroup: GiftPool
       - id: PenHop
         prob: 1
         orGroup: GiftPool
@@ -2298,6 +2299,13 @@
       - id: ClothingBeltChiefEngineerFilled
         prob: 1
         orGroup: GiftPool
+# Chance to roll a normal gift
+      - id: PresentRandomFun
+        prob: 15
+        orGroup: GiftPool
+      - id: PresentRandomToys
+        prob: 15
+        orGroup: GiftPool
 
     sound:
       path: /Audio/Effects/unwrap.ogg
@@ -2636,9 +2644,6 @@
       - id: BulletLowCaliber
         prob: 1
         orGroup: GiftPool
-      - id: FloorChasmEntity
-        prob: .01
-        orGroup: GiftPool
       - id: Chitzite
         prob: 1
         orGroup: GiftPool
@@ -2659,12 +2664,6 @@
         orGroup: GiftPool
       - id: LandMineExplosive
         prob: 1
-        orGroup: GiftPool
-      - id: ImmovableRodClown
-        prob: .01
-        orGroup: GiftPool
-      - id: ImmovableRodWeh
-        prob: .01
         orGroup: GiftPool
       - id: ClothingHandsGlovesExplosiveShock
         prob: 1
@@ -2689,6 +2688,13 @@
         orGroup: GiftPool
       - id: WeaponTurretXeno
         prob: 1
+        orGroup: GiftPool
+# Chance to roll a normal gift
+      - id: PresentRandomFun
+        prob: 15
+        orGroup: GiftPool
+      - id: PresentRandomToys
+        prob: 15
         orGroup: GiftPool
 
     sound:
@@ -3109,7 +3115,7 @@
       - id: PlushieGhostRevenant
         prob: 1
         orGroup: GiftPool
-      - id: lushieRhyssOmuCrew
+      - id: PlushieRhyssOmuCrew
         prob: 1
         orGroup: GiftPool
       - id: PlushieRogerCagelOmuCrew
@@ -3145,7 +3151,7 @@
       - id: PlushieLizardJobServiceworker
         prob: 1
         orGroup: GiftPool
-      - id: shaft miner lizard plushie
+      - id: PlushieLizardJobShaftMiner
         prob: 1
         orGroup: GiftPool
       - id: PlushieSlime
