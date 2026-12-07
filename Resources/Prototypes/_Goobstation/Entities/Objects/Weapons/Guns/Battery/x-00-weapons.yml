@@ -60,7 +60,7 @@
   name: X-6 "Threadripper"
   parent: [BaseWeaponBattery, BaseCommandContraband]
   id: WeaponHeadOfSecuritySMG
-  description: An elaborately designed and highly compact SMG that fires shots of pure phoron. Amazing when paired with a shield.
+  description: An elaborately designed and highly compact SMG that fires shots of pure phoron. Amazing when paired with a shield. # Omu
   components:
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Battery/HeadOfSecurity/smg.rsi
