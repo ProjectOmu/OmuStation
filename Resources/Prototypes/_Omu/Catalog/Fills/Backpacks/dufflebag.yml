@@ -37,6 +37,24 @@
     - id: ClothingShoesBootsMerc
 
 - type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackFilledERTHECU
+  suffix: Filled, HECU
+  components:
+  - type: StorageFill
+    contents:
+      - id: MedkitCombat
+      - id: Zipties
+      - id: Zipties
+      - id: Zipties
+      - id: Zipties
+      - id: SarinGasGrenade
+      - id: GrenadeFlashBang
+      - id: Flash
+      - id: CombatMedipen
+      - id: CombatMedipen
+
+- type: entity
   parent: ClothingBackpackDuffelClownBundle
   id: ClothingBackpackDuffelClownFilledFakeTaiwanPond
   components:

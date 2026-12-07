@@ -36,3 +36,40 @@
     pocket2: MagazinePistolSubMachineGun
   inhand:
   - WeaponSubMachineGunDrozd
+
+- type: job
+  id: ERTHecuOperative
+  name: job-name-ert-hecu
+  description: job-description-ert-hecu
+  playTimeTracker: JobERTHecuOperative
+  setPreference: false
+  startingGear: ERTHECUOperativeGear
+  icon: "JobIconBlank"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  accessGroups:
+  - AllAccess
+  access:
+  - EmergencyResponseTeam
+  - CentralCommand
+  - NanotrasenRepresentative
+  - BlueshieldOfficer
+
+- type: startingGear
+  id: ERTHECUOperativeGear
+  equipment:
+    jumpsuit: ClothingUniformMilitaryColorBlackAlt
+    back: ClothingBackpackFilledERTHECU
+    mask: ClothingMaskGasSecurity
+    eyes: ClothingEyesNightVisionGogglesNukie
+    ears: ClothingHeadsetAltFreelancer
+    gloves: ClothingHandsGlovesEnviroglovesCombat
+    outerClothing: ClothingOuterVestWeb
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetSwat
+    id: ClearPDA
+    belt: ClothingBeltMilitaryWebbingERTHECU
+    pocket1: WeaponPistolCobra
+    pocket2: FlashlightSeclite
+  inhand:
+  - WeaponRifleWSPR

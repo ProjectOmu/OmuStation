@@ -297,3 +297,44 @@
       prototypes: [ ERTChaplainGearBlue ]
       roleLoadout: [ RoleSurvivalExtended ]
 
+# ERT HECU
+
+- type: randomHumanoidSettings
+  id: ERTHecuLeader
+  parent: EventHumanMindShielded
+  components:
+  - type: AutoImplant
+    implants: [ FreedomImplant, DeathAcidifierImplant, NutrimentPumpImplant ]
+  - type: GhostRole
+    name: ghost-role-information-ert-hecu-commander-name
+    description: ghost-role-information-ert-hecu-description
+    rules: ghost-role-information-ert-hecu-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ERTHECUOperativeGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+
+- type: randomHumanoidSettings
+  id: ERTHecuSoldier
+  parent: EventHumanMindShielded
+  components:
+  - type: AutoImplant
+    implants: [ FreedomImplant, DeathAcidifierImplant, NutrimentPumpImplant ]
+  - type: GhostRole
+    name: ghost-role-information-ert-hecu-name
+    description: ghost-role-information-ert-hecu-description
+    rules: ghost-role-information-ert-hecu-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ERTHECUOperativeGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
