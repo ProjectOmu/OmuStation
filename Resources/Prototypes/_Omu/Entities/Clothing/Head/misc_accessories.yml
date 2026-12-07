@@ -112,3 +112,17 @@
     clothingVisuals:
       head-allulalo:
       - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairPinkFlowers
+  name: pink hair flowers
+  description:  Pretty in pink flowers.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/pink_flowers.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/pink_flowers.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
