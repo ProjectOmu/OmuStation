@@ -294,3 +294,38 @@
     back:
     - ClothingHatHairRibbon
   groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairPinkClip
+  storage:
+    back:
+    - ClothingHatHairPinkClip
+groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairBlueClip
+  storage:
+    back:
+    - ClothingHatHairBlueClip
+groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairYellowClip
+  storage:
+    back:
+    - ClothingHatHairYellowClip
+groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairWhiteClip
+  storage:
+    back:
+    - ClothingHatHairWhiteClip
+groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairBlackClip
+  storage:
+    back:
+    - ClothingHatHairBlackClip
+groupBy: "hats"

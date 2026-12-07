@@ -42,3 +42,73 @@
     clothingVisuals:
       head-allulalo:
       - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairPinkClip
+  name: pink ribbon clip
+  description:  Pretty in any color you wear in your hair... Or feathers... Or fur... Scales. 
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/pink_clip.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/pink_clip.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairBlueClip
+  name: blue ribbon clip
+  description:  Pretty in any color you wear in your hair... Or feathers... Or fur... Scales. 
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/blue_clip.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/blue_clip.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairYellowClip
+  name: yellow ribbon clip
+  description:  Pretty in any color you wear in your hair... Or feathers... Or fur... Scales. 
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/yellow_clip.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/yellow_clip.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairWhiteClip
+  name: white ribbon clip
+  description:  Pretty in any color you wear in your hair... Or feathers... Or fur... Scales. 
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/white_clip.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/white_clip.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadMiscBase
+  id: ClothingHatHairBlackClip
+  name: black ribbon clip
+  description:  Pretty in any color you wear in your hair... Or feathers... Or fur... Scales. 
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Accessories/black_clip.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Accessories/black_clip.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
