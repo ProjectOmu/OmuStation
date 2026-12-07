@@ -1,3 +1,11 @@
+- type: randomHumanoidSettings
+  id: EventHumanHECU
+  parent: EventHumanoid
+  speciesWhitelist:
+  - Human
+  - Dwarf
+
+#
 - type: entity
   parent: MobOvinia
   id: MobOviniaRandom
@@ -297,3 +305,40 @@
       prototypes: [ ERTChaplainGearBlue ]
       roleLoadout: [ RoleSurvivalExtended ]
 
+# ERT HECU
+- type: entity
+  id: RandomHumanoidERTHECUSpawner
+  name: ERT HECU Operative
+  suffix: ERTRole, Omu
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuSoldier
+
+- type: randomHumanoidSettings
+  id: ERTHecuSoldier
+  parent: EventHumanHECU
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ert-hecu-name
+      description: ghost-role-information-ert-hecu-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ ERTHECUOperativeGear ]
+      roleLoadout: [ RoleSurvivalMilitaryDouble ]
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.2
+    - type: RandomMetadata
+      nameSegments:
+      - NamesMilitaryFirst
+      - NamesMilitaryLast
+      nameFormat: name-format-standard

@@ -1,5 +1,7 @@
 # Central Command Jobs
 job-description-nanotrasen-spectre = Complete your assigned tasks, Terminate the given targets. Good luck.
+# ERT
+job-description-ert-hecu = Eliminate the threat, assist station security.
 # Mentor Jobs
 job-description-security-sergeant = Train security, advise the department, lead the charge into battle, die gloriously on the Frontline.
 job-description-medical-medicus = Prevent malpractice, teach the interns, advise the department, and end up on the operating table when chemistry explodes.

@@ -7,6 +7,8 @@ job-name-centcomm-guard = Custodii Vitellus
 job-name-centcomm-hop = Crew Operations
 job-name-internal-affairs = Internal Affairs
 job-name-judicial-affairs = Judicial Affairs
+# ERT
+job-name-ert-hecu = HECU Operative
 # Mentor Jobs
 job-name-security-sergeant = Sergeant
 job-name-medical-medicus = Medicus

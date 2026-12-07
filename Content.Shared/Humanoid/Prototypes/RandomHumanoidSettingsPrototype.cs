@@ -36,8 +36,8 @@ public sealed partial class RandomHumanoidSettingsPrototype : IPrototype, IInher
     ///     Goobstation
     ///     Specie that will be used.
     /// </summary>
-    [DataField]
-    public string? SpeciesWhitelist { get; private set; }
+    [DataField("speciesWhitelist")]
+    public HashSet<string> SpeciesWhitelist { get; private set; } = new();
 
     /// <summary>
     ///     Extra components to add to this entity.

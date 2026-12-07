@@ -44,3 +44,29 @@
     - "Captain / HoS / NTR (1)"
     - "Captain / HoS / NTR (2)"
   cooldownSecs: 0
+
+# ── HECU ─────────────────────────────────────────────────────────────────
+- type: secureTerminalRequest
+  id: ErtHECU
+  name: secure-terminal-ert-hecu-name
+  description: secure-terminal-ert-hecu-desc
+  announcement: secure-terminal-ert-hecu-announcement
+  announcementColor: "#204cc7"
+  activationDelaySecs: 120 #Omu - 300 sec transit time - 7min total
+  requireReason: true
+  requiresAdminApproval: true
+  fee: 20000
+  #salaryPenalty: 0.0
+  actionType: GameRule
+  gameruleId: ERTHECUSpawn
+  oneTimeUse: true
+  requiresAlertLevel: red
+  sortOrder: 23
+  authGroups:
+    - [Captain, HeadOfSecurity, NanotrasenRepresentative]
+    - [Captain, HeadOfSecurity, NanotrasenRepresentative]
+  authGroupLabels:
+    - "Captain / HoS / NTR (1)"
+    - "Captain / HoS / NTR (2)"
+  cooldownSecs: 3600
+  authTimer: 30

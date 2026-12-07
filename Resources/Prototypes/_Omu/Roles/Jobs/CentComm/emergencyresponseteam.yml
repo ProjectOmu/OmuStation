@@ -9,7 +9,7 @@
   playTimeTracker: JobERTLeaderBlue
   setPreference: false
   startingGear: ERTLeaderGearBlue
-  icon: "JobIconERTLeader" # Omu
+  icon: "JobIconERTLeader"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   accessGroups:
@@ -67,7 +67,7 @@
   playTimeTracker: JobERTSecurityBlue
   setPreference: false
   startingGear: ERTSecurityGearBlue
-  icon: "JobIconERTSecurity" # Omu
+  icon: "JobIconERTSecurity"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   access:
@@ -117,7 +117,7 @@
   playTimeTracker: JobERTMedicalBlue
   setPreference: false
   startingGear: ERTMedicGearBlue
-  icon: "JobIconERTMedic" # Omu
+  icon: "JobIconERTMedic"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   access:
@@ -171,7 +171,7 @@
   playTimeTracker: JobERTJanitorBlue
   setPreference: false
   startingGear: ERTJanitorGearBlue
-  icon: "JobIconERTJanitor" # Omu
+  icon: "JobIconERTJanitor"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   access:
@@ -202,7 +202,7 @@
     pocket1: WeaponDisablerAdvanced
     pocket2: FlashlightSeclite
     belt: ClothingBeltMilitaryWebbingERT
-    suitstorage: WeaponLauncherHydra # Goobstation
+    suitstorage: WeaponLauncherHydra
   storage:
     back:
     - TrashBag
@@ -233,7 +233,7 @@
   playTimeTracker: JobERTEngineerBlue
   setPreference: false
   startingGear: ERTEngineerGearBlue
-  icon: "JobIconERTEngineer" # Omu
+  icon: "JobIconERTEngineer"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   access:
@@ -286,7 +286,7 @@
   playTimeTracker: JobERTChaplainBlue
   setPreference: false
   startingGear: ERTChaplainGearBlue
-  icon: "JobIconERTChaplain" # Omu
+  icon: "JobIconERTChaplain"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   access:
@@ -339,3 +339,62 @@
     - Nullrod
     - Lighter
     - DrinkWaterBottleFull
+
+# ERT HECU
+- type: job
+  id: ERTHecuOperative
+  name: job-name-ert-hecu
+  description: job-description-ert-hecu
+  playTimeTracker: JobERTHecuOperative
+  setPreference: false
+  startingGear: ERTHECUOperativeGear
+  icon: "JobIconNanotrasen"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  access:
+  - EmergencyResponseTeam
+  - CentralCommand
+  - Security
+  - Brig
+  - Maintenance
+  - Service
+  - Detective
+  - Cryogenics
+  - External
+  - Command
+  special:
+  - !type:AddImplantSpecial
+    implants: [FreedomImplant, NutrimentPumpImplant]
+
+- type: startingGear
+  id: ERTHECUOperativeGear
+  equipment:
+    jumpsuit: ClothingUniformHecu
+    back: ClothingBackpackMerc
+    mask: ClothingMaskGasExplorer
+    eyes: ClothingEyesGlassesMedSec
+    ears: ClothingHeadsetAltCentComSec
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterVestWeb
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetMerc
+    id: HecuPDA
+    belt: ClothingBeltMercWebbing
+    pocket1: FlashlightSeclite
+    pocket2: WeaponPistolViper
+    suitstorage: WeaponSubMachineGunDrozd
+  storage:
+    back:
+    - BoxSurvivalSlots
+    - MindShieldImplanter
+    - Zipties
+    - Zipties
+    - MedkitAdvancedFilled
+    - Flash
+    - CrowbarRed
+    belt:
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun

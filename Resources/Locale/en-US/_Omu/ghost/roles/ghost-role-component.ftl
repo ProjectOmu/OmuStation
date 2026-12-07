@@ -13,3 +13,6 @@ ghost-role-information-syndicate-cyborg-service-description = The Syndicate need
 
 ghost-role-information-syndicate-bingle-reinforcement-description = Someone needs reinforcements. You, a captured Bingle, will help them.
 ghost-role-information-syndicate-bingle-reinforcement-name = Syndicate bingle
+
+ghost-role-information-ert-hecu-name = ERT HECU Operative
+ghost-role-information-ert-hecu-description = Assist the station as a hired HECU mercenary.
