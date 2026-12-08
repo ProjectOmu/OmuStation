@@ -142,10 +142,10 @@
 
 - type: entity
   parent: ClearPDA
-  id: ERTHECUPDA
+  id: SpecOpsPDA
   components:
   - type: Pda
-    id: ERTHECUIDCard
+    id: SpecOpsIDCard
 
 # Custodian PDA
 

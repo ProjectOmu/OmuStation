@@ -278,7 +278,7 @@
 
 - type: entity
   parent: IDCardStandard
-  id: ERTHECUIDCard
+  id: SpecOpsIDCard
   name: Unknown ID card
   description: You've never seen a card like this before.
   components:
@@ -288,7 +288,7 @@
     - sprite: _Goobstation/Objects/Devices/makeshift_id.rsi
       state: icon
   - type: IdCard
-    jobTitle: job-name-ert-hecu
+    jobTitle: job-name-specops
     jobIcon: JobIconNoId
   - type: Access
     groups:

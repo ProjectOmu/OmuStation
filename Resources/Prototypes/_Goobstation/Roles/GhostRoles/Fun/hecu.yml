@@ -38,12 +38,12 @@
   - WeaponSubMachineGunDrozd
 
 - type: job
-  id: ERTHecuOperative
-  name: job-name-ert-hecu
-  description: job-description-ert-hecu
-  playTimeTracker: JobERTHecuOperative
+  id: SpecialOperative
+  name: job-name-specops
+  description: job-description-specops
+  playTimeTracker: JobSpecialOperative
   setPreference: false
-  startingGear: ERTHECUOperativeGear
+  startingGear: SpecialOperativeGear
   icon: "JobIconNoId"
   supervisors: job-supervisors-centcom
   canBeAntag: false
@@ -56,10 +56,10 @@
   - BlueshieldOfficer
 
 - type: startingGear
-  id: ERTHECUOperativeGear
+  id: SpecialOperativeGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitaryColorBlackAlt
-    back: ClothingBackpackFilledERTHECU
+    back: ClothingBackpackFilledSpecOps
     mask: ClothingMaskGasSecurity
     eyes: ClothingEyesNightVisionGogglesNukie
     ears: ClothingHeadsetAltFreelancer
@@ -67,8 +67,8 @@
     outerClothing: ClothingOuterVestWeb
     shoes: ClothingShoesBootsCombatFilled
     head: ClothingHeadHelmetSwat
-    id: ERTHECUPDA
-    belt: ClothingBeltMilitaryWebbingERTHECU
+    id: SpecOpsPDA
+    belt: ClothingBeltMilitaryWebbingSpecOps
     pocket1: WeaponPistolCobra
     pocket2: FlashlightSeclite
   inhand:

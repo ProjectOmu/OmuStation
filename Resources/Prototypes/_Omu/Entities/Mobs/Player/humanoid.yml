@@ -300,8 +300,8 @@
 # ERT HECU
 - type: entity
   id: RandomHumanoidERTHECUSpawner
-  name: ERT HECU Operative
-  suffix: ERTRole, Omu
+  name: Special Operations 
+  suffix: SpecOps, Omu
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi
@@ -319,15 +319,15 @@
   parent: EventHumanMindShielded
   components:
   - type: AutoImplant
-    implants: [ FreedomImplant, NutrimentPumpImplant, DeathAcidifierImplant  ]
+    implants: [ FreedomImplant, NutrimentPumpImplant, DeathAcidifierImplant ]
   - type: GhostRole
-    name: ghost-role-information-ert-hecu-name
-    description: ghost-role-information-ert-hecu-description
-    rules: ghost-role-information-ert-hecu-rules
+    name: ghost-role-information-specops-name
+    description: ghost-role-information-specops-description
+    rules: ghost-role-information-specops-rules
     raffle:
       settings: short
   - type: Loadout
-    prototypes: [ERTHECUOperativeGear]
+    prototypes: [SpecialOperativeGear]
   - type: RandomMetadata
     nameSegments:
     - NamesMilitaryFirstLeader

@@ -38,8 +38,8 @@
 
 - type: entity
   parent: ClothingBackpack
-  id: ClothingBackpackFilledERTHECU
-  suffix: Filled, HECU
+  id: ClothingBackpackFilledSpecOps
+  suffix: Filled,SpecOps
   components:
   - type: StorageFill
     contents:
