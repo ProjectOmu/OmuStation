@@ -36,7 +36,7 @@
     pocket2: MagazinePistolSubMachineGun
   inhand:
   - WeaponSubMachineGunDrozd
-
+#omu start
 - type: job
   id: SpecialOperative
   name: job-name-specops
@@ -73,3 +73,4 @@
     pocket2: FlashlightSeclite
   inhand:
   - WeaponRifleWSPR
+# omu end
