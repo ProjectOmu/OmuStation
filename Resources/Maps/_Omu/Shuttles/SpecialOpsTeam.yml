@@ -4,7 +4,7 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/08/2026 17:09:24
+  time: 12/08/2026 18:16:18
   entityCount: 182
 maps: []
 grids:
@@ -129,18 +129,15 @@ entities:
       - - Atmospherics
       - - Engineering
       - - Research
-- proto: AirlockGlassShuttle
+- proto: AirlockExternalShuttleLocked
   entities:
   - uid: 3
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,-12.5
       parent: 1
     - type: AccessReader
       accessListsOriginal: []
-      access:
-      - - Armory
 - proto: AmmoTechFab
   entities:
   - uid: 4
