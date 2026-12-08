@@ -2,7 +2,8 @@
 
 - type: randomHumanoidSettings
   id: VisitorAlien
-  speciesWhitelist: Abductor
+  speciesWhitelist: # Omu we are a hashset upstream me please
+  - Abductor
   components:
     - type: GhostTakeoverAvailable
     - type: GhostRole
