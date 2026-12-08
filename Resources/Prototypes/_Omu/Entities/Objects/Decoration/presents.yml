@@ -1912,9 +1912,6 @@
       - id: ClothingBeltMedicalEMTFilled
         prob: 1
         orGroup: GiftPool
-      - id: ExecutiveBriefcaseEmpty
-        prob: 1
-        orGroup: GiftPool
       - id: OrganEyesOfGod
         prob: 1
         orGroup: GiftPool
@@ -1946,9 +1943,6 @@
         prob: 1
         orGroup: GiftPool
       - id: CigPackSyndicate
-        prob: 1
-        orGroup: GiftPool
-      - id: ComputerNTRTasks
         prob: 1
         orGroup: GiftPool
       - id: RCD
@@ -2143,12 +2137,6 @@
       - id: NTCustomLawboard
         prob: 1
         orGroup: GiftPool
-      - id: RCDChrono
-        prob: .1
-        orGroup: GiftPool
-      - id: JetpackChrono
-        prob: 1
-        orGroup: GiftPool
       - id: HewMedipen
         prob: 1
         orGroup: GiftPool
@@ -2249,9 +2237,6 @@
         prob: 1
         orGroup: GiftPool
       - id: SonicScrewdriver
-        prob: 1
-        orGroup: GiftPool
-      - id: StasisCage
         prob: 1
         orGroup: GiftPool
       - id: SurvivalMedipen
