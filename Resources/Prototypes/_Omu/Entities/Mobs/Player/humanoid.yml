@@ -298,43 +298,38 @@
       roleLoadout: [ RoleSurvivalExtended ]
 
 # ERT HECU
-
-- type: randomHumanoidSettings
-  id: ERTHecuLeader
-  parent: EventHumanMindShielded
+- type: entity
+  id: RandomHumanoidERTHECUSpawner
+  name: ERT HECU Operative
+  suffix: ERTRole, Omu
   components:
-  - type: AutoImplant
-    implants: [ FreedomImplant, DeathAcidifierImplant, NutrimentPumpImplant ]
-  - type: GhostRole
-    name: job-description-ert-hecu-commander-name
-    description: job-description-ert-hecu-commander
-    rules: ghost-role-information-ert-hecu-rules
-    raffle:
-      settings: short
-  - type: Loadout
-    prototypes: [ ERTHECUOperativeGear ]
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
   - type: RandomMetadata
     nameSegments:
-    - NamesMilitaryFirstLeader
+    - NamesMilitaryFirst
     - NamesMilitaryLast
     nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuSoldier
 
 - type: randomHumanoidSettings
   id: ERTHecuSoldier
   parent: EventHumanMindShielded
   components:
   - type: AutoImplant
-    implants: [ FreedomImplant, DeathAcidifierImplant, NutrimentPumpImplant ]
+    implants: [ FreedomImplant, NutrimentPumpImplant, DeathAcidifierImplant  ]
   - type: GhostRole
-    name: job-name-ert-hecu
-    description: job-description-ert-hecu
+    name: ghost-role-information-ert-hecu-name
+    description: ghost-role-information-ert-hecu-description
     rules: ghost-role-information-ert-hecu-rules
     raffle:
       settings: short
   - type: Loadout
-    prototypes: [ ERTHECUOperativeGear ]
+    prototypes: [ERTHECUOperativeGear]
   - type: RandomMetadata
     nameSegments:
-    - NamesMilitaryFirst
+    - NamesMilitaryFirstLeader
     - NamesMilitaryLast
     nameFormat: name-format-standard

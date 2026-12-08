@@ -44,7 +44,7 @@
   playTimeTracker: JobERTHecuOperative
   setPreference: false
   startingGear: ERTHECUOperativeGear
-  icon: "JobIconBlank"
+  icon: "JobIconNoId"
   supervisors: job-supervisors-centcom
   canBeAntag: false
   accessGroups:
@@ -58,7 +58,7 @@
 - type: startingGear
   id: ERTHECUOperativeGear
   equipment:
-    jumpsuit: ClothingUniformMilitaryColorBlackAlt
+    jumpsuit: ClothingUniformJumpsuitMilitaryColorBlackAlt
     back: ClothingBackpackFilledERTHECU
     mask: ClothingMaskGasSecurity
     eyes: ClothingEyesNightVisionGogglesNukie
