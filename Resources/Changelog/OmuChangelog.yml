@@ -10834,3 +10834,37 @@ Entries:
       message: Max pop changed from 100 -> 85
   id: 1381
   time: '2026-12-06T20:29:51.0000000+00:00'
+- author: NikVolkov
+  changes:
+    - type: Fix
+      message: Slaughter demon notification popups are now functional again.
+  id: 1382
+  time: '2026-12-07T13:04:02.0000000+00:00'
+- author: Thesia
+  changes:
+    - type: Tweak
+      message: >-
+        REVERT: Chat highlight auto-fill and highlight sounds are now on by
+        default for everyone. You can still tweak them in Options >
+        Accessibility.
+  id: 1383
+  time: '2026-12-07T17:22:32.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Starting an emote with an apostrophe now has the emote text follow
+        immediately after the character's name. For example, emoting "@'s eyes
+        widen" will now result in "[name]'s eyes widen." (Previously, it would
+        have resulted in "[name] 's eyes widen." with an excess space.)
+  id: 1384
+  time: '2026-12-07T22:59:22.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: >-
+        The X-6 "Threadripper" is a one-handed gun again. To compensate, it has
+        a 40-shot magazine and shoots only 4 shots per burst. Its full auto mode
+        remains unchanged.
+  id: 1385
+  time: '2026-12-08T01:13:17.0000000+00:00'
