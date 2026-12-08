@@ -140,6 +140,13 @@
   - type: Pda
     id: NanotrasenSpectreIDCard
 
+- type: entity
+  parent: ClearPDA
+  id: ERTHECUPDA
+  components:
+  - type: Pda
+    id: ERTHECUIDCard
+
 # Custodian PDA
 
 - type: entity
