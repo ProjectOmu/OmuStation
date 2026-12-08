@@ -1112,6 +1112,16 @@
     - DoorBumpOpener
 
 - type: entity
+  parent: ClearPDA
+  id: ERTHECUPDA
+  components:
+  - type: Pda
+    id: ERTHECUIDCard
+  - type: Tag # I too, ignore chameleon tags
+    tags:
+    - DoorBumpOpener
+
+- type: entity
   parent: [ BasePDA, BaseSyndicateContraband ]
   id: SyndiPDA
   name: syndicate PDA

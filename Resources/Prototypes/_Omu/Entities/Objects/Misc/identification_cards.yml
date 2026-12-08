@@ -276,3 +276,20 @@
     jobTitle: job-name-science-professor
     jobIcon: JobIconScienceProfessor
 
+- type: entity
+  parent: IDCardStandard
+  id: ERTHECUIDCard
+  name: Unknown ID card
+  description: You've never seen a card like this before.
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: _Goobstation/Objects/Devices/makeshift_id.rsi
+      state: icon
+  - type: IdCard
+    jobTitle: job-name-ert-hecu
+    jobIcon: JobIconNoId
+  - type: Access
+    groups:
+    - AllAccess

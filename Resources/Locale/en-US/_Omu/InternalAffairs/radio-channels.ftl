@@ -1,5 +1,6 @@
 chat-radio-internal-affairs = Internal Affairs
 
-ghost-role-information-ert-hecu-name = ERT HECU
-ghost-role-information-ert-hecu-description = Complete any and all assigments provided by your handlers. [bold]Do not let yourself be captured.[/bold]
-ghost-role-information-ert-hecu-rules = You are required to obey orders given by your superior, you are effectively their [color=#6495ed][bold]Familiar[/bold][/color].
+ghost-role-information-ert-hecu-name = ERT HECU Operative
+ghost-role-information-ert-hecu-description = Complete any and all assigments provided by your handlers.
+ghost-role-information-ert-hecu-rules = You are required to obey any and all orders given by your superiors. [color=#FF0000][bold]Do not allow yourself to be captured.[/bold][/color]
+job-name-ert-hecu = ???
