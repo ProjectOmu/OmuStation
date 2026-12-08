@@ -41,7 +41,7 @@ public sealed class RandomHumanoidSystem : EntitySystem
             throw new ArgumentException("Could not get random humanoid settings");
 
         var profile = prototype.SpeciesWhitelist != null
-            ? HumanoidCharacterProfile.Random(prototype.SpeciesWhitelist) //Omu edit?
+            ? HumanoidCharacterProfile.RandomWithSpecies(prototype.SpeciesWhitelist)
             : HumanoidCharacterProfile.Random(prototype.SpeciesBlacklist); // Goob edit
         var speciesProto = _prototypeManager.Index<SpeciesPrototype>(profile.Species);
         var humanoid = EntityManager.CreateEntityUninitialized(speciesProto.Prototype, coordinates);
