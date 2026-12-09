@@ -310,10 +310,10 @@
     nameFormat: name-format-standard
 
 # HECU
-
-- type: entity
-  id: RandomHumanoidHECUSpawner
-  parent: RandomHumanoidERTHECUSpawner # Omu start - replace HECU with our own ERT
+# Omu start - replace HECU with our own ERT
+#- type: entity
+#  id: RandomHumanoidHECUSpawner
+#  parent: RandomHumanoidERTHECUSpawner
 #  name: HECU Operative
 #  suffix: ERTRole
 #  components:
@@ -329,8 +329,8 @@
 #    settings: HecuSoldier
 #
 
-- type: randomHumanoidSettings
-  id: HecuSoldier
+#- type: randomHumanoidSettings
+#  id: HecuSoldier
 #  parent: EventHumanMindShielded
 #  components:
 #  - type: AutoImplant
