@@ -297,11 +297,11 @@
       prototypes: [ ERTChaplainGearBlue ]
       roleLoadout: [ RoleSurvivalExtended ]
 
-# ERT HECU
+# Special Operations
 - type: entity
   id: RandomHumanoidERTHECUSpawner
   name: Special Operations 
-  suffix: SpecOps, Omu
+  suffix: SpecOps
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi
