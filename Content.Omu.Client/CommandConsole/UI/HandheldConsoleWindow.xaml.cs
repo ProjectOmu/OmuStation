@@ -154,6 +154,7 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
         return DragMode.Move;
     }
 
+    // UI code. woe upon ye who enter here. whole lcd gets redrawn when it refreshes
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);

@@ -103,6 +103,8 @@ public sealed class CommandConsoleSystem : EntitySystem
             UpdateStation((ev.Station, comp));
     }
 
+    // the voting system. open -> review -> inbound -> tada. this checks votes whose timer ran out and pushes them to
+    // the next step
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -157,6 +159,8 @@ public sealed class CommandConsoleSystem : EntitySystem
             SendState(ent);
     }
 
+    // starts a vote. checks in order: sign-only console -> too soon to end -> locked -> vote already open -> alert
+    // lockout -> access -> reason -> the big money. first one that fails refuses.
     private void OnSend(Entity<CommandConsoleComponent> ent, ref CommandRequestSendMessage args)
     {
         var user = args.Actor;
@@ -287,6 +291,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         UpdateStation(station);
     }
 
+    // signatures. one per person, one per console. annie is insistent on that
     private void OnSign(Entity<CommandConsoleComponent> ent, ref CommandRequestSignMessage args)
     {
         var user = args.Actor;
@@ -453,6 +458,8 @@ public sealed class CommandConsoleSystem : EntitySystem
         UpdateStation(station);
     }
 
+    // did the shit pass? does the shit need admin review? if the shit needs admin review, admins got two minutes to
+    // review the shit. gamma and sec ERT auto pass if nobody answers. nuke code just fizzles.
     private void CheckSigned(Entity<CommandRequestStationComponent> station,
         CommandRequestPrototype proto,
         CommandRequestVoteData vote)
@@ -487,6 +494,8 @@ public sealed class CommandConsoleSystem : EntitySystem
             AudioParams.Default.WithVolume(-8f));
     }
 
+    // vote passed, delay timer triggers. announcement adds transit time on top so it states the proper "here it is on
+    // station" time
     private void StartInbound(Entity<CommandRequestStationComponent> station,
         CommandRequestPrototype proto,
         CommandRequestVoteData vote)
@@ -568,6 +577,7 @@ public sealed class CommandConsoleSystem : EntitySystem
             : proto.FeeAccount.Id;
     }
 
+    // request is either used up for the shift or goes on cooldown
     private void Retire(CommandRequestStationComponent comp, CommandRequestPrototype proto)
     {
         comp.Active.Remove(proto.ID);
@@ -700,6 +710,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         return new CommandRequestEntry(proto.ID, status, null);
     }
 
+    // "when was this alert, access, armory request activated?"
     private TimeSpan? OnSince(Entity<CommandRequestStationComponent> station, CommandRequestPrototype proto)
     {
         if (proto.Effect == CommandRequestEffect.AlertLevel)
@@ -729,6 +740,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         return CompOrNull<AlertLevelComponent>(station)?.CurrentLevel;
     }
 
+    // "nuclear duress" sounds much more official than "warops"
     private bool DuressDeclared()
     {
         var query = EntityQueryEnumerator<NukeopsRuleComponent>();
@@ -741,6 +753,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         return false;
     }
 
+    // each signature slot has a list of jobs allows to fill it. finds the first empty slot this person's ID fits
     private int OpenSlot(List<List<ProtoId<AccessLevelPrototype>>> signers, CommandRequestVoteData vote, EntityUid user)
     {
         var tags = _access.FindAccessTags(user);
@@ -814,6 +827,8 @@ public sealed class CommandConsoleSystem : EntitySystem
         return key.Equals(CommunicationsConsoleUiKey.Key) || key.Equals(KeycardReaderUiKey.Key);
     }
 
+    // "which station does this console belong to?" centcomm consoles aren't on one, so they follow whichever station
+    // has a vote going
     private Entity<CommandRequestStationComponent>? StationOf(Entity<CommandConsoleComponent> console)
     {
         if (console.Comp.Access == CommandConsoleAccess.None)

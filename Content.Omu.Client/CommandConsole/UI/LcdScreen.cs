@@ -191,6 +191,8 @@ public sealed class LcdScreen : Control
         }
     }
 
+    // UI code. woe upon ye who enter here. e-ink display. ever had a kindle or a nook? this makes the handheld console
+    // display behave that way.
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);

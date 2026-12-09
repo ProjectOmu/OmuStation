@@ -11,6 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
+// things the desk console and handheld share, so they're always a big agreeable happy family
 public sealed class CommandRequestBoard
 {
     public const int WallScreenLetters = 10;
@@ -70,6 +71,8 @@ public sealed class CommandRequestBoard
         _ => AlertColor(CurrentAlert),
     };
 
+    // figures out what the alert controls can do. if centcomm is holding an alert status, ie. epsilon, delta, the wheel
+    // locks. NaN timer means this console can't touch alerts at all
     public void UpdateComms(CommunicationsConsoleInterfaceState state)
     {
         _levels = state.AlertLevels ?? new List<string>();
@@ -79,6 +82,8 @@ public sealed class CommandRequestBoard
         AlertFreeAt = _timing.CurTime + TimeSpan.FromSeconds(AlertWorks ? Math.Max(0, state.CurrentAlertDelay) : 0);
     }
 
+    // color wheel ensures it colors in the correct colorful order. only snaps to the real level when the level
+    // changes/set so it doesn't undo what you're scrolling to
     public void SyncWheel()
     {
         Wheel = (AlertHeld ? State?.DialLevels ?? new List<string>() : _levels)
@@ -139,6 +144,7 @@ public sealed class CommandRequestBoard
         return proto.Effect == CommandRequestEffect.AlertLevel && (AlertHeld || AlertFreeAt > _timing.CurTime);
     }
 
+    // button greys out before you get refused.
     public bool CanSend(CommandRequestPrototype proto, CommandRequestStatus status, CommandRequestEntry entry)
     {
         if (State == null || State.Access == CommandConsoleAccess.SignOnly || AlertLocked(proto))

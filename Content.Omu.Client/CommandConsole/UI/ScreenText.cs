@@ -128,6 +128,8 @@ public sealed class ScreenText : RichTextLabel
         Render();
     }
 
+    // UI code. woe upon ye who enter here. this makes sure the cursor and inverse highlight effects wind up in the
+    // correct spots
     private void Wrap()
     {
         var output = new List<(char Character, Color Color, int Source)>();

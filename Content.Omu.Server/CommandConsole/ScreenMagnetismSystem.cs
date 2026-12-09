@@ -15,6 +15,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.CommandConsole;
 
+// i love CRTs and everything that they entail, including needing to degauss them occasionally. here's how that works.
 public sealed class ScreenMagnetismSystem : EntitySystem
 {
     private static readonly SoundSpecifier DegaussSound =

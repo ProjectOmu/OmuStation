@@ -76,6 +76,8 @@ public sealed class SplitFlapDisplay : Control
         }
     }
 
+    // UI code. woe upon ye who enter here. each flap only goes forward one letter at a time until it hits the target,
+    // so changes roll through the alphabet, like a real split-flap board. TAKTAKTAKTAKTAKTAKTAKTAKTAK
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
