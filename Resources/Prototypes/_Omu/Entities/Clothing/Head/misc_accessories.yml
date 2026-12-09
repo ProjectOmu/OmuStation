@@ -1,4 +1,5 @@
 - type: entity
+  abstract: true
   parent: ClothingHeadBase
   id: ClothingHeadMiscBase
   components:
