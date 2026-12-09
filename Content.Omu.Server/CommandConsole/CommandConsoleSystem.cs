@@ -512,20 +512,34 @@ public sealed class CommandConsoleSystem : EntitySystem
         _adminLog.Add(LogType.Action, LogImpact.High, $"{title} was authorized and takes effect in {delay}");
         _autoLog.LogToDiscord($"{title} was authorized");
 
-        var signers = string.Join(", ",
-            vote.Signatures.Select(signature => FormattedMessage.EscapeText(signature.Name ?? string.Empty)));
-        if ((vote.Ending ? proto.EndAnnouncement : proto.Announcement) is not { } text)
+        if ((vote.Ending ? proto.EndAnnouncement : proto.Announcement) == null)
         {
-            SendRadio(vote,
-                Loc.GetString("command-console-radio-authorized", ("request", title), ("signers", signers)));
+            SendRadio(vote, Loc.GetString("command-console-radio-authorized", ("request", title),
+                ("signers", Signers(vote))));
             return;
         }
 
-        var arrival = vote.Ending ? minutes : (int) Math.Ceiling((delay + proto.Transit).TotalMinutes);
+        if (proto.Effect != CommandRequestEffect.AlertLevel)
+            Announce(proto, vote);
+    }
+
+    private void Announce(CommandRequestPrototype proto, CommandRequestVoteData vote)
+    {
+        if ((vote.Ending ? proto.EndAnnouncement : proto.Announcement) is not { } text)
+            return;
+
+        var delay = proto.DelayFor(vote.Ending);
+        var arrival = (int) Math.Ceiling((vote.Ending ? delay : delay + proto.Transit).TotalMinutes);
         _chat.DispatchGlobalAnnouncement(Loc.GetString("command-console-announcement",
-                ("text", Loc.GetString(text, ("minutes", arrival))), ("signers", signers)),
+                ("text", Loc.GetString(text, ("minutes", arrival))), ("signers", Signers(vote))),
             playSound: proto.Effect != CommandRequestEffect.AlertLevel,
             colorOverride: proto.Color);
+    }
+
+    private static string Signers(CommandRequestVoteData vote)
+    {
+        return string.Join(", ",
+            vote.Signatures.Select(signature => FormattedMessage.EscapeText(signature.Name ?? string.Empty)));
     }
 
     private void Expire(Entity<CommandRequestStationComponent> station,
@@ -547,6 +561,8 @@ public sealed class CommandConsoleSystem : EntitySystem
     {
         station.Comp.Vote = null;
         Execute(station, proto, vote.Ending);
+        if (proto.Effect == CommandRequestEffect.AlertLevel)
+            Announce(proto, vote);
 
         var now = _timing.CurTime;
         if (vote.Ending)
