@@ -291,7 +291,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         UpdateStation(station);
     }
 
-    // signatures. one per person, one per console. annie is insistent on that
+    // signatures. one per ID card, one per console. annie is insistent on that
     private void OnSign(Entity<CommandConsoleComponent> ent, ref CommandRequestSignMessage args)
     {
         var user = args.Actor;
@@ -315,7 +315,7 @@ public sealed class CommandConsoleSystem : EntitySystem
             return;
         }
 
-        if (vote.Users.Contains(user))
+        if (vote.Ids.Contains(SigningId(user)))
         {
             Refuse(ent, args.UiKey, user, Loc.GetString("command-console-popup-already-signed"));
             return;
@@ -769,8 +769,13 @@ public sealed class CommandConsoleSystem : EntitySystem
     private void Sign(CommandRequestVoteData vote, int slot, EntityUid user, EntityUid console)
     {
         vote.Signatures[slot] = new CommandRequestSignature(Signer(user));
-        vote.Users.Add(user);
+        vote.Ids.Add(SigningId(user));
         vote.Consoles.Add(console);
+    }
+
+    private EntityUid SigningId(EntityUid user)
+    {
+        return _idCard.TryFindIdCard(user, out var id) ? id.Owner : user;
     }
 
     private string Signer(EntityUid user)

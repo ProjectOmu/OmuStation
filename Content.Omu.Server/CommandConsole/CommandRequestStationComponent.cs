@@ -27,7 +27,7 @@ public sealed class CommandRequestVoteData(string id, bool ending, int slots, En
     public readonly bool Ending = ending;
     public readonly EntityUid Console = console;
     public readonly CommandRequestSignature[] Signatures = new CommandRequestSignature[slots];
-    public readonly HashSet<EntityUid> Users = new();
+    public readonly HashSet<EntityUid> Ids = new();
     public readonly HashSet<EntityUid> Consoles = new();
     public string RequestedBy = string.Empty;
     public string Reason = string.Empty;
