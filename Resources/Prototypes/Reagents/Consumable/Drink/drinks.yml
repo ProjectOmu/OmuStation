@@ -655,8 +655,8 @@
             probability: 0.5
         - !type:HealthChange
           damage:
-          types:
-          Poison: .5 # Omu end
+            types:
+              Poison: .5 # Omu end
   fizziness: 0.3
 
 - type: reagent
