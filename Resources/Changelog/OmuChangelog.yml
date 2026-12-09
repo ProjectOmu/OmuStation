@@ -10834,3 +10834,73 @@ Entries:
       message: Max pop changed from 100 -> 85
   id: 1381
   time: '2026-12-06T20:29:51.0000000+00:00'
+- author: NikVolkov
+  changes:
+    - type: Fix
+      message: Slaughter demon notification popups are now functional again.
+  id: 1382
+  time: '2026-12-07T13:04:02.0000000+00:00'
+- author: Thesia
+  changes:
+    - type: Tweak
+      message: >-
+        REVERT: Chat highlight auto-fill and highlight sounds are now on by
+        default for everyone. You can still tweak them in Options >
+        Accessibility.
+  id: 1383
+  time: '2026-12-07T17:22:32.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Starting an emote with an apostrophe now has the emote text follow
+        immediately after the character's name. For example, emoting "@'s eyes
+        widen" will now result in "[name]'s eyes widen." (Previously, it would
+        have resulted in "[name] 's eyes widen." with an excess space.)
+  id: 1384
+  time: '2026-12-07T22:59:22.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: >-
+        The X-6 "Threadripper" is a one-handed gun again. To compensate, it has
+        a 40-shot magazine and shoots only 4 shots per burst. Its full auto mode
+        remains unchanged.
+  id: 1385
+  time: '2026-12-08T01:13:17.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: Crewlets can learn a much wider variety of actions.
+    - type: Add
+      message: >-
+        Silicons can have crewlets, and pressing a flesh anomaly core into a
+        borg or IPC seeds one.
+  id: 1386
+  time: '2026-12-09T05:52:03.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Tweak
+      message: >-
+        Pilk now deals minor poison damage and causes vomiting. Why were you
+        drinking spoiled milk?
+  id: 1387
+  time: '2026-12-09T19:39:17.0000000+00:00'
+- author: JoofusDoofus
+  changes:
+    - type: Tweak
+      message: Mail Goblins now have a special sprite when killed.
+  id: 1388
+  time: '2026-12-09T21:14:15.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: Most hats should now look better on avali.
+  id: 1389
+  time: '2026-12-09T21:37:21.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Add
+      message: Special Forces. A new branch of HECU spawnable by admins.
+  id: 1390
+  time: '2026-12-09T22:32:31.0000000+00:00'
