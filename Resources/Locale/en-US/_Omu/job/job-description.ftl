@@ -1,6 +1,8 @@
 # Central Command Jobs
 job-description-nanotrasen-spectre = Complete your assigned tasks, Terminate the given targets. Good luck.
 # ERT
+job-description-ert-hecu-commander = Lead your team. Eliminate the threat, assist station security.
+job-description-ert-hecu-corpsman = Keep your team alive. Eliminate the threat, assist station security.
 job-description-ert-hecu = Eliminate the threat, assist station security.
 # Mentor Jobs
 job-description-security-sergeant = Train security, advise the department, lead the charge into battle, die gloriously on the Frontline.
