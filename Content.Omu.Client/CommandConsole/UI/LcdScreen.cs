@@ -33,7 +33,7 @@ public sealed class LcdScreen : Control
 
     private readonly bool[] _dots = new bool[DotsWide * DotsHigh];
     private readonly float[] _shown = new float[DotsWide * DotsHigh];
-    private readonly List<(UIBox2i Box, Action Press)> _hits = new();
+    private readonly List<(UIBox2i Box, Action Press, bool PassThrough)> _hits = new();
     private UIBox2i? _flash;
     private TimeSpan _flashUntil;
     private OwnedTexture? _texture;
@@ -157,9 +157,9 @@ public sealed class LcdScreen : Control
         }
     }
 
-    public void Hit(int x, int y, int width, int height, Action press)
+    public void Hit(int x, int y, int width, int height, Action press, bool passThrough = false)
     {
-        _hits.Add((new UIBox2i(x, y, x + width, y + height), press));
+        _hits.Add((new UIBox2i(x, y, x + width, y + height), press, passThrough));
     }
 
     public bool Flashing(int x, int y)
@@ -178,9 +178,15 @@ public sealed class LcdScreen : Control
         var y = (int) (args.RelativePixelPosition.Y / PixelSize.Y * DotsHigh);
         for (var index = _hits.Count - 1; index >= 0; index--)
         {
-            var (box, press) = _hits[index];
+            var (box, press, passThrough) = _hits[index];
             if (!box.Contains(new Vector2i(x, y), false))
                 continue;
+
+            if (passThrough)
+            {
+                press();
+                continue;
+            }
 
             _flash = box;
             _flashUntil = _timing.RealTime + FlashTime;

@@ -54,7 +54,7 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
     private TimeSpan? _shuttleArrival;
     private TimeSpan _denyUntil;
     private string _denyText = string.Empty;
-    private (string Title, List<string> Lines, TimeSpan Until)? _notice;
+    private (string Title, List<string> Lines, TimeSpan Until, bool Error)? _notice;
     private TimeSpan _nextFlap;
     private TimeSpan _nextRedraw;
 
@@ -146,7 +146,7 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
     public void ShowError(string text)
     {
         _announcing = false;
-        ShowNotice(Loc.GetString("command-console-error-title"), text, CommandRequestBoard.ErrorTime);
+        ShowNotice(Loc.GetString("command-console-error-title"), text, CommandRequestBoard.ErrorTime, true);
     }
 
     protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
@@ -245,10 +245,10 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
         CommandConsoleSounds.PlayRefusal(CommandConsoleSounds.Deny);
     }
 
-    private void ShowNotice(string title, string text, TimeSpan time)
+    private void ShowNotice(string title, string text, TimeSpan time, bool error = false)
     {
         _notice = (title, Wrap(text.ToUpperInvariant(), ScreenColumns - 4).Select(line => line.Text).Take(8).ToList(),
-            _timing.RealTime + time);
+            _timing.RealTime + time, error);
     }
 
     private void DrawStatusBar()
@@ -863,7 +863,7 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
             Screen.Text(8, y + 15 + row * Line, notice.Lines[row]);
         }
 
-        Screen.Hit(0, 0, Wide, High, () => _notice = null);
+        Screen.Hit(0, 0, Wide, High, () => _notice = null, notice.Error);
     }
 
     private enum HandheldPage : byte
