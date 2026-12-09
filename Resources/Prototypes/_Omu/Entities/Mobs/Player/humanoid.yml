@@ -297,3 +297,40 @@
       prototypes: [ ERTChaplainGearBlue ]
       roleLoadout: [ RoleSurvivalExtended ]
 
+# Special Operations
+- type: entity
+  id: RandomHumanoidSpecOpsHECUSpawner
+  name: Special Operations 
+  suffix: SpecOps
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: Markers/cross.rsi
+    state: green
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: SpecOpsHecuSoldier
+
+- type: randomHumanoidSettings
+  id: SpecOpsHecuSoldier
+  parent: EventHumanMindShielded
+  components:
+  - type: AutoImplant
+    implants: [ FreedomImplant, NutrimentPumpImplant, DeathAcidifierImplant ]
+  - type: GhostRole
+    name: ghost-role-information-specops-name
+    description: ghost-role-information-specops-description
+    rules: ghost-role-information-specops-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [SpecialOperativeGear]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
