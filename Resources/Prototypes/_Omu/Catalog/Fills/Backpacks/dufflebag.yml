@@ -39,7 +39,7 @@
 - type: entity
   parent: ClothingBackpack
   id: ClothingBackpackFilledSpecOps
-  suffix: Filled,SpecOps
+  suffix: Filled, SpecOps
   components:
   - type: StorageFill
     contents:
