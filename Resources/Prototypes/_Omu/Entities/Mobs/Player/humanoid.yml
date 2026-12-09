@@ -304,8 +304,9 @@
   suffix: SpecOps
   components:
   - type: Sprite
-    sprite: Mobs/Species/Human/parts.rsi
-    state: full
+    drawdepth: Overdoors
+    sprite: Markers/cross.rsi
+    state: green
   - type: RandomMetadata
     nameSegments:
     - NamesMilitaryFirst
