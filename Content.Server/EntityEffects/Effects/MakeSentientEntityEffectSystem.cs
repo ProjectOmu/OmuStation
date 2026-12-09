@@ -20,7 +20,7 @@ public sealed partial class MakeSentientEntityEffectSystem : EntityEffectSystem<
     {
         // Omu start
         var nanotrasenFaction = "NanoTrasen";
-        if (_npcFactionSystem.IsFactionHostile(nanotrasenFaction, entity)) // If its hostile to NT then don't allow cognizine to work (Without using xenobio to pacify the mob first)
+        if (_npcFactionSystem.TryGetFaction(entity.Owner, out var factionId, out _) && _npcFactionSystem.IsFactionHostile(nanotrasenFaction, factionId)) // If its hostile to NT then don't allow cognizine to work (Without using xenobio to pacify the mob first)
         {
             return;
         }
