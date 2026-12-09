@@ -122,7 +122,8 @@
   signers:
   - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
   - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
-  delay: 10m
+  delay: 5m
+  transit: 5m
   expiry: 30s
   oneTime: true
   reason: true
@@ -142,7 +143,8 @@
   signers:
   - [ Captain, NanotrasenRepresentative, ChiefEngineer ]
   - [ Captain, NanotrasenRepresentative, ChiefEngineer ]
-  delay: 10m
+  delay: 2m
+  transit: 5m
   expiry: 30s
   oneTime: true
   reason: true
@@ -160,7 +162,8 @@
   signers:
   - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
   - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
-  delay: 10m
+  delay: 5m
+  transit: 5m
   expiry: 30s
   oneTime: true
   reason: true
@@ -178,7 +181,8 @@
   signers:
   - [ Captain, NanotrasenRepresentative, HeadOfPersonnel ]
   - [ Captain, NanotrasenRepresentative, HeadOfPersonnel ]
-  delay: 10m
+  delay: 5m
+  transit: 5m
   expiry: 30s
   oneTime: true
   reason: true
@@ -196,7 +200,8 @@
   signers:
   - [ Captain, NanotrasenRepresentative ]
   - [ Captain, NanotrasenRepresentative ]
-  delay: 10m
+  delay: 5m
+  transit: 5m
   expiry: 30s
   oneTime: true
   reason: true
@@ -215,7 +220,7 @@
   - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
   - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
   - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
-  delay: 10m
+  delay: 5m
   transit: 5m
   expiry: 30s
   oneTime: true
