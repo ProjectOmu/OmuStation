@@ -1,0 +1,90 @@
+<!--
+SPDX-FileCopyrightText: 2026 nazulinnn <249047870+nazulinnn@users.noreply.github.com>
+SPDX-License-Identifier: MIT
+-->
+
+<Document>
+  # Communications Console
+
+  The [color=#ffd700]Communications Computer[/color] is how [color=#1b67a5]Command[/color] runs the station. It makes stationwide announcements, sets the alert level and calls the emergency shuttle. It can also send requests to Central Command, such as Emergency Response Teams or emergency armories.
+
+  The Communications Computer is located on the [bold]Bridge[/bold], with some stations including one in the [bold]Captain's Office[/bold].
+
+  <Box>
+    <GuideEntityEmbed Entity="ComputerComms" Caption="communications computer"/>
+  </Box>
+
+  ## Announcements
+
+  Type a message on the announcement screen, then press [bold]ANNOUNCE[/bold] to send it to the whole station.
+
+  [bold]BROADCAST[/bold] displays a short message on the station's wall screens. Press [bold]PREVIEW[/bold] to see how the message will appear on the wall screen before broadcasting.
+
+  ## Alert Level
+
+  Turn the [bold]thumbwheel[/bold] to the respective alert status, then press [bold]SET ALERT[/bold]. The [bold]SET ALERT[/bold] lamp blinks amber when a status change is ready to send.
+
+  - After an alert status change, [bold]SET ALERT[/bold] locks. The [bold]LOCKOUT[/bold] lamp will blink and the timer will indicate cooldown time.
+  - Some alert statuses, such as [color=#9400D3]Epsilon[/color] and [color=#8B0000]Delta[/color], are held by Central Command. The thumbwheel locks while these alert statuses are active.
+  - The split-flap board at the bottom shows the current alert status and the shift time it was set.
+  - Alert statuses that require more than one signature, such as [color=#8A3324]Amber[/color] and [color=#DB7093]Gamma[/color], are sent via request.
+
+  ## Emergency Shuttle
+
+  Lift the button cover and push the toggle switch forward to call the shuttle. Pull the toggle switch back to recall the shuttle. The status lamps indicate the location of the shuttle: [bold]INBOUND[/bold], [bold]DOCKED[/bold], and [bold]ARRIVED[/bold].
+
+  ## Requests
+
+  Major decisions are handled via the [bold]REQUESTS[/bold] page. Each major decision requires signatures from a set number of [color=#1b67a5]Command[/color] staff before Central Command acts on it.
+
+  To begin a vote on a major decision, pick one from the request list. Some requests require a reason. [color=#1b67a5]Command[/color] members that are eligible to vote on the decision are alerted via their radio, and a countdown timer begins to collect the necessary amount of signatures.
+
+  Some things to keep in mind:
+  - Only one vote may be open at a time.
+  - Each person may vote once, and each console or keycard device accepts one signature per vote.
+  - Each request lists the [color=#1b67a5]Command[/color] role that may vote on it. Most votes require two signatures from the [color=#1b67a5]Captain[/color], the [color=#1b67a5]Nanotrasen Representative[/color] or the relevant department head.
+  - Fees are charged to the station budget on submission and refunded if the vote expires or is cancelled.
+  - Locked requests list the conditions they require, such as a specific alert status or Nuclear Duress.
+  - Specific requests have a cooldown period after approval.
+  - Some requests can only be sent once per shift.
+  - Approved requests may take several minutes to arrive.
+  - Any member of [color=#1b67a5]Station Command[/color] may cancel an open vote.
+  - Certain requests, such as the station's self-destruct code, are held for Central Command review. [color=#DB7093]Gamma[/color] alert and [color=#cb0000]Security ERT[/color] requests are approved automatically if left unanswered by Central Command.
+  - Alert codes and emergency access can be revoked with a further request. Armories and pods may be returned to Central Command after a brief waiting period.
+
+  The [bold]LOG[/bold] page records every request, vote and decision made during the shift.
+
+  ## Keycard Authentication Devices
+
+  Each head of staff's office has a [color=#ffd700]Keycard Authentication Device[/color]. The device activates when a vote is opened and accepts a signature or cancellation from any ID with the required access, regardless of whose office it is in.
+
+  <Box>
+    <GuideEntityEmbed Entity="KeycardAuth" Caption="keycard authentication device"/>
+  </Box>
+
+  ## Department Consoles
+
+  Department communications computers may make announcements, set the alert level and vote on requests, but cannot begin a vote or call the emergency shuttle.
+
+  ## Handheld Console
+
+  The [color=#1b67a5]Captain[/color]'s [color=#ffd700]Handheld Communications Console[/color] can make announcements, set the alert level, and manage requests. It cannot call the emergency shuttle.
+
+  <Box>
+    <GuideEntityEmbed Entity="HandheldComs" Caption="handheld communications console"/>
+  </Box>
+
+  ## Degaussing
+
+  Console screens may build up magnetic interference over the course of a shift. The console screen may become magnetized faster if the console is within proximity of magnets or radiation. Heavy interference may distort the display to the point of illegibility. The [bold]DEGAUSS[/bold] button clears this residual magnetism.
+
+  ## Contingencies
+
+  - A spare [color=#ffd700]Communications Computer Board[/color] is kept in the Captain's locker.
+  - If no console is available, contact Central Command by [color=#ffd700]fax[/color]. As a last resort, use the [color=#ffd700]red phone[/color] located in the Captain's Office or the Conference Room.
+
+  <Box>
+    <GuideEntityEmbed Entity="CommsComputerCircuitboard" Caption="communications computer board"/>
+    <GuideEntityEmbed Entity="PhoneInstrument" Caption="red phone"/>
+  </Box>
+</Document>

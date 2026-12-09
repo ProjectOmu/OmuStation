@@ -1,0 +1,282 @@
+# SPDX-FileCopyrightText: 2026 nazulinnn <249047870+nazulinnn@users.noreply.github.com>
+# SPDX-License-Identifier: MIT
+
+- type: commandRequest
+  id: CodeAmber
+  name: command-request-code-amber
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/code_amber.ogg
+  description: command-request-code-amber-desc
+  endName: command-request-code-amber-end
+  endDescription: command-request-code-amber-end-desc
+  announcement: alert-level-amber-announcement
+  endAnnouncement: alert-level-green-announcement
+  color: "#FF9A2E"
+  effect: AlertLevel
+  alertLevel: amber
+  signers:
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  delay: 5s
+  endDelay: 5s
+  expiry: 30s
+  cooldown: 15m
+  endAfter: 10m
+  reason: true
+
+- type: commandRequest
+  id: CodeGamma
+  name: command-request-code-gamma
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/code_gamma.ogg
+  description: command-request-code-gamma-desc
+  endName: command-request-code-gamma-end
+  endDescription: command-request-code-gamma-end-desc
+  announcement: alert-level-gamma-announcement
+  endAnnouncement: alert-level-green-announcement
+  color: "#DB7093"
+  effect: AlertLevel
+  alertLevel: gamma
+  signers:
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  delay: 5s
+  endDelay: 5s
+  expiry: 30s
+  cooldown: 15m
+  endAfter: 15m
+  reason: true
+  fee: 2500
+  review: Auto
+
+- type: commandRequest
+  id: GammaArmory
+  name: command-request-gamma-armory
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/gamma_armory.ogg
+  description: command-request-gamma-armory-desc
+  endName: command-request-gamma-armory-end
+  endDescription: command-request-gamma-armory-end-desc
+  announcement: command-request-gamma-armory-announcement
+  color: "#DB7093"
+  effect: Armory
+  armory: gamma
+  signers:
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  endSigners:
+  - [ Command ]
+  delay: 1m
+  expiry: 30s
+  endAfter: 2m
+  oneTime: true
+  fee: 5000
+  needsAlert: gamma
+  duress: Blocked
+
+- type: commandRequest
+  id: EmergencyMedicalPod
+  name: command-request-medical-pod
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/emergency_medical_pod.ogg
+  description: command-request-medical-pod-desc
+  endName: command-request-medical-pod-end
+  endDescription: command-request-medical-pod-end-desc
+  announcement: command-request-medical-pod-announcement
+  color: "#398bdf"
+  effect: Armory
+  armory: medical
+  signers:
+  - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
+  - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
+  endSigners:
+  - [ Command ]
+  delay: 5m
+  expiry: 30s
+  cooldown: 60m
+  fee: 5000
+
+- type: commandRequest
+  id: NuclearResponseTeam
+  name: command-request-nuclear-response
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/nuclear_response_team.ogg
+  description: command-request-nuclear-response-desc
+  announcement: command-request-nuclear-response-announcement
+  color: "#de3a3a"
+  effect: GameRule
+  gameRule: WarOpsERTSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  delay: 25m
+  transit: 5m
+  oneTime: true
+  fee: 16000
+  duress: Required
+
+- type: commandRequest
+  id: ErtSecurity
+  name: command-request-ert-security
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_security.ogg
+  description: command-request-ert-security-desc
+  announcement: command-request-ert-security-announcement
+  color: "#de3a3a"
+  effect: GameRule
+  gameRule: ERTSecSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  delay: 10m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 10000
+  review: Auto
+  duress: Blocked
+
+- type: commandRequest
+  id: ErtEngineering
+  name: command-request-ert-engineering
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_engineering.ogg
+  description: command-request-ert-engineering-desc
+  announcement: command-request-ert-engineering-announcement
+  color: "#f9a524"
+  effect: GameRule
+  gameRule: ERTEngiSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, ChiefEngineer ]
+  - [ Captain, NanotrasenRepresentative, ChiefEngineer ]
+  delay: 10m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 5000
+
+- type: commandRequest
+  id: ErtMedical
+  name: command-request-ert-medical
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_medical.ogg
+  description: command-request-ert-medical-desc
+  announcement: command-request-ert-medical-announcement
+  color: "#398bdf"
+  effect: GameRule
+  gameRule: ERTMedSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
+  - [ Captain, NanotrasenRepresentative, ChiefMedicalOfficer ]
+  delay: 10m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 5000
+
+- type: commandRequest
+  id: ErtJanitorial
+  name: command-request-ert-janitorial
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_janitorial.ogg
+  description: command-request-ert-janitorial-desc
+  announcement: command-request-ert-janitorial-announcement
+  color: "#8f36c6"
+  effect: GameRule
+  gameRule: ERTJaniSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, HeadOfPersonnel ]
+  - [ Captain, NanotrasenRepresentative, HeadOfPersonnel ]
+  delay: 10m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 5000
+
+- type: commandRequest
+  id: ErtChaplain
+  name: command-request-ert-chaplain
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_chaplain.ogg
+  description: command-request-ert-chaplain-desc
+  announcement: command-request-ert-chaplain-announcement
+  color: "#88be14"
+  effect: GameRule
+  gameRule: ERTChaplainSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative ]
+  - [ Captain, NanotrasenRepresentative ]
+  delay: 10m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 5000
+
+- type: commandRequest
+  id: ErtCBURN
+  name: command-request-ert-cburn
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/ert_cburn.ogg
+  description: command-request-ert-cburn-desc
+  announcement: command-request-ert-cburn-announcement
+  color: Violet
+  effect: GameRule
+  gameRule: ERTCBURNSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity, ChiefMedicalOfficer, ResearchDirector ]
+  delay: 10m
+  transit: 5m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 16000
+  needsAlert: violet
+  duress: Blocked
+
+- type: commandRequest
+  id: EmergencyMaintenanceAccess
+  name: command-request-maintenance-access
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/emergency_maintenance_access.ogg
+  description: command-request-maintenance-access-desc
+  endName: command-request-maintenance-access-end
+  endDescription: command-request-maintenance-access-end-desc
+  announcement: command-request-maintenance-access-announcement
+  endAnnouncement: command-request-maintenance-access-end-announcement
+  effect: EmergencyAccess
+  doors: [ Maintenance, External ]
+  signers:
+  - [ Command ]
+  - [ Command ]
+  endSigners:
+  - [ Command ]
+  expiry: 30s
+  cooldown: 10m
+
+- type: commandRequest
+  id: StationEmergencyAccess
+  name: command-request-station-access
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/station_emergency_access.ogg
+  description: command-request-station-access-desc
+  endName: command-request-station-access-end
+  endDescription: command-request-station-access-end-desc
+  announcement: command-request-station-access-announcement
+  endAnnouncement: command-request-station-access-end-announcement
+  effect: EmergencyAccess
+  signers:
+  - [ Command ]
+  - [ Command ]
+  endSigners:
+  - [ Command ]
+  expiry: 30s
+  cooldown: 10m
+
+- type: commandRequest
+  id: SelfDestructCode
+  name: command-request-self-destruct
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/self_destruct_code.ogg
+  description: command-request-self-destruct-desc
+  color: Red
+  effect: NukeCodes
+  signers:
+  - [ Captain, NanotrasenRepresentative ]
+  - [ Captain, NanotrasenRepresentative ]
+  - [ Command ]
+  - [ Command ]
+  - [ Command ]
+  delay: 30s
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 10000
+  review: Required
