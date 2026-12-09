@@ -20,7 +20,7 @@
   endDelay: 5s
   expiry: 30s
   cooldown: 15m
-  endAfter: 10m
+  minActiveTime: 10m
   reason: true
 
 - type: commandRequest
@@ -42,7 +42,7 @@
   endDelay: 5s
   expiry: 30s
   cooldown: 15m
-  endAfter: 15m
+  minActiveTime: 15m
   reason: true
   fee: 2500
   review: Auto
@@ -65,7 +65,7 @@
   - [ Command ]
   delay: 1m
   expiry: 30s
-  endAfter: 2m
+  minActiveTime: 2m
   oneTime: true
   fee: 5000
   needsAlert: gamma

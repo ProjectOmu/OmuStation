@@ -79,7 +79,7 @@ public sealed partial class CommandRequestPrototype : IPrototype
     public TimeSpan Cooldown;
 
     [DataField]
-    public TimeSpan EndAfter;
+    public TimeSpan MinActiveTime;
 
     [DataField]
     public bool OneTime;

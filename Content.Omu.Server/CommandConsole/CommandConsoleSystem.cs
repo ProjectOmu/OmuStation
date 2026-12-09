@@ -701,7 +701,7 @@ public sealed class CommandConsoleSystem : EntitySystem
             return new CommandRequestEntry(proto.ID, CommandRequestStatus.Used, null);
 
         if (OnSince(station, proto) is { } since)
-            return new CommandRequestEntry(proto.ID, CommandRequestStatus.On, since + proto.EndAfter);
+            return new CommandRequestEntry(proto.ID, CommandRequestStatus.On, since + proto.MinActiveTime);
 
         if (comp.Cooldowns.TryGetValue(proto.ID, out var cooldown) && cooldown > _timing.CurTime)
             return new CommandRequestEntry(proto.ID, CommandRequestStatus.Cooldown, cooldown);
