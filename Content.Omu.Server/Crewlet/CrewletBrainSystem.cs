@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Omu.Common.Paper;
 using Content.Omu.Shared.Crewlet;
 using Content.Server._DV.Paper;
+using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Systems;
@@ -11,6 +12,7 @@ using Content.Server.VendingMachines;
 using Content.Server.Verbs;
 using Content.Shared.Access.Systems;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Actions;
 using Content.Shared.Anomaly.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle;
@@ -66,6 +68,7 @@ namespace Content.Omu.Server.Crewlet;
 
 public sealed partial class CrewletBrainSystem : EntitySystem
 {
+    [Dependency] private readonly IAdminLogManager _adminLog = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
@@ -80,6 +83,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private readonly HungerSystem _hunger = default!;
     [Dependency] private readonly IngestionSystem _ingestion = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
@@ -87,6 +91,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
     [Dependency] private readonly NPCSteeringSystem _steering = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly RotateToFaceSystem _rotate = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedBuckleSystem _buckle = default!;
@@ -108,6 +113,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly SignatureSystem _signature = default!;
     [Dependency] private readonly SleepingSystem _sleeping = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
@@ -144,6 +150,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
 
         InitializeReactions();
         InitializeMerge();
+        InitializeCasting();
         SubscribeLocalEvent<CrewletBrainComponent, MindAddedMessage>(OnMindAdded);
 
         _anomalyQuery = GetEntityQuery<AnomalyComponent>();
@@ -215,6 +222,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
         var now = _timing.CurTime;
 
         TrackOwner(ent, now);
+        MatchGait(ent);
         Perceive(ent, now);
         UpdateWatches(ent, now);
         UpdateSpeech(ent, now);
@@ -236,6 +244,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
 
         var ent = new Entity<CrewletBrainComponent>(uid, brain);
         End(ent);
+        SetWalking(uid, false);
         StopTyping(ent);
         brain.PendingLine = null;
         brain.Active = false;
@@ -293,8 +302,14 @@ public sealed partial class CrewletBrainSystem : EntitySystem
         if (current > CrewletActivity.Fetch && WantsFetch(ent, now))
             return CrewletActivity.Fetch;
 
+        if (current > CrewletActivity.Reflex && WantsReflex(ent, now))
+            return CrewletActivity.Reflex;
+
         if (current > CrewletActivity.HugReaction && WantsHugReaction(ent, now))
             return CrewletActivity.HugReaction;
+
+        if (current > CrewletActivity.Jealous && WantsJealous(ent, now))
+            return CrewletActivity.Jealous;
 
         if (current > CrewletActivity.Stare && WantsStare(ent, now))
             return CrewletActivity.Stare;
@@ -305,8 +320,14 @@ public sealed partial class CrewletBrainSystem : EntitySystem
         if (current > CrewletActivity.Greet && WantsGreet(ent, now))
             return CrewletActivity.Greet;
 
+        if (current > CrewletActivity.Recognize && WantsRecognize(ent, now))
+            return CrewletActivity.Recognize;
+
         if (current > CrewletActivity.Hello && WantsHello(ent, now))
             return CrewletActivity.Hello;
+
+        if (current > CrewletActivity.Shadow && WantsShadow(ent, now))
+            return CrewletActivity.Shadow;
 
         if (current > CrewletActivity.WakeSleeper && WantsWakeSleeper(ent, now))
             return CrewletActivity.WakeSleeper;
@@ -376,6 +397,9 @@ public sealed partial class CrewletBrainSystem : EntitySystem
             case CrewletActivity.HugReaction:
                 RunHugReaction(ent, now);
                 break;
+            case CrewletActivity.Jealous:
+                RunJealous(ent, now);
+                break;
             case CrewletActivity.Stare:
                 RunStare(ent, now);
                 break;
@@ -384,6 +408,12 @@ public sealed partial class CrewletBrainSystem : EntitySystem
                 break;
             case CrewletActivity.Greet:
                 RunGreet(ent, now);
+                break;
+            case CrewletActivity.Recognize:
+                RunRecognize(ent, now);
+                break;
+            case CrewletActivity.Shadow:
+                RunShadow(ent, now);
                 break;
             case CrewletActivity.WakeSleeper:
                 RunWakeSleeper(ent, now);
@@ -397,8 +427,8 @@ public sealed partial class CrewletBrainSystem : EntitySystem
             case CrewletActivity.Loot:
                 RunLoot(ent, now);
                 break;
-            case CrewletActivity.Hat:
-                RunHat(ent, now);
+            case CrewletActivity.Dress:
+                RunDress(ent, now);
                 break;
             case CrewletActivity.Climb:
                 RunClimb(ent, now);
@@ -408,6 +438,9 @@ public sealed partial class CrewletBrainSystem : EntitySystem
                 break;
             case CrewletActivity.Punch:
                 RunPunch(ent, now);
+                break;
+            case CrewletActivity.Hunt:
+                RunHunt(ent, now);
                 break;
             case CrewletActivity.Pickpocket:
                 RunPickpocket(ent, now);
@@ -435,6 +468,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
                 break;
             case CrewletActivity.Tinker:
             case CrewletActivity.Habit:
+            case CrewletActivity.Reflex:
                 RunTinker(ent, now);
                 break;
             case CrewletActivity.Eat:
@@ -465,8 +499,8 @@ public sealed partial class CrewletBrainSystem : EntitySystem
     {
         StopMoving(ent);
 
-        if (ent.Comp.Activity == CrewletActivity.KeepAway)
-            SetWalking(ent, false);
+        if (ent.Comp.Activity == CrewletActivity.Shadow && ent.Comp.Step == CrewletStep.Act)
+            Rise(ent);
 
         if (ent.Comp.ActivityDoAfter is { } doAfter)
         {
@@ -480,7 +514,7 @@ public sealed partial class CrewletBrainSystem : EntitySystem
             ent.Comp.FormedTool = null;
             QueueDel(formed);
         }
-        else if (ent.Comp.Activity is CrewletActivity.Tinker or CrewletActivity.Habit
+        else if (Tinkering(ent.Comp.Activity)
             && ent.Comp.RetaliationTarget == null
             && ent.Comp.Target is { } tool
             && _hands.IsHolding(ent.Owner, tool))
@@ -500,6 +534,14 @@ public sealed partial class CrewletBrainSystem : EntitySystem
         ent.Comp.Target = null;
         ent.Comp.Candidate = null;
         ent.Comp.Count = 0;
+        ent.Comp.Chain = 0;
+        ent.Comp.ChainTargets.Clear();
+        ent.Comp.Mixup = null;
+    }
+
+    private static bool Tinkering(CrewletActivity activity)
+    {
+        return activity is CrewletActivity.Tinker or CrewletActivity.Habit or CrewletActivity.Reflex;
     }
 
     private void Fail(Entity<CrewletBrainComponent> ent, TimeSpan now)
