@@ -308,7 +308,7 @@ entities:
       parent: 1
     - type: AccessReader
       accessListsOriginal:
-      - - Engineering
+      - - CentralCommand
       access:
       - - CentralCommand
     - type: Fixtures
@@ -1401,7 +1401,7 @@ entities:
       parent: 1
     - type: AccessReader
       accessListsOriginal:
-      - - Armory
+      - - CentralCommand
       access:
       - - CentralCommand
     - type: EntityStorage
@@ -1543,7 +1543,7 @@ entities:
       parent: 1
     - type: AccessReader
       accessListsOriginal:
-      - - Engineering
+      - - CentralCommand
       access:
       - - CentralCommand
     - type: Fixtures
