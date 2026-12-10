@@ -87,8 +87,9 @@
   components:
   - type: StationEvent
     earliestStart: 15
+    latestStart: 60 # Omu - make IAA not roll past the one hour mark
     minimumPlayers: 25
-    weight: 7.5 # Omu, make NT sleeper agents a bit more common
+    weight: 13.5 # Omu - increase weight more to compensate for smaller window
     maxOccurrences: 1
     startAnnouncement: station-event-communication-interception
     startAudio:
