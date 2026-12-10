@@ -10904,3 +10904,22 @@ Entries:
       message: Special Forces. A new branch of HECU spawnable by admins.
   id: 1390
   time: '2026-12-09T22:32:31.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Add
+      message: >-
+        The comms console is now the command console, featuring proper
+        retro-futuristic skeuomorphism. Handheld comms consoles get a unique
+        e-ink variant.
+    - type: Remove
+      message: >-
+        Removed the horrendously designed secure terminal and merged its
+        functionality with the redesigned command console.
+    - type: Tweak
+      message: Some requests from Command Consoles arrive faster.
+    - type: Tweak
+      message: >-
+        The command console checks approvals based on ID, not the player
+        themself.
+  id: 1391
+  time: '2026-12-10T01:30:21.0000000+00:00'
