@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseGuidebook
   id: BookSecureTerminalManual
-  name: Secure Terminal Manual
-  description: A guide to using the Secure Terminal system. Required reading for all command staff.
+  name: Communications Console Manual # Omu
+  description: A guide to using the communications console. Required reading for all command staff. # Omu
   components:
     - type: Sprite
       layers:
