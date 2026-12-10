@@ -89,7 +89,7 @@
     earliestStart: 15
     latestStart: 90 # Omu - make IAA not roll past the 1:30 mark; traitor parity
     minimumPlayers: 25
-    weight: 7.5 # Omu, make sleeper agents a bit more common
+    weight: 7.5 # Omu, make NT sleeper agents a bit more common
     maxOccurrences: 1
     startAnnouncement: station-event-communication-interception
     startAudio:
