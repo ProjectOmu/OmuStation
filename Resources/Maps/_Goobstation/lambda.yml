@@ -232469,13 +232469,14 @@ entities:
       linearDamping: 0
       canCollide: False
     - type: InsideEntityStorage
-- proto: WeaponRifleAk
-  entities:
-  - uid: 25482
-    components:
-    - type: Transform
-      pos: 52.551365,88.59215
-      parent: 2
+# OMU | Why is this mapped?
+# - proto: WeaponRifleAk
+#   entities:
+#   - uid: 25482
+#     components:
+#     - type: Transform
+#       pos: 52.551365,88.59215
+#       parent: 2
 - proto: WeaponRifleLecter
   entities:
   - uid: 35528
