@@ -1504,9 +1504,6 @@
       - id: GlueGrenade
         prob: .5
         orGroup: GiftPool
-      - id: UristHand
-        prob: .5
-        orGroup: GiftPool
       - id: CrateGreyTideBundle
         prob: .1
         orGroup: GiftPool
@@ -1515,9 +1512,6 @@
         orGroup: GiftPool
       - id: AdvMimeryVol1
         prob: .1
-        orGroup: GiftPool
-      - id: GodHand
-        prob: .5
         orGroup: GiftPool
       - id: WeaponSniperMosin
         prob: .1
@@ -1534,9 +1528,6 @@
       - id: WeaponRevolverMateba
         prob: .1
         orGroup: GiftPool
-      - id: Mjollnir
-        prob: .1
-        orGroup: GiftPool
       - id: WeaponMechCombatTaser
         prob: 1
         orGroup: GiftPool
@@ -1547,9 +1538,6 @@
         prob: .1
         orGroup: GiftPool
       - id: WeaponPistolQSZ08
-        prob: .1
-        orGroup: GiftPool
-      - id: SingularityHammer
         prob: .1
         orGroup: GiftPool
       - id: SANMarineSabre
@@ -1583,12 +1571,6 @@
         prob: .1
         orGroup: GiftPool
       - id: ArcaneBarrage
-        prob: .1
-        orGroup: GiftPool
-      - id: ArmBlade
-        prob: .1
-        orGroup: GiftPool
-      - id: ArmHammerChangeling
         prob: .1
         orGroup: GiftPool
       - id: ArrythmicKnife
@@ -1669,9 +1651,6 @@
       - id: GoheiWizard
         prob: .1
         orGroup: GiftPool
-      - id: ArmClawChangeling
-        prob: .1
-        orGroup: GiftPool
       - id: HighFrequencyBlade
         prob: .1
         orGroup: GiftPool
@@ -1703,9 +1682,6 @@
         prob: .1
         orGroup: GiftPool
       - id: NavyOfficerSabre
-        prob: .1
-        orGroup: GiftPool
-      - id: PhoronSabre
         prob: .1
         orGroup: GiftPool
       - id: WeaponPlasmaRifle
@@ -1748,6 +1724,12 @@
         prob: 1
         orGroup: GiftPool
       - id: UnholyHalberd
+        prob: .1
+        orGroup: GiftPool
+      - id: EnergySword
+        prob: .1
+        orGroup: GiftPool
+      - id: EnergySwordDouble
         prob: .1
         orGroup: GiftPool
 
@@ -1958,9 +1940,6 @@
         prob: 1
         orGroup: GiftPool
       - id: MechRipley2Battery
-        prob: 1
-        orGroup: GiftPool
-      - id: ClothingNeckSlayerCoat
         prob: 1
         orGroup: GiftPool
       - id: OrganHeartSandevistan
@@ -2281,14 +2260,16 @@
       - id: ClothingBeltChiefEngineerFilled
         prob: 1
         orGroup: GiftPool
-# Chance to roll a normal gift
+# Chance to roll other gifts
       - id: PresentRandomFun
         prob: 15
         orGroup: GiftPool
       - id: PresentRandomToys
         prob: 15
         orGroup: GiftPool
-
+      - id: PresentRandomEvil
+        prob: 15
+        orGroup: GiftPool
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -2767,6 +2748,9 @@
         prob: 1
         orGroup: GiftPool
       - id: FaceHuggerToys
+        prob: 1
+        orGroup: GiftPool
+      - id: BananiumSword
         prob: 1
         orGroup: GiftPool
 
