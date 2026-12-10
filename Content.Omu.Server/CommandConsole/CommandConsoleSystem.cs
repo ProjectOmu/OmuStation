@@ -204,7 +204,8 @@ public sealed class CommandConsoleSystem : EntitySystem
 
         if (proto.Effect == CommandRequestEffect.AlertLevel
             && TryComp<AlertLevelComponent>(station, out var alert)
-            && !alert.IsSelectable)
+            && !alert.IsSelectable
+            && (entry.Status != CommandRequestStatus.On || alert.IsLevelLocked))
         {
             Refuse(ent, args.UiKey, user, Loc.GetString("command-console-popup-alert-held"));
             return;
