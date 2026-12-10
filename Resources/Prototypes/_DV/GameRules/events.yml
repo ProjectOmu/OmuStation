@@ -87,9 +87,9 @@
   components:
   - type: StationEvent
     earliestStart: 15
-    latestStart: 60 # Omu - make IAA not roll past the one hour mark
+    latestStart: 90 # Omu - make IAA not roll past the 1:30 mark; traitor parity
     minimumPlayers: 25
-    weight: 13.5 # Omu - increase weight more to compensate for smaller window
+    weight: 7.5 # Omu, make sleeper agents a bit more common
     maxOccurrences: 1
     startAnnouncement: station-event-communication-interception
     startAudio:
