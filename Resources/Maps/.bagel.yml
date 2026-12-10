@@ -157963,14 +157963,13 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-# OMU | Why is this mapped
-# - proto: WeaponRifleAk
-#   entities:
-#   - uid: 6136
-#     components:
-#     - type: Transform
-#       pos: -24.376413,1.5949111
-#       parent: 60
+ - proto: WeaponRifleAk
+   entities:
+   - uid: 6136
+     components:
+     - type: Transform
+       pos: -24.376413,1.5949111
+       parent: 60
 - proto: WeaponSubMachineGunWt550
   entities:
   - uid: 8243

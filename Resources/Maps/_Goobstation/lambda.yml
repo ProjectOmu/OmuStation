@@ -172988,23 +172988,24 @@ entities:
     - type: Transform
       pos: 56.5,-2.5
       parent: 2
-- proto: MagazineLightRifle
-  entities:
-  - uid: 36966
-    components:
-    - type: Transform
-      pos: 52.673126,88.3864
-      parent: 2
-  - uid: 36967
-    components:
-    - type: Transform
-      pos: 52.541996,88.3864
-      parent: 2
-  - uid: 36968
-    components:
-    - type: Transform
-      pos: 52.4296,88.37705
-      parent: 2
+# OMU | Commented out alongside the AKM
+# - proto: MagazineLightRifle
+#   entities:
+#   - uid: 36966
+#     components:
+#     - type: Transform
+#       pos: 52.673126,88.3864
+#       parent: 2
+#   - uid: 36967
+#     components:
+#     - type: Transform
+#       pos: 52.541996,88.3864
+#       parent: 2
+#   - uid: 36968
+#     components:
+#     - type: Transform
+#       pos: 52.4296,88.37705
+#       parent: 2
 - proto: MagazinePistol
   entities:
   - uid: 16057
@@ -232469,14 +232470,13 @@ entities:
       linearDamping: 0
       canCollide: False
     - type: InsideEntityStorage
-# OMU | Why is this mapped?
-# - proto: WeaponRifleAk
-#   entities:
-#   - uid: 25482
-#     components:
-#     - type: Transform
-#       pos: 52.551365,88.59215
-#       parent: 2
+- proto: WeaponRifleAk
+  entities:
+  - uid: 25482
+    components:
+    - type: Transform
+      pos: 52.551365,88.59215
+      parent: 2
 - proto: WeaponRifleLecter
   entities:
   - uid: 35528
