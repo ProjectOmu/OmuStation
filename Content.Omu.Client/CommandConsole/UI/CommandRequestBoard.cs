@@ -141,7 +141,8 @@ public sealed class CommandRequestBoard
 
     public bool AlertLocked(CommandRequestPrototype proto)
     {
-        return proto.Effect == CommandRequestEffect.AlertLevel && (AlertHeld || AlertFreeAt > _timing.CurTime);
+        return proto.Effect == CommandRequestEffect.AlertLevel
+            && ((AlertHeld && proto.AlertLevel != CurrentAlert) || AlertFreeAt > _timing.CurTime);
     }
 
     // button greys out before you get refused.
