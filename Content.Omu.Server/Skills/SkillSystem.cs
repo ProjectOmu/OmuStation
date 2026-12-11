@@ -77,7 +77,7 @@ public sealed class SkillSystem : SharedSkillSystem
             foreach (var skill in PrototypeManager.EnumeratePrototypes<SkillPrototype>())
             {
                 var adjustment = jobSkills.Specialties.Contains(skill.ID) ? species.Specialty : species.Other;
-                TryAdjustSkill(ev.MindId, skill, adjustment, batchOverride: true);//active batch overrride as we call the Update Skill functon ourselfs
+                TryAdjustSkill(ev.MindId, skill, adjustment, batchOverride: true);//active batch override as we call the Update Skill function ourselves
             }
         }
 
