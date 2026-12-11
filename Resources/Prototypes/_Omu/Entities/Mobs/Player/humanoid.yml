@@ -364,8 +364,8 @@
   parent: EventHumanHECU
   components:
     - type: GhostRole
-      name: ghost-role-information-ert-hecu-name
-      description: ghost-role-information-ert-hecu-description
+      name: ghost-role-information-ert-hecu-comander-name
+      description: ghost-role-information-ert-hecu-comander-description
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
@@ -376,7 +376,7 @@
       boozeStrengthMultiplier: 0.2
     - type: RandomMetadata
       nameSegments:
-      - NamesMilitaryFirst
+      - NamesMilitaryFirstLeader
       - NamesMilitaryLast
       nameFormat: name-format-standard
 
