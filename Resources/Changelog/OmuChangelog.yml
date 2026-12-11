@@ -10957,3 +10957,13 @@ Entries:
         SecretDoublePlusReweighted. 
   id: 1396
   time: '2026-12-11T14:04:19.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Fix
+      message: >-
+        Harpy, Rodentia, Vulpkanin, Shadowkin, and Feroxi should visually align
+        better between character editor and in-game. 
+    - type: Tweak
+      message: 'Feroxi now renders the back slot under the neck slot. '
+  id: 1397
+  time: '2026-12-11T16:31:49.0000000+00:00'
