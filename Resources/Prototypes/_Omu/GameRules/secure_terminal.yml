@@ -10,7 +10,9 @@
     maxOccurrences: 1
   - type: RuleGrids
   - type: LoadMapRule
-    gridPath: /Maps/_Goobstation/Shuttles/retort_hecu.yml
+    gridPath: Maps/_Omu/Shuttles/HECUERT.yml
+  - type: FTLToStationRule
+    hyperspaceTime: 300
 
 # Spawners
 - type: entity
