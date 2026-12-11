@@ -207,7 +207,7 @@ public sealed class SkillSystem : SharedSkillSystem
         return true;
     }
     /// <summary>
-    /// Function that ensures that the mind of the target will recive the required components
+    /// Function that ensures that the mind of the target will receive the required components
     /// </summary>
     public void EnsureAdjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
     {
