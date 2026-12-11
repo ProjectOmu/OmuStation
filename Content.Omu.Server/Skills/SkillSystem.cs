@@ -77,7 +77,7 @@ public sealed class SkillSystem : SharedSkillSystem
             foreach (var skill in PrototypeManager.EnumeratePrototypes<SkillPrototype>())
             {
                 var adjustment = jobSkills.Specialties.Contains(skill.ID) ? species.Specialty : species.Other;
-                TryAjustSkill(ev.MindId, skill, adjustment, batchOverride: true);//active batch overrride as we call the Update Skill functon ourselfs
+                TryAdjustSkill(ev.MindId, skill, adjustment, batchOverride: true);//active batch overrride as we call the Update Skill functon ourselfs
             }
         }
 
@@ -91,7 +91,7 @@ public sealed class SkillSystem : SharedSkillSystem
 
         foreach (var (skill, points) in ev.Profile.SkillAllocation)
         {
-            EnsureAjustSkill(mind, skill, points, batchOverride: true);
+            EnsureAdjustSkill(mind, skill, points, batchOverride: true);
         }
         var holder = EnsureComp<SkillHolderComponent>(mind);
         UpdateSkills((mind, holder));
@@ -184,24 +184,24 @@ public sealed class SkillSystem : SharedSkillSystem
 
         args.PushMarkup(text.ToString());
     }
-    public void EnsureAjustSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs)
+    public void EnsureAdjustSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs)
     {
         if (!_skill_system_effect_toggle) return;
         var holder = AddComp<SkillHolderComponent>(mindId);
         foreach (var iterator in valuePairs)
         {
-            TryAjustSkill(mindId, iterator.Key, iterator.Value, batchOverride: true);
+            TryAdjustSkill(mindId, iterator.Key, iterator.Value, batchOverride: true);
         }
         UpdateSkills(new(mindId, holder));
     }
-    public bool TryAjustSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs, out Dictionary<ProtoId<SkillPrototype>, bool> results)
+    public bool TryAdjustSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs, out Dictionary<ProtoId<SkillPrototype>, bool> results)
     {
         results = new();
         if (!_skill_system_effect_toggle) return false;
         if (!TryComp<SkillHolderComponent>(mindId, out var holder)) return false;
         foreach (var iterator in valuePairs)
         {
-            results[iterator.Key] = TryAjustSkill(mindId, iterator.Key, iterator.Value, batchOverride: true);
+            results[iterator.Key] = TryAdjustSkill(mindId, iterator.Key, iterator.Value, batchOverride: true);
         }
         UpdateSkills(new(mindId, holder));
         return true;
@@ -209,17 +209,17 @@ public sealed class SkillSystem : SharedSkillSystem
     /// <summary>
     /// Function that ensures that the mind of the target will recive the required components
     /// </summary>
-    public void EnsureAjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
+    public void EnsureAdjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
     {
         if (!_skill_system_effect_toggle) return;
         var holder = EnsureComp<SkillHolderComponent>(mindId);
-        TryAjustSkill(mindId, skill, adjustment, batchOverride: batchOverride);
+        TryAdjustSkill(mindId, skill, adjustment, batchOverride: batchOverride);
     }
     /// <summary>
-    /// Tries to ajust the skill level fails if the target does not have a SkillHolder component
+    /// Tries to adjust the skill level fails if the target does not have a SkillHolder component
     /// </summary>
     /// <returns>if skills where added or not</returns>
-    public bool TryAjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
+    public bool TryAdjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
     {
         if (!_skill_system_effect_toggle) return false;
         if (!TryComp<SkillHolderComponent>(mindId, out var holder)) return false;
@@ -258,7 +258,7 @@ public sealed class SkillSystem : SharedSkillSystem
     /// Attempts to set a skill level, returns false if either the target does not have a skill holder component OR if the skill level is already at that level
     /// </summary>
     /// <param name="mindId"></param>
-    /// <param name="onlyIncrease">Will not ajust the value of the Skill level in case it is lower if set to true</param>
+    /// <param name="onlyIncrease">Will not adjust the value of the Skill level in case it is lower if set to true</param>
     /// <returns></returns>
     public bool TrySetSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int value, bool onlyIncrease = false, bool batchOverride = false)
     {
