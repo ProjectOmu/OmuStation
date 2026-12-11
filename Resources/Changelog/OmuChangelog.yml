@@ -10937,3 +10937,9 @@ Entries:
         round.
   id: 1393
   time: '2026-12-10T22:18:27.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Fixed reinforced plating being able to be removed with axes or welders.
+  id: 1394
+  time: '2026-12-11T04:04:21.0000000+00:00'
