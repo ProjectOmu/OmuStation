@@ -218,7 +218,7 @@ public sealed class SkillSystem : SharedSkillSystem
     /// <summary>
     /// Tries to adjust the skill level fails if the target does not have a SkillHolder component
     /// </summary>
-    /// <returns>if skills where added or not</returns>
+    /// <returns>if skills were added or not</returns>
     public bool TryAdjustSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int adjustment, bool batchOverride = false)
     {
         if (!_skill_system_effect_toggle) return false;
