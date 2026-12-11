@@ -76,7 +76,7 @@ public sealed class CommandRequestBoard
     public void UpdateComms(CommunicationsConsoleInterfaceState state)
     {
         _levels = state.AlertLevels ?? new List<string>();
-        CurrentAlert = state.CurrentAlert;
+        CurrentAlert = state.CurrentAlert ?? string.Empty;
         AlertHeld = AlertSwitchLocked || state.AlertLevels == null && !string.IsNullOrEmpty(state.CurrentAlert);
         AlertWorks = (state.AlertLevels != null || AlertHeld) && !float.IsNaN(state.CurrentAlertDelay);
         AlertFreeAt = _timing.CurTime + TimeSpan.FromSeconds(AlertWorks ? Math.Max(0, state.CurrentAlertDelay) : 0);
