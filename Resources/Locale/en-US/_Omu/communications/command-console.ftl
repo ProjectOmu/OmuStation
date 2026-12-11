@@ -308,3 +308,7 @@ command-request-station-access-end-announcement = Access restrictions on all sta
 
 command-request-self-destruct = Self Destruct Code
 command-request-self-destruct-desc = Requests the station self-destruct code from Central Command. Misuse will not be tolerated. Release is at Central Command's discretion.
+
+command-request-ert-hecu = ERT HECU
+command-request-ert-hecu-desc= = Hire a HECU counter-assault team, not as well armed as ERT Sec, but arrive faster
+command-request-ert-hecu-announcement = An overwhelming threat to the station has been reported and an allied HECU counter-assault team has been dispatched. The chain of command has been updated so that HECU mercenaries are above the Head of Security while deployed onto your station. Remaining members of the security team are to aid HECU in combat and/or evacuation of surviving crew.
