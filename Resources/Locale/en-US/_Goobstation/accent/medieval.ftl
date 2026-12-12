@@ -11,9 +11,9 @@ accent-medieval-prefix-4 = By my faith,
 accent-medieval-prefix-5 = By my trowth,
 accent-medieval-prefix-6 = By my word,
 accent-medieval-prefix-7 = Come,
-accent-medieval-prefix-8 = Forsooth, I say,
-accent-medieval-prefix-9 = Forsooth, say I,
-accent-medieval-prefix-10 = Forsooth, sayeth I,
+accent-medieval-prefix-8 = By my troth,
+accent-medieval-prefix-9 = say I,
+accent-medieval-prefix-10 = I trow,
 accent-medieval-prefix-11 = Forsooth,
 accent-medieval-prefix-12 = Hark,
 accent-medieval-prefix-13 = Harketh,
@@ -23,7 +23,7 @@ accent-medieval-prefix-16 = I pray you,
 accent-medieval-prefix-17 = I say,
 accent-medieval-prefix-18 = I sayeth,
 accent-medieval-prefix-19 = I warrant,
-accent-medieval-prefix-20 = If it pleases you,
+accent-medieval-prefix-20 = Good morrow,
 accent-medieval-prefix-21 = In short,
 accent-medieval-prefix-22 = In sooth,
 accent-medieval-prefix-23 = In truth,
@@ -40,14 +40,15 @@ accent-medieval-prefix-33 = Quoth I,
 accent-medieval-prefix-34 = S'wounds,
 accent-medieval-prefix-35 = Sire,
 accent-medieval-prefix-36 = Surely,
-accent-medieval-prefix-37 = There is much in what you say, and yet,
+accent-medieval-prefix-37 = And yet,
 accent-medieval-prefix-38 = What hey,
 accent-medieval-prefix-39 = What ho,
 accent-medieval-prefix-40 = Z'wounds,
 accent-medieval-prefix-41 = Zounds,
 
-accent-medieval-words-1 = My milkshake bring all the boys to the yard, and they're like, "it's better than yours." Damn right it's better than yours. I can teach you, but I have to charge!
-accent-medieval-words-replace-1 = Mine milkshake bringeth all yon gentlefolk to mine yard, and lo they reply, "Tis better than thine." Verily, tis better than thine! I couldst apprentice thee, but I wouldst levy a fee!
+# OMU | Why is this even here???
+# accent-medieval-words-1 = My milkshake bring all the boys to the yard, and they're like, "it's better than yours." Damn right it's better than yours. I can teach you, but I have to charge!
+# accent-medieval-words-replace-1 = Mine milkshake bringeth all yon gentlefolk to mine yard, and lo they reply, "Tis better than thine." Verily, tis better than thine! I couldst apprentice thee, but I wouldst levy a fee!
 
 accent-medieval-words-2 = it is
 accent-medieval-words-replace-2 = 'tis
@@ -109,8 +110,9 @@ accent-medieval-words-replace-20 = I bid thee farewell
 accent-medieval-words-21 = bye
 accent-medieval-words-replace-21 = fare thee well
 
-accent-medieval-words-22 = cya
-accent-medieval-words-replace-22 = cheerio
+# OMU | Random brit talk
+# accent-medieval-words-22 = cya
+# accent-medieval-words-replace-22 = cheerio
 
 accent-medieval-words-23 = murdered
 accent-medieval-words-replace-23 = slain
@@ -175,11 +177,13 @@ accent-medieval-words-replace-42 = bellytimber
 accent-medieval-words-43 = bet
 accent-medieval-words-replace-43 = warrant
 
-accent-medieval-words-44 = go
-accent-medieval-words-replace-44 = a-walk
+# OMU START | a'walk sounds jokey, no good medieval replacement for both going as in travelling, and going as in going to do something.
+# accent-medieval-words-44 = go
+# accent-medieval-words-replace-44 = travel
 
-accent-medieval-words-45 = going
-accent-medieval-words-replace-45 = a-walkin'
+# accent-medieval-words-45 = going
+# accent-medieval-words-replace-45 = faring
+# OMU END
 
 accent-medieval-words-46 = the
 accent-medieval-words-replace-46 = yon
@@ -202,8 +206,9 @@ accent-medieval-words-replace-51 = prithee
 accent-medieval-words-52 = ok
 accent-medieval-words-replace-52 = agreed
 
+# OMU | Makes more sense in the context of asking if someone is okay, but also works when affirming.
 accent-medieval-words-53 = okay
-accent-medieval-words-replace-53 = as you will
+accent-medieval-words-replace-53 = very well
 
 accent-medieval-words-54 = is
 accent-medieval-words-replace-54 = be
@@ -229,8 +234,9 @@ accent-medieval-words-replace-60 = saveth me!
 accent-medieval-words-61 = help me
 accent-medieval-words-replace-61 = saveth me
 
-accent-medieval-words-62 = help
-accent-medieval-words-replace-62 = succor
+# OMU | Nobody knows what this means
+# accent-medieval-words-62 = help
+# accent-medieval-words-replace-62 = succor
 
 accent-medieval-words-63 = could
 accent-medieval-words-replace-63 = couldst
@@ -250,14 +256,16 @@ accent-medieval-words-replace-67 = perchance
 accent-medieval-words-68 = girl
 accent-medieval-words-replace-68 = lady
 
+# OMU EDIT START | Consistency
 accent-medieval-words-69 = woman
-accent-medieval-words-replace-69 = mistress
+accent-medieval-words-replace-69 = lady
 
 accent-medieval-words-70 = girls
 accent-medieval-words-replace-70 = ladies
 
 accent-medieval-words-71 = women
-accent-medieval-words-replace-71 = madames
+accent-medieval-words-replace-71 = ladies
+# OMU EDIT END
 
 accent-medieval-words-72 = cat
 accent-medieval-words-replace-72 = beast
@@ -313,11 +321,13 @@ accent-medieval-words-replace-88 = nightsoil
 accent-medieval-words-89 = those
 accent-medieval-words-replace-89 = yon
 
+# OMU | Ease of reading, wherefore -> forwhy
 accent-medieval-words-90 = why
-accent-medieval-words-replace-90 = wherefore
+accent-medieval-words-replace-90 = forwhy
 
-accent-medieval-words-91 = based
-accent-medieval-words-replace-91 = joly
+# OMU | I have no clue why this word replacement is what it is
+# accent-medieval-words-91 = based
+# accent-medieval-words-replace-91 = joly
 
 accent-medieval-words-92 = cargo tech
 accent-medieval-words-replace-92 = merchant
@@ -409,8 +419,9 @@ accent-medieval-words-replace-120 = alchemist
 accent-medieval-words-121 = bar
 accent-medieval-words-replace-121 = pub
 
+# OMU | Tavern feels better than pub
 accent-medieval-words-122 = bartender
-accent-medieval-words-replace-122 = pubkeeper
+accent-medieval-words-replace-122 = tavernkeep
 
 accent-medieval-words-123 = alcohol
 accent-medieval-words-replace-123 = spirits
@@ -418,11 +429,12 @@ accent-medieval-words-replace-123 = spirits
 accent-medieval-words-124 = beer
 accent-medieval-words-replace-124 = ale
 
+# OMU | "Jester" is way too confusing with a clown on station
 accent-medieval-words-126 = HoP
-accent-medieval-words-replace-126 = Jester
+accent-medieval-words-replace-126 = Seneschal
 
 accent-medieval-words-127 = Head of Personnel
-accent-medieval-words-replace-127 = Jester
+accent-medieval-words-replace-127 = Seneschal
 
 accent-medieval-words-128 = BSO
 accent-medieval-words-replace-128 = Kingsguard
@@ -541,8 +553,9 @@ accent-medieval-words-replace-165 = Witch
 accent-medieval-words-166 = atmos
 accent-medieval-words-replace-166 = Witches
 
+# OMU | Change "ward" to quarters to avoid setting off auto highlight for warden players
 accent-medieval-words-167 = departments
-accent-medieval-words-replace-167 = wards
+accent-medieval-words-replace-167 = quarters
 
 accent-medieval-words-168 = heretic
 accent-medieval-words-replace-168 = blashphemer
@@ -667,8 +680,9 @@ accent-medieval-words-replace-207 = ruffians
 accent-medieval-words-208 = criminals
 accent-medieval-words-replace-208 = ruffians
 
-accent-medieval-words-209 = skibidi
-accent-medieval-words-replace-209 = skee bee dee
+# OMU | I HATE FUN
+# accent-medieval-words-209 = skibidi
+# accent-medieval-words-replace-209 = skee bee dee
 
 accent-medieval-words-210 = nuke
 accent-medieval-words-replace-210 = shell o' holy fire
@@ -682,11 +696,13 @@ accent-medieval-words-replace-212 = addle
 accent-medieval-words-213 = rotted
 accent-medieval-words-replace-213 = desicrated
 
-accent-medieval-words-214 = busy
-accent-medieval-words-replace-214 = rapt
+# OMU START | Nobody knows what these words mean, and they come up too often in conversation
+# accent-medieval-words-214 = busy
+# accent-medieval-words-replace-214 = rapt
 
-accent-medieval-words-215 = occupied
-accent-medieval-words-replace-215 = rapt
+# accent-medieval-words-215 = occupied
+# accent-medieval-words-replace-215 = rapt
+# OMU END
 
 accent-medieval-words-216 = duel
 accent-medieval-words-replace-216 = brawl
@@ -715,17 +731,18 @@ accent-medieval-words-replace-223 = do a jig
 accent-medieval-words-224 = danced
 accent-medieval-words-replace-224 = did a jig
 
-accent-medieval-words-225 = tider
-accent-medieval-words-replace-225 = blackguard
+# OMU START | Weird name, also we don't have assistants anymore
+# accent-medieval-words-225 = tider
+# accent-medieval-words-replace-225 = blackguard
 
-accent-medieval-words-226 = tiders
-accent-medieval-words-replace-226 = blackguards
+# accent-medieval-words-226 = tiders
+# accent-medieval-words-replace-226 = blackguards
 
-accent-medieval-words-227 = assistant
-accent-medieval-words-replace-227 = blacksguard
+# accent-medieval-words-227 = assistant
+# accent-medieval-words-replace-227 = blacksguard
 
-accent-medieval-words-228 = assistants
-accent-medieval-words-replace-228 = blacksguards
+# accent-medieval-words-228 = assistants
+# accent-medieval-words-replace-228 = blacksguards
 
 accent-medieval-words-229 = bot
 accent-medieval-words-replace-229 = the farmers
@@ -733,20 +750,22 @@ accent-medieval-words-replace-229 = the farmers
 accent-medieval-words-230 = bartenders
 accent-medieval-words-replace-230 = pubkeepers
 
-accent-medieval-words-231 = dorms 4
-accent-medieval-words-replace-231 = unspeakable filth pit
+# OMU START | Haha get it the joke is sex
+# accent-medieval-words-231 = dorms 4
+# accent-medieval-words-replace-231 = unspeakable filth pit
 
-accent-medieval-words-232 = dorms four
-accent-medieval-words-replace-232 = unspeakable filth pit
+# accent-medieval-words-232 = dorms four
+# accent-medieval-words-replace-232 = unspeakable filth pit
 
-accent-medieval-words-233 = room 4
-accent-medieval-words-replace-233 = unspeakable filth pit
+# accent-medieval-words-233 = room 4
+# accent-medieval-words-replace-233 = unspeakable filth pit
 
-accent-medieval-words-234 = dorms4
-accent-medieval-words-replace-234 = unspeakable filth pit
+# accent-medieval-words-234 = dorms4
+# accent-medieval-words-replace-234 = unspeakable filth pit
 
-accent-medieval-words-235 = room4
-accent-medieval-words-replace-235 = unspeakable filth pit
+# accent-medieval-words-235 = room4
+# accent-medieval-words-replace-235 = unspeakable filth pit
+# OMU END
 
 accent-medieval-prefix-236 = atmospherics
 accent-medieval-words-replace-236 = Witches
@@ -756,3 +775,11 @@ accent-medieval-words-replace-237 = dost
 
 accent-medieval-prefix-238 = know
 accent-medieval-words-replace-238 = knoweth
+
+# OMU START
+accent-medieval-words-239 = Blueshield
+accent-medieval-words-replace-239 = Kingsguard
+
+accent-medieval-words-240 = Blue shield
+accent-medieval-words-replace-240 = Kingsguard
+# OMU END
