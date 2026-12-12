@@ -220,12 +220,14 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         return BilliardsSimulation.MaxSeconds;
     }
 
-    protected System.Random TableRandom(EntityUid table, EntityUid? user = null)
+    protected RobustRandom TableRandom(EntityUid table, EntityUid? user = null)
     {
         var seed = SharedRandomExtensions.HashCodeCombine((int) Timing.CurTick.Value,
             GetNetEntity(table).Id,
             GetNetEntity(user)?.Id ?? 0);
-        return new System.Random(seed);
+        var rand = new RobustRandom();
+        rand.SetSeed(seed);
+        return rand;
     }
 
     protected bool TryGetCueTip(BilliardsTableComponent table, EntityUid item, out Angle tip)
@@ -449,7 +451,7 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         var table = ent.Comp;
         if (table.AwaitingBreak)
         {
-            var random = TableRandom(ent, args.Actor);
+            var random = (IRobustRandom) TableRandom(ent, args.Actor);
             direction = new Angle(table.BreakAimSpread * random.NextFloat(-1f, 1f)).RotateVec(direction);
             power = Math.Clamp(power * (1f + random.NextFloat(-table.BreakPowerSpread, table.BreakPowerSpread)),
                 MinShotPower,
