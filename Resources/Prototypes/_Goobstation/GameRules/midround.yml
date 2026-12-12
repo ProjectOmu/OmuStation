@@ -73,7 +73,7 @@
   - type: StationEvent
     weight: 1.5       #omu
     earliestStart: 80 #omu
-    minimumPlayers: 100 # OMU change - removes from valid event pool
+    minimumPlayers: 9999 # OMU change - removes from valid event pool # Omu, change the sentinel value to 9999 to really get the point across
     duration: null
     maxOccurrences: 2 #omu
     chaos:
@@ -122,7 +122,7 @@
     weight: 3
     duration: null
     earliestStart: 20
-    minimumPlayers: 100 # OMU was 20 - remove from spawnpool
+    minimumPlayers: 9999 # OMU was 20 - remove from spawnpool # Omu, change the sentinel value to 9999 to really get the point across
     chaos:
       Hostile: 50
       Combat: 20
@@ -192,7 +192,7 @@
     weight: 1
     duration: null
     earliestStart: 45
-    minimumPlayers: 100 # OMU was 50 - remove from spawnpool
+    minimumPlayers: 9999 # OMU was 50 - remove from spawnpool # Omu, change the sentinel value to 9999 to really get the point across
     chaos:
       Hostile: 75
       Combat: 40
@@ -294,7 +294,7 @@
     weight: 1.2
     duration: null
     earliestStart: 30
-    minimumPlayers: 100 # OMU it doesnt work, turning it off
+    minimumPlayers: 9999 # OMU it doesnt work, turning it off # Omu, change the sentinel value to 9999 to really get the point across
     chaos:
       Hostile: 40
       Combat: 50
@@ -331,7 +331,7 @@
     weight: 0.05
     duration: null
     earliestStart: 30
-    minimumPlayers: 100 # OMU was 40 - remove from spawnpool
+    minimumPlayers: 9999 # OMU was 40 - remove from spawnpool # Omu, change the sentinel value to 9999 to really get the point across
     chaos:
       Death: 60
     eventType: HostilesSpawn
@@ -676,7 +676,7 @@
     weight: 1
     duration: null
     earliestStart: 30
-    minimumPlayers: 100 # OMU was 50 - remove from spawnpool
+    minimumPlayers: 9999 # OMU was 50 - remove from spawnpool # Omu, change the sentinel value to 9999 to really get the point across
     chaos:
       Hostile: 40
       Combat: 40
