@@ -326,9 +326,9 @@
   - type: Explosive
     explosionType: Minibomb
     deleteAfterExplosion: false # let damage threshold gib the borg
-    totalIntensity: 30
-    intensitySlope: 20
-    maxIntensity: 20
+    totalIntensity: 50 # Omu edit start: was 30, 20, 20. since we lowered the damage of explosions on our server, the intensity had to be incressed so it gibs the cyborg.
+    intensitySlope: 40
+    maxIntensity: 40 # Omu edit end
     canCreateVacuum: false # its for killing the borg not the station
 
 - type: entity
