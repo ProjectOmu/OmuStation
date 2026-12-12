@@ -76,7 +76,7 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: GearAcidifierImplant
-  name: gear-acidifier implant
+  name: gear acidifier implant
   description: Dissolves all items carried by the user when activated or on death, leaving their body unharmed.
   categories: [ HideSpawnMenu ]
   components:
@@ -110,6 +110,7 @@
     - id
     - belt
     - back
+    - storagebase
     - left hand
     - right hand
     - hand_left
