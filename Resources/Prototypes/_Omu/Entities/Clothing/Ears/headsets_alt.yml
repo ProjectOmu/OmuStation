@@ -114,3 +114,12 @@
     sprite: _Omu/Clothing/Ears/Headsets/drillsergeant.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Ears/Headsets/drillsergeant.rsi
+
+- type: entity
+  parent: ClothingHeadsetAltCentComSec
+  id: ClothingHeadsetAltHECU
+  name: HECU over-ear headset
+  components:
+  - type: RadioChime
+    sound:
+      path: /Audio/_Omu/Effects/Radio/hecu.ogg
