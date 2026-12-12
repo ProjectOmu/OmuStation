@@ -110674,19 +110674,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -34.5,51.5
       parent: 2
-# OMU | Commented out alongside the AKM
-# - proto: MagazineLightRifle
-#   entities:
-#   - uid: 16731
-#     components:
-#     - type: Transform
-#       pos: -24.328882,2.6569912
-#       parent: 2
-  - uid: 16732
-    components:
-    - type: Transform
-      pos: -24.563257,2.6569912
-      parent: 2
 - proto: MailingUnit
   entities:
   - uid: 16735
