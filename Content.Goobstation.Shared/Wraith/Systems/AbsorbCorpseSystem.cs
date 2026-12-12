@@ -160,7 +160,6 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, CorporealEffect,
             TimeSpan.FromSeconds(10), true);
         PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates);
-        args.Handled = true;
     }  // Omu edit end
 
     #endregion
