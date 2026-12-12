@@ -1,3 +1,10 @@
+- type: randomHumanoidSettings
+  id: EventHumanHECU
+  parent: EventHumanoid
+  speciesWhitelist: Human
+#  - Human Uncomment this after whitelist gets multi species support
+#  - Dwarf
+
 - type: entity
   parent: MobOvinia
   id: MobOviniaRandom
@@ -300,7 +307,7 @@
 # Special Operations
 - type: entity
   id: RandomHumanoidSpecOpsHECUSpawner
-  name: Special Operations 
+  name: Special Operations
   suffix: SpecOps
   components:
   - type: Sprite
@@ -334,3 +341,117 @@
     - NamesMilitaryFirstLeader
     - NamesMilitaryLast
     nameFormat: name-format-standard
+
+# ERT HECU Leader
+- type: entity
+  id: RandomHumanoidERTLeaderHECUSpawner
+  name: ERT HECU Commander
+  suffix: ERTRole, HECU
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuCommander
+
+- type: randomHumanoidSettings
+  id: ERTHecuCommander
+  parent: EventHumanHECU
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ert-hecu-comander-name
+      description: ghost-role-information-ert-hecu-comander-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ ERTHECUCommanderGear ]
+      roleLoadout: [ RoleSurvivalMilitaryDouble ]
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.2
+    - type: RandomMetadata
+      nameSegments:
+      - NamesMilitaryFirstLeader
+      - NamesMilitaryLast
+      nameFormat: name-format-standard
+
+# ERT HECU Corpsman
+- type: entity
+  id: RandomHumanoidERTCorpsHECUSpawner
+  name: ERT HECU Corpsman
+  suffix: ERTRole, HECU
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuCorpsman
+
+- type: randomHumanoidSettings
+  id: ERTHecuCorpsman
+  parent: EventHumanHECU
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ert-hecu-corpsman-name
+      description: ghost-role-information-ert-hecu-corpsman-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ ERTHECUCorpsmanGear ]
+      roleLoadout: [ RoleSurvivalMilitaryDouble ]
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.2
+    - type: RandomMetadata
+      nameSegments:
+      - NamesMilitaryFirst
+      - NamesMilitaryLast
+      nameFormat: name-format-standard
+
+# ERT HECU
+- type: entity
+  id: RandomHumanoidERTHECUSpawner
+  name: ERT HECU Operative
+  suffix: ERTRole, HECU
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuSoldier
+
+- type: randomHumanoidSettings
+  id: ERTHecuSoldier
+  parent: EventHumanHECU
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ert-hecu-name
+      description: ghost-role-information-ert-hecu-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ ERTHECUOperativeGear ]
+      roleLoadout: [ RoleSurvivalMilitaryDouble ]
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.2
+    - type: RandomMetadata
+      nameSegments:
+      - NamesMilitaryFirst
+      - NamesMilitaryLast
+      nameFormat: name-format-standard

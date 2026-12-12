@@ -285,3 +285,24 @@
   reason: true
   fee: 10000
   review: Required
+
+# HECU ERT
+- type: commandRequest
+  id: ErtHECU
+  name: command-request-ert-hecu
+  description: command-request-ert-hecu-desc
+  announcement: command-request-ert-hecu-announcement
+  color: "#de3a3a"
+  effect: GameRule
+  gameRule: ERTHECUSpawn
+  signers:
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  - [ Captain, NanotrasenRepresentative, HeadOfSecurity ]
+  delay: 2m
+  transit: 5m
+  expiry: 30s
+  oneTime: true
+  reason: true
+  fee: 8000
+  review: Auto
+  duress: Blocked
