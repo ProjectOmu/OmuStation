@@ -1,0 +1,144 @@
+// UI code. woe upon ye who enter here. this is the crt shader. did i mention i own a lot of crts?
+
+uniform highp float warp;
+uniform highp float wobble;
+uniform highp float seed;
+
+const highp float Bulge = 0.004;
+const highp float GlowStrength = 0.35;
+const highp float Fringe = 0.0009;
+const highp float CornerRadius = 9.0;
+const highp float ScanlineDepth = 0.22;
+const highp float MaskDepth = 0.06;
+const highp float Tau = 6.2831853;
+
+highp vec2 bend(highp vec2 uv) {
+    highp vec2 centered = uv * 2.0 - 1.0;
+    centered *= 1.0 + Bulge * centered.yx * centered.yx;
+    return centered * 0.5 + 0.5;
+}
+
+highp vec2 magnetized(highp vec2 tube, highp vec2 pixel, highp float twist) {
+    highp float aspect = pixel.y / pixel.x;
+    highp vec2 pole = vec2(0.3 + 0.6 * fract(seed * 7.3), 0.55 + 0.45 * fract(seed * 4.1));
+    highp vec2 reach = (tube - pole) * vec2(aspect, 1.0);
+    highp float turn = twist * warp * warp * 7.0 * exp(-length(reach) * 2.2);
+    highp vec2 turned = vec2(
+        reach.x * cos(turn) - reach.y * sin(turn),
+        reach.x * sin(turn) + reach.y * cos(turn));
+    highp vec2 sway = vec2(sin(tube.y * 3.4 + seed * 21.0), sin(tube.x * 2.9 + seed * 17.0));
+    return pole + turned / vec2(aspect, 1.0) + sway * 0.025 * warp * warp;
+}
+
+highp vec3 inside(highp vec2 uv) {
+    highp vec2 room = step(vec2(0.0), uv) * step(uv, vec2(1.0));
+    return zTexture(clamp(uv, 0.0, 1.0)).rgb * room.x * room.y;
+}
+
+highp vec3 hue(highp float turn) {
+    return 0.3 + 0.7 * (0.5 + 0.5 * cos(Tau * (turn + vec3(0.0, 0.333, 0.667))));
+}
+
+highp float grain(highp vec2 spot) {
+    return fract(sin(dot(spot, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+highp float blotch(highp vec2 uv, highp vec2 center, highp float radius) {
+    highp float reach = distance(uv, center) / radius;
+    return clamp(1.0 - reach * reach, 0.0, 1.0);
+}
+
+highp vec3 smeared(highp vec2 uv) {
+    highp vec3 sum = vec3(0.0);
+    for (int tap = 0; tap < 5; tap++) {
+        sum += inside(uv + vec2(float(tap) * 0.012 * wobble, 0.0));
+    }
+    return sum / 5.0;
+}
+
+void fragment() {
+    highp vec2 tube = bend(UV);
+    highp vec2 pixel = TEXTURE_PIXEL_SIZE;
+
+    highp float frame = floor(TIME * 60.0);
+    highp float stripe = floor(tube.y / pixel.y / 2.0);
+    highp vec2 jitter = vec2(
+        (grain(vec2(stripe, frame)) - 0.5) * 0.18 + (grain(vec2(frame, 3.0)) - 0.5) * 0.1,
+        (grain(vec2(frame, 7.0)) - 0.5) * 0.06);
+    highp vec2 shaken = tube + jitter * sqrt(wobble);
+    highp vec2 uv = shaken;
+    highp vec2 redUv = shaken;
+    highp vec2 blueUv = shaken;
+    if (warp > 0.0) {
+        uv = magnetized(shaken, pixel, 1.0);
+        redUv = magnetized(shaken, pixel, 1.06);
+        blueUv = magnetized(shaken, pixel, 0.94);
+    }
+
+    highp vec2 edge = min(tube, 1.0 - tube) / pixel;
+    highp vec2 cornerDistance = max(vec2(CornerRadius) - edge, 0.0);
+    highp float glass = 1.0 - smoothstep(CornerRadius - 1.5, CornerRadius, length(cornerDistance));
+    glass *= step(0.0, min(edge.x, edge.y));
+
+    highp vec2 drift = (uv - 0.5) * Fringe * 2.0;
+    highp vec4 center = zTexture(clamp(uv, 0.0, 1.0));
+    highp float onScreen = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
+    center.a *= onScreen;
+    highp vec3 picture = vec3(
+        inside(redUv + drift).r,
+        center.g * onScreen,
+        inside(blueUv - drift).b);
+    if (wobble > 0.0) {
+        picture = mix(picture, smeared(uv), min(1.0, wobble * 1.5));
+        picture *= 1.0 + (0.9 - 1.4 * grain(vec2(frame, 11.0))) * wobble;
+    }
+
+    if (warp > 0.0) {
+        highp vec2 corner = vec2(step(0.5, fract(seed * 7.0)), step(0.5, fract(seed * 13.0)));
+        highp vec2 wander = vec2(fract(seed * 3.1), fract(seed * 5.7)) * 0.3 - 0.15;
+        highp float purple = blotch(tube, mix(vec2(0.08), vec2(0.92), corner) + wander, 0.8);
+        highp float green = blotch(tube, mix(vec2(0.92), vec2(0.08), corner) - wander.yx, 0.6);
+        highp float first = fract(seed * 17.0);
+        highp vec3 firstTint = hue(first);
+        highp vec3 secondTint = hue(first + 0.4 + 0.2 * fract(seed * 29.0));
+        highp vec3 tint = (firstTint * purple + secondTint * green) / max(purple + green, 0.0001);
+        highp float stained = clamp(purple + green, 0.0, 1.0) * min(1.0, warp * warp * 1.4);
+        highp float luma = dot(picture, vec3(0.3, 0.55, 0.15));
+        picture = mix(picture, luma * tint * 1.7, stained * 0.85);
+        picture += tint * stained * 0.06;
+    }
+
+    highp vec3 glow = vec3(0.0);
+    glow += inside(uv + vec2(2.0, 0.0) * pixel);
+    glow += inside(uv - vec2(2.0, 0.0) * pixel);
+    glow += inside(uv + vec2(0.0, 2.0) * pixel);
+    glow += inside(uv - vec2(0.0, 2.0) * pixel);
+    glow += inside(uv + vec2(4.0, 3.0) * pixel) * 0.5;
+    glow += inside(uv - vec2(4.0, 3.0) * pixel) * 0.5;
+    glow += inside(uv + vec2(4.0, -3.0) * pixel) * 0.5;
+    glow += inside(uv - vec2(4.0, -3.0) * pixel) * 0.5;
+    highp float surround = dot(glow, vec3(1.0 / 18.0));
+    glow *= GlowStrength / 6.0 * (1.0 - smoothstep(0.4, 0.6, surround));
+
+    highp float row = uv.y / pixel.y;
+    highp float scanline = 1.0 - ScanlineDepth * step(2.0, mod(floor(row), 3.0));
+
+    highp float column = mod(floor(FRAGCOORD.x), 3.0);
+    highp vec3 mask = vec3(1.0 - MaskDepth);
+    mask += vec3(column == 0.0, column == 1.0, column == 2.0) * MaskDepth * 2.0;
+
+    highp float vignette = pow(16.0 * tube.x * tube.y * (1.0 - tube.x) * (1.0 - tube.y), 0.22);
+    highp float flicker = 1.0 + 0.012 * sin(TIME * 57.0);
+    highp float band = 1.0 + 0.035 * smoothstep(0.08, 0.0, abs(uv.y - fract(TIME * 0.07)));
+
+    highp float shade = scanline * vignette * flicker * band;
+    highp float alpha = center.a;
+    highp vec3 lit = (picture + glow) * mask * mix(1.0, shade, 0.5) * 1.06;
+    lit /= max(1.0, max(lit.r, max(lit.g, lit.b)));
+    highp float cover = 1.0 - (1.0 - alpha) * shade;
+    cover = max(cover, max(lit.r, max(lit.g, lit.b)));
+
+    lit *= glass;
+    cover = mix(0.9, cover, glass);
+    COLOR = vec4(lit / max(cover, 0.0001), cover);
+}

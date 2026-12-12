@@ -21,3 +21,13 @@
   id: BilliardsBalls
   kind: source
   path: "/Textures/_Omu/Shaders/billiards_balls.swsl"
+
+- type: shader
+  id: SegmentLetters
+  kind: source
+  path: "/Textures/_Omu/Shaders/segment_letters.swsl"
+
+- type: shader
+  id: CrtScreen
+  kind: source
+  path: "/Textures/_Omu/Shaders/crt_screen.swsl"
