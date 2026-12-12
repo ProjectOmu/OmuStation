@@ -172988,24 +172988,23 @@ entities:
     - type: Transform
       pos: 56.5,-2.5
       parent: 2
-# OMU | Commented out alongside the AKM
-# - proto: MagazineLightRifle
-#   entities:
-#   - uid: 36966
-#     components:
-#     - type: Transform
-#       pos: 52.673126,88.3864
-#       parent: 2
-#   - uid: 36967
-#     components:
-#     - type: Transform
-#       pos: 52.541996,88.3864
-#       parent: 2
-#   - uid: 36968
-#     components:
-#     - type: Transform
-#       pos: 52.4296,88.37705
-#       parent: 2
+- proto: MagazineLightRifle
+  entities:
+  - uid: 36966
+    components:
+    - type: Transform
+      pos: 52.673126,88.3864
+      parent: 2
+  - uid: 36967
+    components:
+    - type: Transform
+      pos: 52.541996,88.3864
+      parent: 2
+  - uid: 36968
+    components:
+    - type: Transform
+      pos: 52.4296,88.37705
+      parent: 2
 - proto: MagazinePistol
   entities:
   - uid: 16057
