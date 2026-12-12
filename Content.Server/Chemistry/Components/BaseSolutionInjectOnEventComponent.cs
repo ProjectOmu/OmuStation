@@ -83,4 +83,16 @@ public abstract partial class BaseSolutionInjectOnEventComponent : Component
     [ViewVariables]
     public float SpeedMultiplier = 1f;
     // </Goobstation>
+    
+    // <Omustation>
+    /// <summary>
+    /// Whether this injects through hardsuits (outerClothing with a PressureProtectionComponent)
+    /// or outerClothing items that have the Hardsuit tag (e.g. bombsuits).
+    /// </summary>
+    /// <remarks>
+    /// blocking completely prevents injection, regardless of if the projectile pierces or not
+    /// </remarks>
+    [DataField]
+    public bool BlockedByHardsuits = false;
+    // </Omustation>
 }
