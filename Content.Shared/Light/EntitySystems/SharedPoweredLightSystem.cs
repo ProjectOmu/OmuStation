@@ -65,6 +65,9 @@ public abstract class SharedPoweredLightSystem : EntitySystem
         var lights = EntityQueryEnumerator<PoweredLightComponent, SharedApcPowerReceiverComponent>();
         while (lights.MoveNext(out var uid, out var light, out var powerReceiver))
         {
+            if (!Exists(uid) || !TerminatingOrDeleted(uid))
+                continue;
+
             if (!light.StartBlinking)
                 continue;
 
