@@ -182,11 +182,13 @@
   id: ClothingNeckCloakPlural
   equipment:
     neck: ClothingNeckCloakPlural
+  groupBy: "pin"
 
 - type: loadout
   id: ClothingNeckScarfStripedPlural
   equipment:
     neck: ClothingNeckScarfStripedPlural
+  groupBy: "pin" 
 
 - type: loadout
   id: BarberScissors
@@ -243,3 +245,94 @@
   storage:
     back:
     - MysteryStaffPlushieBox
+
+- type: loadout
+  id: ClothingEarmuffsPink
+  storage:
+    back:
+    - ClothingEarmuffsPink
+  groupBy: "earmuffs"
+
+- type: loadout
+  id: ClothingEarmuffsBlue
+  storage:
+    back:
+    - ClothingEarmuffsBlue
+  groupBy: "earmuffs"
+
+- type: loadout
+  id: ClothingEarmuffsGreen
+  storage:
+    back:
+    - ClothingEarmuffsGreen
+  groupBy: "earmuffs"
+
+- type: loadout
+  id: ClothingEarmuffsBlack
+  storage:
+    back:
+    - ClothingEarmuffsBlack
+  groupBy: "earmuffs"
+
+- type: loadout
+  id: ClothingEarmuffsWhite
+  storage:
+    back:
+    - ClothingEarmuffsWhite
+  groupBy: "earmuffs"
+
+- type: loadout
+  id: ClothingHatHairIceCream
+  storage:
+    back:
+    - ClothingHatHairIceCream
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairRibbon
+  storage:
+    back:
+    - ClothingHatHairRibbon
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairPinkClip
+  storage:
+    back:
+    - ClothingHatHairPinkClip
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairBlueClip
+  storage:
+    back:
+    - ClothingHatHairBlueClip
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairYellowClip
+  storage:
+    back:
+    - ClothingHatHairYellowClip
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairWhiteClip
+  storage:
+    back:
+    - ClothingHatHairWhiteClip
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairBlackClip
+  storage:
+    back:
+    - ClothingHatHairBlackClip
+  groupBy: "hats"
+
+- type: loadout
+  id: ClothingHatHairPinkFlowers
+  storage:
+    back:
+    - ClothingHatHairPinkFlowers
+  groupBy: "hats"
