@@ -38,11 +38,14 @@ public sealed class PoweredLightSystem : SharedPoweredLightSystem
 
         light.LastGhostBlink = time;
 
-        ToggleBlinkingLight(uid, light, true);
-        uid.SpawnTimer(light.GhostBlinkingTime, () =>
-        {
-            ToggleBlinkingLight(uid, light, false);
-        });
+        // Omu start - RT276.0.6
+        //ToggleBlinkingLight(uid, light, true);
+        //uid.SpawnTimer(light.GhostBlinkingTime, () =>
+        //{
+        //    ToggleBlinkingLight(uid, light, false);
+        //});
+        SetBlinking((uid, light), true);
+        // Omu end - RT276.0.6
 
         args.Handled = true;
     }

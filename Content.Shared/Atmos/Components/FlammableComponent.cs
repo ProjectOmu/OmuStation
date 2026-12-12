@@ -92,5 +92,22 @@ namespace Content.Shared.Atmos.Components
 
         [DataField]
         public ProtoId<AlertPrototype> FireAlert = "Fire";
+
+        // Omu start - RT276.0.6
+        /// <summary>
+        /// Determines if the resisting timer should start
+        /// </summary>
+        public bool ResistingStart = false;
+
+        /// <summary>
+        /// Tracker for resist time, if the resisting timer is active
+        /// </summary>
+        public TimeSpan ResistingTime = TimeSpan.Zero;
+
+        /// <summary>
+        /// Tracker for resist time, if the resisting timer is active
+        /// </summary>
+        public TimeSpan ResistingDuration = TimeSpan.FromSeconds(2);
+        // Omu end - RT276.0.6
     }
 }

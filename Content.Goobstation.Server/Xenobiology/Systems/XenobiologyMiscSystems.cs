@@ -20,6 +20,7 @@ namespace Content.Goobstation.Server.Xenobiology.Systems;
 // any other bs needed serverside
 public sealed class XenobiologyMiscSystems : EntitySystem
 {
+    [Dependency] private readonly SharedMapSystem _mapSystem = default!; // Omu RT276.0.6
     public override void Initialize()
     {
         SubscribeLocalEvent<ReactiveComponent, ExtinguishNearby>(OnExtinguish);
@@ -79,15 +80,15 @@ public sealed class XenobiologyMiscSystems : EntitySystem
         var mapCoords = transformSys.GetMapCoordinates(uid, xform);
 
 
-        if (!mapMan.TryFindGridAt(mapCoords, out _, out var grid)
-            || !grid.TryGetTileRef(xform.Coordinates, out var tileRef)
+        if (!mapMan.TryFindGridAt(mapCoords, out var gridUid, out var grid) // Omu RT276.0.6
+            || !_mapSystem.TryGetTileRef(gridUid, grid, xform.Coordinates, out var tileRef) // Omu RT276.0.6
             || tileRef.Tile.IsEmpty)
             return;
 
         if (spreaderSys.RequiresFloorToSpread(args.SmokePrototype.ToString()) && tileRef.Tile.IsEmpty)
             return;
 
-        var coords = grid.MapToGrid(mapCoords);
+        var coords = _mapSystem.MapToGrid(gridUid, mapCoords); // Omu RT276.0.6
         var ent = EntityManager.SpawnAtPosition(args.SmokePrototype, coords.SnapToGrid());
         if (!EntityManager.TryGetComponent<SmokeComponent>(ent, out var smoke))
         {

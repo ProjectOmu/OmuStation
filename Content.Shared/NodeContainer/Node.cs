@@ -10,6 +10,7 @@ namespace Content.Shared.NodeContainer;
 [ImplicitDataDefinitionForInheritors]
 public abstract partial class Node
 {
+    [Dependency] public readonly SharedMapSystem _mapSystem = default!; // Omu RT276.0.6
     /// <summary>
     ///     An ID used as a criteria for combining into groups. Determines which <see cref="INodeGroup"/>
     ///     implementation is used as a group, detailed in <see cref="INodeGroupFactory"/>.
@@ -92,9 +93,10 @@ public abstract partial class Node
     /// of this asymmetric relation are made to manually update with <see cref="NodeGroupSystem.QueueReflood"/>.
     /// </para>
     /// </remarks>
-    public abstract IEnumerable<Node> GetReachableNodes(TransformComponent xform,
+    public abstract IEnumerable<Node> GetReachableNodes(
+        Entity<TransformComponent> xform,
         EntityQuery<NodeContainerComponent> nodeQuery,
         EntityQuery<TransformComponent> xformQuery,
-        MapGridComponent? grid,
+        Entity<MapGridComponent>? grid,
         IEntityManager entMan);
 }
