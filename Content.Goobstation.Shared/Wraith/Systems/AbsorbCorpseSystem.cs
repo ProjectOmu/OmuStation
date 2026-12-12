@@ -35,7 +35,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
     [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly ISharedAdminLogManager _admin = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffectsOld = default!; // Omu edit: As much as I've tried, tried, and tried. I can not for the life of me get corporeal (A wizden status effect btw) to work with the new status effect system. I'm not sure if I should blame the new system, wizden, or myself.
+    [Dependency] private readonly StatusEffectsSystem _statusEffectsOld = default!; // Omu edit
     [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Omu edit
 
     public override void Initialize()
