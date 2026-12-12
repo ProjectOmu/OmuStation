@@ -133,6 +133,35 @@
       - !type:CharacterMindshieldRequirement
 
 - type: entity
+  parent: [ BaseSkillTrainerSyndicate, MedicalSkilltrainer ]
+  id: MedicalSkilltrainerSyndicateNuclear
+  suffix: Medical
+  components:
+  - type: SkillGranting
+    skills:
+      Medical: 3
+  - type: ExtendDescription
+    descriptionList:
+    - description: skill-trainer-syndicate-extended-medical-nuclear
+      fontSize: 12
+      color: "#880000"
+      requireDetailRange: false
+      requirements:
+      - !type:CharacterAntagonistRequirement
+        antagonists:
+        - Traitor
+        - TraitorSleeper
+        - Nukeops
+        - NukeopsMedic
+        - NukeopsCommander
+    - description: mindshield-extenddescription-emag
+      fontSize: 12
+      color: "#11aaff"
+      requireDetailRange: true
+      requirements:
+      - !type:CharacterMindshieldRequirement
+
+- type: entity
   parent: BaseSkillTrainer
   id: CombatSkilltrainer
   name: combat skill trainer
