@@ -286,7 +286,10 @@ public sealed partial class ChangelingSystem
         var totalFood = FixedPoint2.New(0);
         foreach (var (_, sol) in _solution.EnumerateSolutions((target, solMan)))
             foreach (var proto in BiomassAbsorbedChemicals)
-                totalFood += sol.Comp.Solution.GetTotalPrototypeQuantity(proto);
+            {
+                var soln = sol.Comp.Solution; // Omu - Wizden compatibility
+                totalFood += soln.GetTotalPrototypeQuantity(proto); // Omu - Wizden compatibility
+            }
 
         if (food.RequiresSpecialDigestion || totalFood == 0) // no eating winter coats or food that won't give you anything
         {
