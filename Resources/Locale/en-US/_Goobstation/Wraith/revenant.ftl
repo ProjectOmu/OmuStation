@@ -8,4 +8,7 @@ revenant-touch-of-evil-end = The effect of the touch wears off...
 wraith-must-be-corporeal = You must be in corporeal form in order to use this action.
 collective-mind-wraith = Wraithmind
 # Omu edit
-wraith-wp-action-needs = [color=Red]{$wp}WP and at least {$ac} corpses absorbed[/color]
+wraith-wp-action-needs = [color=Red]{$wp}WP{ $ac ->
+        [0] {""}
+        *[other] {" "}and at least {$ac} corpses absorbed
+    }[/color]
