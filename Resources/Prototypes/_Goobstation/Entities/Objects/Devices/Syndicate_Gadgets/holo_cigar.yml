@@ -18,7 +18,7 @@
     size: Tiny
     sprite: Objects/Consumable/Smokeables/Cigars/cigar.rsi
     heldPrefix: unlit
-  - type: Tag
+  - type: Tag # Omu start
     tags:
     - IPCMaskWearable # Omu - Allow IPCs to smoke.
   - type: Appearance
