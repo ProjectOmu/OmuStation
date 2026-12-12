@@ -10868,3 +10868,108 @@ Entries:
         remains unchanged.
   id: 1385
   time: '2026-12-08T01:13:17.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: Crewlets can learn a much wider variety of actions.
+    - type: Add
+      message: >-
+        Silicons can have crewlets, and pressing a flesh anomaly core into a
+        borg or IPC seeds one.
+  id: 1386
+  time: '2026-12-09T05:52:03.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Tweak
+      message: >-
+        Pilk now deals minor poison damage and causes vomiting. Why were you
+        drinking spoiled milk?
+  id: 1387
+  time: '2026-12-09T19:39:17.0000000+00:00'
+- author: JoofusDoofus
+  changes:
+    - type: Tweak
+      message: Mail Goblins now have a special sprite when killed.
+  id: 1388
+  time: '2026-12-09T21:14:15.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: Most hats should now look better on avali.
+  id: 1389
+  time: '2026-12-09T21:37:21.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Add
+      message: Special Forces. A new branch of HECU spawnable by admins.
+  id: 1390
+  time: '2026-12-09T22:32:31.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Add
+      message: >-
+        The comms console is now the command console, featuring proper
+        retro-futuristic skeuomorphism. Handheld comms consoles get a unique
+        e-ink variant.
+    - type: Remove
+      message: >-
+        Removed the horrendously designed secure terminal and merged its
+        functionality with the redesigned command console.
+    - type: Tweak
+      message: Some requests from Command Consoles arrive faster.
+    - type: Tweak
+      message: >-
+        The command console checks approvals based on ID, not the player
+        themself.
+  id: 1391
+  time: '2026-12-10T01:30:21.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Fix
+      message: Basilisks will no longer be attacked by other Vgroid monsters.
+  id: 1392
+  time: '2026-12-10T07:27:10.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Internal Affairs Agent can no longer activate after 90 minutes into the
+        round.
+  id: 1393
+  time: '2026-12-10T22:18:27.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Fixed reinforced plating being able to be removed with axes or welders.
+  id: 1394
+  time: '2026-12-11T04:04:21.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: Command consoles no longer have a panic attack when used off station.
+  id: 1395
+  time: '2026-12-11T05:14:17.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: >-
+        SecretDoublePlus has been rebalanced to a new gamemode called
+        SecretDoublePlusReweighted. 
+  id: 1396
+  time: '2026-12-11T14:04:19.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Fix
+      message: >-
+        Harpy, Rodentia, Vulpkanin, Shadowkin, and Feroxi should visually align
+        better between character editor and in-game. 
+    - type: Tweak
+      message: 'Feroxi now renders the back slot under the neck slot. '
+  id: 1397
+  time: '2026-12-11T16:31:49.0000000+00:00'
+- author: Willfullyheretical
+  changes:
+    - type: Add
+      message: Crew morale crates can now contain Veron-612 plushies.
+  id: 1398
+  time: '2026-12-11T23:22:44.0000000+00:00'

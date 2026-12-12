@@ -5,6 +5,7 @@ using Content.Omu.Shared.Paper;
 using Content.Shared.Chat;
 using Content.Shared.Crayon;
 using Content.Shared.Decals;
+using Content.Shared.DoAfter;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Paper;
 using Robust.Shared.Map;
@@ -17,6 +18,11 @@ public sealed partial class CrewletBrainSystem
 {
     private const string DefaultSignatureFont = "Default";
     private const string CrayonDecalTag = "crayon";
+
+    private const CrewletFacts ReflexFacts = CrewletFacts.Critical
+        | CrewletFacts.Dead
+        | CrewletFacts.Helpless
+        | CrewletFacts.Cuffed;
 
     private readonly List<CrewletToolChoice> _toolChoices = new();
     private readonly List<string> _drawings = new();
@@ -41,21 +47,11 @@ public sealed partial class CrewletBrainSystem
                     return;
                 }
 
-                var picked = PickToolUse(ent, now);
-                if (picked != null && picked == brain.ToolTarget && brain.ToolHabit?.Tool is { } shape)
-                {
-                    FormTool(ent, shape, now);
-                    return;
-                }
+                if (PickToolUse(ent, now) is { } first)
+                    BeginToolUse(ent, first, now);
+                else
+                    Fail(ent, now);
 
-                if (picked is not { } first)
-                {
-                    End(ent);
-                    return;
-                }
-
-                brain.Target = first;
-                Approach(ent, first, Handless(brain) ? brain.InteractRange : brain.MeleeRange, now);
                 return;
             case CrewletStep.Approach when !Handless(brain):
                 switch (Move(ent, now))
@@ -112,10 +108,67 @@ public sealed partial class CrewletBrainSystem
                 Perform(ent, held, now);
                 return;
             case CrewletStep.Wait:
-                if (now >= brain.StepEnds)
+                if (now < brain.StepEnds
+                    || (HasComp<ActiveDoAfterComponent>(ent) && now < brain.StepEnds + brain.HabitWatchTime))
+                    return;
+
+                if (!Continue(ent, now))
                     End(ent);
                 return;
         }
+    }
+
+    private void BeginToolUse(Entity<CrewletBrainComponent> ent, EntityUid first, TimeSpan now)
+    {
+        var brain = ent.Comp;
+        if (first == brain.ToolTarget && TryToolHabit(brain, out var habit) && habit.Form is { } shape)
+        {
+            FormTool(ent, shape, habit.ToolState, now);
+            return;
+        }
+
+        brain.Target = first;
+        Approach(ent, first, ApproachRange(brain), now);
+    }
+
+    private bool WantsReflex(Entity<CrewletBrainComponent> ent, TimeSpan now)
+    {
+        var brain = ent.Comp;
+        if (!brain.Scanned
+            || HeldItem(ent) != null
+            || !IsReady(brain, CrewletActivity.Reflex, now)
+            || !brain.Habits.Exists(Reflexive))
+            return false;
+
+        Scan(ent);
+        var total = 0f;
+        foreach (var habit in brain.Habits)
+        {
+            if (Reflexive(habit))
+                total += AddHabitChoice(ent, habit, HabitWeight(brain, habit), false, now);
+        }
+
+        _toolChoices.Clear();
+        _scan.Clear();
+        return total > 0f;
+    }
+
+    private static bool Reflexive(CrewletHabit habit)
+    {
+        return habit.Learned && (habit.Facts & ~habit.Varied & ReflexFacts) != CrewletFacts.None;
+    }
+
+    private static bool TryToolHabit(CrewletBrainComponent brain, out CrewletHabit habit)
+    {
+        if (brain.Mixup is { } mixup && mixup.Key == brain.ToolHabit)
+        {
+            habit = mixup;
+            return true;
+        }
+
+        var index = brain.ToolHabit is { } key ? IndexOf(brain.Habits, key) : -1;
+        habit = index >= 0 ? brain.Habits[index] : default;
+        return index >= 0;
     }
 
     private bool CanForm(CrewletBrainComponent brain, EntProtoId shape)
@@ -132,7 +185,7 @@ public sealed partial class CrewletBrainSystem
         return true;
     }
 
-    private void FormTool(Entity<CrewletBrainComponent> ent, EntProtoId shape, TimeSpan now)
+    private void FormTool(Entity<CrewletBrainComponent> ent, EntProtoId shape, CrewletToolState state, TimeSpan now)
     {
         var brain = ent.Comp;
         var tool = Spawn(shape, Transform(ent).Coordinates);
@@ -144,10 +197,7 @@ public sealed partial class CrewletBrainSystem
             return;
         }
 
-        var index = brain.ToolHabit is { } key ? IndexOf(brain.Habits, key) : -1;
-        if (index >= 0)
-            ApplyToolState(ent, tool, brain.Habits[index].ToolState);
-
+        ApplyToolState(ent, tool, state);
         brain.FormedTool = tool;
         brain.Target = tool;
         _chat.TrySendInGameICMessage(ent,
@@ -217,6 +267,8 @@ public sealed partial class CrewletBrainSystem
         var wait = DoAfterWait(ent, nextId);
         brain.LastHabit = brain.ToolHabit;
         brain.UntrainUntil = now + wait + brain.UntrainWindow;
+        if (TryToolHabit(brain, out var habit) && habit.Phrase is { } phrase)
+            Say(ent, phrase);
 
         WaitFor(ent, wait, now);
     }
@@ -228,7 +280,8 @@ public sealed partial class CrewletBrainSystem
             Cooldown(ent, tried, brain.TargetCooldown, now);
 
         if (brain.FormedTool != null
-            || brain.ToolHabit?.Tool is not { } shape
+            || !TryToolHabit(brain, out var habit)
+            || habit.Form is not { } shape
             || !Present(brain.ToolTarget)
             || !CanForm(brain, shape))
         {
@@ -239,7 +292,7 @@ public sealed partial class CrewletBrainSystem
         if (brain.Target is { } held && _hands.IsHolding(ent.Owner, held))
             _hands.TryDrop(ent.Owner, held);
 
-        FormTool(ent, shape, now);
+        FormTool(ent, shape, habit.ToolState, now);
     }
 
     private void Retry(Entity<CrewletBrainComponent> ent)
@@ -257,22 +310,41 @@ public sealed partial class CrewletBrainSystem
 
     private static bool Handless(CrewletBrainComponent brain)
     {
-        return brain.ToolAction is CrewletToolAction.Hand or CrewletToolAction.Activate or CrewletToolAction.Vend
-            || (brain.ToolAction == CrewletToolAction.Verb && brain.ToolHabit?.Tool == null);
+        return brain.ToolAction is CrewletToolAction.Hand
+                or CrewletToolAction.Activate
+                or CrewletToolAction.Vend
+                or CrewletToolAction.Press
+            || brain.ToolHabit is { Ability: not null }
+            || (brain.ToolAction == CrewletToolAction.Verb && !(brain.ToolHabit is { } key && Tooled(key)));
+    }
+
+    private float ApproachRange(CrewletBrainComponent brain)
+    {
+        if (brain.ToolHabit is { Ability: { } ability })
+            return CastReach(brain, ability);
+
+        var touch = brain.ToolAction == CrewletToolAction.Verb && _mobStateQuery.HasComp(brain.ToolTarget);
+        return Handless(brain) && !touch ? brain.InteractRange : brain.MeleeRange;
     }
 
     private EntityUid? PickToolUse(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
         var brain = ent.Comp;
         _toolChoices.Clear();
-        _scan.Clear();
-        _lookup.GetEntitiesInRange(ent.Owner,
-            brain.VisionRadius,
-            _scan,
-            LookupFlags.Uncontained | LookupFlags.Approximate);
+        Scan(ent);
+
+        var reflex = brain.Activity == CrewletActivity.Reflex;
+        if (!reflex && brain.KnownOwner is { } owner && !_random.Prob(brain.OwnerTargetChance))
+            _scan.Remove(owner);
+
+        if (!reflex && _random.Prob(brain.MixupChance) && AddMixupChoice(ent, now) is > 0f and var mixup)
+        {
+            _scan.Clear();
+            return TakeChoice(ent, mixup, now);
+        }
 
         var total = 0f;
-        if (brain.Activity != CrewletActivity.Habit)
+        if (brain.Activity == CrewletActivity.Tinker)
         {
             for (var i = 0; i < brain.ToolUses.Count; i++)
             {
@@ -283,8 +355,8 @@ public sealed partial class CrewletBrainSystem
 
         foreach (var habit in brain.Habits)
         {
-            if (habit.Learned)
-                total += AddHabitChoice(ent, habit, now);
+            if (habit.Learned && (!reflex || Reflexive(habit)))
+                total += AddHabitChoice(ent, habit, HabitWeight(brain, habit), false, now);
         }
 
         if (_toolChoices.Count > 1 && brain.LastHabit is { } last)
@@ -301,8 +373,16 @@ public sealed partial class CrewletBrainSystem
         }
 
         _scan.Clear();
+        return TakeChoice(ent, total, now);
+    }
+
+    private EntityUid? TakeChoice(Entity<CrewletBrainComponent> ent, float total, TimeSpan now)
+    {
         if (total <= 0f)
+        {
+            _toolChoices.Clear();
             return null;
+        }
 
         var roll = _random.NextFloat() * total;
         var chosen = _toolChoices[^1];
@@ -317,12 +397,16 @@ public sealed partial class CrewletBrainSystem
         }
 
         _toolChoices.Clear();
+        var brain = ent.Comp;
         brain.ToolAction = chosen.Action;
         brain.ToolTarget = chosen.Target;
         brain.ToolSpot = chosen.Spot;
         brain.ToolHabit = chosen.Habit;
-        if (chosen.Target is { } used)
+        if (chosen.Target is { } used && used != ent.Owner)
+        {
             Cooldown(ent, used, brain.TargetCooldown, now);
+            brain.ChainTargets.Add(used);
+        }
 
         return chosen.First;
     }
@@ -336,7 +420,7 @@ public sealed partial class CrewletBrainSystem
 
         if (use.Action != CrewletToolAction.Floor)
         {
-            return FindToolTarget(ent, use, default, tool, now) is { } target
+            return FindToolTarget(ent, use, default, tool, false, now) is { } target
                 ? AddChoice(use.Action, use.Weight, tool, target, null)
                 : 0f;
         }
@@ -348,23 +432,44 @@ public sealed partial class CrewletBrainSystem
         return use.Weight;
     }
 
-    private float AddHabitChoice(Entity<CrewletBrainComponent> ent, CrewletHabit habit, TimeSpan now)
+    private static float HabitWeight(CrewletBrainComponent brain, CrewletHabit habit)
+    {
+        var weight = MathF.Min(habit.Count * brain.HabitWeight, brain.MaxHabitWeight);
+        return Chore(habit.Key) ? weight * brain.ChoreWeight : weight;
+    }
+
+    private float AddHabitChoice(Entity<CrewletBrainComponent> ent,
+        CrewletHabit habit,
+        float weight,
+        bool revisit,
+        TimeSpan now)
     {
         var key = habit.Key;
+        if (key.Ability is { } ability && !CastReady(ent.Comp, ability))
+            return 0f;
+
+        if (key is { Action: CrewletToolAction.Floor, Ability: { } cast })
+        {
+            if (PickSpot(ent, ent.Owner, CastReach(ent.Comp, cast)) is not { } spot)
+                return 0f;
+
+            _toolChoices.Add(new CrewletToolChoice(key.Action, weight, ent.Owner, null, spot, key));
+            return weight;
+        }
+
         EntityUid? tool = null;
-        if (key.Tool is { } shape)
+        if (Tooled(key))
         {
             tool = FindTool(ent, null, habit, now);
-            if (tool == null && !CanForm(ent.Comp, shape))
+            if (tool == null && (habit.Form is not { } shape || !CanForm(ent.Comp, shape)))
                 return 0f;
         }
 
-        if (FindToolTarget(ent, null, habit, tool, now) is not { } target)
+        var found = key.Action == CrewletToolAction.Self
+            ? ent.Owner
+            : FindToolTarget(ent, null, habit, tool, revisit, now);
+        if (found is not { } target)
             return 0f;
-
-        var weight = MathF.Min(habit.Count * ent.Comp.HabitWeight, ent.Comp.MaxHabitWeight);
-        if (Chore(key))
-            weight *= ent.Comp.ChoreWeight;
 
         return AddChoice(key.Action, weight, tool ?? target, target, key);
     }
@@ -412,6 +517,7 @@ public sealed partial class CrewletBrainSystem
         CrewletToolUse? use,
         CrewletHabit habit,
         EntityUid? tool,
+        bool revisit,
         TimeSpan now)
     {
         var origin = _transform.GetWorldPosition(ent);
@@ -422,7 +528,7 @@ public sealed partial class CrewletBrainSystem
             if (uid == ent.Owner
                 || uid == tool
                 || TerminatingOrDeleted(uid)
-                || !TargetReady(ent.Comp, uid, now)
+                || (!TargetReady(ent.Comp, uid, now) && !(revisit && ent.Comp.ChainTargets.Contains(uid)))
                 || _container.IsEntityInContainer(uid)
                 || (use != null ? !UseFits(ent, use, uid) : !HabitFits(ent, habit, uid)))
                 continue;
@@ -443,9 +549,14 @@ public sealed partial class CrewletBrainSystem
         if (use != null)
             return _whitelist.IsWhitelistPass(use.Tool, uid);
 
-        return PrototypeOf(uid) == habit.Key.Tool
-            && !_whitelist.IsWhitelistPass(ent.Comp.HabitToolBlacklist, uid)
+        return ToolShaped(ent.Comp, habit.Key, uid)
+            && HabitTool(ent.Comp, habit.Key.Action, uid)
             && ToolReady(ent.Comp, uid, habit.ToolState);
+    }
+
+    private bool ToolShaped(CrewletBrainComponent brain, CrewletHabitKey key, EntityUid uid)
+    {
+        return key.ToolGroup is { } group ? GroupOf(brain.ToolGroups, uid) == group : PrototypeOf(uid) == key.Tool;
     }
 
     private bool UseFits(Entity<CrewletBrainComponent> ent, CrewletToolUse use, EntityUid uid)
@@ -460,6 +571,9 @@ public sealed partial class CrewletBrainSystem
     private bool ApplyTool(Entity<CrewletBrainComponent> ent, EntityUid? tool)
     {
         var brain = ent.Comp;
+        if (brain.ToolHabit is { Ability: { } ability })
+            return Cast(ent, ability);
+
         switch (brain.ToolAction)
         {
             case CrewletToolAction.Floor:
@@ -488,6 +602,10 @@ public sealed partial class CrewletBrainSystem
                 return true;
             case CrewletToolAction.Vend:
                 return brain.ToolTarget is { } machine && Vend(ent, machine);
+            case CrewletToolAction.Press:
+                return brain.ToolTarget is { } panel && brain.ToolHabit is { } pressed && Press(ent, panel, pressed);
+            case CrewletToolAction.Self:
+                return tool is { } item && _interaction.UseInHandInteraction(ent, item);
             case CrewletToolAction.Verb:
                 return brain.ToolTarget is { } subject
                     && brain.ToolHabit is { } learned
