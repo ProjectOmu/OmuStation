@@ -1091,3 +1091,63 @@
   id: PlushieLizardJobWrestler
   name: wrestler lizard plushie
   description: An adorable stuffed toy, now mass-produced by the Nanotrasen Wrestling Federation for the low low price of 49.99 spesos.
+
+- type: entity
+  parent: PlushieLizard
+  id: PlushieSniffsOmuStaff
+  name: sniffs-the-glue plushie
+  description: This plushie feels heavy... is... is it sopping wet with milk?
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnUse
+    sound:
+      collection: Yip
+  - type: EmitSoundOnActivate
+    sound:
+      collection: Yip
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: Yip
+  - type: EmitSoundOnLand
+    sound:
+      collection: Yip
+  - type: EmitSoundOnCollide
+    sound: /Audio/Effects/hit_kick.ogg
+  - type: MeleeWeapon
+    soundHit:
+      collection: Yip
+  - type: Edible
+    edible: Drink # Namesake. This entity is a sort of cup you can drink directly from.
+    solution: &sol drink # solution name alias
+    destroyOnEmpty: false
+    useSound:
+      collection: Yip
+  - type: DrainableSolution
+    solution: *sol
+  - type: Spillable
+    solution: *sol
+  - type: ExaminableSolution
+    solution: *sol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Milk
+          Quantity: 30
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 1
+    duration: 60
