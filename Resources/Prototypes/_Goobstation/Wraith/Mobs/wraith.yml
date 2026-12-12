@@ -219,11 +219,12 @@
     softness: 1
     autoRot: true
     castShadows: false
-#  - type: AmbientSound # Omu edit
+  - type: Harbinger # Omu edit start
+#  - type: AmbientSound
 #    range: 10
 #    volume: -15
 #    sound:
-#      path: /Audio/_Goobstation/Music/91476_Glorious_morning.ogg
+#      path: /Audio/_Goobstation/Music/91476_Glorious_morning.ogg # Omu edit end
 
 - type: entity
   id: MobWraithTrickster
