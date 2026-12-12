@@ -6,6 +6,10 @@
   components:
   - type: StaminaDamageOnCollide
     damage: 65
+  # Omu start
+  - type: StunBorgsOnHit
+    paralyzeDuration: 1.5
+  # Omu end
   - type: Projectile
     damage:
       types:
