@@ -142,6 +142,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         {
             _popup.PopupClient(Loc.GetString("wraith-absorb-fresh"), ent.Owner, ent.Owner, PopupType.MediumCaution);
             args.Cancelled = true;
+            return; // Omu edit
         }
         PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates); // Omu edit
         args.Handled = true;
