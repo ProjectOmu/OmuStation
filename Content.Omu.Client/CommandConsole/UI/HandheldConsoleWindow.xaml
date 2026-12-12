@@ -1,0 +1,70 @@
+<!--
+SPDX-FileCopyrightText: 2026 nazulinnn <249047870+nazulinnn@users.noreply.github.com>
+SPDX-License-Identifier: MIT
+-->
+
+<ui:HandheldConsoleWindow xmlns="https://spacestation14.io"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:ui="clr-namespace:Content.Omu.Client.CommandConsole.UI"
+                          x:Class="Content.Omu.Client.CommandConsole.UI.HandheldConsoleWindow"
+                          MouseFilter="Stop">
+    <PanelContainer Name="Shell">
+        <ui:ScrewButton Name="CloseScrew"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0 10 10 0" />
+        <BoxContainer Orientation="Vertical" Margin="22 16 22 24">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6 0 6 8" MinHeight="22">
+                <ui:ConsoleLamp Name="AlertLamp" Diameter="11" />
+                <ui:EngravedLabel Text="{Loc 'command-console-status-alert'}" VerticalAlignment="Center" />
+                <Control HorizontalExpand="True" />
+                <ui:HandheldKey Name="LightKey" Small="True" SetSize="30 14" />
+                <ui:EngravedLabel Text="{Loc 'command-console-handheld-light'}" VerticalAlignment="Center" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="CommandConsoleBezel" HorizontalAlignment="Center">
+                <PanelContainer StyleClasses="CommandConsoleScreen">
+                    <Control>
+                        <ui:LcdScreen Name="Screen" />
+                        <TextEdit Name="MessageInput"
+                                  StyleClasses="CommandConsoleScreenText"
+                                  Modulate="#FFFFFF00"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Top"
+                                  Margin="2 46 0 0"
+                                  SetSize="316 256" />
+                        <LineEdit Name="ReasonInput"
+                                  StyleClasses="CommandConsoleScreenText"
+                                  Modulate="#FFFFFF00"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Top"
+                                  Margin="2 64 0 0"
+                                  SetSize="316 200" />
+                    </Control>
+                </PanelContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal"
+                          SeparationOverride="14"
+                          HorizontalAlignment="Center"
+                          Margin="0 12 0 2">
+                <ui:HandheldKey Name="HomeKey" Small="True" MinSize="44 28" Icon="/Textures/Interface/home.png" />
+                <PanelContainer StyleClasses="CommandConsoleWell" VerticalAlignment="Center">
+                    <ui:EngravedLabel Text="{Loc 'command-console-badge'}" Gold="True" Tracking="0.16" />
+                </PanelContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" Margin="8 12 8 0">
+                <ui:HandheldKey Name="MessageKey" Text="{Loc 'command-console-handheld-key-message'}" />
+                <Control HorizontalExpand="True" />
+                <ui:HandheldKey Name="AlertKey" Text="{Loc 'command-console-handheld-key-alert'}" />
+                <Control HorizontalExpand="True" />
+                <BoxContainer Orientation="Vertical" VerticalAlignment="Center">
+                    <ui:HandheldKey Name="UpKey" Small="True" Half="Top" MinWidth="44" Text="&#x25B2;" />
+                    <ui:HandheldKey Name="DownKey" Small="True" Half="Bottom" MinWidth="44" Text="&#x25BC;" />
+                </BoxContainer>
+                <Control HorizontalExpand="True" />
+                <ui:HandheldKey Name="RequestsKey" Text="{Loc 'command-console-handheld-key-requests'}" />
+                <Control HorizontalExpand="True" />
+                <ui:HandheldKey Name="LogKey" Text="{Loc 'command-console-handheld-key-log'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</ui:HandheldConsoleWindow>

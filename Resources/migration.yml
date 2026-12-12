@@ -133,7 +133,7 @@ ReverseEngineeringMachine: null
 Roboisseur: null
 SalvagePartsSpawnerLow: null
 SalvagePartsSpawnerMid: null
-SecBreachingHammer: null
+#SecBreachingHammer: null # Omu, we have this.
 Shinai: null
 ShockCollar: null
 shuttle_manipulator: null
@@ -946,7 +946,6 @@ ClothingHeadHelmetInsulated: null
 ClothingHeadHoodBrown: null
 ClothingHeadTechPriest: null
 ClothingOuterChiefJustice: null
-ClothingOuterCoatHyenhSweater: null
 ClothingOuterCoatLettermanRed: null
 ClothingOuterRobeBrown: null
 ClothingOuterRobeTechPriest: null
@@ -1034,8 +1033,8 @@ PrefilledSyringe: Syringe
 BaseChemistryEmptyVial: ChemistryEmptyVial
 
 # 2025-10-6
-BibleTanakh: null
-BibleSatanic: null
+#BibleTanakh: null # Omu
+#BibleSatanic: null # Omu
 
 # 2026-01-04
 # GhostBarSpawner: null # Omu
@@ -1135,10 +1134,51 @@ Brutepack10Lingering: Brutepack
 Bloodpack10Lingering: Bloodpack
 MedicatedSuture10Lingering: MedicatedSuture
 RegenerativeMesh10Lingeing: RegenerativeMesh
+# Omu start
+GnomePlushie: PlushieLizardJobHeadofsecurity
+AutoMenderBrute: null
+AutoMenderBurn: null
+AutoMenderBruteFilled: null
+AutoMenderBurnFilled: null
+MedkitRobotic: MedkitCombatPurple
+MedkitRoboticFilled: MedkitCombatPurpleFilled
+PigPlushie: PlushieLizardJobSecurityofficer
+DefibrillatorParamed: DefibrillatorCompact
+OilPack: Oilpack
+OrganCycloriteHeart: OrganAvaliHeart
+OrganShadekinHeart: OrganShadowkinHeart
+OrganVulpkaninHeart: OrganAnimalHeart
+MagazinePistolHighCapacityFMJ: MagazinePistolHighCapacityRubber
+MagazinePistolHighCapacitySP: MagazinePistolHighCapacity
+MagazineRifleFMJ: MagazineRifle
+MagazineRifleSP: MagazineRifle
+MagazinePistolAP: MagazinePistol
+MagazinePistolFMJ: MagazinePistol
+MagazinePistolSP: MagazinePistol
+MagazinePistolSubMachineGunAP: MagazinePistolSubMachineGun
+MagazinePistolSubMachineGunFMJ: MagazinePistolSubMachineGun
+MagazinePistolSubMachineGunSP: MagazinePistolSubMachineGun
+SpeedLoaderMagnumFMJ: SpeedLoaderMagnum
+SpeedLoaderMagnumSP: SpeedLoaderMagnum
+VendingMachineMedicalSecurity: VendingMachineMedicalBase
+WeaponPistolEnforcer: WeaponPistolMk58
+CyberEnergyChainsword: null
+EnergyShieldCyber: null
+LeftArmCyberBulwark: null
+LeftHandCyber: null
+RightArmCyberBulwark: null
+RightHandCyber: null
+WeaponIonRifle: WeaponEnergyIonRifle
+WeaponMechCombatAMLG90: null
+WeaponMechCombatXray: null
+# Omu end
 
-# 2026-10-16 Staff enrichment - Omu 
+# 2026-10-16 Staff enrichment - Omu
 # https://github.com/ProjectOmu/OmuStation/pull/2009
 PlushieSeptOctOmuCrew: PlushieSeptOctOmuStaff
 
 # 2026-10-25 murdering the xi plushie - Omu
 PlushieXiOmuStaff: PlushieBenryOmuCrew
+
+# 2026-11-01 commenting out old Hyneh sweater sprites from Nyanotrasen
+ClothingOuterCoatHyenhSweater: ClothingOuterCoatComfySweater

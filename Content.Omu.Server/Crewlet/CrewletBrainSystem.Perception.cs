@@ -16,6 +16,7 @@ public sealed partial class CrewletBrainSystem
     {
         Sleeper,
         Animal,
+        Prey,
         Loot,
         Table,
         Window,
@@ -24,7 +25,6 @@ public sealed partial class CrewletBrainSystem
         Puddle,
         Food,
         Anomaly,
-        Hat,
         Playmate,
     }
 
@@ -39,6 +39,7 @@ public sealed partial class CrewletBrainSystem
         brain.People.Clear();
         brain.Sleepers.Clear();
         brain.Animals.Clear();
+        brain.Prey.Clear();
         brain.Items.Clear();
         brain.Tables.Clear();
         brain.Windows.Clear();
@@ -54,12 +55,7 @@ public sealed partial class CrewletBrainSystem
                 brain.TargetReadyAt.Remove(uid);
         }
 
-        _scan.Clear();
-        _lookup.GetEntitiesInRange(ent.Owner,
-            brain.VisionRadius,
-            _scan,
-            LookupFlags.Uncontained | LookupFlags.Approximate);
-
+        Scan(ent);
         foreach (var uid in _scan)
         {
             Sort(brain, uid);
@@ -67,6 +63,15 @@ public sealed partial class CrewletBrainSystem
 
         _scan.Clear();
         NoticeFriends(ent, now);
+    }
+
+    private void Scan(Entity<CrewletBrainComponent> ent)
+    {
+        _scan.Clear();
+        _lookup.GetEntitiesInRange(ent.Owner,
+            ent.Comp.VisionRadius,
+            _scan,
+            LookupFlags.Uncontained | LookupFlags.Approximate);
     }
 
     private void NoticeFriends(Entity<CrewletBrainComponent> ent, TimeSpan now)
@@ -113,7 +118,9 @@ public sealed partial class CrewletBrainSystem
                 continue;
 
             brain.Arrivals.Remove(person);
-            if (welcome)
+            if (Recognizes(ent, person, now))
+                brain.RecognizeCandidate = person;
+            else if (welcome)
                 brain.HelloCandidate = person;
         }
     }
@@ -144,6 +151,11 @@ public sealed partial class CrewletBrainSystem
                 brain.People.Add(uid);
             else if (_popupQuery.HasComp(uid))
                 brain.Animals.Add(uid);
+
+            if (!_humanoidQuery.HasComp(uid)
+                && _whitelist.IsWhitelistPass(brain.PreyWhitelist, uid)
+                && !_whitelist.IsWhitelistPass(brain.PreyBlacklist, uid))
+                brain.Prey.Add(uid);
 
             if (_sleepingQuery.HasComp(uid))
                 brain.Sleepers.Add(uid);
@@ -293,18 +305,21 @@ public sealed partial class CrewletBrainSystem
             CrewletPick.Animal => _mobState.IsAlive(uid),
             CrewletPick.Loot => !_whitelist.IsWhitelistPass(ent.Comp.LootBlacklist, uid),
             CrewletPick.Seat => !_whitelist.IsWhitelistPass(ent.Comp.SeatBlacklist, uid),
-            CrewletPick.Horn => _hornQuery.HasComp(uid) && !_whitelist.IsWhitelistPass(ent.Comp.HornBlacklist, uid),
+            CrewletPick.Horn => IsHorn(ent.Comp, uid),
             CrewletPick.Puddle => CanMop(uid),
             CrewletPick.Food => CanEat(ent, uid),
             CrewletPick.Anomaly => _merge.CanMerge(uid),
-            CrewletPick.Hat => !_whitelist.IsWhitelistPass(ent.Comp.LootBlacklist, uid)
-                && Fits(ent, uid, ent.Comp.HatSlot),
             CrewletPick.Playmate => uid != ent.Owner
                 && _mobState.IsAlive(uid)
                 && TryComp<CrewletBrainComponent>(uid, out var other)
                 && IdleTier(other),
             _ => true,
         };
+    }
+
+    private bool IsHorn(CrewletBrainComponent brain, EntityUid uid)
+    {
+        return _hornQuery.HasComp(uid) && !_whitelist.IsWhitelistPass(brain.HornBlacklist, uid);
     }
 
     private bool CanMop(EntityUid uid)

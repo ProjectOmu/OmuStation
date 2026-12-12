@@ -10712,3 +10712,294 @@ Entries:
       message: Diona now has a new eye-variant for the Vine Short/Long marking.
   id: 1366
   time: '2026-11-29T04:35:30.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Add
+      message: Reenabled naturally spawning paradox clones.
+    - type: Fix
+      message: >-
+        Paradox clones spawned on disconnected players will no longer cause
+        infinite mitosis.
+    - type: Tweak
+      message: Paradox clones can additionally no longer target AFK (SSD) players.
+  id: 1367
+  time: '2026-11-29T23:03:16.0000000+00:00'
+- author: TheGreatNacho
+  changes:
+    - type: Fix
+      message: Drones can now use their t-ray scanner properly
+  id: 1368
+  time: '2026-11-30T00:29:09.0000000+00:00'
+- author: Cryptisy
+  changes:
+    - type: Add
+      message: Added new pride sweaters to the game, available in the Pride-O-Mat!
+    - type: Tweak
+      message: Resprited the comfy sweater from Nyanotrasen to be lighter!
+  id: 1369
+  time: '2026-11-30T01:32:31.0000000+00:00'
+- author: TheGoatSinofIust
+  changes:
+    - type: Add
+      message: >-
+        Added Lydia Lydia Schofield plushie and Internal Affairs business card
+        to IAA Nanolink
+    - type: Tweak
+      message: Changed IA stamp price in Nanolink to be free.
+  id: 1370
+  time: '2026-11-30T23:47:11.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Add
+      message: >-
+        Added spawn points and role slots for Foreman, Bosun, Medicus,
+        Professor, and Logistics assistant to Atlas station
+  id: 1371
+  time: '2026-12-01T00:18:40.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: The X-8 "Station Sweeper" has 20 shots per full charge instead of 16.
+  id: 1372
+  time: '2026-12-01T01:41:01.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: Staff/crew plushies can only be obtained through the Claw Machine.
+  id: 1373
+  time: '2026-12-01T17:54:18.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Fix
+      message: Fixed Aghosts being treated as convertible by coscult.
+  id: 1374
+  time: '2026-12-01T18:35:51.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: >-
+        Lots of existing items work as cues and cue balls now, have fun
+        experimenting. Also added a syndicate billiards table, built with red
+        carpet.
+    - type: Tweak
+      message: >-
+        The billiards window can be resized, you can spectate a game by clicking
+        on the table without a cue, breaks and racks have very slight physics
+        rng.
+  id: 1375
+  time: '2026-12-02T19:57:59.0000000+00:00'
+- author: Andyspins
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Blob's chaos calculation during rounds using SecretDoublePlus,
+        which should lead to more balanced mid-rounds when blob does roll.
+  id: 1376
+  time: '2026-12-02T22:00:21.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Add
+      message: >-
+        Ported the Secure Command Terminal from starlight, read its guidebook
+        page for more info.
+    - type: Tweak
+      message: Code Amber now requires a vote through the Secure command Terminal.
+    - type: Tweak
+      message: Shuttle windows are now delta p immune.
+  id: 1377
+  time: '2026-12-05T22:11:48.0000000+00:00'
+- author: Aureu-K
+  changes:
+    - type: Tweak
+      message: Coscult no longer gibs entities outside the monuments map
+  id: 1378
+  time: '2026-12-05T22:22:45.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Add
+      message: >-
+        Added spawn points and role slots for Foreman, Bosun, Medicus,
+        Professor, and Logistics assistant to Leonid Station
+  id: 1379
+  time: '2026-12-05T23:59:30.0000000+00:00'
+- author: BoiWab
+  changes:
+    - type: Add
+      message: Added several new markings for vulps and lizards inspired by sawians
+  id: 1380
+  time: '2026-12-06T17:30:27.0000000+00:00'
+- author: nnif1
+  changes:
+    - type: Tweak
+      message: Max pop changed from 100 -> 85
+  id: 1381
+  time: '2026-12-06T20:29:51.0000000+00:00'
+- author: NikVolkov
+  changes:
+    - type: Fix
+      message: Slaughter demon notification popups are now functional again.
+  id: 1382
+  time: '2026-12-07T13:04:02.0000000+00:00'
+- author: Thesia
+  changes:
+    - type: Tweak
+      message: >-
+        REVERT: Chat highlight auto-fill and highlight sounds are now on by
+        default for everyone. You can still tweak them in Options >
+        Accessibility.
+  id: 1383
+  time: '2026-12-07T17:22:32.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Starting an emote with an apostrophe now has the emote text follow
+        immediately after the character's name. For example, emoting "@'s eyes
+        widen" will now result in "[name]'s eyes widen." (Previously, it would
+        have resulted in "[name] 's eyes widen." with an excess space.)
+  id: 1384
+  time: '2026-12-07T22:59:22.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: >-
+        The X-6 "Threadripper" is a one-handed gun again. To compensate, it has
+        a 40-shot magazine and shoots only 4 shots per burst. Its full auto mode
+        remains unchanged.
+  id: 1385
+  time: '2026-12-08T01:13:17.0000000+00:00'
+- author: Natch
+  changes:
+    - type: Add
+      message: Crewlets can learn a much wider variety of actions.
+    - type: Add
+      message: >-
+        Silicons can have crewlets, and pressing a flesh anomaly core into a
+        borg or IPC seeds one.
+  id: 1386
+  time: '2026-12-09T05:52:03.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Tweak
+      message: >-
+        Pilk now deals minor poison damage and causes vomiting. Why were you
+        drinking spoiled milk?
+  id: 1387
+  time: '2026-12-09T19:39:17.0000000+00:00'
+- author: JoofusDoofus
+  changes:
+    - type: Tweak
+      message: Mail Goblins now have a special sprite when killed.
+  id: 1388
+  time: '2026-12-09T21:14:15.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: Most hats should now look better on avali.
+  id: 1389
+  time: '2026-12-09T21:37:21.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Add
+      message: Special Forces. A new branch of HECU spawnable by admins.
+  id: 1390
+  time: '2026-12-09T22:32:31.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Add
+      message: >-
+        The comms console is now the command console, featuring proper
+        retro-futuristic skeuomorphism. Handheld comms consoles get a unique
+        e-ink variant.
+    - type: Remove
+      message: >-
+        Removed the horrendously designed secure terminal and merged its
+        functionality with the redesigned command console.
+    - type: Tweak
+      message: Some requests from Command Consoles arrive faster.
+    - type: Tweak
+      message: >-
+        The command console checks approvals based on ID, not the player
+        themself.
+  id: 1391
+  time: '2026-12-10T01:30:21.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Fix
+      message: Basilisks will no longer be attacked by other Vgroid monsters.
+  id: 1392
+  time: '2026-12-10T07:27:10.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Internal Affairs Agent can no longer activate after 90 minutes into the
+        round.
+  id: 1393
+  time: '2026-12-10T22:18:27.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Fixed reinforced plating being able to be removed with axes or welders.
+  id: 1394
+  time: '2026-12-11T04:04:21.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: Command consoles no longer have a panic attack when used off station.
+  id: 1395
+  time: '2026-12-11T05:14:17.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: >-
+        SecretDoublePlus has been rebalanced to a new gamemode called
+        SecretDoublePlusReweighted. 
+  id: 1396
+  time: '2026-12-11T14:04:19.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Fix
+      message: >-
+        Harpy, Rodentia, Vulpkanin, Shadowkin, and Feroxi should visually align
+        better between character editor and in-game. 
+    - type: Tweak
+      message: 'Feroxi now renders the back slot under the neck slot. '
+  id: 1397
+  time: '2026-12-11T16:31:49.0000000+00:00'
+- author: Willfullyheretical
+  changes:
+    - type: Add
+      message: Crew morale crates can now contain Veron-612 plushies.
+  id: 1398
+  time: '2026-12-11T23:22:44.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Remove
+      message: >-
+        Sprinting was removed turning stamina once again into only stun health
+        only used in combat
+  id: 1399
+  time: '2026-12-12T13:08:24.0000000+00:00'
+- author: Thesia, Natch, nnif, thetrashpanda657
+  changes:
+    - type: Add
+      message: >-
+        All characters have skill levels, two available to freely allocate and
+        the rest dependent on their job, that affect various gameplay aspects.
+    - type: Add
+      message: >-
+        Harpies have cawtism now: they gain one skill level in their job and
+        lose one skill level in all others.
+  id: 1400
+  time: '2026-12-12T13:08:53.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Nuclear operatives now start with free skill trainers.
+    - type: Tweak
+      message: >-
+        "Unknown piece of equipment" (Syndicate skill trainer) is no longer
+        marked as Syndicate contraband.
+  id: 1401
+  time: '2026-12-12T14:46:26.0000000+00:00'

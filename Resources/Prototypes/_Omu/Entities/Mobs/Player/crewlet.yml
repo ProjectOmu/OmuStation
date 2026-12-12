@@ -57,6 +57,14 @@
         true
   - type: CrewletBrain
     danceEmote: Jump
+    preyWhitelist:
+      components:
+      - Item
+      tags:
+      - VimPilot
+    preyBlacklist:
+      components:
+      - StealTarget
     pickpocketBlacklist:
       components:
       - PressureProtection
@@ -106,12 +114,18 @@
       - Airlock
       - MindContainer
       - MobState
+      - Bonkable
     activateBlacklist:
       components:
       - Puddle
     formBlacklist:
     - type: LimitedCharges
     - type: Emag
+    - type: Gun
+    - type: TriggerOnUse
+    - type: SpawnItemsOnUse
+      items: []
+    - type: Edible
     habitGroups:
       Locker:
         components:
@@ -125,9 +139,34 @@
       Disposal:
         components:
         - DisposalUnit
+    toolGroups:
+      Seeds:
+        components:
+        - Seed
+      Bulbs:
+        components:
+        - LightBulb
+      Sprays:
+        components:
+        - Spray
+      Dice:
+        components:
+        - Dice
+      Flashlights:
+        components:
+        - HandheldLight
+      Trash:
+        tags:
+        - Trash
+    handUseBlacklist:
+      components:
+      - ActivatableUI
+      - Storage
+      - Stack
+      - HandTeleporter
+      - Edible
     habitToolBlacklist:
       components:
-      - Injector
       - Handcuff
       - Welder
       - IdCard
@@ -146,6 +185,21 @@
     expendableTargets:
       components:
       - Puddle
+    uiMessages:
+    - MicrowaveStartCookMessage
+    - MicrowaveSelectCookTimeMessage
+    - MicrowaveEjectMessage
+    - ReagentGrinderStartMessage
+    - ReagentGrinderEjectChamberAllMessage
+    - ReagentDispenserSetDispenseAmountMessage
+    - ReagentDispenserDispenseReagentMessage
+    - ReagentDispenserClearContainerSolutionMessage
+    - ReagentDispenserEjectContainerMessage
+    - ChemMasterSetModeMessage
+    - ChemMasterSetPillTypeMessage
+    - ChemMasterReagentAmountButtonMessage
+    - ChemMasterCreatePillsMessage
+    - ChemMasterOutputToBottleMessage
     toolUses:
     - tool:
         tags:
@@ -208,6 +262,21 @@
     - Maintenance
   - type: TargetObjectiveImmune
   - type: ObjectiveExempt
+
+- type: entity
+  id: CrewletChassisKit
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Hands
+    hands:
+      right:
+        location: Right
+      left:
+        location: Left
+    sortedHands:
+    - right
+    - left
 
 - type: entity
   id: CrewletMobKit
