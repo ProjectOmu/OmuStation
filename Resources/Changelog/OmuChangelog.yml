@@ -10993,3 +10993,13 @@ Entries:
         lose one skill level in all others.
   id: 1400
   time: '2026-12-12T13:08:53.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Nuclear operatives now start with free skill trainers.
+    - type: Tweak
+      message: >-
+        "Unknown piece of equipment" (Syndicate skill trainer) is no longer
+        marked as Syndicate contraband.
+  id: 1401
+  time: '2026-12-12T14:46:26.0000000+00:00'
