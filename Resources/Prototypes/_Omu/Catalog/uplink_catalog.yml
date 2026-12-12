@@ -242,6 +242,22 @@
     - Science
 
 - type: listing
+  id: UplinkGearAcidifierImplanter
+  name: uplink-gear-acidifier-implanter-name
+  description: uplink-gear-acidifier-implanter-desc
+  icon: { sprite: /Textures/Objects/Magic/magicactions.rsi, state: gib }
+  productEntity: GearAcidifierImplanter
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkImplants
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - ContractorUplink
+
+- type: listing
   id: UplinkHypnoflash
   name: uplink-hypnoflash-name
   description: uplink-hypnoflash-desc
