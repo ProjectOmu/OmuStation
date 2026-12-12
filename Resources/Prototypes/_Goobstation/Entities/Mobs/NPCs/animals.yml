@@ -813,8 +813,8 @@
     attributes:
       proper: true
       gender: male
-  - type: Sprinter
-    staminaDrainRate: 2
+  #- type: Sprinter #omu
+  #  staminaDrainRate: 2
   - type: TemperatureSpeed
     thresholds:
       293: 0.8
