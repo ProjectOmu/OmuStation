@@ -78,6 +78,7 @@
   id: GearAcidifierImplant
   name: gear-acidifier implant
   description: Dissolves all items carried by the user when activated or on death, leaving their body unharmed.
+  categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
     implantationTimeMultiplier: 4
