@@ -392,12 +392,19 @@ namespace Content.Server.Ghost
                 if (attached == except) continue;
 
                 TryComp<MindContainerComponent>(attached, out var mind);
-
-                var jobName = _jobs.MindTryGetJobName(mind?.Mind);
+                // omu start
+                var isGhost = _ghostQuery.HasComp(attached);
+                var jobName = isGhost
+                    ? Loc.GetString("ghost-target-window-ghost-label")
+                    : _jobs.MindTryGetJobName(mind?.Mind);
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} ({jobName})";
 
-                if (_mobState.IsAlive(attached) || _mobState.IsCritical(attached))
+                if (_mobState.IsAlive(attached)
+                    || _mobState.IsCritical(attached)
+                    || _mobState.IsDead(attached)
+                    || isGhost)
                     yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                // omu end
             }
         }
 
