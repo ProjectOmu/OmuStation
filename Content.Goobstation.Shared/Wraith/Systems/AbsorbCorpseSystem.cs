@@ -155,6 +155,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         {
             _popup.PopupClient(Loc.GetString("revenant-in-solid"), ent.Owner, ent.Owner, PopupType.MediumCaution);
             args.Cancelled = true;
+            return;
         }
         _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, new EntProtoId("Corporeal"), TimeSpan.FromSeconds(10), true); //I tried using the new effects system but could not get it to play nice with corporeal
         PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates);
