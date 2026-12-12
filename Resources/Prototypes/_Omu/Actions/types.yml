@@ -133,7 +133,7 @@
     event: !type:SummonSteelChairActionEvent
 
 - type: entity
-  parent: [BaseSuicideAction, BaseImplantAction]
+  parent: BaseImplantAction
   id: ActionActivateGearAcidifier
   name: Activate Gear Acidifier
   description: Dissolves all of your carried items without harming you.
@@ -144,3 +144,5 @@
     icon:
       sprite: Objects/Magic/magicactions.rsi
       state: gib
+  - type: ConfirmableAction
+    popup: gear-acidifier-action-popup
