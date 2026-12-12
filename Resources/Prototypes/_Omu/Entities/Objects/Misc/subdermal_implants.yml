@@ -72,3 +72,19 @@
   - type: ComponentsImplant
     added:
     - type: TargetObjectiveImmune
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: PoisonGlandImplant
+  name: poison gland implant
+  description: Renders the user capable of producing a disorienting toxin from their fingertips.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    implantComponents:
+    - type: InjectOnHit
+      injectionDelay: 0
+      reagents:
+      - ReagentId: StaggeringAgent
+        Quantity: 0.1
+      limit: 5

@@ -50,6 +50,9 @@ uplink-ammo-longrifle-desc = A box of ammunition used as ammo by the Kardashev-M
 uplink-xeno-compatibility-implanter-name = Xeno Compatibility Implanter
 uplink-xeno-compatibility-implanter-desc = An implant that allows the user to make use of xenomorph organs.
 
+uplink-poison-gland-implanter-name = Poison Gland Implanter
+uplink-poison-gland-implanter-desc = An implant that lets you inject a debilitating toxin with each unarmed hit. Repeated hits can quickly incapacitate a target.
+
 uplink-hypnoflash-name = Hypnoflash
 uplink-hypnoflash-desc = A disguised flash that outputs a special flash sequence coded to make the individual compliant to orders... It's mind control. Only works on those already suggestible, like drunks, drugged or the sleeping! Comes with a preloaded script to ensure loyalty, but also has enough space to provide one custom order, settable in the device!
 
