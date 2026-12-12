@@ -1,11 +1,11 @@
 - type: guideEntry
   id: Devil
-  name: "Devil"
+  name: devil_name # Omu
   text: "/ServerInfo/_Goobstation/Guidebook/Antagonist/Devil.xml"
   children:
   - DevilClauses
 
 - type: guideEntry
   id: DevilClauses
-  name: "Devil Clauses"
+  name: devilclauses_name # Omu
   text: "/ServerInfo/_Goobstation/Guidebook/Antagonist/DevilClauses.xml"
