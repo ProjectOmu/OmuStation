@@ -1,0 +1,3238 @@
+# This one is for random items that are neither too useful or too harmful
+- type: entity
+  id: PresentRandomFun
+  parent: [PresentBase, BaseItem]
+  suffix: Filled Fun
+  components:
+  - type: SpawnItemsOnUse
+    items:
+# clothes
+      - id: ClothingArmbandCC
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterCMOLabCoat
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformEnvirosuitCentcomAgent
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckMantleCCOMantle
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltSheathCentralCommand
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitGoldenLiaison
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterDavidsJacket
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakBsoElite
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakIARN
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakCrimson
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformEnvirosuitEnviroslacksMNK
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterWinterCoatTrainer
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformEnvirosuitAncientVoid
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitSolArmyServiceGeneral
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatSANArmyCapSenior
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakVetCap
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesEnviroglovesAdminAssistant
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackAdvancedTactical
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingShoesFakeJordans
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingAbductorBelt
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterApron
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetWallWardrobeAtmosphericsFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterWinterBar
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatHoodBioScientist
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingLongcoatBlack
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackMessengerCorpsman
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckMantleTwoBlueshield
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformJumpsuitMilitaryCaptain
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakCarp
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatCatEarsValid
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatCatEars
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingCloakCentCommAdmiral
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatFishCapChemist
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatCommandSoft
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformJumpskirtCommandMaid
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOutercorset
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUnderShoesCrimson
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatDogEars
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingShoesCreasedJordans
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackDuffelNTFan
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackDebug3
+        prob: 1
+        orGroup: GiftPool
+      - id: WardrobeGeneticsFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterSuitIan
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingShoesClownLarge
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackMerc
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakFugitiveCloak
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckEnsembleNanotrasenRepresentative
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterArmorHereticCostume
+        prob: 1
+        orGroup: GiftPool
+      - id: WardrobePinkFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckChameleonPride
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformProfessorSkirt
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatPropeller
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingUniformRandomStandard
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakHelldiver
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatSolidHeadband
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackSatchelNinja
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckScarfStripedSyndieRed
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterCoatSpaceAsshole
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterSuitTutu
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingNeckCloakVoid
+        prob: 1
+        orGroup: GiftPool
+
+#Vendors
+      - id: VendingMachineAtmosDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSnackGreen
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingBarDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineBooze
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineBoozeSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCargoDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChefDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChefvend
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChemDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChemicals
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineClothing
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCuraDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineDiscount
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateVendingMachineRestockDonutFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineDrGibb
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineEngiDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineGeneDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineHappyHonk
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineJaniDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSolsnack
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineMediDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSeeds
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineMiningDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineDonut
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChang
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineNutri
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChapel
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineDinnerware
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachinePride
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachinePwrGame
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineRoboDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineRobotics
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCola
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSalvage
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSciDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCigs
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCigsDeluxe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineShamblersJuice
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCoffee
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSustenance
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineFitness
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineVendomat
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineViroDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineYouTool
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineHotfood
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineSovietSoda
+        prob: 1
+        orGroup: GiftPool
+
+# Machines
+      - id: ChemMaster
+        prob: 1
+        orGroup: GiftPool
+      - id: DiseaseDiagnoser
+        prob: 1
+        orGroup: GiftPool
+      - id: PlayerStationAiAssembly
+        prob: 1
+        orGroup: GiftPool
+      - id: MachineFTLDriveCircuitboard
+        prob: 1
+        orGroup: GiftPool
+      - id: MachineFlatpacker
+        prob: 1
+        orGroup: GiftPool
+      - id: PortableGeneratorJrPacman
+        prob: 1
+        orGroup: GiftPool
+      - id: GatewayLavaland
+        prob: 0.1
+        orGroup: GiftPool
+      - id: ParticleAcceleratorControlBoxUnfinished
+        prob: 1
+        orGroup: GiftPool
+      - id: ResearchAndDevelopmentServer
+        prob: 1
+        orGroup: GiftPool
+      - id: GeneratorRTG
+        prob: 1
+        orGroup: GiftPool
+      - id: ReflectorFlatpack
+        prob: 1
+        orGroup: GiftPool
+      - id: AbductorOperatingTable
+        prob: 1
+        orGroup: GiftPool
+      - id: AirAlarmAssemblyXeno
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockArmoryLocked
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockXenoMaintLocked
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockAssemblyShuttleSyndicateGlass
+        prob: 1
+        orGroup: GiftPool
+      - id: GasMinerAmmonia
+        prob: 1
+        orGroup: GiftPool
+      - id: Biofabricator
+        prob: 1
+        orGroup: GiftPool
+      - id: MachineArtifactCrusherXenoborg
+        prob: 1
+        orGroup: GiftPool
+      - id: PowerCageRecharger
+        prob: 1
+        orGroup: GiftPool
+      - id: SurveillanceCameraCommand
+        prob: 1
+        orGroup: GiftPool
+      - id: ChemDispenserEmpty
+        prob: 1
+        orGroup: GiftPool
+      - id: TegCirculator
+        prob: 1
+        orGroup: GiftPool
+      - id: BaseComputerAiAccess
+        prob: 1
+        orGroup: GiftPool
+      - id: ContrabandDetectorFrame
+        prob: 1
+        orGroup: GiftPool
+      - id: CrewMonitoringServer
+        prob: 1
+        orGroup: GiftPool
+      - id: Desktop
+        prob: 1
+        orGroup: GiftPool
+      - id: DiseaseDiagnoserFlatPack
+        prob: 1
+        orGroup: GiftPool
+      - id: SyndicateKitchenElectricRange
+        prob: 1
+        orGroup: GiftPool
+      - id: ExosuitFabricator
+        prob: 1
+        orGroup: GiftPool
+      - id: WallFieldCosmic
+        prob: 1
+        orGroup: GiftPool
+      - id: GasSaleConsole
+        prob: 1
+        orGroup: GiftPool
+      - id: ThrusterLarge
+        prob: 1
+        orGroup: GiftPool
+      - id: FatExtractor
+        prob: 1
+        orGroup: GiftPool
+      - id: ComputerMedicalRecords
+        prob: 1
+        orGroup: GiftPool
+      - id: GunneryServerMedium
+        prob: 1
+        orGroup: GiftPool
+      - id: Sheetifier
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateSyndicateShuttleBundle
+        prob: 1
+        orGroup: GiftPool
+      - id: SlotMachine
+        prob: 1
+        orGroup: GiftPool
+
+# Food and Drinks
+      - id: RandomDrinkSoda
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomSnacks
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomFoodBakedWhole
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomFoodMeal
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomFoodBakedSingle
+        prob: 3
+        orGroup: GiftPool
+      - id: DonkpocketBoxSpawner
+        prob: 3
+        orGroup: GiftPool
+      - id: CrateFunBlackCaviar
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomDrinkBottle
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomDrinkGlass
+        prob: 3
+        orGroup: GiftPool
+      - id: FoodCondimentPacketMicroplastics
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunRedCaviar
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomFoodBreakfast
+        prob: 3
+        orGroup: GiftPool
+      - id: RandomIngredient
+        prob: 3
+        orGroup: GiftPool
+      - id: DrinkPoisonWinebottleFull
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopWeh
+        prob: 1
+        orGroup: GiftPool
+      - id: FishAlien
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodJellyAmanita
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomMeat
+        prob: 3
+        orGroup: GiftPool
+      - id: FoodSnackLollypopAwebo
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodPieBananaCream
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomProduce
+        prob: 3
+        orGroup: GiftPool
+      - id: FoodBluespaceTomato
+        prob: 1
+        orGroup: GiftPool
+      - id: FishBoyFisher
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodFakeCapfruit
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopCognizine
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodTacoDragon
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodFreedomCheeseSlice
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodMeatVoxFried
+        prob: 1
+        orGroup: GiftPool
+      - id: FishGib
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopMindbreakerToxin
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackMothdog
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopMouseBites
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodBurgerChud
+        prob: 1
+        orGroup: GiftPool
+      - id: DisgustingSweptSoup
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopCarp
+        prob: 1
+        orGroup: GiftPool
+
+# Mobs
+      - id: MobCatRuntime
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBingus
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorgiIanClown
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomHumanoidSpawnerCluwne
+        prob: 1
+        orGroup: GiftPool
+      - id: MobEmotionalSupportScurret
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCatException
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCatFloppa
+        prob: 1
+        orGroup: GiftPool
+      - id: MobHamsterHamletSlippery
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorgiIan
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorgiLisa
+        prob: 1
+        orGroup: GiftPool
+      - id: MobPossumPoppy
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMonkeyPunpun
+        prob: 1
+        orGroup: GiftPool
+      - id: PlayerBorgUristGhostRole
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCosmicWisp
+        prob: 1
+        orGroup: GiftPool
+      - id: MobWalter
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteBarrier
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBreadDog
+        prob: 1
+        orGroup: GiftPool
+      - id: MobButterfly
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCatCake
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBingleCargo
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMothroachCecropia
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateNPCLootbug
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFlockDrone
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFlockBit
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateNPCGondola
+        prob: 1
+        orGroup: GiftPool
+      - id: MobHugBot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteSlurva
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSlug
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorgiSmart
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSpaceShrimp
+        prob: 1
+        orGroup: GiftPool
+
+# Equipment
+      - id: ClothingHeadHelmetEVA
+        prob: 1
+        orGroup: GiftPool
+      - id: SmugglerPickaxe
+        prob: 1
+        orGroup: GiftPool
+      - id: BoxFolderCentComClipboard
+        prob: 1
+        orGroup: GiftPool
+      - id: PenHop
+        prob: 1
+        orGroup: GiftPool
+      - id: HonkCoFlippo
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateScienceModsuitCoresFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: BoxEncryptionKeyPrisoner
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadsetAltRadioHost
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitSanta
+        prob: 1
+        orGroup: GiftPool
+      - id: MechVimBattery
+        prob: 1
+        orGroup: GiftPool
+      - id: SawAdvanced
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingEyesGlassesJensenChemical
+        prob: 1
+        orGroup: GiftPool
+      - id: AdvMopItem
+        prob: 1
+        orGroup: GiftPool
+      - id: PinpointerAnomaly
+        prob: 1
+        orGroup: GiftPool
+      - id: CartridgeCopium
+        prob: 1
+        orGroup: GiftPool
+      - id: CartridgeWeh
+        prob: 1
+        orGroup: GiftPool
+      - id: MultitoolBorg
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitBosun
+        prob: 1
+        orGroup: GiftPool
+      - id: AugmentBotanyPanel
+        prob: 1
+        orGroup: GiftPool
+      - id: CargoMegaphone
+        prob: 1
+        orGroup: GiftPool
+      - id: Cautery
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadEnvirohelmClown
+        prob: 1
+        orGroup: GiftPool
+      - id: BibleNanoTrasen
+        prob: 1
+        orGroup: GiftPool
+      - id: CowToolbox
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingCyberneticBeastMantleCommand
+        prob: 1
+        orGroup: GiftPool
+      - id: BibleDruid
+        prob: 1
+        orGroup: GiftPool
+      - id: CrayonBorg
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateEmergencyFire
+        prob: 1
+        orGroup: GiftPool
+      - id: FishingRodGoon
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitForeman
+        prob: 1
+        orGroup: GiftPool
+      - id: FishingRodGolden
+        prob: 1
+        orGroup: GiftPool
+      - id: GoldButchCleaver
+        prob: 1
+        orGroup: GiftPool
+      - id: GoldenBikeHorn
+        prob: 1
+        orGroup: GiftPool
+      - id: GoldKitchenKnife
+        prob: 1
+        orGroup: GiftPool
+      - id: HandheldJuicer
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunLightImplants
+        prob: 1
+        orGroup: GiftPool
+      - id: Megaphone
+        prob: 1
+        orGroup: GiftPool
+      - id: Milkalyzer
+        prob: 1
+        orGroup: GiftPool
+      - id: BibleHonk
+        prob: 1
+        orGroup: GiftPool
+      - id: BibleNecronomicon
+        prob: 1
+        orGroup: GiftPool
+      - id: AiAdapter
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBagPet
+        prob: 1
+        orGroup: GiftPool
+      - id: portableChemicalMixer
+        prob: 1
+        orGroup: GiftPool
+      - id: PortableRecharger
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunSadTromboneImplants
+        prob: 1
+        orGroup: GiftPool
+      - id: ResearchDisk10000
+        prob: 1
+        orGroup: GiftPool
+      - id: BibleSatanic
+        prob: 1
+        orGroup: GiftPool
+      - id: BriefcaseSecure
+        prob: 1
+        orGroup: GiftPool
+      - id: SecurityPrybar
+        prob: 1
+        orGroup: GiftPool
+      - id: HandheldStationMapUnpowered
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltUtilityEngineering
+        prob: 1
+        orGroup: GiftPool
+      - id: XenobioVolatileOrgan
+        prob: 1
+        orGroup: GiftPool
+
+# Other
+      - id: CrateBiomass
+        prob: 1
+        orGroup: GiftPool
+      - id: BedsheetCentcom
+        prob: 1
+        orGroup: GiftPool
+      - id: VinylSleeveHeisenbee
+        prob: 1
+        orGroup: GiftPool
+      - id: CigPackMedical
+        prob: 1
+        orGroup: GiftPool
+      - id: CigPackMixed
+        prob: 1
+        orGroup: GiftPool
+      - id: DiscountDanLighter
+        prob: 1
+        orGroup: GiftPool
+      - id: MailRageCageSpam
+        prob: 1
+        orGroup: GiftPool
+      - id: DonkcoLighter
+        prob: 1
+        orGroup: GiftPool
+      - id: CigarettePhlogiston
+        prob: 1
+        orGroup: GiftPool
+      - id: CigPackRed
+        prob: 1
+        orGroup: GiftPool
+      - id: InterdyneFlippo
+        prob: 1
+        orGroup: GiftPool
+      - id: DiodeDiscElectroDisruptive
+        prob: 1
+        orGroup: GiftPool
+      - id: BarSignEmergencyRumParty
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandEnlistGorlex
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandExoChomp
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterLegitBotanyFear
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCContainerFerretLeft
+        prob: 1
+        orGroup: GiftPool
+      - id: FlockZoneWindow
+        prob: 1
+        orGroup: GiftPool
+      - id: CableHVStack
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandFreeDrone
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandRouny
+        prob: 1
+        orGroup: GiftPool
+      - id: HiveClusterXeno
+        prob: 1
+        orGroup: GiftPool
+      - id: HiveEggMorpherXeno
+        prob: 1
+        orGroup: GiftPool
+      - id: CableApcGranular2Stack
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterMapLighthouse
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCPropVehicleMonoSupronBlack
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCNewVaraderoSign
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterLegitNoERP
+        prob: 1
+        orGroup: GiftPool
+      - id: UplinkLighterBox
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterLegitPeriodicTable
+        prob: 1
+        orGroup: GiftPool
+      - id: PlantBGoneSpray
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandRealExomorph
+        prob: 1
+        orGroup: GiftPool
+      - id: HiveRecoveryNodeXeno
+        prob: 1
+        orGroup: GiftPool
+      - id: HeadShadowling
+        prob: 1
+        orGroup: GiftPool
+      - id: SANIdCard
+        prob: 1
+        orGroup: GiftPool
+      - id: SpiderclanFlippo
+        prob: 1
+        orGroup: GiftPool
+      - id: PaintingPersistenceOfMemory
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodSnackLollypopTricordrazine
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCTrijentSign
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterLegitUeNo
+        prob: 1
+        orGroup: GiftPool
+      - id: WaffleCoFlippo
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterLegitCarpMount
+        prob: 1
+        orGroup: GiftPool
+      - id: PosterContrabandWehWatches
+        prob: 1
+        orGroup: GiftPool
+      - id: BlueprintCargoLicenseEngineeringAdvanced
+        prob: 1
+        orGroup: GiftPool
+      - id: HolosignSecurityAdvanced
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateShipmentExperimentalMaterialsAdvanced
+        prob: 1
+        orGroup: GiftPool
+      - id: AdvancedMineralScannerUnpowered
+        prob: 1
+        orGroup: GiftPool
+      - id: AllulaloCube
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateAluminium
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCPropVehicleAmbulance
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganArachnidStomach
+        prob: 1
+        orGroup: GiftPool
+      - id: Ants3
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateShipmentArmoryLasers
+        prob: 1
+        orGroup: GiftPool
+      - id: PaperArtifactAnalyzer
+        prob: 1
+        orGroup: GiftPool
+      - id: ArtifactFragmentOre
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganAsakimEyes
+        prob: 1
+        orGroup: GiftPool
+      - id: MaterialAshwoodPlank
+        prob: 1
+        orGroup: GiftPool
+      - id: AsteroidRockBananiumCrab
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganBananaMenHeart
+        prob: 1
+        orGroup: GiftPool
+      - id: BananaPhoneInstrument
+        prob: 1
+        orGroup: GiftPool
+      - id: StatueBananiumClown
+        prob: 1
+        orGroup: GiftPool
+      - id: BarberSignPole
+        prob: 1
+        orGroup: GiftPool
+      - id: EthylredoxrazineAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: AnomalySanta
+        prob: 0.5
+        orGroup: GiftPool
+      - id: RMCOverheadBillboardWallmount26
+        prob: 1
+        orGroup: GiftPool
+      - id: VinylSleeveBlack
+        prob: 1
+        orGroup: GiftPool
+      - id: BloodWritingBee
+        prob: 1
+        orGroup: GiftPool
+      - id: BlueBalloon
+        prob: 1
+        orGroup: GiftPool
+      - id: BlueshieldAmmunitionBox
+        prob: 1
+        orGroup: GiftPool
+      - id: BluespaceLifelineSpawnCore
+        prob: 1
+        orGroup: GiftPool
+      - id: DrinkShakerBluespace
+        prob: 1
+        orGroup: GiftPool
+      - id: BodyBag
+        prob: 1
+        orGroup: GiftPool
+      - id: MaterialBones
+        prob: 1
+        orGroup: GiftPool
+      - id: boomerang
+        prob: 1
+        orGroup: GiftPool
+      - id: ChemistryBottleIbuprofen
+        prob: 1
+        orGroup: GiftPool
+      - id: WallBrick
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCStreetlightBroken
+        prob: 1
+        orGroup: GiftPool
+      - id: Broomstick
+        prob: 1
+        orGroup: GiftPool
+      - id: CratePlantBGone
+        prob: 1
+        orGroup: GiftPool
+      - id: ScrapJetpack
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateMaterialCardboard
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCContainerBlueMiddle
+        prob: 1
+        orGroup: GiftPool
+      - id: CeramicBalloon
+        prob: 1
+        orGroup: GiftPool
+      - id: SoapCentcomm
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCEngineerShipLight
+        prob: 1
+        orGroup: GiftPool
+      - id: ScurretPDA
+        prob: 1
+        orGroup: GiftPool
+      - id: ShardGlassClockwork
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCStreetlight
+        prob: 1
+        orGroup: GiftPool
+      - id: ContainmentField
+        prob: 1
+        orGroup: GiftPool
+      - id: MaterialHideCorgi
+        prob: 1
+        orGroup: GiftPool
+      - id: SignDirectionaCourt
+        prob: 1
+        orGroup: GiftPool
+      - id: WallCult
+        prob: 1
+        orGroup: GiftPool
+      - id: CurtainsWhite
+        prob: 1
+        orGroup: GiftPool
+      - id: ChairOfficeDarkRocket
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateDartMonkey
+        prob: 1
+        orGroup: GiftPool
+      - id: DeadRatvar
+        prob: 1
+        orGroup: GiftPool
+      - id: DefibrillatorCabinetFilledOpen
+        prob: 1
+        orGroup: GiftPool
+      - id: WallDiamond
+        prob: 1
+        orGroup: GiftPool
+      - id: LeavesCannabisRainbowDried
+        prob: 1
+        orGroup: GiftPool
+      - id: Ectoplasm
+        prob: 1
+        orGroup: GiftPool
+      - id: XenoEgg
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetEmergencyN2FilledRandom
+        prob: 1
+        orGroup: GiftPool
+      - id: Error
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockExternalGlassShuttleNukeopLocked
+        prob: 1
+        orGroup: GiftPool
+      - id: BaseFlockPole
+        prob: 1
+        orGroup: GiftPool
+      - id: VinylDiskForgotten
+        prob: 1
+        orGroup: GiftPool
+      - id: XenoGooWall
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockEmergencyResponseTeamGlassLocked
+        prob: 1
+        orGroup: GiftPool
+      - id: FloraAshSprouts
+        prob: 1
+        orGroup: GiftPool
+      - id: GunSafe
+        prob: 1
+        orGroup: GiftPool
+      - id: Hairball
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltSheathHeadOfSecurity
+        prob: 1
+        orGroup: GiftPool
+      - id: StatueIronsandSmall
+        prob: 1
+        orGroup: GiftPool
+      - id: DrinkJarWhat
+        prob: 1
+        orGroup: GiftPool
+      - id: RMCPropVehicleLongTruckBlue
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetMaintenanceFilledRandom
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetWallMaintenanceFilledRandom
+        prob: 1
+        orGroup: GiftPool
+      - id: DoorCosmicCult
+        prob: 1
+        orGroup: GiftPool
+      - id: MaterialCosmicCultEntropy1
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganMouseEggSack
+        prob: 1
+        orGroup: GiftPool
+      - id: Nevcotta
+        prob: 1
+        orGroup: GiftPool
+      - id: DrinkBottleNTCahors
+        prob: 1
+        orGroup: GiftPool
+      - id: NanotrasenRepresentativeBusinessCard
+        prob: 1
+        orGroup: GiftPool
+      - id: NukeDiskFake
+        prob: 1
+        orGroup: GiftPool
+      - id: ScrapGeneratorPlasma
+        prob: 1
+        orGroup: GiftPool
+      - id: FloraMossPale
+        prob: 1
+        orGroup: GiftPool
+      - id: BenchParkBambooMiddle
+        prob: 1
+        orGroup: GiftPool
+      - id: Pentagram
+        prob: 1
+        orGroup: GiftPool
+      - id: PlasmaDoor
+        prob: 1
+        orGroup: GiftPool
+      - id: PlasturaniumWindowRadProof
+        prob: 1
+        orGroup: GiftPool
+      - id: PluoxiumCanister
+        prob: 1
+        orGroup: GiftPool
+      - id: IngotPlutonium
+        prob: 1
+        orGroup: GiftPool
+      - id: MaterialDiamond
+        prob: 1
+        orGroup: GiftPool
+      - id: LockerRepresentative
+        prob: 1
+        orGroup: GiftPool
+      - id: XenoResinWindow
+        prob: 1
+        orGroup: GiftPool
+      - id: HappyHonkNukie
+        prob: 1
+        orGroup: GiftPool
+      - id: N14ClosetSafe
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateSyndicateSecure
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateWeaponSecure
+        prob: 1
+        orGroup: GiftPool
+      - id: AlwaysPoweredFlockFloorLight
+        prob: 1
+        orGroup: GiftPool
+      - id: KelpBeaker
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackDuffelClownSmuggler
+        prob: 1
+        orGroup: GiftPool
+      - id: FloraTreeConifer
+        prob: 1
+        orGroup: GiftPool
+      - id: MobParadoxTimed
+        prob: 1
+        orGroup: GiftPool
+      - id: StimulantAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: StrangePill
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetBluespace
+        prob: 1
+        orGroup: GiftPool
+      - id: SyringeParthenol
+        prob: 1
+        orGroup: GiftPool
+      - id: SyringeHeroin
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateTrashCartFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: SyringePoisonFentUsed
+        prob: 1
+        orGroup: GiftPool
+      - id: VisitorIDCard
+        prob: 1
+        orGroup: GiftPool
+      - id: XenoWeedsSource
+        prob: 1
+        orGroup: GiftPool
+      - id: AirlockFlock
+        prob: 1
+        orGroup: GiftPool
+      - id: LockerChiefMedicalOfficer
+        prob: 1
+        orGroup: GiftPool
+
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+      
+# This one is for more spicy (and potentially useful) items
+- type: entity
+  id: PresentRandomCrazy
+  parent: [PresentBase, BaseItem]
+  suffix: Filled Crazy
+  components:
+  - type: SpawnItemsOnUse
+    items:
+# Armor
+      - id: ClothingOuterArmorRU6B2Vest
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitCBURN
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingModsuitSANMarine
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatCentcomcap
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHatCentCommwizardReal
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingModsuitContractor
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltCorporateJudo
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitCybersunDreadnought
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitERTChaplain
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingBeltMilitaryWebbingERT
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetERTEngineer
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingModsuitResponsoryEngineering
+        prob: 5
+        orGroup: GiftPool
+      - id: ClothingShoesBootsJackGaloshes
+        prob: 1
+        orGroup: GiftPool
+      - id: ModsuitPlatingCaptain
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetSAN
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingModsuitSANZTX320A
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorCult
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatHelmetAdept
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingEyesGlassesCommandJamjar
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingEyesGlassesSecurityAdvanced
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorAbductor
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingShoesRealJordansAutographed
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorAncient
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatCowboyBrownRobust
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingBackpackOblivionEnforcerBundle
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingOuterArmourInvisible
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatHelmetBrass
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterWinterCapArmored
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatCowboyCentcom
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmoredJacketCentralCommand
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingBeltMilitaryWebbingAsakim
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterArmorChangeling
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterWizardClownReal
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingShoesBootsMagAsakim
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorCloakSith
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmourDurathread
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterDavidsJacketValid
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingShoesBootsJackFunny
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingShoesGaloshes
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorHeavyGreen
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingBeltMilitaryRigGrenadier
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatBeretHoS
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetPodWars
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetJustice
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitAsakim
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingShoesBootsMagBlinding
+        prob: 1
+        orGroup: GiftPool
+      - id: GoobClothingOuterHardsuitSpirate
+        prob: .5
+        orGroup: GiftPool
+      - id: GoobClothingHeadHelmetHardsuitSpirate
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingEyesVisorNinja
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterHardsuitLing
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHelmetHardsuitLing
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHeadHatOuterCommandcap
+        prob: .5
+        orGroup: GiftPool
+      - id: LavalandEquipmentAncientArmor
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorQueenCarapace
+        prob: .5
+        orGroup: GiftPool
+      - id: LavalandEquipmentExplorerSuitReinforced2
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesRocket
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingOuterDogi
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingOuterArmorStudent
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesEmergencyResponseTeam
+        prob: .5
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesWizard
+        prob: .5
+        orGroup: GiftPool
+
+# Weapons
+      - id: WeaponShotgunAntelope
+        prob: .1
+        orGroup: GiftPool
+      - id: AtheistFedora
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponSubMachineGunAtreides
+        prob: .1
+        orGroup: GiftPool
+      - id: BeeGrenade
+        prob: .5
+        orGroup: GiftPool
+      - id: WeaponPistolCobra
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPistolCentcommAgent
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPistolDualetta
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponPistolEchis
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponShotgunBulldogLegallyDistinct
+        prob: .1
+        orGroup: GiftPool
+      - id: GangGL06Bundle
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPistolCasul
+        prob: 1
+        orGroup: GiftPool
+      - id: SpearIceHeretic
+        prob: .1
+        orGroup: GiftPool
+      - id: GlueGrenade
+        prob: .5
+        orGroup: GiftPool
+      - id: CrateGreyTideBundle
+        prob: .1
+        orGroup: GiftPool
+      - id: AdvMimeryVol2
+        prob: .1
+        orGroup: GiftPool
+      - id: AdvMimeryVol1
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponSniperMosin
+        prob: .1
+        orGroup: GiftPool
+      - id: LubeGrenade
+        prob: .5
+        orGroup: GiftPool
+      - id: WeaponRifleM90GrenadeLauncher
+        prob: .1
+        orGroup: GiftPool
+      - id: LightEaterArmBlade
+        prob: .5
+        orGroup: GiftPool
+      - id: WeaponRevolverMateba
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponMechCombatTaser
+        prob: 1
+        orGroup: GiftPool
+      - id: PhoronDagger
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponRifleQBZ24
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPistolQSZ08
+        prob: .1
+        orGroup: GiftPool
+      - id: SANMarineSabre
+        prob: .1
+        orGroup: GiftPool
+      - id: SANOfficerSabre
+        prob: .1
+        orGroup: GiftPool
+      - id: SonicJackhammer
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponLaserSvalinn
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateSyndicateBulkMosin
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponTaser
+        prob: .1
+        orGroup: GiftPool
+      - id: UnlitMolotov
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponEnergyGunMultiphase
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponRifleLecterXL8
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponAlien
+        prob: .1
+        orGroup: GiftPool
+      - id: ArcaneBarrage
+        prob: .1
+        orGroup: GiftPool
+      - id: ArrythmicKnife
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponBaguette
+        prob: .1
+        orGroup: GiftPool
+      - id: RealBananiumSword
+        prob: .1
+        orGroup: GiftPool
+      - id: BlessingOfTheReaper
+        prob: .1
+        orGroup: GiftPool
+      - id: ThavenSyndieRapier
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingHandsKnuckleBoneCrushers
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesBoxingRigged
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponShotgunBlunderbuss
+        prob: 1
+        orGroup: GiftPool
+      - id: BladedUraniumFlatcapBrown
+        prob: 1
+        orGroup: GiftPool
+      - id: CarvingKnife
+        prob: .1
+        orGroup: GiftPool
+      - id: Chainsaw
+        prob: 1
+        orGroup: GiftPool
+      - id: ContractorBaton
+        prob: .1
+        orGroup: GiftPool
+      - id: CryoKatana
+        prob: 1
+        orGroup: GiftPool
+      - id: Cutlass
+        prob: 1
+        orGroup: GiftPool
+      - id: DeathNettle
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponDecloner
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponDislippler
+        prob: .1
+        orGroup: GiftPool
+      - id: CburnSpear
+        prob: .1
+        orGroup: GiftPool
+      - id: EldritchBlade
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponBoltActionEnchanted
+        prob: 1
+        orGroup: GiftPool
+      - id: EnergyCutlass
+        prob: .1
+        orGroup: GiftPool
+      - id: NFEnergyPickaxe
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponBehonkerLaser
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPistolFlintlock
+        prob: 1
+        orGroup: GiftPool
+      - id: GangDuffelBag
+        prob: 1
+        orGroup: GiftPool
+      - id: GoheiWizard
+        prob: .1
+        orGroup: GiftPool
+      - id: HighFrequencyBlade
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponHFKatana
+        prob: .1
+        orGroup: GiftPool
+      - id: HobbyistSpellBook
+        prob: 2
+        orGroup: GiftPool
+      - id: WeaponLauncherHydra
+        prob: 1
+        orGroup: GiftPool
+      - id: Katana
+        prob: 1
+        orGroup: GiftPool
+      - id: LavaKatana
+        prob: 1
+        orGroup: GiftPool
+      - id: LollyChop
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponMinigun
+        prob: .1
+        orGroup: GiftPool
+      - id: Musket
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPhaseBlade
+        prob: .1
+        orGroup: GiftPool
+      - id: NavyOfficerSabre
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponPlasmaRifle
+        prob: 1
+        orGroup: GiftPool
+      - id: SlasherMacheteSpring
+        prob: .1
+        orGroup: GiftPool
+      - id: ReverbScythe
+        prob: .1
+        orGroup: GiftPool
+      - id: RitualDagger
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponMeleeToolboxRobust
+        prob: 1
+        orGroup: GiftPool
+      - id: RogueTailWeapon
+        prob: .1
+        orGroup: GiftPool
+      - id: ShadowKatana
+        prob: .1
+        orGroup: GiftPool
+      - id: Sledgehammer
+        prob: 1
+        orGroup: GiftPool
+      - id: SnapPopExplosive
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponStaffSlipping
+        prob: .1
+        orGroup: GiftPool
+      - id: SyndicateTennisRacket
+        prob: 1
+        orGroup: GiftPool
+      - id: StaffTape
+        prob: .1
+        orGroup: GiftPool
+      - id: ThrowingStar
+        prob: 1
+        orGroup: GiftPool
+      - id: UnholyHalberd
+        prob: .1
+        orGroup: GiftPool
+      - id: EnergySword
+        prob: .1
+        orGroup: GiftPool
+      - id: EnergySwordDouble
+        prob: .1
+        orGroup: GiftPool
+
+# Static Weapons
+      - id: WeaponShuttleEnergyDymere
+        prob: .05
+        orGroup: GiftPool
+      - id: ShuttleGunPerforator
+        prob: .05
+        orGroup: GiftPool
+      - id: ShuttleGunFriendship
+        prob: .05
+        orGroup: GiftPool
+      - id: ShuttleGunSvalinnMachineGun
+        prob: .05
+        orGroup: GiftPool
+      - id: WeaponShuttleEnergyRubicon
+        prob: .05
+        orGroup: GiftPool
+      - id: WeaponShuttleKineticCharon
+        prob: .05
+        orGroup: GiftPool
+
+
+# Machines
+      - id: StationAiUploadComputer
+        prob: .1
+        orGroup: GiftPool
+      - id: Autodoc
+        prob: 1
+        orGroup: GiftPool
+      - id: BluespaceHarvester
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineCentDrobe
+        prob: .1
+        orGroup: GiftPool
+      - id: VendingMachineSyndieContraband
+        prob: .1
+        orGroup: GiftPool
+      - id: VendingMachineDetDrobe
+        prob: .5
+        orGroup: GiftPool
+      - id: ERTTechFab
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineEngivend
+        prob: 1
+        orGroup: GiftPool
+      - id: IDComputerCircuitboard
+        prob: .5
+        orGroup: GiftPool
+      - id: VendingMachineCart
+        prob: .5
+        orGroup: GiftPool
+      - id: VendingMachineAmmo
+        prob: .1
+        orGroup: GiftPool
+      - id: VendingMachineSecDrobe
+        prob: .5
+        orGroup: GiftPool
+      - id: VendingMachineSec
+        prob: .1
+        orGroup: GiftPool
+      - id: VendingMachineSyndieDrobe
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineChemicalsSyndicate
+        prob: 1
+        orGroup: GiftPool
+
+# Mobs
+      - id: ReinforcementRadioSmugglerCrateBorg
+        prob: .1
+        orGroup: GiftPool
+      - id: RandomHumanoidSpawnerDiplomat
+        prob: .1
+        orGroup: GiftPool
+      - id: BorgERTGhostroleSpawner
+        prob: .5
+        orGroup: GiftPool
+      - id: RandomHumanoidSpawnerERTJanitor
+        prob: .5
+        orGroup: GiftPool
+      - id: MobHumanGreyTide
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomHumanoidSpawnerNavyOfficerUndercover
+        prob: .1
+        orGroup: GiftPool
+      - id: MobCosmicAstralAscended
+        prob: .1
+        orGroup: GiftPool
+      - id: MobSkeletonBiker
+        prob: .1
+        orGroup: GiftPool
+      - id: MobSkeletonPirate
+        prob: .1
+        orGroup: GiftPool
+      - id: PlayerBorgSyndicateServiceGhostRole
+        prob: 2
+        orGroup: GiftPool
+      - id: MobBingleSyndie
+        prob: 1
+        orGroup: GiftPool
+      - id: ReinforcementRadioSyndicateSyndiRoach
+        prob: 1
+        orGroup: GiftPool
+      - id: ReinforcementRadioSyndicateNukieCarp
+        prob: 1
+        orGroup: GiftPool
+      - id: ReinforcementRadioSyndicateNukieMouse
+        prob: 1
+        orGroup: GiftPool
+      - id: BlueShieldDeputySpawnBriefcase
+        prob: .1
+        orGroup: GiftPool
+      - id: BorgChassisSEC
+        prob: .1
+        orGroup: GiftPool
+      - id: MobAsakimGhostrole
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSkeletonCloset
+        prob: 1
+        orGroup: GiftPool
+      - id: PlayerBorgDerelictSyndicateAssaultGhostRole
+        prob: 1
+        orGroup: GiftPool
+      - id: ReinforcementRadioSyndicateNukieSpider
+        prob: 1
+        orGroup: GiftPool
+
+# Other
+      - id: MechBloodredVim
+        prob: .5
+        orGroup: GiftPool
+      - id: BoxHeadStampBase
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponPistolCHIMP
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHeadsetCentCom
+        prob: .5
+        orGroup: GiftPool
+      - id: PenCentcom
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackERTClown
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateWizardAnomCore
+        prob: 1
+        orGroup: GiftPool
+      - id: CyberPen
+        prob: 1
+        orGroup: GiftPool
+      - id: DubiousOrganSpawner
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltMedicalEMTFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganEyesOfGod
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateCargoForklift
+        prob: 1
+        orGroup: GiftPool
+      - id: EmagFREE
+        prob: .1
+        orGroup: GiftPool
+      - id: WeaponGauntletGorilla
+        prob: 1
+        orGroup: GiftPool
+      - id: GuidebookCodexUmbra
+        prob: 1
+        orGroup: GiftPool
+      - id: CentCommFlippo
+        prob: 1
+        orGroup: GiftPool
+      - id: GorlexMatchbox
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackHarmpack
+        prob: 1
+        orGroup: GiftPool
+      - id: MechHonkerFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: MechHamtrBattery
+        prob: 1
+        orGroup: GiftPool
+      - id: CigPackSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: RCD
+        prob: 1
+        orGroup: GiftPool
+      - id: RPD
+        prob: 1
+        orGroup: GiftPool
+      - id: RevCoin1
+        prob: 1
+        orGroup: GiftPool
+      - id: RevolutionaryFlag
+        prob: 1
+        orGroup: GiftPool
+      - id: MechRipley2Battery
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganHeartSandevistan
+        prob: .1
+        orGroup: GiftPool
+      - id: CrateSyndicateSurplusBundle
+        prob: .1
+        orGroup: GiftPool
+      - id: WantedListCartridge
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandVampirismCrystal
+        prob: 1
+        orGroup: GiftPool
+      - id: AccessConfigurator
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganXenomorphAcidGland
+        prob: 1
+        orGroup: GiftPool
+      - id: HealingToolbox
+        prob: 1
+        orGroup: GiftPool
+      - id: BorgMegaSprayBottle
+        prob: 1
+        orGroup: GiftPool
+      - id: AmbuzolPlusMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: AdvancedCombatMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: MedkitAdvancedFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: HoloprojectorSecurityAdvanced
+        prob: 1
+        orGroup: GiftPool
+      - id: MagazineShotgunHeavySlug
+        prob: 1
+        orGroup: GiftPool
+      - id: MagazineBoxHighCaliberExplosive
+        prob: .5
+        orGroup: GiftPool
+      - id: AmnestizineHypospray
+        prob: 1
+        orGroup: GiftPool
+      - id: BoxAmnestizineCartridge
+        prob: 1
+        orGroup: GiftPool
+      - id: AntagImplanterChangeling
+        prob: .1
+        orGroup: GiftPool
+      - id: AutosurgeonRightSpeedLeg
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltMonozygoticHoloProjector
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingBackpackHolding
+        prob: 1
+        orGroup: GiftPool
+      - id: EvilBeachBall
+        prob: 1
+        orGroup: GiftPool
+      - id: BeastBloodGourd
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingMultipleBloodredHeadphones
+        prob: 1
+        orGroup: GiftPool
+      - id: PhoneInstrumentSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: InfectionScannerCburn
+        prob: 1
+        orGroup: GiftPool
+      - id: MagazineCaselessRifle10x24
+        prob: 1
+        orGroup: GiftPool
+      - id: BriefcaseSyndieLobbyingBundlePlasmamanFilled
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingBackpackDuffelSyndicateFilledCandy
+        prob: 1
+        orGroup: GiftPool
+      - id: CaptainIDCard
+        prob: .1
+        orGroup: GiftPool
+      - id: CentcommStimpack
+        prob: 1
+        orGroup: GiftPool
+      - id: CentcommNutrimentImplanter
+        prob: 1
+        orGroup: GiftPool
+      - id: ChameleonProjectorNoBattery
+        prob: .1
+        orGroup: GiftPool
+      - id: ClothingEyesGlassesCentComJamjar
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganChimeraLiver
+        prob: 1
+        orGroup: GiftPool
+      - id: MedkitCombatFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: CombatMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: CyborgOmnimedTool
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackDuffelSyndicateDecoyKitFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: OrganSlaughterHeart
+        prob: .1
+        orGroup: GiftPool
+      - id: DeviceDesynchronizer
+        prob: 1
+        orGroup: GiftPool
+      - id: HemostasisAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: PenDevil
+        prob: 1
+        orGroup: GiftPool
+      - id: ToolboxElectricalTurretFilled
+        prob: .1
+        orGroup: GiftPool
+      - id: ChemistryBottleFormaldehyde
+        prob: 1
+        orGroup: GiftPool
+      - id: EmergencyMedipenMute
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesSecurityBlue
+        prob: 1
+        orGroup: GiftPool
+      - id: EphedrineAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: EverfullMug
+        prob: .1
+        orGroup: GiftPool
+      - id: CloakingDevice
+        prob: 1
+        orGroup: GiftPool
+      - id: CratePermaEscapeGiftsFromSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateBaseSmuggler
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateBaseSmugglerSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: CrisisAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: CrowbarWizard
+        prob: 1
+        orGroup: GiftPool
+      - id: RevsFastDrawImplanter
+        prob: 1
+        orGroup: GiftPool
+      - id: SyringePoisonFent
+        prob: 1
+        orGroup: GiftPool
+      - id: ForceWallSpellbook
+        prob: 1
+        orGroup: GiftPool
+      - id: NTCustomLawboard
+        prob: 1
+        orGroup: GiftPool
+      - id: HewMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandHierophantClub
+        prob: 1
+        orGroup: GiftPool
+      - id: CrowbarAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: ScrewdriverAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: WelderAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: WirecutterAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: WrenchAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: MultitoolAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: Stimpack
+        prob: 1
+        orGroup: GiftPool
+      - id: StimpackMini
+        prob: 1
+        orGroup: GiftPool
+      - id: Intellicard
+        prob: 1
+        orGroup: GiftPool
+      - id: KeyRingJanitor
+        prob: 1
+        orGroup: GiftPool
+      - id: JawsOfLife
+        prob: 1
+        orGroup: GiftPool
+      - id: JetpackBlueFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: SyndicateJumpstarterHeart
+        prob: 1
+        orGroup: GiftPool
+      - id: LacerAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: JermovCircuitBoard
+        prob: 1
+        orGroup: GiftPool
+      - id: LuxuryMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: MagicBroomstickVehicleFolded
+        prob: 1
+        orGroup: GiftPool
+      - id: CosmicMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: ToolboxTider
+        prob: 1
+        orGroup: GiftPool
+      - id: MedicalBeamGunBattery
+        prob: 1
+        orGroup: GiftPool
+      - id: BorgModuleSyndicateMedicalTools
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingEyesHudMedOnion
+        prob: 1
+        orGroup: GiftPool
+      - id: SignMemetic
+        prob: 1
+        orGroup: GiftPool
+      - id: LauncherLollypopRegeneratingMystery
+        prob: 1
+        orGroup: GiftPool
+      - id: Omnitool
+        prob: 1
+        orGroup: GiftPool
+      - id: OmnizineMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: PolyAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: PunctAutoInjector
+        prob: 1
+        orGroup: GiftPool
+      - id: Quickhack
+        prob: 1
+        orGroup: GiftPool
+      - id: LauncherCreamPieRegenerating
+        prob: 1
+        orGroup: GiftPool
+      - id: Silencer
+        prob: 1
+        orGroup: GiftPool
+      - id: SonicScrewdriver
+        prob: 1
+        orGroup: GiftPool
+      - id: SurvivalMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: HereticRuneRitual
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBackpackSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: PinpointerUniversal
+        prob: 1
+        orGroup: GiftPool
+      - id: ClumsyImplanter
+        prob: 1
+        orGroup: GiftPool
+      - id: RubberStampSyndicate
+        prob: 1
+        orGroup: GiftPool
+      - id: OmnizineChemistryVial
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingEldritchMedalion
+        prob: 1
+        orGroup: GiftPool
+      - id: WehMedipen
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingShoesWizardSkates
+        prob: 1
+        orGroup: GiftPool
+      - id: PenWiz
+        prob: 1
+        orGroup: GiftPool
+      - id: RubberStampWizard
+        prob: 1
+        orGroup: GiftPool
+      - id: AbductorHandcuffs
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltChiefEngineerFilled
+        prob: 1
+        orGroup: GiftPool
+# Chance to roll other gifts
+      - id: PresentRandomFun
+        prob: 15
+        orGroup: GiftPool
+      - id: PresentRandomToys
+        prob: 15
+        orGroup: GiftPool
+      - id: PresentRandomEvil
+        prob: 15
+        orGroup: GiftPool
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+# This one is for things that are likely to harm whoever opens the gift, be it mentally or phisically
+- type: entity
+  id: PresentRandomEvil
+  parent: [PresentBase, BaseItem]
+  suffix: Filled Evil
+  components:
+  - type: SpawnItemsOnUse
+    items:
+# AI controlled Mobs
+      - id: MobXenoLonePraetorianNoGhost
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandMobAshWhelp
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandMobBrimdemon
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandEliteGoliathBroodmother
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFermidSmall
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFermidLarge
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFermidWarrior
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFermidQueen
+        prob: 1
+        orGroup: GiftPool
+      - id: GunBot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobXenomorphFaceHuggerLamarr
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandEliteLegionnaire
+        prob: 1
+        orGroup: GiftPool
+      - id: LavalandMobLegionMonkey
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCreatureWizard
+        prob: 1
+        orGroup: GiftPool
+      - id: MobVoidSpiker
+        prob: 1
+        orGroup: GiftPool
+      - id: MobVoidHound
+        prob: 1
+        orGroup: GiftPool
+      - id: MobFleshGolem
+        prob: 1
+        orGroup: GiftPool
+      - id: MobAbomination
+        prob: 1
+        orGroup: GiftPool
+      - id: MobAbyssCrawler
+        prob: .5
+        orGroup: GiftPool
+      - id: CMMobXenoBurrower
+        prob: 1
+        orGroup: GiftPool
+      - id: CMMobXenoCrusher
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLavalandGoliathAncient
+        prob: 1
+        orGroup: GiftPool
+      - id: CMMobXenoKing
+        prob: .5
+        orGroup: GiftPool
+      - id: MobBasilisk
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBearGoon
+        prob: 1
+        orGroup: GiftPool
+      - id: BeePax
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBluespaceHarvesterBlankBody
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBrullbar
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBrullbarKing
+        prob: 1
+        orGroup: GiftPool
+      - id: MobClownSpider
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteCrawler
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteFounder
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteGlider
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGlockroach
+        prob: 1
+        orGroup: GiftPool
+      - id: BaseMobGlutton
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSlimeXenobioBaby
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGoliath
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGorillaAngry
+        prob: 1
+        orGroup: GiftPool
+      - id: MobHivebot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobHivelord
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCarpHolo
+        prob: 1
+        orGroup: GiftPool
+      - id: MobHomunculus
+        prob: 1
+        orGroup: GiftPool
+      - id: MobWatcherIcewing
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLegion
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteLeviathing
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLivingCurse
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLuminousEntity
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMadRat
+        prob: 1
+        orGroup: GiftPool
+      - id: MobWatcherMagmawing
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSkeletonGoon
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCosmicCustodianHostile
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCosmicLodestarHostile
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCosmicOracleHostile
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMonstrosityBody
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteMolder
+        prob: 1
+        orGroup: GiftPool
+      - id: MobUraniumCrab
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBluespaceHarvesterOtherthing
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocytePouncer
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomHostileMobSpawner
+        prob: 3
+        orGroup: GiftPool
+      - id: RatDen
+        prob: 1
+        orGroup: GiftPool
+      - id: ReagentSlimePax
+        prob: 1
+        orGroup: GiftPool
+      - id: MobScurretSyndicateAgent
+        prob: 1
+        orGroup: GiftPool
+      - id: MobSkeletonCommander
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteSkitter
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBearSpace
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCobraSpace
+        prob: 1
+        orGroup: GiftPool
+      - id: MobDragonDungeon
+        prob: 1
+        orGroup: GiftPool
+      - id: MobAncientGuardBot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobArgocyteSwiper
+        prob: 1
+        orGroup: GiftPool
+      - id: NukeBot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGiantSpiderAngry
+        prob: 1
+        orGroup: GiftPool
+      - id: MobTomatoKiller
+        prob: 1
+        orGroup: GiftPool
+      - id: MobWatcherLavaland
+        prob: 1
+        orGroup: GiftPool
+
+# Ghostrole Mobs
+      - id: MobAncientRobot1Wraith
+        prob: 1
+        orGroup: GiftPool
+      - id: MobRotHulk
+        prob: 1
+        orGroup: GiftPool
+      - id: MobPlagueRatLarge
+        prob: 1
+        orGroup: GiftPool
+      - id: CoreBlobTile
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorgiCerberus
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCorticalBorer
+        prob: .5
+        orGroup: GiftPool
+      - id: VoidPortalAncientRepairBotWraith
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGhoulMirrorMaiden
+        prob: 1
+        orGroup: GiftPool
+      - id: RitualCircle2
+        prob: .1
+        orGroup: GiftPool
+      - id: MobHumanTunnelClown
+        prob: 1
+        orGroup: GiftPool
+      - id: MobVoxRaider
+        prob: .1
+        orGroup: GiftPool
+      - id: MobWraithCluwne
+        prob: 1
+        orGroup: GiftPool
+      - id: MobBehonkerGrav
+        prob: 1
+        orGroup: GiftPool
+      - id: BinglePit
+        prob: .5
+        orGroup: GiftPool
+      - id: MobMouseCancer
+        prob: 1
+        orGroup: GiftPool
+      - id: RandomHumanoidCossack
+        prob: 1
+        orGroup: GiftPool
+      - id: MobCosmicColossus
+        prob: 1
+        orGroup: GiftPool
+      - id: MobGhoulFireShark
+        prob: 1
+        orGroup: GiftPool
+      - id: SpawnPointGhostSANDeserter
+        prob: 1
+        orGroup: GiftPool
+      - id: MobJonkBot
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLaughterDemon
+        prob: 1
+        orGroup: GiftPool
+      - id: MobLionWraith
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMonstrosityHeadWraith
+        prob: 1
+        orGroup: GiftPool
+      - id: MobMousePlague
+        prob: 1
+        orGroup: GiftPool
+      - id: MobXenoQueen
+        prob: 1
+        orGroup: GiftPool
+      - id: MobRatKingBuff
+        prob: .1
+        orGroup: GiftPool
+      - id: MobXenoRavager
+        prob: 1
+        orGroup: GiftPool
+
+# Other
+      - id: MeteorCow
+        prob: 1
+        orGroup: GiftPool
+      - id: MeteorClown
+        prob: 1
+        orGroup: GiftPool
+      - id: MeteorPotato
+        prob: 1
+        orGroup: GiftPool
+      - id: MeteorUrist
+        prob: 1
+        orGroup: GiftPool
+      - id: MeteorLarge
+        prob: 1
+        orGroup: GiftPool
+      - id: PolybiusArcade
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponTurretAllHostile
+        prob: .1
+        orGroup: GiftPool
+      - id: BulletLowCaliber
+        prob: 1
+        orGroup: GiftPool
+      - id: Chitzite
+        prob: 1
+        orGroup: GiftPool
+      - id: ClosetCursed
+        prob: .1
+        orGroup: GiftPool
+      - id: CluwnePDA
+        prob: 1
+        orGroup: GiftPool
+      - id: GeneratorRTGDamaged
+        prob: 1
+        orGroup: GiftPool
+      - id: CratePizzaParty
+        prob: .1
+        orGroup: GiftPool
+      - id: EnergyVortex
+        prob: 1
+        orGroup: GiftPool
+      - id: LandMineExplosive
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingHandsGlovesExplosiveShock
+        prob: 1
+        orGroup: GiftPool
+      - id: SyndicateKudzu
+        prob: 1
+        orGroup: GiftPool
+      - id: Molotov
+        prob: 1
+        orGroup: GiftPool
+      - id: FoodBoxPizzaBomb
+        prob: 1
+        orGroup: GiftPool
+      - id: XenoExtractChronofield
+        prob: 1
+        orGroup: GiftPool
+      - id: MeteorSpaceDust
+        prob: 1
+        orGroup: GiftPool
+      - id: FleshKudzu
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponTurretXeno
+        prob: 1
+        orGroup: GiftPool
+# Chance to roll a normal gift
+      - id: PresentRandomFun
+        prob: 15
+        orGroup: GiftPool
+      - id: PresentRandomToys
+        prob: 15
+        orGroup: GiftPool
+
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+# This one is toys and other fun related things that dont fit on the other categories
+- type: entity
+  id: PresentRandomToys
+  parent: [PresentBase, BaseItem]
+  suffix: Filled Toys
+  components:
+  - type: SpawnItemsOnUse
+    items:
+#toys
+      - id: SoapHomemadeBanana
+        prob: 1
+        orGroup: GiftPool
+      - id: FoamThrongler
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponSniperFoam
+        prob: 1
+        orGroup: GiftPool
+      - id: RGBStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponRussianRevolver
+        prob: 1
+        orGroup: GiftPool
+      - id: TeslaToy
+        prob: 1
+        orGroup: GiftPool
+      - id: ThronglerToy
+        prob: 1
+        orGroup: GiftPool
+      - id: FoamWonderprod
+        prob: 1
+        orGroup: GiftPool
+      - id: CardBoxBlack
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponFoamMinigun
+        prob: .1
+        orGroup: GiftPool
+      - id: FoamSabre
+        prob: 1
+        orGroup: GiftPool
+      - id: FoamCutlass
+        prob: 1
+        orGroup: GiftPool
+      - id: FoamCutlass
+        prob: 1
+        orGroup: GiftPool
+      - id: GrenadeFoamDart
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingBeltFoamSheathFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: FoolboxFilled
+        prob: 1
+        orGroup: GiftPool
+      - id: NTTennisRacket
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunPirate
+        prob: 1
+        orGroup: GiftPool
+      - id: PremiumCrateBalloonPackage
+        prob: 1
+        orGroup: GiftPool
+      - id: FitnessPunchingBagWizard
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponWaterBlasterSuper
+        prob: 1
+        orGroup: GiftPool
+      - id: WeaponLauncherTaiwanPond
+        prob: 1
+        orGroup: GiftPool
+      - id: BaseTennisRacket
+        prob: 1
+        orGroup: GiftPool
+      - id: ToyBladeEldritch
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunToyBox
+        prob: 1
+        orGroup: GiftPool
+      - id: FaceHuggerToys
+        prob: 1
+        orGroup: GiftPool
+      - id: BananiumSword
+        prob: 1
+        orGroup: GiftPool
+
+#books
+      - id: HereticTomeMansusDepthI
+        prob: 1
+        orGroup: GiftPool
+      - id: HereticTomeMansusDepthII
+        prob: 1
+        orGroup: GiftPool
+      - id: HereticTomeLodestone
+        prob: 1
+        orGroup: GiftPool
+      - id: HereticTomeEldritchBlast
+        prob: 1
+        orGroup: GiftPool
+      - id: HereticTomeMansusOverview
+        prob: 1
+        orGroup: GiftPool
+      - id: BookIanAntarctica
+        prob: 1
+        orGroup: GiftPool
+
+#plushies
+      - id: CrateFunBingleLoot
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRedstonewolf
+        prob: 1
+        orGroup: GiftPool
+      - id: MysteryStaffPlushieBox
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRGBee
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHayrayOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieAbductor
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieCliveOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSharkBlue
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieBenryOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieBrizby
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieArachind
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieAtmosian
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobAtmospherictechnician
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobBartender
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieBee
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobBlueshieldOfficer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobBotanist
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobBoxer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobBrigmedic
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunLizardPlushieBulk
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunSharkPlushieBulk
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobCaptain
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobCargotechnician
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieCarp
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobCentCommOfficial
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobChaplain
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobChef
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobChemist
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieDoglettuceOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobChiefengineer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobChiefmedicalofficer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobClown
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunOmuCrewPlushie
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieCrescentOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobDetective
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieDiona
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRestfulOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardInversed
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieToastOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieExperiment
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieTossornOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieArtemisOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieGhost
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieGinoOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieGnashOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSharkGrey
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHaashaOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHampter
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHarmonyDonovanOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobHeadofpersonnel
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobHeadofsecurity
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHolocarp
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHuman
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieHushOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobJanitor
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieJeelusanOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieJessieFletcherOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieJohnOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieDishwasherOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieKandyOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushiePickelSillyOmuStaffish
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieAureuOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLamp
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobLawyer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobLibrarian
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizard
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardMirrored
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieNagollOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieMednogOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieNnifOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSammyOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieThesiaOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieMagicarp
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieMarikiiiOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobMedicaldoctor
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobMedicalintern
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobMime
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieMoth
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobMultiweh
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobMusician
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobNanotrasenRepresentative
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieNar
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieNuiOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieNuke
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobPassenger
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushiePanaceaOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobParamedic
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushiePenguin
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSharkPink
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunPlushie
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushiePoemOfExpressionOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobQuartermaster
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobPsychologist
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieQuellinOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRainbowCarp
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRainbowLizard
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRatvar
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRebeccaOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobReporter
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobResearchassistant
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobResearchdirector
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieGhostRevenant
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRhyssOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRogerCagelOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRouge
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRouny
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieRyneOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobSalvagespecialist
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobScientist
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunOmuPlushie
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobSecuritycadet
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobSecurityofficer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSeptOctOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobServiceworker
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobShaftMiner
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSlime
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSnake
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSniffsOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSoozieOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieSpaceLizard
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobStationengineer
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobTechnicalassistant
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieYuriOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieTevikOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieChoicesTadpole
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieThrongler
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushiePuntsssOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieKabukiOmuStaffish
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobVirologist
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieCygOmuStaff
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieVox
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobWarden
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobWrestler
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieXeno
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieZiggyDOmuCrew
+        prob: 1
+        orGroup: GiftPool
+      - id: PlushieLizardJobZookeeper
+        prob: 1
+        orGroup: GiftPool
+
+#Other
+      - id: AACTablet
+        prob: 1
+        orGroup: GiftPool
+      - id: RubberStampApproved
+        prob: 1
+        orGroup: GiftPool
+      - id: CrateFunATV
+        prob: 1
+        orGroup: GiftPool
+      - id: RubberStampDenied
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineTheater
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineGames
+        prob: 1
+        orGroup: GiftPool
+      - id: AACTabletHacked
+        prob: 1
+        orGroup: GiftPool
+      - id: LGBTQHandyFlag
+        prob: 1
+        orGroup: GiftPool
+      - id: VendingMachineMagivend
+        prob: 1
+        orGroup: GiftPool
+      - id: BlockGameArcade
+        prob: 1
+        orGroup: GiftPool
+      - id: NTFlag
+        prob: 1
+        orGroup: GiftPool
+      - id: BilliardsTable
+        prob: 1
+        orGroup: GiftPool
+      - id: BlankHandyFlag
+        prob: 1
+        orGroup: GiftPool
+      - id: ClothingShoeSlippersLizard
+        prob: 1
+        orGroup: GiftPool
+      - id: ClawMachine
+        prob: 1
+        orGroup: GiftPool
+      - id: GuitarlessFretsInstrument
+        prob: 1
+        orGroup: GiftPool
+
+    sound:
+      path: /Audio/Effects/unwrap.ogg
