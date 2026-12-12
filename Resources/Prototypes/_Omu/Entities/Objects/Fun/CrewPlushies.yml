@@ -640,9 +640,32 @@
       collection: Yip
   - type: EmitSoundOnCollide
     sound: /Audio/Effects/hit_kick.ogg
-  - type: Edible
-    useSound:
-      collection: Yip
   - type: MeleeWeapon
     soundHit:
       collection: Yip
+  - type: Edible
+    edible: Drink # Namesake. This entity is a sort of cup you can drink directly from.
+    solution: &sol drink # solution name alias
+    destroyOnEmpty: false
+    useSound:
+      collection: Yip
+  - type: DrainableSolution
+    solution: *sol
+  - type: Spillable
+    solution: *sol
+  - type: ExaminableSolution
+    solution: *sol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Milk
+          Quantity: 30
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 1
+    duration: 60
