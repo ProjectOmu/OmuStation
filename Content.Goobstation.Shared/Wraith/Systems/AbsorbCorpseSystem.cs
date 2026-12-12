@@ -37,6 +37,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
     [Dependency] private readonly ISharedAdminLogManager _admin = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffectsOld = default!; // Omu edit
     [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Omu edit
+    private static readonly ProtoId<StatusEffectPrototype> CorporealEffect = "Corporeal"; // Omu edit
 
     public override void Initialize()
     {
