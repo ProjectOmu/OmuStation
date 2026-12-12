@@ -34,6 +34,8 @@
         reagents:
         - ReagentId: JuiceThatMakesYouHew
           Quantity: 60
+  - type: Injector # since these are obtainable, they should only inject 5u at a time
+    currentTransferAmount: 5
 
 # Autoinjector Cartridges
 
