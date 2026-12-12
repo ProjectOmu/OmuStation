@@ -245,7 +245,7 @@
   id: UplinkPoisonGlandImplanter
   name: uplink-poison-gland-implanter-name
   description: uplink-poison-gland-implanter-desc
-  icon: { sprite: /Textures/Objects/Specific/Medical/syndi_implanter.rsi, state: implanter0 }
+  icon: { sprite: /Textures/Objects/Devices/health_analyzer.rsi, state: toxin }
   productEntity: PoisonGlandImplanter
   cost:
     Telecrystal: 40
