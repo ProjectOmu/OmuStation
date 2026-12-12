@@ -84,6 +84,7 @@
   - ScienceSOP
   - SecuritySOP
   - ServiceSOP
+  - OffDutySOP # omu
 
 - type: guideEntry
   id: CargoSOP
@@ -111,6 +112,8 @@
   - ChiefEngineerSOP
   - QuartermasterSOP
   - AdministrativeAssistantSOP # Omu
+  - secure-terminal # Starlight
+
 - type: guideEntry
   id: EngineeringSOP
   name: guide-entry-sop-engineering

@@ -101,11 +101,18 @@
       shuttleTime: 600
     amber: # Goobstation
       announcement: alert-level-amber-announcement
-      sound: /Audio/_Goobstation/Announcements/amberalarm.ogg
+      # Omu start
+      sound:
+        path: /Audio/Misc/delta_alt.ogg
+        params:
+          volume: -3
+      # Omu end
       color: "#8A3324"
       emergencyLightColor: "#8A3324"
       forceEnableEmergencyLights: true
       shuttleTime: 600
+      selectable: false # Omu
+      disableSelection: true # Omu, use voting instead
     cyan: # Funky
       announcement: alert-level-cyan-announcement
       sound: /Audio/_Funkystation/Misc/cyan.ogg
