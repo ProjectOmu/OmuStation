@@ -23,14 +23,15 @@
 - type: entity
   id: BorgMicrowave
   parent: [BaseItem]
-  name: "internal microwave"
+  name: internal microwave
   description: An internal microwave built into a cyborg's chest. It's still magic.
   components:
   - type: Microwave
     capacity: 10
     canMicrowaveIdsSafely: false
     explosionChance: .25
-    requiresPower: false
+  - type: ApcPowerReceiver
+    needsPower: false
   - type: Sprite
     sprite: Structures/Machines/microwave.rsi
     drawdepth: SmallObjects

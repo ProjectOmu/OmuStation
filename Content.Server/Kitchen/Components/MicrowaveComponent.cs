@@ -161,12 +161,6 @@ namespace Content.Server.Kitchen.Components
         /// </summary>
         [DataField]
         public EntityWhitelist MicrowaveBlacklist = new();
-
-        /// <summary>
-        /// If this microwaves requires power to function.
-        /// </summary>
-        [DataField]
-        public bool RequiresPower = true;
         // End Omu
     }
 }
