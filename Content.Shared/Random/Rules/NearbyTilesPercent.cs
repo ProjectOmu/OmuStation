@@ -10,8 +10,6 @@ namespace Content.Shared.Random.Rules;
 
 public sealed partial class NearbyTilesPercentRule : RulesRule
 {
-    [Dependency] private readonly SharedMapSystem _sharedMap = default!; // Omu RT276.0.6
-
     /// <summary>
     /// If there are anchored entities on the tile do we ignore the tile.
     /// </summary>
@@ -38,6 +36,7 @@ public sealed partial class NearbyTilesPercentRule : RulesRule
         var transform = entManager.System<SharedTransformSystem>();
         var mapSys = entManager.System<SharedMapSystem>();
         var tileDef = IoCManager.Resolve<ITileDefinitionManager>();
+        var _sharedMap = entManager.System<SharedMapSystem>(); // Omu RT276.0.6
 
         var physicsQuery = entManager.GetEntityQuery<PhysicsComponent>();
         var tileCount = 0;
