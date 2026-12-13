@@ -647,6 +647,16 @@
       effects:
         - !type:SatiateThirst
           factor: 1
+        - !type:Vomit # Omu start, its practicly spoiled milk.
+          conditions:
+          - !type:ReagentCondition
+            reagent: Pilk
+            min: 5
+          probability: 0.5
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: .5 # Omu end
   fizziness: 0.3
 
 - type: reagent
