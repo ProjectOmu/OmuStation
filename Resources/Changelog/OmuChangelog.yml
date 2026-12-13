@@ -11003,3 +11003,43 @@ Entries:
         marked as Syndicate contraband.
   id: 1401
   time: '2026-12-12T14:46:26.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Add
+      message: The Sniffs-the-Glue plushie is now filled with milk.
+    - type: Tweak
+      message: >-
+        The Sniffs-the-Glue plushie is now found in the sectoral plushie crate
+        instead of the crew morale initiative crate.
+  id: 1402
+  time: '2026-12-13T14:00:23.0000000+00:00'
+- author: Lamission877
+  changes:
+    - type: Tweak
+      message: Pilk doesn't poison you or make you throw up more than Ipecac anymore.
+  id: 1403
+  time: '2026-12-13T14:01:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Aghost has skillexaminer by default
+    - type: Tweak
+      message: >-
+        BSO and Corpsman now have a engineering skill along side hyperfixation
+        engineering, to fix there IPC coworkers
+    - type: Fix
+      message: Robotesist harpies get there skill bonus now
+    - type: Fix
+      message: RD now has command 2 and engi 3 as intended
+    - type: Fix
+      message: >-
+        ERT chaplin no longer has specialisation in medical (hyperfixation
+        bonus)
+  id: 1404
+  time: '2026-12-13T16:30:48.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Add
+      message: NTR and BSO now use the Nanotrasen mindrole.
+  id: 1405
+  time: '2026-12-13T17:45:58.0000000+00:00'
