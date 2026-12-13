@@ -60,6 +60,11 @@ public abstract class SharedSkillSystem : EntitySystem
             args.PushMarkup(Loc.GetString("skill-requirement-scaling-skill",
                 ("skill", Loc.GetString(skill_.Name))));
         }
+        if (TryFindReferenceSkillLevel(ent.Comp.Modifiers, out var referenceLevel))
+        {
+            args.PushMarkup(Loc.GetString("skill-requirement-reference-level",
+                ("level", referenceLevel)));
+        }
         args.PushMarkup(Loc.GetString("skill-requirement-examine-speed",
             ("speed", Math.Round(GetSpeed(args.Examiner, mind, ent.Comp), 2))));
     }
@@ -129,5 +134,24 @@ public abstract class SharedSkillSystem : EntitySystem
         }
 
         return bonus;
+    }
+    /// <summary>
+    /// Function to get the reference skill level where the modifier is equal to 1, if none such level exists retuns false
+    /// </summary>
+    /// <param name="modifiers"></param>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    private bool TryFindReferenceSkillLevel(SortedDictionary<int, float> modifiers, out int level)
+    {
+        level = 0;
+        foreach (var valuePair in modifiers)
+        {
+            if (valuePair.Value == 1)
+            {
+                level = valuePair.Key;
+                return true;
+            }
+        }
+        return false;
     }
 }
