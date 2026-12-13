@@ -11019,3 +11019,21 @@ Entries:
       message: Pilk doesn't poison you or make you throw up more than Ipecac anymore.
   id: 1403
   time: '2026-12-13T14:01:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Aghost has skillexaminer by default
+    - type: Tweak
+      message: >-
+        BSO and Corpsman now have a engineering skill along side hyperfixation
+        engineering, to fix there IPC coworkers
+    - type: Fix
+      message: Robotesist harpies get there skill bonus now
+    - type: Fix
+      message: RD now has command 2 and engi 3 as intended
+    - type: Fix
+      message: >-
+        ERT chaplin no longer has specialisation in medical (hyperfixation
+        bonus)
+  id: 1404
+  time: '2026-12-13T16:30:48.0000000+00:00'
