@@ -287,6 +287,7 @@
   skills:
     Engineering: 2
     Medical: 1
+  specialties: [ Engineering, Medical ]
   departments: [ Crew, Science ]
   commands: [ Science ]
 
@@ -296,6 +297,7 @@
   skills:
     Combat: 3
     Medical: 2
+    Engineering: 2
   specialties: [ Combat, Medical ]
   departments: [ CentralCommand, Command ]
   commands: [ CentralCommand ]
@@ -327,6 +329,7 @@
   skills:
     Combat: 1
     Medical: 2
+    Engineering: 1
   specialties: [ Combat, Medical ]
   departments: [ Crew, Medical, Security ]
   commands: [ Security ]
