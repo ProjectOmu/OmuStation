@@ -2,7 +2,7 @@
 
 - type: reaction
   id: MethExplosion
-  minTemp: 420 # in the latest ss13 code I could find, this was at 380, only 10k above the meth reaction, so this is lenient
+  minTemp: 420.5 # in the latest ss13 code I could find, this was at 380, only 10k above the meth reaction, so this is lenient # Omu, increase minTemp to 420.5 so the fent reaction can happen up to its max temp of 420
   impact: High
   priority: 20
   reactants:
