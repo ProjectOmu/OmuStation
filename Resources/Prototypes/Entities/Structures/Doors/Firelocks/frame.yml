@@ -6,6 +6,7 @@
   name: firelock frame
   description: That is a firelock frame.
   components:
+  - type: VoidConduitTarget # Omu
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/firelock.rsi
     layers:

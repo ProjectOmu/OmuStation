@@ -156,6 +156,7 @@
     - type: SyncSprite
     - type: WeldingSparksAnimation # Goobstation
       startingOffset: -0.5, 0
+    - type: VoidConduitTarget # Omu
 
 - type: entity
   id: Firelock
