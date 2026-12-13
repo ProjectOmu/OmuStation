@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-using System.Diagnostics.Contracts;
 using System.Linq;
 using Content.Omu.Common.DoAfter;
 using Content.Omu.Shared.Skills.Components;
