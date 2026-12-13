@@ -242,25 +242,6 @@
     - Science
 
 - type: listing
-  id: UplinkPoisonGlandImplanter
-  name: uplink-poison-gland-implanter-name
-  description: uplink-poison-gland-implanter-desc
-  icon: { sprite: /Textures/Objects/Devices/health_analyzer.rsi, state: toxin }
-  productEntity: PoisonGlandImplanter
-  cost:
-    Telecrystal: 40
-  categories:
-  - UplinkImplants
-  conditions:
-  - !type:BuyerSpeciesCondition
-    blacklist:
-    - Yowie
-    - Allulalo
-    - IPC
-    - Skeleton
-    - Plasmaman
-
-- type: listing
   id: UplinkHypnoflash
   name: uplink-hypnoflash-name
   description: uplink-hypnoflash-desc
