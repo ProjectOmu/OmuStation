@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using System.Diagnostics.Contracts;
 using System.Linq;
 using Content.Omu.Common.DoAfter;
 using Content.Omu.Shared.Skills.Components;
@@ -53,7 +54,12 @@ public abstract class SharedSkillSystem : EntitySystem
                 ("skill", Loc.GetString(skill.Name)),
                 ("level", ent.Comp.RequiredLevel)));
         }
-
+        foreach (var skillid in ent.Comp.Skills)
+        {
+            if (!PrototypeManager.TryIndex(skillid, out var skill_)) continue;
+            args.PushMarkup(Loc.GetString("skill-requirement-scaling-skill",
+                ("skill", Loc.GetString(skill_.Name))));
+        }
         args.PushMarkup(Loc.GetString("skill-requirement-examine-speed",
             ("speed", Math.Round(GetSpeed(args.Examiner, mind, ent.Comp), 2))));
     }
