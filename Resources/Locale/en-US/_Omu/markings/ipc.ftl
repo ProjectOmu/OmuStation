@@ -7,9 +7,9 @@ marking-HeadTopBlink-ipc_flashAntenna_blink = Blinking Coloring
 # Head Side
 
 marking-HeadSideAntennaStraight = Straight Antenna
-marking-HeadSideAntennaStraight-ipc_antenna_straight = Straight Atenna Coloring
+marking-HeadSideAntennaStraight-ipc_antenna_straight = Straight Antenna Coloring
 marking-HeadSideAntennaStraightThin = Straight Antenna (Thin)
-marking-HeadSideAntennaStraight-ipc_antenna_straight_thin = Straight (Thin) Atenna Coloring
+marking-HeadSideAntennaStraightThin-ipc_antenna_straight_thin = Straight (Thin) Antenna Coloring
 marking-HeadSideAntennaDiamond = Diamond Antenna
 marking-HeadSideAntennaDiamond-ipc_antenna_diamond = Diamond Antenna Coloring
 marking-HeadSideAntennaDiagonal = Diagonal Antenna
