@@ -640,7 +640,7 @@
     footstepSoundCollection:
       collection: FootstepHeavySuit
   - type: Damageable
-    damageContainer: InorganicMetaphysical
+    damageContainer: InorganicMetaphysical # Omu
     damageModifierSet: HeavyArmorSyndi
   - type: Destructible
     thresholds:
