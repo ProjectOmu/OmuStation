@@ -41,6 +41,48 @@
     - 1,0
 
 - type: construction
+  id: ReinforcedBananiumWindow
+  graph: WindowBananium
+  startNode: start
+  targetNode: reinforcedBananiumWindow
+  category: construction-category-structures
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+
+- type: construction
+  id: BananiumReinforcedWindowDirectional
+  name: construction-recipe-bananium-window-directional
+  graph: WindowDirectionalBananium
+  startNode: start
+  targetNode: BananiumReinforcedWindowDirectional
+  category: construction-category-structures
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: ReinforcedBananiumWindowDiagonal
+  name: construction-recipe-reinforced-bananium-window-diagonal
+  graph: WindowDiagonalBananium
+  startNode: start
+  targetNode: reinforcedBananiumWindowDiagonal
+  category: construction-category-structures
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
   id: BilliardsTableSyndicate
   graph: BilliardsTable
   startNode: start
