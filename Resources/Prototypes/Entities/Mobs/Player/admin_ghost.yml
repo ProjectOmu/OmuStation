@@ -58,7 +58,7 @@
       enum.SolarControlConsoleUiKey.Key:
         type: SolarControlConsoleBoundUserInterface
       enum.CommunicationsConsoleUiKey.Key:
-        type: CommunicationsConsoleBoundUserInterface
+        type: CommandConsoleBoundUserInterface # Omu
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
       enum.CargoConsoleUiKey.Orders:
@@ -89,6 +89,8 @@
     delay: 10
     initialDelay: 0
     global: true
+  - type: CommandConsole # Omu
+    access: CentComm # Omu
   - type: RadarConsole
     followEntity: true
   - type: CargoOrderConsole
