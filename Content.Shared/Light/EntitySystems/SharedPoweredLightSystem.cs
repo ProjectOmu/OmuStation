@@ -62,8 +62,8 @@ public abstract class SharedPoweredLightSystem : EntitySystem
         base.Update(frameTime);
         var _curTime = GameTiming.CurTime;
 
-        var lights = EntityQueryEnumerator<PoweredLightComponent, SharedApcPowerReceiverComponent, TransformComponent>();
-        while (lights.MoveNext(out var uid, out var light, out var powerReceiver, out var _))
+        var lights = EntityQueryEnumerator<PoweredLightComponent, TransformComponent>();
+        while (lights.MoveNext(out var uid, out var light, out var _))
         {
             if (!Exists(uid) || !TerminatingOrDeleted(uid))
                 continue;
