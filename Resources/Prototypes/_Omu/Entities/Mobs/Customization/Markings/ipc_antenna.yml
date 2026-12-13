@@ -5,9 +5,9 @@
   markingCategory: HeadTop
   sprites:
     - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
-      state: ipc_flashAntenna_blink
-    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
       state: ipc_flashAntenna
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_flashAntenna_blink
 
 - type: marking
   speciesRestriction: [ IPC ]
