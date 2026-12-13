@@ -398,6 +398,7 @@
       - GasMask
       - RemoteSignaller
       - UtilityKnife
+      - Hammer
 # OMU END
       components:
       - NetworkConfigurator
@@ -411,7 +412,6 @@
       - SprayPainter
       - SprayPainterAmmo
       - PowerCell
-      - Geiger
       - HandLabeler
 # OMU END
   - type: ItemMapper
