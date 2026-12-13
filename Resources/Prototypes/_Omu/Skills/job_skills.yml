@@ -15,7 +15,7 @@
   skills:
     Cargo: 3
     Command: 2
-  specialties: [ Command ]
+  specialties: [ Command, Cargo ]
   departments: [ Cargo, Command, Crew ]
   commands: [ Cargo ]
 
@@ -68,7 +68,7 @@
   jobs: [ ERTChaplain ]
   skills:
     Combat: 3
-  specialties: [ Combat, Medical ]
+  specialties: [ Combat ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -242,8 +242,9 @@
   id: ResearchDirector
   jobs: [ ResearchDirector ]
   skills:
-    Engineering: 2
-  specialties: [ Engineering ]
+    Engineering: 3
+    Command: 2
+  specialties: [ Engineering, Command ]
   departments: [ Command, Crew, Science ]
   commands: [ Science, Silicon ]
 
@@ -272,7 +273,7 @@
   skills:
     Combat: 2
     Command: 1
-  specialties: [ Combat ]
+  specialties: [ Combat, Command ]
   departments: [ Crew, Security ]
   commands: [ Security ]
 
@@ -298,7 +299,7 @@
     Combat: 3
     Medical: 2
     Engineering: 2
-  specialties: [ Combat, Medical ]
+  specialties: [ Combat, Medical, Engineering ]
   departments: [ CentralCommand, Command ]
   commands: [ CentralCommand ]
 
@@ -330,7 +331,7 @@
     Combat: 1
     Medical: 2
     Engineering: 1
-  specialties: [ Combat, Medical ]
+  specialties: [ Combat, Medical, Engineering ]
   departments: [ Crew, Medical, Security ]
   commands: [ Security ]
 
