@@ -131,8 +131,8 @@ selectable-set-hosoniblade-description =
 
 selectable-set-hosyowiedusters-name = Engraved HoS dusters
 selectable-set-hosyowiedusters-description = 
-    I put on my right glove
-    I put on my left glove
+    I put on my right glove.
+    I put on my left glove.
     Time to break some bones.
 
 selectable-set-MobSpiderShiva-name = Shiva, The First Defender
