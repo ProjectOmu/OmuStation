@@ -8,13 +8,14 @@ public sealed partial class SummonPlagueRatComponent : Component
 {
     [DataField]
     public EntProtoId RatProto = "MobPlagueRatSmall";
-// Omu edit start
+
+    // Omu edit start
     [DataField]
     public TimeSpan TimerLength = TimeSpan.FromSeconds(10);
 
-    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan EndTimer = TimeSpan.Zero;
 
-    public EntityUid Target; 
-// Omu edit end
+    public EntityUid Target;
+    // Omu edit end
 }
