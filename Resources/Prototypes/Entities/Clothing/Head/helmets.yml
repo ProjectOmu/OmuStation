@@ -414,6 +414,7 @@
       - state: equipped-HELMET-light-vox # same position
         shader: unshaded
   - type: Clothing
+    quickEquip: true
     clothingVisuals:
       head:
       - state: equipped-HELMET
