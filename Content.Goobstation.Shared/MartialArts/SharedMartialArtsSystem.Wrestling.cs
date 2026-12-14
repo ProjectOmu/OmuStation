@@ -42,7 +42,7 @@ public abstract partial class SharedMartialArtsSystem
         ["BoneDamage", "OrganDamage", "NerveDamage", "VeinsDamage"];
 
     [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
+    [Dependency] private readonly SharedGravitySystem _gravity = default!; // Omu
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     // Omu end
