@@ -50,7 +50,8 @@
       - id: ClothingHeadHatHardhatOrange
       - id: ClothingHeadHatHardhatWhite
       - id: ClothingHeadHatHardhatYellow
-      - id: ClothingHeadHatHardhatYellowDark
+      #- id: ClothingHeadHatHardhatYellowDark # Omu
+      - id: ClothingHeadHatHardhatPurple # Omu
     - id: CableApcStack
       prob: 0.3
       rolls: !type:ConstantNumberSelector
@@ -161,7 +162,7 @@
     - id: ClothingHeadHelmetAtmosFire
     - id: GasAnalyzer
     - id: MedkitOxygenFilled
-    - id: HolofanProjector 
+    - id: HolofanProjector
     - id: RCD
     - id: RCDAmmo
     - id: AirGrenade
@@ -169,7 +170,7 @@
     - id: ClothingBackpackFirefighterTank # Assmos - Firefighter nozzle
     - id: RPD #funkystation
     - id: DoorRemoteFirefight # Goobstation - re adding fire door remote
-    - id: trayScanner # Goobstation - new belt 
+    - id: trayScanner # Goobstation - new belt
 
 - type: entityTable
   id: FillAtmosphericsHardsuit
