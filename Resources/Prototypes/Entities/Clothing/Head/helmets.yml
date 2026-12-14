@@ -411,7 +411,7 @@
       - state: equipped-HELMET-light-vox
         shader: unshaded
       head-hydrakin:
-      - state: equipped-HELMET-light-vox # same position
+      - state: equipped-HELMET-light-hydrakin # identical to vox but emissives break if i dont do this
         shader: unshaded
   - type: Clothing
     quickEquip: true
@@ -442,9 +442,9 @@
         shader: shaded
       head-hydrakin:
       - state: equipped-HELMET-hydrakin
-      - state: equipped-HELMET-unshaded-vox # same position
+      - state: equipped-HELMET-unshaded-hydrakin # identical to vox but emissives break if i dont do this
         shader: unshaded
-      - state: equipped-HELMET-unshaded-vox
+      - state: equipped-HELMET-unshaded-hydrakin
         shader: shaded
   # Omu end
   - type: IngestionBlocker
