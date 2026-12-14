@@ -54,6 +54,7 @@ public sealed partial class BilliardsWindow : FancyWindow
         };
         TableView.OnShoot += (direction, power) => OnShoot?.Invoke(direction, power);
         TableView.OnPlace += spot => OnPlace?.Invoke(spot);
+        TableView.OnResized += ScalePlates;
         JoinButton.OnPressed += _ => OnJoin?.Invoke();
         LeaveButton.OnPressed += _ => OnLeave?.Invoke();
         SkipButton.OnPressed += _ => OnSkip?.Invoke();
@@ -108,7 +109,9 @@ public sealed partial class BilliardsWindow : FancyWindow
 
         while (Plates.ChildCount < players.Count)
         {
-            Plates.AddChild(new BilliardsPlate());
+            var plate = new BilliardsPlate();
+            plate.SetUnitSize(TableView.UnitSize);
+            Plates.AddChild(plate);
         }
 
         var compact = players.Count > PlateColumns;
@@ -123,9 +126,15 @@ public sealed partial class BilliardsWindow : FancyWindow
         Lobby.Visible = players.Count == 0 && _mode != BilliardsMode.Unselected;
     }
 
-    public void SetActions(bool joinable, bool playing, bool canJoin, bool canLeave, bool canSkip, bool canStart)
+    public void SetActions(bool joinable,
+        bool playing,
+        bool holdingCue,
+        bool canJoin,
+        bool canLeave,
+        bool canSkip,
+        bool canStart)
     {
-        JoinButton.Visible = joinable && !playing;
+        JoinButton.Visible = joinable && holdingCue && !playing;
         JoinButton.Disabled = !canJoin;
         LeaveButton.Visible = playing;
         LeaveButton.Disabled = !canLeave;
@@ -140,7 +149,7 @@ public sealed partial class BilliardsWindow : FancyWindow
             card.Disabled = !canStart;
         }
 
-        if (!canStart && _mode != BilliardsMode.Unselected)
+        if (!canStart)
             ModeMenu.Visible = false;
     }
 
@@ -232,5 +241,13 @@ public sealed partial class BilliardsWindow : FancyWindow
     private void ShowPower(float power)
     {
         PowerValue.Text = Loc.GetString("billiards-window-power-value", ("power", (int) MathF.Round(power * 100f)));
+    }
+
+    private void ScalePlates()
+    {
+        foreach (var plate in Plates.Children)
+        {
+            ((BilliardsPlate) plate).SetUnitSize(TableView.UnitSize);
+        }
     }
 }
