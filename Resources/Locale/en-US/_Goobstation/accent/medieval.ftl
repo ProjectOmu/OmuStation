@@ -192,10 +192,10 @@ accent-medieval-words-47 = kidding
 accent-medieval-words-replace-47 = but pulling a jest
 
 accent-medieval-words-48 = jokes
-accent-medieval-words-replace-48 = japes
+accent-medieval-words-replace-48 = jests
 
 accent-medieval-words-49 = joke
-accent-medieval-words-replace-49 = jape
+accent-medieval-words-replace-49 = jest
 
 accent-medieval-words-50 = station
 accent-medieval-words-replace-50 = castle
@@ -532,26 +532,28 @@ accent-medieval-words-replace-158 = potion sellers
 accent-medieval-words-159 = alarm
 accent-medieval-words-replace-159 = alarum
 
+# OMU START | Artificers guild is clearer than wizards tower.
 accent-medieval-words-160 = engi
-accent-medieval-words-replace-160 = Wizard
+accent-medieval-words-replace-160 = Artificer
 
 accent-medieval-words-161 = engineering
-accent-medieval-words-replace-161 = Wizard Tower
+accent-medieval-words-replace-161 = Artificers' Guild
 
 accent-medieval-words-162 = engineers
-accent-medieval-words-replace-162 = Wizards
+accent-medieval-words-replace-162 = Artificers
 
 accent-medieval-words-163 = CE
-accent-medieval-words-replace-163 = Arch Wizard
+accent-medieval-words-replace-163 = Master Artificer
 
 accent-medieval-words-164 = chief engineer
-accent-medieval-words-replace-164 = Arch Wizard
+accent-medieval-words-replace-164 = Master Artificer
 
 accent-medieval-words-165 = atmos tech
-accent-medieval-words-replace-165 = Witch
+accent-medieval-words-replace-165 = Airwright
 
 accent-medieval-words-166 = atmos
-accent-medieval-words-replace-166 = Witches
+accent-medieval-words-replace-166 = The Great Airworks
+# OMU END
 
 # OMU | Change "ward" to quarters to avoid setting off auto highlight for warden players
 accent-medieval-words-167 = departments
@@ -602,38 +604,39 @@ accent-medieval-words-replace-181 = cook
 accent-medieval-words-182 = chefs
 accent-medieval-words-replace-182 = cooks
 
+# OMU | Make these power source names fit the Artificers' Guild
 accent-medieval-words-183 = sm
-accent-medieval-words-replace-183 = Arch Wizard's Scrying Stone
+accent-medieval-words-replace-183 = Master Artificer's Scrying Stone
 
 accent-medieval-words-184 = super matter
-accent-medieval-words-replace-184 = Arch Wizard's Scrying Stone
+accent-medieval-words-replace-184 = Master Artificer's Scrying Stone
 
 accent-medieval-words-185 = supermatter
-accent-medieval-words-replace-185 = Arch Wizard's Scrying Stone
+accent-medieval-words-replace-185 = Master Artificer's Scrying Stone
 
 accent-medieval-words-186 = singularity
-accent-medieval-words-replace-186 = Arch Wizard's Inconceivable Orb
+accent-medieval-words-replace-186 = Master Artificer's Inconceivable Orb
 
 accent-medieval-words-187 = singulo
-accent-medieval-words-replace-187 = Arch Wizard's Inconceivable Orb
+accent-medieval-words-replace-187 = Master Artificer's Inconceivable Orb
 
 accent-medieval-words-188 = tesla
-accent-medieval-words-replace-188 = Arch Wizard's God-den Thunder Boll
+accent-medieval-words-replace-188 = Master Artificer's God-den Thunder Boll
 
 accent-medieval-words-189 = tesloose
-accent-medieval-words-replace-189 = thine wizards hath released yon Arch Wizard's God-den Thunder Boll upon yon castle
+accent-medieval-words-replace-189 = thine Artificers hath released yon Master Artificer's God-den Thunder Boll upon yon castle
 
 accent-medieval-words-190 = singuloose
-accent-medieval-words-replace-190 = thine wizards hath released yon Arch Wizard's Inconceivable Orb upon yon castle
+accent-medieval-words-replace-190 = thine Artificers hath released yon Master Artificer's Inconceivable Orb upon yon castle
 
 accent-medieval-words-191 = ball
 accent-medieval-words-replace-191 = boll
 
 accent-medieval-words-192 = tesloosed
-accent-medieval-words-replace-192 = enfreed yon Arch Wizard's God-den Thunder Boll
+accent-medieval-words-replace-192 = enfreed yon Master Artificer's God-den Thunder Boll
 
 accent-medieval-words-193 = singuloosed
-accent-medieval-words-replace-193 = enfreed yon Arch Wizard's Inconceivable Orb
+accent-medieval-words-replace-193 = enfreed yon Master Artificer's Inconceivable Orb
 
 accent-medieval-words-194 = chapel
 accent-medieval-words-replace-194 = sanctuary
@@ -767,8 +770,9 @@ accent-medieval-words-replace-230 = pubkeepers
 # accent-medieval-words-replace-235 = unspeakable filth pit
 # OMU END
 
+# OMU | Aura...
 accent-medieval-prefix-236 = atmospherics
-accent-medieval-words-replace-236 = Witches
+accent-medieval-words-replace-236 = The Great Airworks
 
 accent-medieval-prefix-237 = do
 accent-medieval-words-replace-237 = dost
