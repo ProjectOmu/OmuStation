@@ -604,7 +604,7 @@ accent-medieval-words-replace-181 = cook
 accent-medieval-words-182 = chefs
 accent-medieval-words-replace-182 = cooks
 
-# OMU | Make these power source names fit the Artificers' Guild
+# OMU START | Master Artificer instead of arch wizard
 accent-medieval-words-183 = sm
 accent-medieval-words-replace-183 = Master Artificer's Scrying Stone
 
@@ -637,6 +637,7 @@ accent-medieval-words-replace-192 = enfreed yon Master Artificer's God-den Thund
 
 accent-medieval-words-193 = singuloosed
 accent-medieval-words-replace-193 = enfreed yon Master Artificer's Inconceivable Orb
+# OMU END
 
 accent-medieval-words-194 = chapel
 accent-medieval-words-replace-194 = sanctuary
