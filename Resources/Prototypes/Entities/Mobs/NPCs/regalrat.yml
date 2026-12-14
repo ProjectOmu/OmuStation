@@ -63,7 +63,6 @@
         Slash: 12
         Piercing: 8
     #OMU START
-        Structural: 10
       woundSeverityMultipliers:
         Slash: 1.25
         Piercing: 1.25
@@ -160,10 +159,6 @@
       groups:
         Brute: -0.3
         Burn: -0.3
-  - type: Prying # OMU | TG parity broh
-    pryPowered: true
-    instaPry: true
-    speedModifier: 0.3 #little rat arms
 
 - type: entity
   id: MobRatKingBuff
