@@ -11071,3 +11071,21 @@ Entries:
       message: Ensured that Plural scarf and cloak are under the pride trinket group.
   id: 1409
   time: '2026-12-14T11:21:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Tools now tell you what skill they use
+    - type: Add
+      message: Tools now tell you what skill level you dont get a skill penalty
+    - type: Add
+      message: >-
+        The admin assistant now has command 2 and there command skill ONLY
+        effects COMMAND, now go assist them
+    - type: Tweak
+      message: >-
+        Surgery tools now have there own scaling independent of topicals, only
+        lower speed for beeing bellow the reference level
+    - type: Fix
+      message: MedicalEngi combined skills no longer use debug values
+  id: 1410
+  time: '2026-12-14T11:56:31.0000000+00:00'
