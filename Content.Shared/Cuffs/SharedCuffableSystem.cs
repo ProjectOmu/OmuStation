@@ -756,12 +756,17 @@ namespace Content.Shared.Cuffs
                 }
             }
 
-            // Omu start: re-add shoving when uncuffing with harm intent
-            var shoved = user is { } uncuffer
-                && uncuffer != target
-                && cuffable.CuffedHandCount == 0
-                && _combatMode.IsInCombatMode(uncuffer)
-                && _stun.TryKnockdown(target, TimeSpan.FromSeconds(2), drop: false);
+            var shoved = false;
+            // if combat mode is on, shove the person.
+            if (_combatMode.IsInCombatMode(user) && target != user && user != null)
+            {
+                var eventArgs = new DisarmedEvent(target, user.Value, 1f);
+                RaiseLocalEvent(target, ref eventArgs);
+                shoved = true;
+            }
+            // Omu start
+            if (shoved && cuffable.CuffedHandCount == 0)
+                shoved = _stun.TryKnockdown(target, TimeSpan.FromSeconds(2), drop: false);
             // Omu end
 
             if (cuffable.CuffedHandCount == 0)
