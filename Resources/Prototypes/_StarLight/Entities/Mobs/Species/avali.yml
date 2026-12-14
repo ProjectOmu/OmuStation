@@ -93,6 +93,8 @@
         0: Alive
         90: Critical
         180: Dead
+    - type: Sprinter
+      sprintSpeedMultiplier: 1.15 # Omu - they're raptors :)
     - type: TemperatureSpeed
       thresholds:
         250: 0.9
