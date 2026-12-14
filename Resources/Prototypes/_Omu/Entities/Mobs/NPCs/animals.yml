@@ -135,3 +135,121 @@
     radius: 1.2
     energy: 2
     color: "#4faffb"
+
+- type: entity
+  name: lootbug scrapper
+  id: MobLootbugLarge
+  parent: MobLootbug
+  description: What the hell is that?
+  components:
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-lootbug-scrapper-name
+    description: ghost-role-information-lootbug-scrapper-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+  - type: Speech
+    allowedEmotes: ['Squeak', 'Scream']
+  - type: Vocal
+    sounds:
+      Unsexed: Lootbug
+    wilhelmProbability: 0
+  - type: Sprite
+    scale: 2, 2
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: LootbugSuperior
+  - type: MeleeWeapon
+    damage:
+      groups:
+        Brute: 12
+      types:
+        Structural: 8
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 200
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: Puller
+    needsHands: false
+  - type: Insulated
+  - type: Devourer
+    devourAction: ActionDevourLootbug
+    structureDevourTime: 6
+    whitelist:
+      components:
+      - Tool
+      - Material
+      - FoodSequenceElement
+      - Edible
+      - Gun
+      - FloorTile
+      - Headset
+      - Mousetrap
+      - PowerCell
+      - Signaller
+      - Produce
+      - Clothing
+      - Seed
+      - Stamp
+      tags:
+      - Ingot
+      - Metal
+      - Steel
+      - Ore
+      - Telecrystal
+      - HandGrenade
+      - Cigarette
+      - Crayon
+      - Pen
+      - Balloon
+      - Figurine
+      - Book
+      - Paper
+      - Radio
+      - Handcuffs
+      - Soap
+      - Flashlight
+      - Flare
+      - Lighter
+      - CableCoil
+      - RemoteSignaller
+      - Cartridge
+      - MagazineCaselessRifle
+      - MagazinePistolCaselessRifle
+      - MagazineGrenade
+      - MagazineHeavyRifle
+      - MagazineLightRifle
+      - MagazineLightRifleBox
+      - MagazineMagnum
+      - MagazineMagnumSubMachineGun
+      - MagazinePistol
+      - MagazinePistolHighCapacity
+      - MagazinePistolSubMachineGun
+      - MagazinePistolSubMachineGunTopMounted
+      - MagazineRifle
+      - MagazineShotgun
+      - Trash
+      - DrinkBottle
+      - EmergencyOxygenTank
+      - EmergencyNitrogenTank
+      - ExtendedEmergencyOxygenTank
+      - ClownEmergencyOxygenTank
+      - Ointment
+      - Brutepack
+      - Gauze
+      - Knife
+      - PackageDelivery

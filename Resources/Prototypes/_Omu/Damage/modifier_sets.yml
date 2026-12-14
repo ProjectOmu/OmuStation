@@ -75,3 +75,10 @@
     Shock: 0.675
     Slash: 0.675
     Structural: 0.675
+
+- type: damageModifierSet
+  id: LootbugLarge
+  coefficients:
+    Blunt: 0.7
+    Slash: 0.7
+    Piercing: 0.7

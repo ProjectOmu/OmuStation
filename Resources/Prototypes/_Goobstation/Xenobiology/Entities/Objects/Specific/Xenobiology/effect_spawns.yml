@@ -180,6 +180,9 @@
   parent: MarkerBase
   components:
   - type: RandomSpawner
+    rarePrototypes: # OMU
+    - MobLootbugLarge
+    rareChance: 0.006
     prototypes:
     - MobGondola
     - MobLootbug

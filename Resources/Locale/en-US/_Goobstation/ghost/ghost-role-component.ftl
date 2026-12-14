@@ -27,9 +27,6 @@ ghost-role-information-Hecu-name = HECU Operative
 ghost-role-information-Hecu-description = Follow any and all orders provided to you by [color=yellow][bold]Central Command[/bold][/color]. Otherwise, cooperate with Security to resolve the station's issues.
 ghost-role-information-Hecu-rules = You are required to obey orders given by your superior, you are effectively their [color=#6495ed][bold]Familiar[/bold][/color].
 
-ghost-role-information-lootbug-name = LootBug
-ghost-role-information-lootbug-description = Try not to be butchered by tiders.
-
 ghost-role-information-homunculus-name = homunculus
 ghost-role-information-homunculus-description = Obey the one who has created you, if there are nowhere to be found, do as you will.
 

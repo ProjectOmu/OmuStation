@@ -75,6 +75,8 @@
         weight: 0.08
       - id: MobLootbug # Goobstation
         weight: 0.08
+      - id: MobLootbugLarge # Omu
+        weight: 0.016
     specialEntries:
     - id: SpawnPointGhostRatKing
       prob: 0.001
@@ -115,6 +117,8 @@
         weight: 0.1
       - id: MobLootbug # Goobstation
         weight: 0.3
+      - id: MobLootbugLarge
+        weight: 0.06
       - id: MobMoproach
         weight: 0.01
 

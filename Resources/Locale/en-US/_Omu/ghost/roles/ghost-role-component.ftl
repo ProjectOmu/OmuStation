@@ -13,3 +13,8 @@ ghost-role-information-syndicate-cyborg-service-description = The Syndicate need
 
 ghost-role-information-syndicate-bingle-reinforcement-description = Someone needs reinforcements. You, a captured Bingle, will help them.
 ghost-role-information-syndicate-bingle-reinforcement-name = Syndicate bingle
+
+ghost-role-information-lootbug-forager-name = Lootbug Forager
+ghost-role-information-lootbug-forager-description = Steal small scraps while running from angry crewmembers.
+ghost-role-information-lootbug-scrapper-name = Lootbug Scrapper
+ghost-role-information-lootbug-scrapper-description = Eat left out equipment, destroy tables, cause problems. Together, we will devour the very gods!

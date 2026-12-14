@@ -199,10 +199,10 @@
         3
 
 - type: entity
-  name: lootbug
+  name: lootbug forager # OMU
   id: MobLootbug
   parent: [SimpleSpaceMobBase, DVNodeCrawler] # Omu, add DVNodeCrawler
-  description: It eats metal, maybe it's eaten something of value?
+  description: A tiny pest that eats loose metal and ore, you should probably crush it. # OMU
   components:
   - type: Sprite
     drawdepth: SmallMobs
@@ -226,8 +226,8 @@
     makeSentient: true
     allowSpeech: true
     allowMovement: true
-    name: ghost-role-information-lootbug-name
-    description: ghost-role-information-lootbug-description
+    name: ghost-role-information-lootbug-forager-name # OMU
+    description: ghost-role-information-lootbug-forager-description # OMU
     rules: ghost-role-information-freeagent-rules
     mindRoles:
     - MindRoleGhostRoleFreeAgent
@@ -262,6 +262,10 @@
     tags:
     - Trash
     - VimPilot
+  - type: NightVision # OMU
+    color: "#808080"
+    activateSound: null
+    deactivateSound: null
   - type: Butcherable
     spawned: []
     #- id: SpawnLootLootbug
@@ -270,6 +274,7 @@
       - Mouse
   #- type: VentCrawler # goobstation - Ventcrawl # Omu, use nodecrawler
   - type: Devourer
+    devourAction: ActionDevourLootbugSmall # Omu
     structureDevourTime: 3
     foodPreferenceWhitelist:
       tags:

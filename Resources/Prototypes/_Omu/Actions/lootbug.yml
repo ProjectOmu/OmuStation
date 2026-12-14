@@ -1,0 +1,103 @@
+- type: entity
+  parent: BaseAction
+  id: ActionDevourLootbugSmall
+  name: "[color=red]Devour[/color]"
+  description: Chew on small chunks of metal and ore.
+  components:
+  - type: Action
+    icon: { sprite : Interface/Actions/devour.rsi, state: icon }
+    iconOn: { sprite : Interface/Actions/devour.rsi, state: icon-on }
+    itemIconStyle: BigAction
+    priority: 1
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:DevourActionEvent
+    canTargetSelf: false
+    whitelist:
+      tags:
+      - Ingot
+      - Metal
+      - Steel
+      - Ore
+      - Telecrystal
+
+- type: entity
+  parent: BaseAction
+  id: ActionDevourLootbug
+  name: "[color=red]Devour[/color]"
+  description: FEAST ON THE BLOOD OF MAN, AND THE SOULS OF GODS.
+  components:
+  - type: Action
+    icon: { sprite : Interface/Actions/devour.rsi, state: icon }
+    iconOn: { sprite : Interface/Actions/devour.rsi, state: icon-on }
+    itemIconStyle: BigAction
+    priority: 1
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:DevourActionEvent
+    canTargetSelf: false
+    whitelist:
+      components:
+      - Tool
+      - Material
+      - FoodSequenceElement
+      - Edible
+      - Gun
+      - FloorTile
+      - Headset
+      - Mousetrap
+      - PowerCell
+      - Signaller
+      - Produce
+      - Clothing
+      - Seed
+      - Stamp
+      tags:
+      - Ingot
+      - Metal
+      - Steel
+      - Ore
+      - Telecrystal
+      - HandGrenade
+      - Cigarette
+      - Crayon
+      - Pen
+      - Balloon
+      - Figurine
+      - Book
+      - Paper
+      - Radio
+      - Handcuffs
+      - Soap
+      - Flashlight
+      - Flare
+      - Lighter
+      - CableCoil
+      - RemoteSignaller
+      - Cartridge
+      - MagazineCaselessRifle
+      - MagazinePistolCaselessRifle
+      - MagazineGrenade
+      - MagazineHeavyRifle
+      - MagazineLightRifle
+      - MagazineMagnum
+      - MagazineMagnumSubMachineGun
+      - MagazinePistol
+      - MagazinePistolHighCapacity
+      - MagazinePistolSubMachineGun
+      - MagazinePistolSubMachineGunTopMounted
+      - MagazineRifle
+      - MagazineShotgun
+      - Trash
+      - DrinkBottle
+      - EmergencyOxygenTank
+      - EmergencyNitrogenTank
+      - ExtendedEmergencyOxygenTank
+      - ClownEmergencyOxygenTank
+      - Ointment
+      - Brutepack
+      - Gauze
+      - Knife
+      - PackageDelivery
