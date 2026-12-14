@@ -40,6 +40,7 @@
             - material: Cloth
               amount: 2
               doAfter: 1
+        - to: chairToady
 
     - node: chairLizard
       entity: ChairLizard
