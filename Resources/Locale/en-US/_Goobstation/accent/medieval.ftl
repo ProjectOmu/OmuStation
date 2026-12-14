@@ -191,11 +191,13 @@ accent-medieval-words-replace-46 = yon
 accent-medieval-words-47 = kidding
 accent-medieval-words-replace-47 = but pulling a jest
 
+# OMU START | Nobody knows what "jape" means.
 accent-medieval-words-48 = jokes
 accent-medieval-words-replace-48 = jests
 
 accent-medieval-words-49 = joke
 accent-medieval-words-replace-49 = jest
+# OMU END
 
 accent-medieval-words-50 = station
 accent-medieval-words-replace-50 = castle
