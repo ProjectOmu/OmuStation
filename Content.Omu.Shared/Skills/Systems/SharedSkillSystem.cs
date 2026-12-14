@@ -3,6 +3,7 @@
 using System.Linq;
 using Content.Omu.Common.DoAfter;
 using Content.Omu.Shared.Skills.Components;
+using Content.Shared._DV.Weapons.Ranged.Systems;
 using Content.Shared._Omu.Skills;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
@@ -26,7 +27,7 @@ public abstract class SharedSkillSystem : EntitySystem
 
         SubscribeLocalEvent<SkillRequirementComponent, DoAfterUsedDelayEvent>(OnUsedDelay);
         SubscribeLocalEvent<SkillRequirementComponent, ExaminedEvent>(OnRequirementExamined);
-        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: new[] { typeof(SharedWieldableSystem), typeof(SharedWieldableSystem) });
+        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
     }
 
     private void OnUsedDelay(Entity<SkillRequirementComponent> ent, ref DoAfterUsedDelayEvent args)
