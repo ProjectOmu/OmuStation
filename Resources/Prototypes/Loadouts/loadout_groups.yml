@@ -135,6 +135,15 @@
   - CardBoxTarot
   # End Imp Additions
   - MusicianMemoryLeek  #Omu - Horrid miku
+  # omu start - chairs as selectable trinket
+  - ChairFoldingSpawnFolded
+  - ChairLizardSpawnFolded
+  - ChairStepLadderSpawnFolded
+  - ChairCrateSpawnFolded
+  - ChairBlueBeanSpawnFolded
+  - ChairYellowBeanSpawnFolded
+  - ChairSlimeBeanSpawnFolded
+  # omu end - chairs as selectable trinket
 
 - type: loadoutGroup
   id: Glasses

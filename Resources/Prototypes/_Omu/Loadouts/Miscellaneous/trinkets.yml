@@ -336,3 +336,54 @@
     back:
     - ClothingHatHairPinkFlowers
   groupBy: "hats"
+
+# chairs
+
+- type: loadout
+  id: ChairFoldingSpawnFolded
+  storage:
+    back:
+    - ChairFoldingSpawnFolded
+  groupBy: "chair"
+
+- type: loadout
+  id: ChairLizardSpawnFolded
+  storage:
+    back:
+    - ChairLizardSpawnFolded
+  groupBy: "chair"
+
+- type: loadout
+  id: ChairStepLadderSpawnFolded
+  storage:
+    back:
+    - ChairStepLadderSpawnFolded
+  groupBy: "chair"
+  
+- type: loadout
+  id: ChairCrateSpawnFolded
+  storage:
+    back:
+    - ChairCrateSpawnFolded
+  groupBy: "chair"
+  
+- type: loadout
+  id: ChairBlueBeanSpawnFolded
+  storage:
+    back:
+    - ChairBlueBeanSpawnFolded
+  groupBy: "chair"
+  
+- type: loadout
+  id: ChairYellowBeanSpawnFolded
+  storage:
+    back:
+    - ChairYellowBeanSpawnFolded
+  groupBy: "chair"
+  
+- type: loadout
+  id: ChairSlimeBeanSpawnFolded
+  storage:
+    back:
+    - ChairSlimeBeanSpawnFolded
+  groupBy: "chair"
