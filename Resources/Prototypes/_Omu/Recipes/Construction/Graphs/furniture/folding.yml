@@ -41,7 +41,6 @@
               amount: 2
               doAfter: 1
 
-
     - node: chairLizard
       entity: ChairLizard
       edges:
@@ -119,5 +118,3 @@
           steps:
             - tool: Screwing
               doAfter: 1
-
-
