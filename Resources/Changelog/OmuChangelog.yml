@@ -11097,3 +11097,11 @@ Entries:
       message: added chairs as selectable trinkets.
   id: 1411
   time: '2026-12-14T17:54:28.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Bagel atmos being spaced roundstart and having distro mix in every
+        miner.
+  id: 1412
+  time: '2026-12-14T17:58:35.0000000+00:00'
