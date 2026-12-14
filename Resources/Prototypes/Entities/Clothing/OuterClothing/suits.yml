@@ -137,6 +137,36 @@
         shader: unshaded
       - state: equipped-OUTERCLOTHING-unshaded
         shader: shaded
+      outerClothing-harpy:
+      - state: equipped-OUTERCLOTHING-harpy
+      - state: equipped-OUTERCLOTHING-unshaded-harpy
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-harpy
+        shader: shaded
+      outerClothing-hydrakin:
+      - state: equipped-OUTERCLOTHING-hydrakin
+      - state: equipped-OUTERCLOTHING-unshaded-hydrakin
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-hydrakin
+        shader: shaded
+      outerClothing-reptilian:
+      - state: equipped-OUTERCLOTHING-reptilian
+      - state: equipped-OUTERCLOTHING-unshaded-reptilian
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-reptilian
+        shader: shaded
+      outerClothing-resomi:
+      - state: equipped-OUTERCLOTHING-resomi
+      - state: equipped-OUTERCLOTHING-unshaded-resomi
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-resomi
+        shader: shaded
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-vox
+      - state: equipped-OUTERCLOTHING-unshaded-vox
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-vox
+        shader: shaded
   - type: Reflect # Hazard vest has the same thing, reflective stripes = miniscule reflect chance
     reflectProb: 0.02
     reflects:
@@ -189,7 +219,7 @@
   - type: Tag
     tags:
     - HiViz # Omu
-    - CorgiWearable
+    #- CorgiWearable # Omu
     - WhitelistChameleon
 
 - type: entity
