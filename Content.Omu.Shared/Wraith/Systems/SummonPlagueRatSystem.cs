@@ -23,23 +23,6 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
         SubscribeLocalEvent<SummonPlagueRatComponent, SummonPlagueRatEvent>(OnSummonRat);
     }
 
-    private void OnSummonRat(Entity<SummonPlagueRatComponent> ent, ref SummonPlagueRatEvent args) // Omu edit: This whole system is reworked, Used to exist in Content.Goobstation.Shared/Wraith/Systems/ but has been moved.
-    {
-        var comp = ent.Comp;
-        if (args.Handled)
-            return;
-        comp.EndTimer = _timing.CurTime + comp.TimerLength;
-        comp.Target = args.Target;
-        if (_net.IsServer)
-        {
-            _popup.PopupEntity(Loc.GetString("wraith-plaguerat-channel"), args.Performer, args.Performer);
-            EnsureComp<JitteringComponent>(args.Target);
-        }
-
-        args.Handled = true;
-
-    }
-
     public override void Update(float frameTime)
     {
         var curTime = _timing.CurTime;
@@ -61,5 +44,22 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
 
             Dirty(uid, comp);
         }
+    }
+
+    private void OnSummonRat(Entity<SummonPlagueRatComponent> ent, ref SummonPlagueRatEvent args) // Omu edit: This whole system is reworked, Used to exist in Content.Goobstation.Shared/Wraith/Systems/ but has been moved.
+    {
+        var comp = ent.Comp;
+        if (args.Handled)
+            return;
+        comp.EndTimer = _timing.CurTime + comp.TimerLength;
+        comp.Target = args.Target;
+        if (_net.IsServer)
+        {
+            _popup.PopupEntity(Loc.GetString("wraith-plaguerat-channel"), args.Performer, args.Performer);
+            EnsureComp<JitteringComponent>(args.Target);
+        }
+
+        args.Handled = true;
+
     }
 }
