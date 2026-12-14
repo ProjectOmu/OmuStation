@@ -60,6 +60,5 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
         }
 
         args.Handled = true;
-
     }
 }
