@@ -21,7 +21,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-    
+
 - type: construction
   id: ChairCrate
   graph: folding
@@ -33,7 +33,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-    
+
 - type: construction
   id: ChairBlueBean
   graph: folding
@@ -45,7 +45,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-    
+
 - type: construction
   id: ChairYellowBean
   graph: folding
@@ -57,7 +57,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-    
+
 - type: construction
   id: ChairSlimeBean
   graph: folding
