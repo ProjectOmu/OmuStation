@@ -40,6 +40,7 @@
             - material: Cloth
               amount: 2
               doAfter: 1
+<<<<<<< HEAD
         - to: chairToady
           steps:
             - material: ChairHew
@@ -50,6 +51,8 @@
             - material: ChairToady
               amount: 1
               doAfter: 1
+=======
+>>>>>>> a2edc029905542d682c621962ba623b3df7b0421
 
     - node: chairLizard
       entity: ChairLizard
