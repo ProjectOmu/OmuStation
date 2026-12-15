@@ -60,7 +60,7 @@
   name: X-6 "Threadripper"
   parent: [BaseWeaponBattery, BaseCommandContraband]
   id: WeaponHeadOfSecuritySMG
-  description: An elaborately designed SMG, firing shots of pure phoron. Amazing for laying down suppressive fire.
+  description: An elaborately designed and highly compact SMG that fires shots of pure phoron. Amazing when paired with a shield. #Omu
   components:
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Battery/HeadOfSecurity/smg.rsi
@@ -80,8 +80,8 @@
     shape:
     - 0,0,3,1
   - type: Gun
-    minAngle: 19 # Omu, this is 3 degrees when wielded
-    maxAngle: 31 # Omu, this is 15 degrees when wielded; lowered from 18 degrees
+    minAngle: 3
+    maxAngle: 15 # Omu, lowered from 18 degrees
     fireRate: 6
     burstFireRate: 15 # Omu, increase fun factor of using the burst
     angleIncrease: 4
@@ -95,20 +95,14 @@
     defaultDirection: 1, 0
     # Omu start
     # Make the burst fire mode kick ass but still be inferior to full auto in a head-to-head
-    shotsPerBurst: 5 # 10 bursts per full charge
+    shotsPerBurst: 4 # 10 bursts per full charge
     burstCooldown: 0.45
-    # Require wielding like the Drozd does
-  - type: Wieldable
-    unwieldOnUse: false
-  - type: GunWieldBonus
-    minAngle: -19
-    maxAngle: -16
     # Omu end
   - type: BatteryAmmoProvider
     proto: BulletLaserHeavyThreadripper # Omu, use stronger bullet
-    fireCost: 20 #Omu - more capacity because these things are ass
+    fireCost: 25 #Omu, 40 shots/charge since these bullets aren't terrible anymore
   - type: BatterySelfRecharger # Omu start, self-recharging on all HoS weapons
-    autoRechargeRate: 20 # 1s per bullet
+    autoRechargeRate: 25 # 1s per bullet
     autoRechargePauseTime: 40 # Omu end
   - type: StaticPrice
     price: 2500
