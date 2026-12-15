@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Administration.Logs;
-using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Administration.Managers;
 using Content.Server.Effects;
 using Content.Server.Chat.Managers;
