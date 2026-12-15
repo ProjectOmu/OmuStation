@@ -49,6 +49,19 @@
     JuiceThatMakesYouHew: 60
   recipeType: MedicalAssembler
 
+- type: microwaveMealRecipe
+  id: RecipeAmoxlaMedipen
+  name: amoxla auto-injector
+  result: AmoxlaMedipen
+  time: 5
+  group: Medicinal
+  solids:
+    BlankMediPen: 1
+  reagents:
+    Amoxla: 20
+    Ammonia: 20
+  recipeType: MedicalAssembler
+
 ## Cartridges
 - type: microwaveMealRecipe
   id: RecipeCartridgeBrute
