@@ -17,8 +17,5 @@ station-report-text-omu =
     {"[mono][head=3][bold]FROM THE DESK OF: [/bold][/head][/mono]"}
     {"[head=3][color=green][bold][signature][/bold][/color][/head]"}
 
-    {"[/color][color=green]▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]"}
-    {"[head=5][bold]Nanotrasen Representative's Stamp and Signature[/bold][/head]"}
-
 
     {""}
