@@ -1,13 +1,32 @@
 - type: entity
-  parent: [ChairLizard, BaseSyndicateContraband]
+  parent: [SeatBase, BaseDeployFoldable, BaseSyndicateContraband]
   id: ChairToady # in code called "Toady" due to original request, labelled as "weh chair" in game so the concept works.
   name: Weh Chair
   description: An evil version of the Weh chair, packs quite a punch and injects those hit with weh juice.
   components:
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/weh_chair.rsi
+    layers:
+    - state: lizard_chair
+      map: ["unfoldedLayer"]
+    - state: lizard_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    size: Huge
+    shape: #imp
+    - 0,0,3,0 
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/weh_chair.rsi
+      state: lizard_chair_storage
+  - type: Appearance
   - type: MeleeWeapon
     damage:
       types:
         Blunt: 20
+    soundHit:
+      collection: MetalThud
   - type: SolutionContainerManager
     solutions:
       melee:
@@ -21,9 +40,7 @@
   - type: MeleeChemicalInjector
     transferAmount: 5
     solution: melee
-  - type: Construction
-    graph: folding
-    node: chairToady
+  - type: DamageExaminable
   - type: Destructible
     thresholds: []
   
@@ -61,9 +78,6 @@
       reagents:
       - ReagentId: JuiceThatMakesYouHew
         Quantity: 5
-  - type: Construction
-    graph: folding
-    node: chairHew
 
 - type: entity
   parent: ChairHew

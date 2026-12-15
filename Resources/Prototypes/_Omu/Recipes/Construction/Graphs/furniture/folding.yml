@@ -40,16 +40,6 @@
             - material: Cloth
               amount: 2
               doAfter: 1
-        - to: chairToady
-          steps:
-            - material: MetalRod
-              amount: 30
-              doAfter: 1
-        - to: chairHew
-          steps:
-            - material: MetalRod
-              amount: 30
-              doAfter: 1
 
     - node: chairLizard
       entity: ChairLizard
