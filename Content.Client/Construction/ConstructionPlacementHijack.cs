@@ -27,8 +27,28 @@ namespace Content.Client.Construction
             CanRotate = prototype?.CanRotate ?? true;
         }
 
-        /// <inheritdoc />
-        public override bool HijackPlacementRequest(EntityCoordinates coordinates)
+    /// <inheritdoc />
+    public override bool HijackDeletion(EntityUid entity)
+    {
+        if (_constructionGhostQuery.HasComp(entity))
+            _constructionSystem.ClearGhost(entity.GetHashCode());
+        return true;
+    }
+
+    /// <inheritdoc />
+    public override void StartHijack(PlacementSystem manager)
+    {
+        base.StartHijack(manager);
+
+        if (_prototype is null || !_constructionSystem.TryGetRecipePrototype(_prototype.ID, out var targetProtoId))
+            return;
+
+        if (!_protoMan.HasIndex(targetProtoId))
+            return;
+
+        // Set up our placement sprite from a test entity (deleted afterwards)
+        var targetUid = _entMan.Spawn(targetProtoId);
+        try
         {
             if (_prototype != null)
             {
