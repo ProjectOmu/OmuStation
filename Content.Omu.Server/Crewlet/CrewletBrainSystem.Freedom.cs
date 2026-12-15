@@ -16,7 +16,9 @@ public sealed partial class CrewletBrainSystem
 
     private bool WantsUnbuckle(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
-        return _buckle.IsBuckled(ent) && IsReady(ent.Comp, CrewletActivity.Unbuckle, now);
+        return _buckle.IsBuckled(ent)
+            && ent.Comp.Activity != CrewletActivity.Shadow
+            && IsReady(ent.Comp, CrewletActivity.Unbuckle, now);
     }
 
     private bool WantsBreakPull(Entity<CrewletBrainComponent> ent, TimeSpan now)
@@ -102,6 +104,9 @@ public sealed partial class CrewletBrainSystem
 
         if (roll < brain.WakeChance)
         {
+            if (brain.Activity == CrewletActivity.Shadow)
+                return;
+
             _sleeping.TryWaking(ent.Owner, true);
             _stun.TryStanding(ent.Owner);
             return;
