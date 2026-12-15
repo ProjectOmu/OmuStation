@@ -4,7 +4,8 @@ using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using System.Collections.Immutable; // Goobstation - Starlight collective mind port
 using System.Globalization;
 using System.Linq;
-using System.Text;using Content.Server.Administration.Logs;
+using System.Text;
+using Content.Server.Administration.Logs;
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Administration.Managers;
 using Content.Server.Effects;
@@ -82,7 +83,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly ReplacementAccentSystem _wordreplacement = default!;
     [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
     [Dependency] private readonly TelepathicChatSystem _telepath = default!; // Goobstation Change
-    // [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!; // OMU | Remove deadchat visibility from wizard spell
+    [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!; // Goobstation Change
     [Dependency] private readonly ScryingOrbSystem _scrying = default!; // Goobstation Change
     [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
     [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
@@ -1181,9 +1182,8 @@ public sealed partial class ChatSystem : SharedChatSystem
 
     private IEnumerable<INetChannel> GetDeadChatClients()
     {
-        // OMU | Remove deadchat visibility from wizard spell
-        // if (_ghostVisibility.GhostsVisible()) // Goobstation
-        //     return Filter.Broadcast().Recipients.Select(p => p.Channel);
+        if (_ghostVisibility.GhostsVisible()) // Goobstation
+            return Filter.Broadcast().Recipients.Select(p => p.Channel);
 
         return Filter.Empty()
             .AddWhereAttachedEntity(HasComp<GhostComponent>)
