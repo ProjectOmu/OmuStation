@@ -2,8 +2,8 @@
   parent: BaseStructureComputer
   id: KeycardAuth
   # categories: [ ShouldMapStation ] # TODO: Uncomment this when we change all "Departement Communication Consoles"
-  name: Keycard Authentication Device
-  description: This device is used to approve/deny station functions, which require more than one ID card to authenticate.
+  name: keycard authentication device # Omu
+  description: This device is used to approve or deny station functions that require more than one ID card to authenticate. # Omu
   components:
     - type: WallMount
     - type: Physics
@@ -34,13 +34,13 @@
     - type: ExtensionCableReceiver
     - type: ActivatableUIRequiresPower
     - type: ActivatableUI
-      key: enum.SecureCommandTerminalUiKey.Key
+      key: enum.KeycardReaderUiKey.Key # Omu
     - type: UserInterface
       interfaces:
-        enum.SecureCommandTerminalUiKey.Key:
-          type: SecureCommandTerminalBui
-    - type: SecureCommandTerminalConsole
-      authTerminal: true
+        enum.KeycardReaderUiKey.Key: # Omu
+          type: KeycardReaderBoundUserInterface # Omu
+    - type: CommandConsole # Omu
+      access: SignOnly # Omu
     - type: Appearance
     - type: ToggleableVisuals
       spriteLayer: light
