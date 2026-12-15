@@ -42,13 +42,13 @@
               doAfter: 1
         - to: chairToady
           steps:
-            - material: ChairHew
-              amount: 1
+            - material: MetalRod
+              amount: 30
               doAfter: 1
         - to: chairHew
           steps:
-            - material: ChairToady
-              amount: 1
+            - material: MetalRod
+              amount: 30
               doAfter: 1
 
     - node: chairLizard
