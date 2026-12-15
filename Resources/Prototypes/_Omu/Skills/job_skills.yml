@@ -280,7 +280,10 @@
 - type: jobSkills
   id: AdministrativeAssistant
   jobs: [ AdministrativeAssistant ]
+  skills:
+    Command: 2
   departments: [ Command, Crew ]
+  commands: [ Command ]
 
 - type: jobSkills
   id: Roboticist

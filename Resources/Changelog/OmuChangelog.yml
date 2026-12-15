@@ -11043,3 +11043,101 @@ Entries:
       message: NTR and BSO now use the Nanotrasen mindrole.
   id: 1405
   time: '2026-12-13T17:45:58.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Diona now have a higher max size
+  id: 1406
+  time: '2026-12-14T00:11:00.0000000+00:00'
+- author: EctoplasmIsGood, SirCannonFodder
+  changes:
+    - type: Tweak
+      message: Xenomorph queen spit now stuns borgs on hit
+  id: 1407
+  time: '2026-12-14T01:53:26.0000000+00:00'
+- author: Moxxie
+  changes:
+    - type: Add
+      message: New Hos Knuckle Dusters
+  id: 1408
+  time: '2026-12-14T03:52:13.0000000+00:00'
+- author: Cryptisy
+  changes:
+    - type: Add
+      message: >-
+        Added 11 new head accessories, accessible through your trinkets in
+        loadout, or through HoP's uniform printer!
+    - type: Fix
+      message: Ensured that Plural scarf and cloak are under the pride trinket group.
+  id: 1409
+  time: '2026-12-14T11:21:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Tools now tell you what skill they use
+    - type: Add
+      message: Tools now tell you what skill level you dont get a skill penalty
+    - type: Add
+      message: >-
+        The admin assistant now has command 2 and there command skill ONLY
+        effects COMMAND, now go assist them
+    - type: Tweak
+      message: >-
+        Surgery tools now have there own scaling independent of topicals, only
+        lower speed for beeing bellow the reference level
+    - type: Fix
+      message: MedicalEngi combined skills no longer use debug values
+  id: 1410
+  time: '2026-12-14T11:56:31.0000000+00:00'
+- author: TheGoatSinofIust
+  changes:
+    - type: Add
+      message: added 6 new foldable chairs!
+    - type: Add
+      message: added chairs as selectable trinkets.
+  id: 1411
+  time: '2026-12-14T17:54:28.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Bagel atmos being spaced roundstart and having distro mix in every
+        miner.
+  id: 1412
+  time: '2026-12-14T17:58:35.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Add
+      message: There is now a guidebook entry for the skills system.
+  id: 1413
+  time: '2026-12-14T19:12:44.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Add
+      message: >-
+        Harpies can now make feroxi sounds. This affects screaming, crying,
+        chirping, and squeaking.
+  id: 1414
+  time: '2026-12-14T19:18:27.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        Wrestlers are now confident enough to dropkick again. Hold Space
+        (rebindable) and shove someone while running.
+  id: 1415
+  time: '2026-12-14T20:36:37.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: >-
+        Bluespace bags have a heavily reduced 9x5 inventory instead of a 15x6
+        inventory.
+  id: 1416
+  time: '2026-12-14T22:30:15.0000000+00:00'
+- author: Mariki
+  changes:
+    - type: Fix
+      message: Hristov price fixed, it costs 75TC again
+  id: 1417
+  time: '2026-12-15T01:03:43.0000000+00:00'

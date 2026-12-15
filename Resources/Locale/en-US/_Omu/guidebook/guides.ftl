@@ -81,3 +81,6 @@ guide-entry-rules-nlr = NLR
 guide-entry-rules-metashield = Metashield
 guide-entry-rules-dignitaries = Dignitaries
 guide-entry-rules-mentors = Mentors
+
+# - Skills
+guide-entry-omu-skills = Skills
