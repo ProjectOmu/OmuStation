@@ -448,10 +448,11 @@ public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComp
     {
         const string template = "| {0:F2}% | {1,4} | {2,4} | {3:G4} | {4}";
         var weightSum = weights.Values.Sum();
+        var sortedWeights = weights.OrderByDescending(kv => kv.Value).ToList();
         LogMessage(
             "Chaos Weights: \n" +
             string.Join("\n",
-                weights.Select(p =>
+                sortedWeights.Select(p =>
                     string.Format(
                         template,
                         p.Value / weightSum * 100,
