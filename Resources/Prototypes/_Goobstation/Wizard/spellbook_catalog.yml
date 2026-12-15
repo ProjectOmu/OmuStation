@@ -924,23 +924,23 @@
       - GrimoireGhost
   disableRefund: true
 
-# Event
-- type: listing
-  id: SpellbookEventDimensionShift
-  name: spellbook-event-dimension-shift-name
-  description: spellbook-event-dimension-shift-desc
-  productEvent: !type:DimensionShiftEvent
-  icon:
-    sprite: _Goobstation/Wizard/Icons/spellbook.rsi
-    state: icemoon
-  cost:
-    WizCoin: 0
-  categories:
-  - SpellbookEvents
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  disableRefund: true
+# OMU | Even if wizard dies the round is just fucked because atmos is permanently ruined.
+#- type: listing
+#  id: SpellbookEventDimensionShift
+#  name: spellbook-event-dimension-shift-name
+#  description: spellbook-event-dimension-shift-desc
+#  productEvent: !type:DimensionShiftEvent
+#  icon:
+#    sprite: _Goobstation/Wizard/Icons/spellbook.rsi
+#    state: icemoon
+#  cost:
+#    WizCoin: 0
+#  categories:
+#  - SpellbookEvents
+#  conditions:
+#  - !type:ListingLimitedStockCondition
+#    stock: 1
+#  disableRefund: true
 
 - type: listing
   id: SpellbookEventGlobalTileToggle
