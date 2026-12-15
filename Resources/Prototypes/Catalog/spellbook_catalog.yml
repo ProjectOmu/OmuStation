@@ -242,23 +242,24 @@
 #  - !type:ListingLimitedStockCondition
 #    stock: 1
 
-- type: listing
-  id: SpellbookEventSummonGhosts
-  name: spellbook-event-summon-ghosts-name
-  description: spellbook-event-summon-ghosts-description
-  productEvent: !type:SummonGhostsEvent # Goobstation
-  icon: # Goobstation
-    sprite: Mobs/Ghosts/ghost_human.rsi
-    state: icon
-  # productAction: ActionSummonGhosts # Goobstation
-  cost:
-    WizCoin: 0
-  categories:
-  - SpellbookEvents
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  disableRefund: true # Goobstation
+# OMU | NRP, literally 0 good way to RP around this you have to ignore it or commit to NRP.
+#- type: listing
+#  id: SpellbookEventSummonGhosts
+#  name: spellbook-event-summon-ghosts-name
+#  description: spellbook-event-summon-ghosts-description
+#  productEvent: !type:SummonGhostsEvent # Goobstation
+#  icon: # Goobstation
+#    sprite: Mobs/Ghosts/ghost_human.rsi
+#    state: icon
+#  # productAction: ActionSummonGhosts # Goobstation
+#  cost:
+#    WizCoin: 0
+#  categories:
+#  - SpellbookEvents
+#  conditions:
+#  - !type:ListingLimitedStockCondition
+#    stock: 1
+#  disableRefund: true # Goobstation
 
 # Goob edit - disable events pending revork
 #- type: listing
