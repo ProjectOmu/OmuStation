@@ -34,4 +34,15 @@ public sealed partial class CanPerformComboComponent : Component
 
     [DataField, AutoNetworkedField]
     public int ConsecutiveGnashes;
+
+    // Omu start
+    [DataField, AutoNetworkedField]
+    public TimeSpan NextSubmission = TimeSpan.Zero;
+
+    [ViewVariables]
+    public bool DropkickCharging;
+
+    [ViewVariables]
+    public TimeSpan NextDropkickCharge = TimeSpan.Zero;
+    // Omu end
 }

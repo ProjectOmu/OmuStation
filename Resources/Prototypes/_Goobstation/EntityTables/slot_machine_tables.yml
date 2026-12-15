@@ -69,17 +69,29 @@
 
 - type: entityTable
   id: ClawMachinePlushies
-  table: !type:AllSelector
+  table: !type:GroupSelector # Omu
     children:
     - !type:NestedSelector
       tableId: Plushies
+    # Omu start      
+    - !type:NestedSelector
+      tableId: OmuPlushiesTable
+    - !type:NestedSelector
+      tableId: OmuCrewPlushiesTable
+    # Omu end
 
 - type: entityTable
   id: ClawMachineEvilPlushies
-  table: !type:AllSelector
+  table: !type:GroupSelector # Omu
     children:
     - !type:NestedSelector
       tableId: Plushies
+    # Omu start      
+    - !type:NestedSelector
+      tableId: OmuPlushiesTable
+    - !type:NestedSelector
+      tableId: OmuCrewPlushiesTable
+    # Omu end
 
 - type: entityTable
   id: Plushies
@@ -100,37 +112,60 @@
     #- id: PlushieJvne # Omu
     #- id: PlushieFern # Omu
     #- id: PlushieNigel # Omu
-    - id: PlushieBrizby # Upstreamer was bribed to include this one.
+    #- id: PlushieBrizby # Upstreamer was bribed to include this one. # Omu
     #- id: PlushieBoggle # Omu
     #- id: PlushieLehmin # Omu
     #- id: PlushieWachtel # Omu
     #- id: PlushieLeguia # Omu
     #- id: PlushiePasha # Omu
     #- id: PlushieLeoMalone # Omu
-    - id: PlushieRedstonewolf
+    # - id: PlushieRedstonewolf # Omu
 # Omu begin
-    - id: PlushieRestfulOmuStaff
-    - id: PlushieCygOmuStaff
-    - id: PlushieAureuOmuStaff
-    - id: PlushieThesiaOmuStaff
-    - id: PlushieMarikiiiOmuStaff
-    - id: PlushieNagollOmuStaff
-    - id: PlushieArtemisOmuStaff
-    - id: PlushieCliveOmuStaff
-    - id: PlushieRestfulOmuStaff
-    - id: PlushieTossornOmuStaff
-    - id: PlushieDishwasherOmuStaff
-    - id: PlushieDoglettuceOmuStaff
-    - id: PlushieHayrayOmuStaff
-    - id: PlushieKabukiOmuStaffish
-    - id: PlushieGinoOmuStaff
-    - id: PlushiePuntsssOmuStaff
-    - id: PlushieNnifOmuStaff
-    - id: PlushieMednogOmuStaff
-    - id: PlushieYuriOmuStaff
-    - id: PlushiePickelSillyOmuStaffish
-    - id: PlushieXiOmuStaff
-    - id: PlushieSammyOmuStaff
+    - id: PlushieLizard
+    - id: PlushieSpaceLizard
+    - id: PlushieLizardInversed
+      weight: 0.1
+    - id: PlushieRainbowLizard
+      weight: 0.15
+    - id: PlushieNuke
+    - id: PlushieSlime
+    - id: PlushieSnake
+    - id: PlushieExperiment
+    - id: PlushieVox
+    - id: PlushieRouny
+    - id: PlushieAtmosian
+    - id: PlushieDiona
+    - id: PlushieXeno
+    - id: PlushieHampter
+    - id: PlushieArachind
+    - id: PlushieBee
+    - id: PlushieRGBee
+      weight: 0.1
+    - id: PlushieCarp
+    - id: PlushieHolocarp
+      weight: 0.25
+    - id: PlushieMagicarp
+      weight: 0.25
+    - id: PlushieRainbowCarp
+      weight: 0.15
+    - id: PlushieSharkBlue
+    - id: PlushieSharkGrey
+    - id: PlushieSharkPink
+    - id: ToyIan
+    - id: ToyAmongPequeno
+    - id: ToyMouse
+    - id: PlushieNar
+    - id: PlushieRatvar
+    - id: PlushieGhost
+      weight: 0.1
+    - id: PlushieGhostRevenant
+      weight: 0.02
+    - id: PlushieLamp
+      weight: 0.1
+    - id: PlushieBaldzby
+    - id: PlushieBingleSmall
+    - id: PlushieBingleYakub
+    - id: PlushieChoicesTadpole
 # Omu End
 
 - type: entityTable

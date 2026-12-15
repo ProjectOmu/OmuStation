@@ -9,3 +9,8 @@
   parent: CentralCommandBusinessCard
   id: CentCommInternBusinessCard
   name: centcomm intern business card
+
+- type: entity
+  parent: CentralCommandBusinessCard
+  id: InternalAffairsBusinessCard
+  name: internal affairs business card
