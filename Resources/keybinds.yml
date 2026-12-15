@@ -62,6 +62,11 @@ binds:
   type: State
   key: Q
   mod1: Alt
+# Omu start
+- function: Dropkick
+  type: State
+  key: Space
+# Omu end
 # Shuttle
 - function: ShuttleStrafeUp
   type: State

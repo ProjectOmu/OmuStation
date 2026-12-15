@@ -55,6 +55,8 @@
       - type: CommandStaff
       - type: Condemned
         soulOwnedNotDevil: true
+      - type: StartingMindRole # Omu, NT mindrole for Dignitaries
+        mindRole: MindRoleNanotrasenRepresentative
 
 - type: startingGear
   id: NanotrasenRepresentativeGear

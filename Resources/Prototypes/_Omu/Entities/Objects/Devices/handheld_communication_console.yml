@@ -17,7 +17,7 @@
     - type: UserInterface
       interfaces:
         enum.CommunicationsConsoleUiKey.Key:
-          type: CommunicationsConsoleBoundUserInterface
+          type: HandheldConsoleBoundUserInterface
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
     - type: AccessReader
@@ -29,6 +29,8 @@
       initialDelay: 30
       canShuttle: false
       canBypassAmberLock: true
+    - type: CommandConsole
+      shellColor: "#41579A"
     - type: DeviceNetwork
       deviceNetId: Wireless
       transmitFrequencyId: ShuttleTimer
@@ -53,7 +55,7 @@
     - type: UserInterface
       interfaces:
         enum.CommunicationsConsoleUiKey.Key:
-          type: CommunicationsConsoleBoundUserInterface
+          type: HandheldConsoleBoundUserInterface
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
     - type: AccessReader
@@ -66,6 +68,10 @@
       global: true
       canShuttle: false
       canBypassAmberLock: true
+    - type: CommandConsole
+      access: None
+      shellColor: "#23703F"
+      keyColor: "#2F5E3F"
     - type: DeviceNetwork
       deviceNetId: Wireless
       transmitFrequencyId: ShuttleTimer

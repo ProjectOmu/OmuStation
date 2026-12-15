@@ -702,7 +702,7 @@
   parent: BaseComputerAiAccess
   id: ComputerComms
   name: communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A command console used to make stationwide announcements, set the alert level, call the emergency shuttle and request aid from Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -728,9 +728,18 @@
   - type: UserInterface
     interfaces:
       enum.CommunicationsConsoleUiKey.Key:
-        type: CommunicationsConsoleBoundUserInterface
+        type: CommandConsoleBoundUserInterface # Omu
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+  - type: CommandConsole # Omu
+  # Omu start
+  - type: ScreenMagnetism
+  - type: EmitSoundOnUIOpen
+    sound:
+      path: /Audio/_Omu/Effects/CommandConsole/monitor_on.ogg
+      params:
+        volume: -4
+  # Omu end
   - type: Computer
     board: CommsComputerCircuitboard
   - type: PointLight
@@ -769,6 +778,10 @@
     global: true #announce to everyone they're about to fuck shit up
     announceSentBy: false # The title already says who they are.
     sound: /Audio/Announcements/war.ogg
+  - type: CommandConsole # Omu
+    access: None # Omu
+    alertLocked: true # Omu
+    shuttleLocked: true # Omu
   - type: Computer
     board: SyndicateCommsComputerCircuitboard
   - type: PointLight
@@ -803,6 +816,10 @@
     global: true #announce to everyone they're about to fuck shit up
     announceSentBy: false
     sound: /Audio/Announcements/war.ogg
+  - type: CommandConsole # Omu
+    access: None # Omu
+    alertLocked: true # Omu
+    shuttleLocked: true # Omu
   - type: Computer
     board: WizardCommsComputerCircuitboard
   - type: PointLight
@@ -835,7 +852,9 @@
     color: "#1d8bad"
     canShuttle: false
     global: true
-    canBypassAmberLock: true #omu
+  - type: CommandConsole # Omu
+    access: None # Omu
+    shuttleLocked: true # Omu
   - type: Computer
     board: CentcommCommsComputerCircuitboard
   - type: PointLight
