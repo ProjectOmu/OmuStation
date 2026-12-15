@@ -49,6 +49,7 @@
     predictable: true
   - type: ComponentToggler
     components:
+    - type: IdentityBlocker
     - type: VisionCorrection
       correctionPower: 16 # these ain't your granny's reading glasses
     - type: NightVision
