@@ -1,0 +1,35 @@
+- type: job
+  id: SpecialOperative
+  name: job-name-specops
+  description: job-description-specops
+  playTimeTracker: JobSpecialOperative
+  setPreference: false
+  startingGear: SpecialOperativeGear
+  icon: "JobIconNoId"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  accessGroups:
+  - AllAccess
+  access:
+  - EmergencyResponseTeam
+  - CentralCommand
+  - NanotrasenRepresentative
+  - BlueshieldOfficer
+
+- type: startingGear
+  id: SpecialOperativeGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryColorBlackAlt
+    back: ClothingBackpackFilledSpecOps
+    mask: ClothingMaskGasSecurity
+    eyes: ClothingEyesNightVisionGogglesNukie
+    ears: ClothingHeadsetAltFreelancer
+    gloves: ClothingHandsGlovesEnviroglovesCombat
+    outerClothing: ClothingOuterVestWeb
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetSwat
+    id: SpecOpsPDA
+    belt: ClothingBeltMilitaryWebbingSpecOps
+    pocket1: WeaponPistolCobra
+    pocket2: FlashlightSeclite
+    suitstorage: WeaponRifleWSPR

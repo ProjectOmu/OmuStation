@@ -10,6 +10,8 @@ billiards-window-skip-tooltip = Pass a player's turn.
 billiards-window-new-game = New game
 billiards-window-restart = Restart
 
+billiards-slot-ball = cue ball
+
 billiards-menu-title = Choose a game
 billiards-menu-back = Back
 
