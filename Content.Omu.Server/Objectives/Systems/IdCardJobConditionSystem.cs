@@ -33,6 +33,7 @@ public sealed class IdCardJobConditionSystem : EntitySystem
 
         SubscribeLocalEvent<IdCardJobConditionComponent, ObjectiveGetProgressEvent>(OnJobGetProgress);
         SubscribeLocalEvent<TargetJobLostConditionComponent, ObjectiveGetProgressEvent>(OnTargetJobLostGetProgress);
+        SubscribeLocalEvent<RecordModifiedEvent>(OnRecordModified);
     }
 
     private void OnJobGetProgress(Entity<IdCardJobConditionComponent> ent, ref ObjectiveGetProgressEvent args)
@@ -43,6 +44,21 @@ public sealed class IdCardJobConditionSystem : EntitySystem
     private void OnTargetJobLostGetProgress(Entity<TargetJobLostConditionComponent> ent,
         ref ObjectiveGetProgressEvent args)
     {
+        UpdateJobLost(ent);
+        args.Progress = ent.Comp.Lost ? 1f : 0f;
+    }
+
+    private void OnRecordModified(RecordModifiedEvent args)
+    {
+        using var query = EntityQueryEnumerator<TargetJobLostConditionComponent>();
+        while (query.MoveNext(out var uid, out var condition))
+        {
+            UpdateJobLost((uid, condition));
+        }
+    }
+
+    private void UpdateJobLost(Entity<TargetJobLostConditionComponent> ent)
+    {
         if (!_target.GetTarget(ent, out var target)
             || !TryComp<MindComponent>(target, out var mind)
             || !_proto.Resolve(ent.Comp.Department, out var department))
@@ -50,7 +66,9 @@ public sealed class IdCardJobConditionSystem : EntitySystem
             return;
         }
 
-        args.Progress = GetCurrentJobs(mind).Any(job => !department.Roles.Contains(job)) ? 1f : 0f;
+        var jobs = GetCurrentJobs(mind);
+        if (jobs.Count > 0)
+            ent.Comp.Lost = jobs.Any(job => !department.Roles.Contains(job));
     }
 
     private List<ProtoId<JobPrototype>> GetCurrentJobs(MindComponent mind)

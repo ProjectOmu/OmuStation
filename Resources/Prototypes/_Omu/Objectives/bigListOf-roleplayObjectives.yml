@@ -335,7 +335,7 @@
         - Respirator
 
 - type: *e
-  parent: [ *check, BaseKeepAliveObjective ]
+  parent: [ *check, BaseSocialObjective ]
   id: OmuRPObjectivePrisonerRescue
   components:
   - type: Objective
@@ -358,6 +358,7 @@
         components:
         - KillPersonCondition
         - KeepAliveCondition
+  - type: TargetRescuedCondition
 
 - type: *e
   parent: [ BaseTraitorObjective, BaseKillObjective ]

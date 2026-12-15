@@ -11,4 +11,7 @@ public sealed partial class TargetJobLostConditionComponent : Component
 {
     [DataField(required: true)]
     public ProtoId<DepartmentPrototype> Department;
+
+    [DataField]
+    public bool Lost;
 }

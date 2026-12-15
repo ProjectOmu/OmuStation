@@ -248,7 +248,7 @@ ent-OmuRPObjectiveVoxLungs = Vox Revenge
   .desc = They have been speciesist towards a vox member of High Command. Show them what it's like and make sure whatever body they are in has vox lungs. You'll have to find a donor first.
 
 ent-OmuRPObjectivePrisonerRescue = Recover the Asset
-  .desc = A high-value prisoner is being held aboard the station. Locate them, secure their cooperation if necessary, and make sure they survive the shift and escape Nanotrasen custody.
+  .desc = A high-value prisoner is being held aboard the station. Locate them, secure their cooperation if necessary, and get them onto the evacuation shuttle alive and out of cuffs.
 
 ent-OmuRPObjectivePrisonerAssassination = Terminate the Asset
   .desc = A high-value prisoner aboard the station possesses information that cannot be allowed to reach Central Command. Locate the prisoner and ensure they are dead before the end of the shift.

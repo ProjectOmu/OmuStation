@@ -5,6 +5,7 @@ using Content.Omu.Server.Objectives.Components;
 using Content.Server.Objectives.Systems;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Body.Systems;
+using Content.Shared.Cuffs.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
@@ -29,6 +30,7 @@ public sealed class TargetBodyConditionSystem : EntitySystem
         SubscribeLocalEvent<TargetOrganConditionComponent, ObjectiveAssignedEvent>(OnOrganAssigned,
             after: [typeof(PickObjectiveTargetSystem)]);
         SubscribeLocalEvent<TargetOrganConditionComponent, ObjectiveGetProgressEvent>(OnOrganGetProgress);
+        SubscribeLocalEvent<TargetRescuedConditionComponent, ObjectiveGetProgressEvent>(OnRescuedGetProgress);
     }
 
     private void OnBorgedGetProgress(Entity<TargetBorgedConditionComponent> ent, ref ObjectiveGetProgressEvent args)
@@ -68,6 +70,17 @@ public sealed class TargetBodyConditionSystem : EntitySystem
     private void OnOrganGetProgress(Entity<TargetOrganConditionComponent> ent, ref ObjectiveGetProgressEvent args)
     {
         args.Progress = HasOrgan(GetTargetMind(ent)?.OwnedEntity, ent.Comp.Organ) ? 1f : 0f;
+    }
+
+    private void OnRescuedGetProgress(Entity<TargetRescuedConditionComponent> ent, ref ObjectiveGetProgressEvent args)
+    {
+        args.Progress = 0f;
+
+        if (GetTargetMind(ent) is not { OwnedEntity: { } body } mind || _mind.IsCharacterDeadIc(mind))
+            return;
+
+        var cuffed = TryComp<CuffableComponent>(body, out var cuffable) && cuffable.CuffedHandCount > 0;
+        args.Progress = !cuffed && _emergencyShuttle.IsTargetEscaping(body) ? 1f : 0.5f;
     }
 
     private bool HasOrgan(EntityUid? body, string organ)
