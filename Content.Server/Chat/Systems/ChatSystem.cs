@@ -5,8 +5,7 @@ using System.Collections.Immutable; // Goobstation - Starlight collective mind p
 using System.Globalization;
 using System.Linq;
 using System.Text;using Content.Server.Administration.Logs;
-// OMU | Remove deadchat visibility from wizard spell
-// using Content.Server._Goobstation.Wizard.Systems;
+using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Administration.Managers;
 using Content.Server.Effects;
 using Content.Server.Chat.Managers;
