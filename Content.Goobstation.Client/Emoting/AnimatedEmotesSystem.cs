@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.DamageState;
 using Content.Goobstation.Shared.Emoting;
+using Content.Omu.Common.Emoting; // Omustation: six sevennnnnnnn
 using Content.Shared._Goobstation.Wizard.SupermatterHalberd;
 using Content.Shared.Chat.Prototypes;
 using Robust.Client.Animations;
@@ -40,6 +41,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationJumpEmoteEvent>(OnJump);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationTweakEmoteEvent>(OnTweak);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationFlexEmoteEvent>(OnFlex);
+        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationSixsevenEmoteEvent>(OnSixseven); // Omustation: six sevennnnnnnn
         SubscribeNetworkEvent<BibleFartSmiteEvent>(OnBibleSmite);
         SubscribeLocalEvent<AnimatedEmotesComponent, SpriteOverrideEvent>(OnSpriteOverride);
     }
@@ -260,4 +262,33 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         if (sprite.Rotation != 90)
             _sprite.SetRotation(ent, 90);
     }
+
+    // Begin Omustation
+    private void OnSixseven(Entity<AnimatedEmotesComponent> ent, ref AnimationSixsevenEmoteEvent args)
+    {
+        var a = new Animation
+        {
+            Length = TimeSpan.FromMilliseconds(750),
+            AnimationTracks =
+            {
+                new AnimationTrackComponentProperty
+                {
+                    ComponentType = typeof(SpriteComponent),
+                    Property = nameof(SpriteComponent.Rotation),
+                    InterpolationMode = AnimationInterpolationMode.Linear,
+                    KeyFrames =
+                    {
+                        new AnimationTrackProperty.KeyFrame(Angle.Zero, 0f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(-15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(-15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.Zero, 0.15f),
+                    }
+                }
+            }
+        };
+        PlayEmote(ent, a);
+    }
+    // end Omustation
 }
