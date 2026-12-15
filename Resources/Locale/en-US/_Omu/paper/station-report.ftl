@@ -1,8 +1,8 @@
 station-report-text-omu =
     {"[color=green]█▄░█░░ [head=2]NANOTRASEN[/head]"}
     {"█░▀██▀ [head=2]CORPORATE COMPLIANCE[/head]"}
-    {"░░░░█░ [color=black][head=3]Shift Report - STATION NAME HERE[/head][/color]"}
-    {"[/color][color=green]▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]"}
+    {"░░░░█░ [/color][head=3]Shift Report - STATION NAME HERE[/head]"}
+    {"[color=green]▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]"}
 
 
 
