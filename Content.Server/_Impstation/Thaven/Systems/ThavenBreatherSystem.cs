@@ -107,7 +107,7 @@ public sealed class ThavenBreatherSystem : EntitySystem
             _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
             return;
         }
-        //Hideko: incorporates the new breathing check
+        // Omu: use fixed breathing check
         if (CanBreatheCurrentAir(ent, lung.Comp1))
         {
             args.Cancelled = true;
