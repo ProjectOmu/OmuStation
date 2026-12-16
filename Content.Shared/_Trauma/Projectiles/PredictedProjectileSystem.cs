@@ -203,18 +203,15 @@ public sealed class PredictedProjectileSystem : EntitySystem
             component.ProjectileSpent = !TryPenetrate((uid, component), modifiedDamage, damageRequired,
                 target); // Goob, also modifieddamage
 
-            // Omu start - required for hardlight bow to work properly
-            if (component.Penetrate)
-            {
-                component.ProjectileSpent = false;
-            }
-            // Omu end
         }
         else
         {
             component.ProjectileSpent = true;
         }
-
+	
+        if (component.Penetrate) // Goob
+            component.ProjectileSpent = false;
+	
         Dirty(uid, component); // Omu
 
         // Trauma - don't hit the same thing twice if it keeps going, e.g. from lag compensation then actually colliding
