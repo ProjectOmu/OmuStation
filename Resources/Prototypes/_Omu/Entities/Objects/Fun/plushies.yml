@@ -1189,3 +1189,41 @@
       collection: ResomiSquawk
   - type: TileFrictionModifier
     modifier: 0.005
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieImDrowsyOmuStaff
+  name: ruth plume plushie
+  description: "It smells sweet like lollypops. Theres a tag on it that says Distro setup: 30% O2  70% N2. Caw!"
+  components:
+  - type: Blindfold
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/ruthplume.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/ruthplume.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/ruthplume.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnPickup
+    sound: /Audio/_DV/Voice/Harpy/caw1.ogg
+  - type: EmitSoundOnUse
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnActivate
+    sound: /Audio/_DV/Voice/Harpy/caw1.ogg
+  - type: EmitSoundOnTrigger
+    sound: /Audio/_DV/Voice/Harpy/caw1.ogg
+  - type: EmitSoundOnCollide
+    sound: /Audio/Voice/Human/female_sigh.ogg
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+    sound: /Audio/Voice/Human/female_sigh.ogg
+  - type: TileFrictionModifier
+    modifier: 0.005
+  - type: GibThisGuy
+    icNames:
+    - Ruth Plume
