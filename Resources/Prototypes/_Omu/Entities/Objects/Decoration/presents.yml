@@ -347,9 +347,6 @@
       - id: PortableGeneratorJrPacman
         prob: 1
         orGroup: GiftPool
-      - id: GatewayLavaland
-        prob: 0.1
-        orGroup: GiftPool
       - id: ParticleAcceleratorControlBoxUnfinished
         prob: 1
         orGroup: GiftPool
@@ -695,7 +692,7 @@
       - id: CartridgeWeh
         prob: 1
         orGroup: GiftPool
-      - id: MultitoolBorg
+      - id: Multitool
         prob: 1
         orGroup: GiftPool
       - id: ClothingOuterHardsuitBosun
@@ -1273,7 +1270,7 @@
 
     sound:
       path: /Audio/Effects/unwrap.ogg
-      
+
 # This one is for more spicy (and potentially useful) items
 - type: entity
   id: PresentRandomCrazy
@@ -1293,9 +1290,6 @@
         prob: .5
         orGroup: GiftPool
       - id: ClothingHeadHatCentcomcap
-        prob: 1
-        orGroup: GiftPool
-      - id: ClothingHeadHatCentCommwizardReal
         prob: 1
         orGroup: GiftPool
       - id: ClothingModsuitContractor
@@ -1375,9 +1369,6 @@
         orGroup: GiftPool
       - id: ClothingBeltMilitaryWebbingAsakim
         prob: 1
-        orGroup: GiftPool
-      - id: ClothingOuterArmorChangeling
-        prob: .5
         orGroup: GiftPool
       - id: ClothingOuterWizardClownReal
         prob: .5
@@ -1504,9 +1495,6 @@
       - id: GlueGrenade
         prob: .5
         orGroup: GiftPool
-      - id: CrateGreyTideBundle
-        prob: .1
-        orGroup: GiftPool
       - id: AdvMimeryVol2
         prob: .1
         orGroup: GiftPool
@@ -1522,16 +1510,10 @@
       - id: WeaponRifleM90GrenadeLauncher
         prob: .1
         orGroup: GiftPool
-      - id: LightEaterArmBlade
-        prob: .5
-        orGroup: GiftPool
       - id: WeaponRevolverMateba
         prob: .1
         orGroup: GiftPool
       - id: WeaponMechCombatTaser
-        prob: 1
-        orGroup: GiftPool
-      - id: PhoronDagger
         prob: 1
         orGroup: GiftPool
       - id: WeaponRifleQBZ24
@@ -1805,9 +1787,6 @@
       - id: ReinforcementRadioSmugglerCrateBorg
         prob: .1
         orGroup: GiftPool
-      - id: RandomHumanoidSpawnerDiplomat
-        prob: .1
-        orGroup: GiftPool
       - id: BorgERTGhostroleSpawner
         prob: .5
         orGroup: GiftPool
@@ -1816,9 +1795,6 @@
         orGroup: GiftPool
       - id: MobHumanGreyTide
         prob: 1
-        orGroup: GiftPool
-      - id: RandomHumanoidSpawnerNavyOfficerUndercover
-        prob: .1
         orGroup: GiftPool
       - id: MobSkeletonBiker
         prob: .1
@@ -1848,7 +1824,7 @@
         prob: .1
         orGroup: GiftPool
       - id: MobAsakimGhostrole
-        prob: 1
+        prob: .5
         orGroup: GiftPool
       - id: MobSkeletonCloset
         prob: 1
@@ -1980,15 +1956,6 @@
         orGroup: GiftPool
       - id: MagazineBoxHighCaliberExplosive
         prob: .5
-        orGroup: GiftPool
-      - id: AmnestizineHypospray
-        prob: 1
-        orGroup: GiftPool
-      - id: BoxAmnestizineCartridge
-        prob: 1
-        orGroup: GiftPool
-      - id: AntagImplanterChangeling
-        prob: .1
         orGroup: GiftPool
       - id: AutosurgeonRightSpeedLeg
         prob: 1
