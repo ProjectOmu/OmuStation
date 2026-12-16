@@ -19,6 +19,9 @@
   - BorgModuleInflatable
   - BorgModuleArtistry
   - BorgModulePostal # Omu edit
+  - BorgModulePaperwork #Funky
+  - BorgModuleMedicalBasic #Funky
+  - BorgModuleChemicalBasic #Funky
 
 - type: latheRecipePack
   id: BorgLimbsStatic
@@ -50,6 +53,7 @@
   - BorgModuleAdvancedThruster # Omu edit
   - BorgModuleAdvancedMusique # Omu
   - BorgModuleParamedic
+  - BorgModuleAnomalyAdvanced #Funky
 
 - type: latheRecipePack
   id: MechParts
