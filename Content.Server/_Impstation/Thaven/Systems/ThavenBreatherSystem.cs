@@ -117,8 +117,7 @@ public sealed class ThavenBreatherSystem : EntitySystem
         // Skip the needs-air check to avoid recursively re-raising the same event.
         _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
     }
-    // Hideko: So now instead of taking an real ass gulp of air from the tank just to check if the air is breathable it now creates clone and then takes a gulp from
-    // that one to check if the air is breathable.
+    // Omu start: Instead of taking an real gulp of gas from the tank to check whether the gas is breathable, create a clone of the tank and take a gulp from it for the check.
     private bool CanBreatheCurrentAir(Entity<RespiratorComponent> ent, ThavenBreatherComponent lung)
     {
         if (TryComp<InternalsComponent>(ent, out var internals))
