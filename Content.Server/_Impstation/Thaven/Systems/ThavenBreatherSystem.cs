@@ -141,6 +141,7 @@ public sealed class ThavenBreatherSystem : EntitySystem
             return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
         }
     }
+    // Omu end
     private bool TryGetActiveThavenLung(
         EntityUid uid,
         [NotNullWhen(true)] out Entity<ThavenBreatherComponent, OrganComponent> lung)
