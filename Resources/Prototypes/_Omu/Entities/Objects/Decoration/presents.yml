@@ -2017,16 +2017,10 @@
       - id: SyringePoisonFent
         prob: 1
         orGroup: GiftPool
-      - id: ForceWallSpellbook
-        prob: 1
-        orGroup: GiftPool
       - id: NTCustomLawboard
         prob: 1
         orGroup: GiftPool
       - id: HewMedipen
-        prob: 1
-        orGroup: GiftPool
-      - id: LavalandHierophantClub
         prob: 1
         orGroup: GiftPool
       - id: CrowbarAbductor
@@ -2065,9 +2059,6 @@
       - id: JetpackBlueFilled
         prob: 1
         orGroup: GiftPool
-      - id: SyndicateJumpstarterHeart
-        prob: 1
-        orGroup: GiftPool
       - id: LacerAutoInjector
         prob: 1
         orGroup: GiftPool
@@ -2087,9 +2078,6 @@
         prob: 1
         orGroup: GiftPool
       - id: MedicalBeamGunBattery
-        prob: 1
-        orGroup: GiftPool
-      - id: BorgModuleSyndicateMedicalTools
         prob: 1
         orGroup: GiftPool
       - id: ClothingEyesHudMedOnion
@@ -2113,16 +2101,10 @@
       - id: PunctAutoInjector
         prob: 1
         orGroup: GiftPool
-      - id: Quickhack
-        prob: 1
-        orGroup: GiftPool
       - id: LauncherCreamPieRegenerating
         prob: 1
         orGroup: GiftPool
       - id: Silencer
-        prob: 1
-        orGroup: GiftPool
-      - id: SonicScrewdriver
         prob: 1
         orGroup: GiftPool
       - id: SurvivalMedipen
@@ -2150,15 +2132,6 @@
         prob: 1
         orGroup: GiftPool
       - id: WehMedipen
-        prob: 1
-        orGroup: GiftPool
-      - id: ClothingShoesWizardSkates
-        prob: 1
-        orGroup: GiftPool
-      - id: PenWiz
-        prob: 1
-        orGroup: GiftPool
-      - id: RubberStampWizard
         prob: 1
         orGroup: GiftPool
       - id: AbductorHandcuffs
@@ -2403,89 +2376,6 @@
         prob: 1
         orGroup: GiftPool
       - id: MobWatcherLavaland
-        prob: 1
-        orGroup: GiftPool
-
-# Ghostrole Mobs
-      - id: MobAncientRobot1Wraith
-        prob: 1
-        orGroup: GiftPool
-      - id: MobRotHulk
-        prob: 1
-        orGroup: GiftPool
-      - id: MobPlagueRatLarge
-        prob: 1
-        orGroup: GiftPool
-      - id: CoreBlobTile
-        prob: 1
-        orGroup: GiftPool
-      - id: MobCorgiCerberus
-        prob: 1
-        orGroup: GiftPool
-      - id: MobCorticalBorer
-        prob: .5
-        orGroup: GiftPool
-      - id: VoidPortalAncientRepairBotWraith
-        prob: 1
-        orGroup: GiftPool
-      - id: MobGhoulMirrorMaiden
-        prob: 1
-        orGroup: GiftPool
-      - id: RitualCircle2
-        prob: .1
-        orGroup: GiftPool
-      - id: MobHumanTunnelClown
-        prob: 1
-        orGroup: GiftPool
-      - id: MobVoxRaider
-        prob: .1
-        orGroup: GiftPool
-      - id: MobWraithCluwne
-        prob: 1
-        orGroup: GiftPool
-      - id: MobBehonkerGrav
-        prob: 1
-        orGroup: GiftPool
-      - id: BinglePit
-        prob: .5
-        orGroup: GiftPool
-      - id: MobMouseCancer
-        prob: 1
-        orGroup: GiftPool
-      - id: RandomHumanoidCossack
-        prob: 1
-        orGroup: GiftPool
-      - id: MobCosmicColossus
-        prob: 1
-        orGroup: GiftPool
-      - id: MobGhoulFireShark
-        prob: 1
-        orGroup: GiftPool
-      - id: SpawnPointGhostSANDeserter
-        prob: 1
-        orGroup: GiftPool
-      - id: MobJonkBot
-        prob: 1
-        orGroup: GiftPool
-      - id: MobLaughterDemon
-        prob: 1
-        orGroup: GiftPool
-      - id: MobLionWraith
-        prob: 1
-        orGroup: GiftPool
-      - id: MobMonstrosityHeadWraith
-        prob: 1
-        orGroup: GiftPool
-      - id: MobMousePlague
-        prob: 1
-        orGroup: GiftPool
-      - id: MobXenoQueen
-        prob: 1
-        orGroup: GiftPool
-      - id: MobRatKingBuff
-        prob: .1
-        orGroup: GiftPool
-      - id: MobXenoRavager
         prob: 1
         orGroup: GiftPool
 
@@ -2992,9 +2882,6 @@
         prob: 1
         orGroup: GiftPool
       - id: PlushieRogerCagelOmuCrew
-        prob: 1
-        orGroup: GiftPool
-      - id: PlushieRouge
         prob: 1
         orGroup: GiftPool
       - id: PlushieRouny
