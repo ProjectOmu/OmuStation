@@ -1591,17 +1591,11 @@
       - id: ContractorBaton
         prob: .1
         orGroup: GiftPool
-      - id: CryoKatana
-        prob: 1
-        orGroup: GiftPool
       - id: Cutlass
         prob: 1
         orGroup: GiftPool
       - id: DeathNettle
         prob: 1
-        orGroup: GiftPool
-      - id: WeaponDecloner
-        prob: .1
         orGroup: GiftPool
       - id: WeaponDislippler
         prob: .1
@@ -1636,9 +1630,6 @@
       - id: HighFrequencyBlade
         prob: .1
         orGroup: GiftPool
-      - id: WeaponHFKatana
-        prob: .1
-        orGroup: GiftPool
       - id: HobbyistSpellBook
         prob: 2
         orGroup: GiftPool
@@ -1646,9 +1637,6 @@
         prob: 1
         orGroup: GiftPool
       - id: Katana
-        prob: 1
-        orGroup: GiftPool
-      - id: LavaKatana
         prob: 1
         orGroup: GiftPool
       - id: LollyChop
@@ -1749,9 +1737,6 @@
       - id: VendingMachineCentDrobe
         prob: .1
         orGroup: GiftPool
-      - id: VendingMachineSyndieContraband
-        prob: .1
-        orGroup: GiftPool
       - id: VendingMachineDetDrobe
         prob: .5
         orGroup: GiftPool
@@ -1787,12 +1772,6 @@
       - id: ReinforcementRadioSmugglerCrateBorg
         prob: .1
         orGroup: GiftPool
-      - id: BorgERTGhostroleSpawner
-        prob: .5
-        orGroup: GiftPool
-      - id: RandomHumanoidSpawnerERTJanitor
-        prob: .5
-        orGroup: GiftPool
       - id: MobHumanGreyTide
         prob: 1
         orGroup: GiftPool
@@ -1819,12 +1798,6 @@
         orGroup: GiftPool
       - id: BlueShieldDeputySpawnBriefcase
         prob: .1
-        orGroup: GiftPool
-      - id: BorgChassisSEC
-        prob: .1
-        orGroup: GiftPool
-      - id: MobAsakimGhostrole
-        prob: .5
         orGroup: GiftPool
       - id: MobSkeletonCloset
         prob: 1
@@ -1906,34 +1879,19 @@
       - id: RPD
         prob: 1
         orGroup: GiftPool
-      - id: RevCoin1
-        prob: 1
-        orGroup: GiftPool
       - id: RevolutionaryFlag
         prob: 1
         orGroup: GiftPool
       - id: MechRipley2Battery
         prob: 1
         orGroup: GiftPool
-      - id: OrganHeartSandevistan
-        prob: .1
-        orGroup: GiftPool
-      - id: CrateSyndicateSurplusBundle
-        prob: .1
-        orGroup: GiftPool
       - id: WantedListCartridge
-        prob: 1
-        orGroup: GiftPool
-      - id: LavalandVampirismCrystal
         prob: 1
         orGroup: GiftPool
       - id: AccessConfigurator
         prob: 1
         orGroup: GiftPool
       - id: OrganXenomorphAcidGland
-        prob: 1
-        orGroup: GiftPool
-      - id: HealingToolbox
         prob: 1
         orGroup: GiftPool
       - id: BorgMegaSprayBottle
@@ -2005,23 +1963,14 @@
       - id: ClothingEyesGlassesCentComJamjar
         prob: 1
         orGroup: GiftPool
-      - id: OrganChimeraLiver
-        prob: 1
-        orGroup: GiftPool
       - id: MedkitCombatFilled
         prob: 1
         orGroup: GiftPool
       - id: CombatMedipen
         prob: 1
         orGroup: GiftPool
-      - id: CyborgOmnimedTool
-        prob: 1
-        orGroup: GiftPool
       - id: ClothingBackpackDuffelSyndicateDecoyKitFilled
         prob: 1
-        orGroup: GiftPool
-      - id: OrganSlaughterHeart
-        prob: .1
         orGroup: GiftPool
       - id: DeviceDesynchronizer
         prob: 1
@@ -2045,12 +1994,6 @@
         prob: 1
         orGroup: GiftPool
       - id: EphedrineAutoInjector
-        prob: 1
-        orGroup: GiftPool
-      - id: EverfullMug
-        prob: .1
-        orGroup: GiftPool
-      - id: CloakingDevice
         prob: 1
         orGroup: GiftPool
       - id: CratePermaEscapeGiftsFromSyndicate
