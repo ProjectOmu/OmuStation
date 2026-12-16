@@ -5,7 +5,7 @@ using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.DamageState;
 using Content.Goobstation.Shared.Emoting;
-using Content.Omu.Common.Emoting; // Omustation: six sevennnnnnnn
+using Content.Omu.Common.Emoting;
 using Content.Shared._Goobstation.Wizard.SupermatterHalberd;
 using Content.Shared.Chat.Prototypes;
 using Robust.Client.Animations;

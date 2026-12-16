@@ -2,9 +2,9 @@
 
 using Content.Goobstation.Shared.Projectiles;
 using Content.Shared.Chat;
-using Content.Shared.Damage; // Omu
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Prototypes; // Omu
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emoting;
 using Content.Shared.Mobs;
@@ -13,7 +13,7 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes; // Omu
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Emoting;
