@@ -22,8 +22,8 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
 {
     // todo marty this is dogshit
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // Omu
+    [Dependency] private readonly DamageableSystem _damageable = default!; // Omu
 
     private const float DodgeStaminaCost = 20f;
     private const float BorgDodgeBatteryCost = 20f;
