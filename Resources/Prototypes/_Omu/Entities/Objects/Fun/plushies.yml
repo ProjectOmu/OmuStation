@@ -1151,3 +1151,41 @@
       - ReagentId: Milk
         Quantity: 1
     duration: 60
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieWaterOmuStaff
+  name: helen lowstetter plushie
+  description: Not much smaller than the real thing.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnPickup
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnUse
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnActivate
+    sound:
+      collection: Trill
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ResomiScrees
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      collection: ResomiSquawk
+  - type: TileFrictionModifier
+    modifier: 0.005
