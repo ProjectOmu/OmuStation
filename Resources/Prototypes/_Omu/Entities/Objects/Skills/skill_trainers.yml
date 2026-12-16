@@ -214,3 +214,18 @@
       Command: 5
       Engineering: 5
       Medical: 5
+
+- type: entity
+  parent: BaseSkillTrainer
+  id: NinjaSkillTrainer
+  name: Spider Clan Trainer
+  description: A rapid training chip provided by the Spider Clan. There is a small etching on the side; "Awebo"
+  components:
+  - type: SkillGranting
+    skills:
+      Combat: 3
+      Engineering: 2
+      Medical: 1
+  - type: Sprite
+    sprite: _Omu/Objects/SkillTrainers/NinjaSkillTrainer.rsi
+    state: SC
