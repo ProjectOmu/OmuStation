@@ -1,0 +1,17 @@
+- type: entity
+  parent: BulletFoam
+  id: BulletFoamDespawn
+  name: Foam Dart
+  suffix: Despawn
+  components:
+  - type: FadingTimedDespawn
+    lifetime: 30
+
+- type: entity
+  parent: BulletFoam
+  id: BulletFoamDespawnFast
+  name: Foam Dart
+  suffix: Despawn, Fast
+  components:
+  - type: FadingTimedDespawn
+    lifetime: 5
