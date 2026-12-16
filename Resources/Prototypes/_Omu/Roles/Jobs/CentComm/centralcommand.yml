@@ -19,7 +19,7 @@
   - BlueshieldOfficer
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplantCentComm, FreedomImplant, BluespaceLifelineImplant, RadioImplantCentcomm, NutrimentPumpImplant, StypticStimulatorImplant ]
+    implants: [ MindShieldImplantCentCommAntagImmune, BluespaceLifelineImplant ] #MindShieldImplantCentCommAntagImmune added to prevent paradox clones and set outfit CCI from rolling antag
 
 - type: startingGear
   id: CentcomInternGear

@@ -3,11 +3,16 @@
 using System.Linq;
 using System.Numerics;
 using Content.Omu.Shared.Billiards;
+using Content.Shared.Trigger.Components;
+using Content.Shared.Trigger.Systems;
 
 namespace Content.Omu.Server.Billiards;
 
 public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
 {
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly TriggerSystem _trigger = default!;
+
     private const int EightBall = 8;
     private const int Solids = 0b0000_0000_1111_1110;
     private const int Stripes = 0b1111_1110_0000_0000;
@@ -108,6 +113,19 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
         table.ShotStart = null;
         table.ShotEnd = null;
         table.LastActivity = Timing.CurTime;
+
+        if (scratched
+            && ItemSlots.GetItemOrNull(ent, table.BallSlot) is { } grenade
+            && TryComp<TimerTriggerComponent>(grenade, out var fuse)
+            && ItemSlots.TryEject(ent, table.BallSlot, null, out _))
+        {
+            if (Exists(table.Shooter))
+                _transform.DropNextTo(grenade, table.Shooter.Value);
+
+            _trigger.Trigger(grenade, Exists(table.Loader) ? table.Loader : null, fuse.KeyOut);
+        }
+
+        table.Shooter = null;
 
         if (table.Mode == BilliardsMode.Freeplay || table.Turn >= table.Players.Count)
         {
@@ -219,7 +237,7 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
 
         if (ObjectBallsLeft(table) == 0)
         {
-            table.Balls = BilliardsSimulation.Rack();
+            table.Balls = BilliardsSimulation.Rack(TableRandom(ent));
             table.AwaitingBreak = true;
             table.BallInHand = false;
             Popup.PopupEntity(Loc.GetString("billiards-popup-rerack"), ent);
