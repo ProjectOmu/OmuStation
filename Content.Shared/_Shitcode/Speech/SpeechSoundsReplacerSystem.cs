@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.Speech; // Omu
-using Content.Shared.Clothing.Components; // Omu
-using Content.Shared.Inventory; // Omu
+using Content.Goobstation.Common.Speech;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Speech;
 
