@@ -1,4 +1,20 @@
 - type: technology
+  id: LumenblastMunitions
+  name: research-technology-lumenblast-munitions
+  icon:
+    sprite: _Omu/Objects/Weapons/Guns/Ammunition/Casings/shotgun_shell.rsi
+    state: lumen
+  discipline: Arsenal
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - BoxShotgunLumen
+  - ShellShotgunLumen
+  technologyPrerequisites:
+  - DraconicMunitions
+  position: 3,1
+
+- type: technology
   id: AntiArmorSolutions
   name: research-technology-APDS
   icon:
