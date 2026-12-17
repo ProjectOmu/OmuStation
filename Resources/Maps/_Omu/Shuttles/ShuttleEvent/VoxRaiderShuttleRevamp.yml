@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 22:35:19
-  entityCount: 551
+  time: 12/17/2026 05:16:44
+  entityCount: 554
 maps: []
 grids:
 - 1
@@ -2969,6 +2969,23 @@ entities:
     components:
     - type: Transform
       pos: 2.5,-13.5
+      parent: 1
+- proto: SpawnPointGhostVoxRaider
+  entities:
+  - uid: 552
+    components:
+    - type: Transform
+      pos: 0.5,-7.5
+      parent: 1
+  - uid: 553
+    components:
+    - type: Transform
+      pos: -0.5,-8.5
+      parent: 1
+  - uid: 554
+    components:
+    - type: Transform
+      pos: 1.5,-8.5
       parent: 1
 - proto: SubstationWallBasic
   entities:
