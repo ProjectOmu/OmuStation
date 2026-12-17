@@ -1220,8 +1220,8 @@
     sound: /Audio/Voice/Human/female_sigh.ogg
   - type: MeleeWeapon
     wideAnimationRotation: 180
-    soundHit:
-    sound: /Audio/Voice/Human/female_sigh.ogg
+    soundHit: 
+      collection: /Audio/Voice/Human/female_sigh.ogg
   - type: TileFrictionModifier
     modifier: 0.005
   - type: GibThisGuy
