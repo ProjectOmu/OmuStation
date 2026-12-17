@@ -26,8 +26,6 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    private const float LeanRate = 8f;
-    private const float CountdownDrop = 0.45f;
     private const string RotateAnimation = "rotate";
 
     private static readonly TimeSpan GoWindow = TimeSpan.FromSeconds(0.5);
@@ -66,7 +64,6 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
     {
         base.FrameUpdate(frameTime);
 
-        var step = Math.Min(1f, frameTime * LeanRate);
         using var query = EntityQueryEnumerator<ArmWrestlerComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var wrestler, out var sprite))
         {
@@ -77,6 +74,7 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
             var facing = (_transform.GetWorldRotation(wrestler.Table) + _eye.CurrentEye.Rotation).GetCardinalDir();
             var lean = facing is Direction.South or Direction.West ? table.Balance : -table.Balance;
             var target = wrestler.RestRotation.Theta + table.MaxLean.Theta * lean;
+            var step = Math.Min(1f, frameTime * table.LeanRate);
             _sprite.SetRotation((uid, sprite), new Angle(theta + (target - theta) * step));
         }
 
@@ -107,7 +105,7 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
             ? Loc.GetString("arm-wrestling-countdown", ("count", left))
             : Loc.GetString("arm-wrestling-go");
         var turn = _transform.GetWorldRotation(ent) + _eye.CurrentEye.Rotation;
-        var below = new EntityCoordinates(ent, (-turn).RotateVec(new Vector2(0f, -CountdownDrop)));
+        var below = new EntityCoordinates(ent, (-turn).RotateVec(new Vector2(0f, -ent.Comp.CountdownDrop)));
         Popup.PopupCoordinates(message, below, PopupType.Medium);
     }
 

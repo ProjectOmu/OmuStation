@@ -56,6 +56,12 @@ public sealed partial class ArmWrestlingTableComponent : Component
     public Angle MaxLean = Angle.FromDegrees(25);
 
     [DataField]
+    public float LeanRate = 8f;
+
+    [DataField]
+    public float CountdownDrop = 0.45f;
+
+    [DataField]
     public SoundSpecifier KeySound = new SoundPathSpecifier("/Audio/Machines/quickbeep.ogg",
         AudioParams.Default.WithVolume(3f));
 
