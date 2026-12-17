@@ -317,7 +317,7 @@ public sealed partial class SupermatterComponent : Component
     /// evironmental damage per cycle
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
-    public float DamageHardcap = 0.002f;
+    public float DamageHardcap = 0.004f; // Omu, was 0.002f
 
     /// <summary>
     /// environmental damage is scaled by this
