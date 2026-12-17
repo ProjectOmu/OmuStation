@@ -257,3 +257,9 @@ selectable-set-ntr-brella-desc =
 
 selectable-set-brig-modsuit-name = Corpsman 'Apollo' modsuit
 selectable-set-brig-modsuit-desc = An alternative and customized modular medical hardsuit designed for combat medics.
+
+selectable-set-double-barrel-shotgun-name = Double Barrel Shotgun
+selectable-set-double-barrel-shotgun-description = An under-the-counter classic.
+
+selectable-set-bar-tenderizer-name = Bar Tenderizers
+selectable-set-bar-tenderizer-description = A pair of knuckle dusters for bartenders who prefer a hands-on approach.

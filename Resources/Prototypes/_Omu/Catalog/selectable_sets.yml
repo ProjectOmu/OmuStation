@@ -218,6 +218,26 @@
   - ClothingHandsGlovesSecurity
 
 - type: selectableSet
+  id: DoubleBarrelShotgunSet
+  name: selectable-set-double-barrel-shotgun-name
+  description: selectable-set-double-barrel-shotgun-description
+  sprite:
+    sprite: _Goobstation/Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+    state: icon
+  content:
+  - WeaponShotgunDoubleBarreledRubber
+
+- type: selectableSet
+  id: BarTenderizerSet
+  name: selectable-set-bar-tenderizer-name
+  description: selectable-set-bar-tenderizer-description
+  sprite:
+    sprite: _Omu/Clothing/Hands/Gloves/BarTenderizers.rsi
+    state: Icon
+  content:
+  - KnuckleDustersBartender
+
+- type: selectableSet
   id: WeaponAntiqueLaserSet
   name: selectable-set-antiquelaser-name
   description: selectable-set-antiquelaser-description
