@@ -4,7 +4,7 @@ meta:
   engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 12/17/2026 05:16:44
+  time: 12/17/2026 06:41:27
   entityCount: 554
 maps: []
 grids:
@@ -1607,6 +1607,7 @@ entities:
     - type: Transform
       pos: 0.5,3.5
       parent: 1
+    - type: FTLDrive
 - proto: CurtainsBlackOpen
   entities:
   - uid: 419
