@@ -8,7 +8,7 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Goobstation.Shared.GrabIntent;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
-using Content.Goobstation.Shared.Sprinting;
+using Content.Omu.Common.Input;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Body.Part;
@@ -16,10 +16,14 @@ using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Destructible;
+using Content.Shared.Gravity;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
+using Robust.Shared.Input.Binding;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
@@ -38,6 +42,7 @@ public abstract partial class SharedMartialArtsSystem
         ["BoneDamage", "OrganDamage", "NerveDamage", "VeinsDamage"];
 
     [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
+    [Dependency] private readonly SharedGravitySystem _gravity = default!; // Omu
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     // Omu end
@@ -59,10 +64,45 @@ public abstract partial class SharedMartialArtsSystem
         SubscribeLocalEvent<BodyPartComponent, BeforeTraumaInducedEvent>(OnWrestlingTrauma);
         SubscribeLocalEvent<DropkickedComponent, StartCollideEvent>(OnDropkickedCollide);
         SubscribeLocalEvent<SuplexedComponent, ContactInteractionEvent>(OnSuplexedContact);
+        SubscribeLocalEvent<CanPerformComboComponent, KnockedDownEvent>(OnDropkickerKnockedDown);
+
+        CommandBinds.Builder
+            .Bind(OmuKeyFunctions.Dropkick,
+                InputCmdHandler.FromDelegate(
+                    session => SetDropkickCharge(session?.AttachedEntity, true),
+                    session => SetDropkickCharge(session?.AttachedEntity, false),
+                    handle: false))
+            .Register<SharedMartialArtsSystem>();
         // Omu end
     }
 
     // Omu start
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        CommandBinds.Unregister<SharedMartialArtsSystem>();
+    }
+
+    private void SetDropkickCharge(EntityUid? user, bool charging)
+    {
+        if (!TryComp<CanPerformComboComponent>(user, out var combo)
+            || combo.DropkickCharging == charging
+            || combo.AllowedCombos.Select(x => x.ResultEvent).OfType<WrestlingDropkickPerformedEvent>()
+                .FirstOrDefault() is not { } dropkick)
+            return;
+
+        if (charging && (_timing.CurTime < combo.NextDropkickCharge || _gravity.IsWeightless(user.Value)))
+            return;
+
+        combo.DropkickCharging = charging;
+        combo.NextDropkickCharge = _timing.CurTime + dropkick.ChargeCooldown;
+    }
+
+    private void OnDropkickerKnockedDown(Entity<CanPerformComboComponent> ent, ref KnockedDownEvent args)
+    {
+        SetDropkickCharge(ent, false);
+    }
+
     private void OnWrestlingTrauma(Entity<BodyPartComponent> ent, ref BeforeTraumaInducedEvent args)
     {
         if (HasComp<WrestlingHitComponent>(ent.Comp.Body) && WrestlingSafeTraumas.Contains(args.TraumaType))
@@ -335,7 +375,10 @@ public abstract partial class SharedMartialArtsSystem
     private void OnWrestlingDropkick(Entity<CanPerformComboComponent> ent, ref WrestlingDropkickPerformedEvent args)
     {
         // Omu start
-        if (!TryComp<SprinterComponent>(ent, out var sprinter) || !sprinter.IsSprinting)
+        if (!ent.Comp.DropkickCharging
+            || !TryComp<InputMoverComponent>(ent, out var mover)
+            || !mover.HasDirectionalMovement
+            || !mover.Sprinting)
             return;
         // Omu end
 
@@ -356,7 +399,7 @@ public abstract partial class SharedMartialArtsSystem
         // DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _, TargetBodyPart.Chest); // Omu
         DoWrestlingDamage(ent, target, proto.DamageType, proto.ExtraDamage, TargetBodyPart.Chest); // Omu
         _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
-        _sprinting.ToggleSprint(ent, sprinter, false); // Omu
+        SetDropkickCharge(ent, false); // Omu
         DoWrestlingDamage(ent, ent, proto.DamageType, args.SelfDamage, TargetBodyPart.Chest); // Omu
 
         var smashedThrough = false; // Omu
