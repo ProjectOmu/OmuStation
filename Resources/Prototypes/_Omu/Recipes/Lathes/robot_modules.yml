@@ -19,6 +19,11 @@
   result: BorgModuleAdvancedMusique
 
 - type: latheRecipe
+  parent: BaseGoldBorgModuleRecipe
+  id: BorgModuleArtifactAdvanced
+  result: BorgModuleArtifactAdvanced
+
+- type: latheRecipe
   abstract: true
   id: BaseBorgModuleRecipeSyndicateBasic
   categories:
