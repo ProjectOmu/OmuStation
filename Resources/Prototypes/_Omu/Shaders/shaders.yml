@@ -16,3 +16,18 @@
     col3: "#c2185bff"
     col4: "#b71c1cff"
     col5: "#6d1030ff"
+
+- type: shader
+  id: BilliardsBalls
+  kind: source
+  path: "/Textures/_Omu/Shaders/billiards_balls.swsl"
+
+- type: shader
+  id: SegmentLetters
+  kind: source
+  path: "/Textures/_Omu/Shaders/segment_letters.swsl"
+
+- type: shader
+  id: CrtScreen
+  kind: source
+  path: "/Textures/_Omu/Shaders/crt_screen.swsl"

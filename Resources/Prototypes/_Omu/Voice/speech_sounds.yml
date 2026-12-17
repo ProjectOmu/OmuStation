@@ -1,0 +1,36 @@
+- type: soundCollection
+  id: HECURadioSay
+  files:
+  - /Audio/_Omu/Voice/HECU/say_1.ogg
+  - /Audio/_Omu/Voice/HECU/say_2.ogg
+  - /Audio/_Omu/Voice/HECU/say_3.ogg
+  - /Audio/_Omu/Voice/HECU/say_4.ogg
+  - /Audio/_Omu/Voice/HECU/say_5.ogg
+  - /Audio/_Omu/Voice/HECU/say_6.ogg
+
+- type: soundCollection
+  id: HECURadioAsk
+  files:
+  - /Audio/_Omu/Voice/HECU/ask_1.ogg
+  - /Audio/_Omu/Voice/HECU/ask_2.ogg
+  - /Audio/_Omu/Voice/HECU/ask_3.ogg
+
+- type: soundCollection
+  id: HECURadioExclaim
+  files:
+  - /Audio/_Omu/Voice/HECU/exclaim_1.ogg
+  - /Audio/_Omu/Voice/HECU/exclaim_2.ogg
+  - /Audio/_Omu/Voice/HECU/exclaim_3.ogg
+  - /Audio/_Omu/Voice/HECU/exclaim_4.ogg
+  - /Audio/_Omu/Voice/HECU/exclaim_5.ogg
+  - /Audio/_Omu/Voice/HECU/exclaim_6.ogg
+
+- type: speechSounds
+  id: HECURadio
+  variation: 0.03
+  saySound:
+    collection: HECURadioSay
+  askSound:
+    collection: HECURadioAsk
+  exclaimSound:
+    collection: HECURadioExclaim
