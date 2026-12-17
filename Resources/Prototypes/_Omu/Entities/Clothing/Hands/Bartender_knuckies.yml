@@ -1,0 +1,19 @@
+- type: entity
+  parent: [ClothingHandsKnuckleDustersBase, BaseSecurityBartenderContraband]
+  id: KnuckleDustersBartender # Omustation
+  name: Bar Tenderizers
+  description: Shiny copper knuckledusters, useful for tenderizing troublemakers that leap over counters.
+  components:
+  - type: MeleeWeapon
+    canWideSwing: true
+    damage:
+      types:
+        Blunt: 6
+  - type: StaminaDamageOnHit
+    damage: 18
+  - type: Sprite
+    sprite: _Omu/Clothing/Hands/Gloves/BarTenderizers.rsi
+    state: Icon
+  - type: Clothing
+    sprite: _Omu/Clothing/Hands/Gloves/BarTenderizers.rsi
+    slots: [gloves]
