@@ -16,6 +16,24 @@
   - NanotrasenRepresentative
   - BlueshieldOfficer
 
+- type: job
+  id: SpecialOperativeBreacher
+  name: ghost-role-information-specops-name-breacher
+  description: job-description-specops
+  playTimeTracker: JobSpecialOperativeBreacher
+  setPreference: false
+  startingGear: SpecialOperativeGearBrecher
+  icon: "JobIconNoId"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  accessGroups:
+  - AllAccess
+  access:
+  - EmergencyResponseTeam
+  - CentralCommand
+  - NanotrasenRepresentative
+  - BlueshieldOfficer
+
 - type: startingGear
   id: SpecialOperativeGear
   equipment:
@@ -27,9 +45,26 @@
     gloves: ClothingHandsGlovesEnviroglovesCombat
     outerClothing: ClothingOuterVestWeb
     shoes: ClothingShoesBootsCombatFilled
-    head: ClothingHeadHelmetSwat
+    head: ClothingHeadHelmetSwatSpecops
     id: SpecOpsPDA
     belt: ClothingBeltMilitaryWebbingSpecOps
     pocket1: WeaponPistolCobra
     pocket2: FlashlightSeclite
     suitstorage: WeaponRifleWSPR
+
+- type: startingGear
+  id: SpecialOperativeGearBreacher
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryColorGrey
+    back: ClothingBackpackFilledSpecOpsBreacher
+    mask: ClothingMaskGasSecurity
+    eyes: ClothingEyesNightVisionGogglesNukie
+    ears: ClothingHeadsetAltFreelancer
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterVestWeb
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetSwatSpecopsBreacher
+    id: SpecOpsPDA
+    belt: ClothingBeltMilitaryWebbingSpecOpsBreacher
+    pocket1: WeaponPistolCobra
+    suitstorage: WeaponShotgunHushpup
