@@ -17,5 +17,5 @@ jobs:
     name: Host Perms Needed -> Database update in pr found
     runs-on: ubuntu-latest
     steps:
-      - name: Check for Fen
+      - name: Senior Maint Needed
         run: exit 1
