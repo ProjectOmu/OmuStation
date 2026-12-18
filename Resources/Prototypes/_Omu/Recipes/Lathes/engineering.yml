@@ -11,8 +11,30 @@
   id: CartridgeRocketEmagged
   result: CartridgeRocket
   materials:
-    Steel: 400
-    Plastic: 200
-    Gold: 75
-    Plasma: 1000
+    Steel: 800
+    Plastic: 400
+    Gold: 125
+    Plasma: 750
+    Diamond: 50
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeRocketEMPEmagged
+  result: CartridgeRocketEMP
+  materials:
+    Steel: 800
+    Plastic: 400
+    Gold: 235
+    Plasma: 500
+    Diamond: 50
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeRocketIncendiaryEmagged
+  result: CartridgeRocketIncendiary
+  materials:
+    Steel: 800
+    Plastic: 400
+    Gold: 125
+    Plasma: 1500
     Diamond: 50

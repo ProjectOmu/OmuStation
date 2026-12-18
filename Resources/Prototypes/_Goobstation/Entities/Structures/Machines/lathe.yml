@@ -65,7 +65,8 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NailgunEvilStatic
-    - RocketEngineerEmag
+    - RocketEngineerEmag #Omu
+    - FabricatorSelfDestruct #Omu
     emagDynamicPacks:
     - SecurityBoards # TF2 reference, go build fucking turrets
     - MiningBoards
@@ -141,8 +142,9 @@
     - ConstructionBagOfHolding
     - SalvageExplosivesStatic #it lies it is not static, omu
   - type: EmagLatheRecipes
-    #emagStaticPacks:
+    emagStaticPacks:
     #- SalvageExplosivesStatic # Seismic charges - they're pretty cheap in salvage vendor anyway so why not
+    - FabricatorSelfDestruct #Omu
     emagDynamicPacks:
     - SecurityExplosives
   - type: MaterialStorage
@@ -250,6 +252,9 @@
     - Translators
     - TranslatorImplanters
   - type: EmagLatheRecipes
+    emagStaticPacks: #Omu
+    - RocketEngineerEmag
+    - FabricatorSelfDestruct
     emagDynamicPacks:
     - MechBoardsSecurity
     - MechBoardsCargo
@@ -319,6 +324,7 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - ServiceBoardsEvilStatic # Donk Co microwave circiutboard
+    - FabricatorSelfDestruct #Omu
   - type: MaterialStorage
     whitelist:
       tags:
@@ -368,3 +374,7 @@
           - RawMaterial
           - Ingot
           - SheetPlasma
+    - type: EmagLatheRecipes #Omu
+      emagStaticPacks:
+      - RocketEngineerEmag
+      - FabricatorSelfDestruct
