@@ -90,13 +90,15 @@
       collection: bloodCrawl
       params:
         volume: 2
-  - type: EmitSoundOnSpawn # Omu
+  # OMU START
+  - type: EmitSoundOnSpawn
     sound:
-      collection: slaughterDemonSpawn # Omu
+      collection: slaughterDemonSpawn
       params:
         volume: 1
         maxDistance: 10
         variation: 0.3
+  # OMU END
   - type: SlaughterDevour # allows the demon to devour
     toHeal: # Healing done when eating someone
       groups:
