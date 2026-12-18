@@ -10,7 +10,9 @@
   sounds:
     Laugh:
       collection: demonLaugh
+    # OMU START
     Scream:
-      collection: slaughterDemonScreams # Omu
+      collection: slaughterDemonScreams
       params:
-        maxDistance: 45 # Omu
+        maxDistance: 45
+    # OMU END

@@ -221,7 +221,7 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/demon.rsi
     state: bowmon
-    scale: 1.5, 1.5
+    scale: 1.5, 1.5 # Omu
   - type: MobThresholds
     thresholds:
       0: Alive
