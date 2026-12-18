@@ -3,18 +3,23 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
-using Content.Goobstation.Common.Cloning;
 using Content.Omu.Shared.Crewlet;
 using Content.Server._EinsteinEngines.Language;
+using Content.Server.Chat;
+using Content.Server.Chat.Systems;
 using Content.Server.Cloning;
+using Content.Server.Ghost.Roles.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared.Bed.Cryostorage;
+using Content.Shared.Chat;
 using Content.Shared.Cloning;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Explosion.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
@@ -24,13 +29,22 @@ using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
+using Content.Shared.NameIdentifier;
 using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.NPC;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Physics;
+using Content.Shared.PowerCell.Components;
+using Content.Shared.Silicons.Borgs;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.SSDIndicator;
 using Content.Shared.Speech.Components;
 using Content.Shared.Storage;
 using Content.Shared.Tag;
+using Content.Shared.Trigger.Components;
+using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -55,6 +69,7 @@ public sealed class CrewletSystem : EntitySystem
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
     [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private readonly NameModifierSystem _nameModifier = default!;
     [Dependency] private readonly NPCSystem _npc = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -71,6 +86,7 @@ public sealed class CrewletSystem : EntitySystem
 
     private static readonly ProtoId<CloningSettingsPrototype> Settings = "Crewlet";
     private static readonly EntProtoId Kit = "CrewletKit";
+    private static readonly EntProtoId ChassisKit = "CrewletChassisKit";
     private static readonly EntProtoId FlareEffect = "CrewletFlare";
     private static readonly TimeSpan NpcCheckInterval = TimeSpan.FromMinutes(1);
 
@@ -89,13 +105,15 @@ public sealed class CrewletSystem : EntitySystem
         SubscribeLocalEvent<CrewletComponent, ComponentShutdown>(OnCrewletShutdown);
         SubscribeLocalEvent<CrewletOwnerComponent, ComponentShutdown>(OnOwnerShutdown);
         SubscribeLocalEvent<CrewletRegenComponent, MapInitEvent>(OnRegenMapInit);
+        SubscribeLocalEvent<CrewletHarmScreamComponent, DamageChangedEvent>(OnHarmed,
+            after: [typeof(EmoteOnDamageSystem)]);
+        SubscribeLocalEvent<CrewletHarmScreamComponent, BeforeEmoteEvent>(OnBeforeEmote);
     }
 
     public bool CanCreate(EntityUid template)
     {
-        if (!HasComp<HumanoidAppearanceComponent>(template)
+        if (!(HasComp<HumanoidAppearanceComponent>(template) || HasComp<BorgChassisComponent>(template))
             || HasComp<CrewletComponent>(template)
-            || HasComp<UncloneableComponent>(template)
             || !_mind.TryGetMind(template, out _, out var mind)
             || mind.UserId == null)
             return false;
@@ -111,14 +129,28 @@ public sealed class CrewletSystem : EntitySystem
         [NotNullWhen(true)] out EntityUid? crewlet)
     {
         crewlet = null;
-        if (!CanCreate(template) || !_cloning.TryCloning(template, coords, Settings, out crewlet))
+        if (!CanCreate(template))
             return false;
 
-        var uid = crewlet.Value;
+        if (HasComp<BorgChassisComponent>(template))
+            crewlet = SpawnChassis(template, coords);
+        else
+            _cloning.TryCloning(template, coords, Settings, out crewlet);
+
+        if (crewlet is not { } uid)
+            return false;
+
         EntityManager.AddComponents(uid, _proto.Index(Kit));
         RemComp<MindExaminableComponent>(uid);
         RemComp<PassiveDamageComponent>(uid);
         RemComp<SSDIndicatorComponent>(uid);
+        RemComp<CanEnterCryostorageComponent>(uid);
+        if (!HasComp<HungerComponent>(template))
+            RemComp<HungerComponent>(uid);
+
+        if (!HasComp<ThirstComponent>(template))
+            RemComp<ThirstComponent>(uid);
+
         var comp = EnsureComp<CrewletComponent>(uid);
         _tag.AddTags(uid, comp.Tags);
 
@@ -129,14 +161,9 @@ public sealed class CrewletSystem : EntitySystem
         _language.AddLanguage(uid, comp.Language);
         _language.SetLanguage(uid, comp.Language);
 
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-        {
-            humanoid.EyeColor = comp.EyeColor;
-            Dirty(uid, humanoid);
-        }
-
         var fullName = _nameModifier.GetBaseName(template);
         var shortName = GetShortName(fullName);
+        comp.Template = template;
         comp.TemplateName = fullName;
         comp.CallName = Loc.GetString("crewlet-name", ("name", shortName));
         EnsureComp<CrewletAccentComponent>(uid).Name = shortName;
@@ -145,6 +172,51 @@ public sealed class CrewletSystem : EntitySystem
 
         SetOwner((uid, comp), owner);
         return true;
+    }
+
+    private EntityUid? SpawnChassis(EntityUid template, MapCoordinates coords)
+    {
+        if (Prototype(template) is not { } prototype)
+            return null;
+
+        var uid = Spawn(prototype.ID, coords);
+        if (TryComp<BorgSwitchableTypeComponent>(template, out var type) && type.SelectedBorgType != null)
+        {
+            CopyComp(template, uid, type);
+            if (TryComp<BorgSwitchableSubtypeComponent>(template, out var subtype))
+                CopyComp(template, uid, subtype);
+        }
+
+        if (TryComp<BorgChassisComponent>(uid, out var chassis))
+        {
+            _container.CleanContainer(chassis.BrainContainer);
+            _container.CleanContainer(chassis.ModuleContainer);
+        }
+
+        if (TryComp<PowerCellSlotComponent>(uid, out var slot)
+            && _container.TryGetContainer(uid, slot.CellSlotId, out var cell))
+            _container.CleanContainer(cell);
+
+        RemComp<BorgTransponderComponent>(uid);
+        RemComp<TimerTriggerComponent>(uid);
+        RemComp<ExplodeOnTriggerComponent>(uid);
+        RemComp<ExplosiveComponent>(uid);
+        RemComp<NameIdentifierComponent>(uid);
+        RemComp<GhostRoleComponent>(uid);
+        RemComp<GhostTakeoverAvailableComponent>(uid);
+
+        EntityManager.AddComponents(uid, _proto.Index(ChassisKit));
+        if (TryComp<MovementSpeedModifierComponent>(uid, out var movement))
+        {
+            _movementSpeed.ChangeBaseSpeed(uid,
+                movement.BaseSprintSpeed,
+                movement.BaseSprintSpeed,
+                movement.Acceleration,
+                movement);
+            _movementSpeed.RefreshMovementSpeedModifiers(uid, movement);
+        }
+
+        return uid;
     }
 
     public void SetOwner(Entity<CrewletComponent> crewlet, EntityUid? owner)
@@ -184,6 +256,16 @@ public sealed class CrewletSystem : EntitySystem
         }
 
         _fleshTiles.Clear();
+    }
+
+    public void FleshForm(EntityUid uid, EntProtoId form, TimeSpan duration)
+    {
+        var comp = EnsureComp<CrewletFleshFormComponent>(uid);
+        if (comp.Form is { } previous)
+            QueueDel(previous);
+
+        comp.Form = SpawnAttachedTo(form, new EntityCoordinates(uid, Vector2.Zero));
+        comp.Until = _timing.CurTime + duration;
     }
 
     public void Wail(Entity<CrewletComponent> crewlet, EntityCoordinates coords)
@@ -234,6 +316,18 @@ public sealed class CrewletSystem : EntitySystem
                 damageable,
                 targetPart: TargetBodyPart.All,
                 splitDamage: SplitDamageBehavior.SplitEnsureAll);
+        }
+
+        using var forms = EntityQueryEnumerator<CrewletFleshFormComponent>();
+        while (forms.MoveNext(out var uid, out var form))
+        {
+            if (now < form.Until)
+                continue;
+
+            if (form.Form is { } shape)
+                QueueDel(shape);
+
+            RemCompDeferred<CrewletFleshFormComponent>(uid);
         }
 
         using var query = EntityQueryEnumerator<CrewletMeltingComponent, CrewletComponent, TransformComponent>();
@@ -297,6 +391,34 @@ public sealed class CrewletSystem : EntitySystem
         ent.Comp.NextRegen = _timing.CurTime + ent.Comp.Interval;
     }
 
+    private void OnHarmed(Entity<CrewletHarmScreamComponent> ent, ref DamageChangedEvent args)
+    {
+        var now = _timing.CurTime;
+        var screams = ent.Comp.Screams;
+        if (now < ent.Comp.HushedUntil
+            || _mind.TryGetMind(ent, out _, out _)
+            || !TryComp<EmoteOnDamageComponent>(ent, out var emote)
+            || emote.LastEmoteTime != now
+            || (screams.Count > 0 && screams[^1] == now))
+            return;
+
+        screams.RemoveAll(time => now - time > ent.Comp.Window);
+        screams.Add(now);
+        if (screams.Count < ent.Comp.Limit)
+            return;
+
+        screams.Clear();
+        ent.Comp.HushedUntil = now + ent.Comp.Cooldown;
+    }
+
+    private void OnBeforeEmote(Entity<CrewletHarmScreamComponent> ent, ref BeforeEmoteEvent args)
+    {
+        if (_timing.CurTime < ent.Comp.HushedUntil
+            && args.Emote.ID == ent.Comp.Emote
+            && !_mind.TryGetMind(ent, out _, out _))
+            args.Cancel();
+    }
+
     private void OnCrewletShutdown(Entity<CrewletComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.CrewletOwner is { } owner)
@@ -347,7 +469,7 @@ public sealed class CrewletSystem : EntitySystem
 
     public static string GetShortName(string fullName)
     {
-        var words = fullName.Split((char[]?) null, StringSplitOptions.RemoveEmptyEntries);
+        var words = fullName.Replace('-', ' ').Split((char[]?) null, StringSplitOptions.RemoveEmptyEntries);
         if (words.Length == 0)
             return fullName;
 

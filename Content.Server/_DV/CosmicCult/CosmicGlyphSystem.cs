@@ -13,6 +13,7 @@ using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost;
 
 namespace Content.Server._DV.CosmicCult;
 
@@ -169,7 +170,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
         if (exclude != null)
             _humanoids.RemoveWhere(exclude);
 
-        _humanoids.RemoveWhere(target => HasComp<CosmicBlankComponent>(target) || HasComp<CosmicLapseComponent>(target)); // We never want these.
+        _humanoids.RemoveWhere(target => HasComp<CosmicBlankComponent>(target) || HasComp<CosmicLapseComponent>(target) || HasComp<GhostComponent>(target)); // We never want these. // Omu, add check for ghosts.
 
         return _humanoids;
     }

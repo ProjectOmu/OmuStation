@@ -17,6 +17,9 @@ public sealed partial class CrewletComponent : Component
     public EntityUid? CrewletOwner;
 
     [DataField]
+    public EntityUid? Template;
+
+    [DataField]
     public string TemplateName = string.Empty;
 
     [DataField]
@@ -27,9 +30,6 @@ public sealed partial class CrewletComponent : Component
 
     [DataField]
     public float FixtureScale = 0.85f;
-
-    [DataField]
-    public Color EyeColor = Color.Red;
 
     [DataField]
     public ProtoId<DamageModifierSetPrototype> DamageModifierSet = "CrewletProtection";

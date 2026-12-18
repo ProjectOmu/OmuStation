@@ -35,6 +35,8 @@
     - type: CommunicationsConsole
       title: comms-console-announcement-title-centcom
       global: true
+    - type: CommandConsole # Omu
+      access: None # Omu
 
 - type: entity
   parent: BaseComputer
