@@ -42,6 +42,16 @@
   - type: Butcherable
     butcherDelay: 15
     spawned: [ ]
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - StunImmune
+    - FootstepSound
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepThud
+      params:
+        volume: -1
   - type: GhostRole
     allowMovement: true
     allowSpeech: true

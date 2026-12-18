@@ -17,6 +17,11 @@
   - type: NoSlip
   - type: BloodCrawl
     isCrawling: true
+    exitJauntSound:
+      path: /Audio/_Goobstation/Misc/exit_blood.ogg
+      params:
+        volume: 2
+        maxDistance: 20
     blood:
     - Blood
     - AmmoniaBlood
