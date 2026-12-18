@@ -48,3 +48,15 @@
           amount: 2
         - id: SpeedLoaderCasullAP
           amount: 2
+
+- type: entity
+  parent: ClothingBeltMilitaryWebbingAsakim
+  id: ClothingBeltMilitaryWebbingSpecOps
+  suffix: Filled, SpecOps
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazineCaselessRifleFMJ
+      amount: 5
+    - id: MagazinePistolCaselessRifle
+      amount: 3

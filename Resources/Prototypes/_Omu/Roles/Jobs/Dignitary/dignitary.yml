@@ -1,0 +1,19 @@
+- type: entity
+  id: MindRoleBlueshieldOfficer
+  name: Mind Role (BlueshieldOfficer)
+  components:
+  - type: JobRole
+  - type: MindRole
+    roleType: NanoTrasen
+    jobPrototype: BlueshieldOfficer
+    sortWeight: 30
+
+- type: entity
+  id: MindRoleNanotrasenRepresentative
+  name: Mind Role (NanotrasenRepresentative)
+  components:
+  - type: JobRole
+  - type: MindRole
+    roleType: NanoTrasen
+    jobPrototype: NanotrasenRepresentative
+    sortWeight: 30

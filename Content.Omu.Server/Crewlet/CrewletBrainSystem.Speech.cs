@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 
+using System.Linq;
 using System.Numerics;
 using Content.Server.Pointing.Components;
 using Content.Shared.Animals.Components;
+using Content.Shared.Body.Components;
 using Content.Shared.Chat;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -63,6 +66,23 @@ public sealed partial class CrewletBrainSystem
             _crewlet.Flare(ent);
             _crewlet.FleshForm(ent, brain.FleshForm, brain.FleshFormTime);
         }
+        else if (roll < brain.TypingChance + brain.GlowChance + brain.BloodWaveChance)
+        {
+            SpillBloodWave(ent);
+        }
+    }
+
+    private void SpillBloodWave(Entity<CrewletBrainComponent> ent)
+    {
+        var brain = ent.Comp;
+        var blood = TryComp<BloodstreamComponent>(ent, out var bloodstream)
+            ? new Solution(bloodstream.BloodReferenceSolution)
+            : new Solution(brain.BloodWaveReagent, brain.BloodWaveVolume);
+        blood.ScaleSolution(brain.BloodWaveVolume.Float() / blood.Volume.Float());
+
+        _chat.TrySendInGameICMessage(ent, Loc.GetString(brain.BloodWaveText), InGameICChatType.Emote, false);
+        _audio.PlayPvs(brain.BloodWaveSound, ent);
+        _puddle.TrySpillAt(ent, blood, out _);
     }
 
     private void StartTyping(Entity<CrewletBrainComponent> ent, TimeSpan until)
@@ -85,7 +105,41 @@ public sealed partial class CrewletBrainSystem
         if (!TryComp<ParrotMemoryComponent>(ent, out var memory) || memory.SpeechMemories.Count == 0)
             return null;
 
-        return memory.SpeechMemories[_random.Next(memory.SpeechMemories.Count)].Message;
+        var memories = memory.SpeechMemories;
+        if (memories.Count > 1 && _random.Prob(ent.Comp.MashupChance) && Mashup(memories) is { } mashup)
+            return mashup;
+
+        return memories[_random.Next(memories.Count)].Message;
+    }
+
+    private string? Mashup(List<SpeechMemory> memories)
+    {
+        var first = _random.Next(memories.Count);
+        var second = _random.Next(memories.Count - 1);
+        if (second >= first)
+            second++;
+
+        var head = memories[first].Message.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var tail = memories[second].Message.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (head.Length < 2 || tail.Length < 2)
+            return null;
+
+        var cut = _random.Next(1, head.Length);
+        var resume = _random.Next(1, tail.Length);
+        return string.Join(' ', head[..cut].Concat(tail[resume..]));
+    }
+
+    private void Overhear(Entity<CrewletBrainComponent> ent, string message, TimeSpan now)
+    {
+        var brain = ent.Comp;
+        var line = message.Trim();
+        if (line.Length == 0 || line.Length > brain.MaxPhraseLength || line.Contains('~'))
+            return;
+
+        brain.OwnerLine = line;
+        brain.OwnerLineAt = now;
+        if (brain.LastTally is { } last && now - last.Seen <= brain.PhraseWindow)
+            Bind(brain, last.Key, line);
     }
 
     private void SayCreepyLine(Entity<CrewletBrainComponent> ent)
