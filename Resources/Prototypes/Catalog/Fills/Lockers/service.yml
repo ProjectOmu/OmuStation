@@ -20,7 +20,8 @@
     - id: HandLabeler
     - id: WeaponRussianRevolver # Goobstation
     - id: MagazineBoxMagnumPractice # Goobstation
-    - id: BartenderWeaponCase # Replaced the DB with the case
+    - id: BartenderWeaponCase 
+   #- id: WeaponShotgunDoubleBarreledRubber # Omu
     - id: DrinkBeerBottleFull
       amount: !type:BinomialNumberSelector
         trials: 3
