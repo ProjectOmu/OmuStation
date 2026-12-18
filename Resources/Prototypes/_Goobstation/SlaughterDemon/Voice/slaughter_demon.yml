@@ -11,4 +11,6 @@
     Laugh:
       collection: demonLaugh
     Scream:
-      path: /Audio/_Goobstation/SlaughterDemon/demon_scream.ogg
+      collection: slaughterDemonScreams # Omu
+      params:
+        maxDistance: 45 # Omu

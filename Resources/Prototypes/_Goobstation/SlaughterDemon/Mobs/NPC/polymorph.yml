@@ -17,7 +17,7 @@
   - type: NoSlip
   - type: BloodCrawl
     isCrawling: true
-    exitJauntSound:
+    exitJauntSound: # Omu
       path: /Audio/_Goobstation/Misc/exit_blood.ogg
       params:
         volume: 2

@@ -42,6 +42,7 @@
   - type: Butcherable
     butcherDelay: 15
     spawned: [ ]
+# OMU START
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -52,6 +53,7 @@
       collection: FootstepThud
       params:
         volume: -1
+# OMU END
   - type: GhostRole
     allowMovement: true
     allowSpeech: true
@@ -88,6 +90,13 @@
       collection: bloodCrawl
       params:
         volume: 2
+  - type: EmitSoundOnSpawn # Omu
+    sound:
+      collection: slaughterDemonSpawn # Omu
+      params:
+        volume: 1
+        maxDistance: 10
+        variation: 0.3
   - type: SlaughterDevour # allows the demon to devour
     toHeal: # Healing done when eating someone
       groups:
