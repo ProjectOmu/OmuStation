@@ -2971,18 +2971,8 @@ entities:
     - type: Transform
       pos: 2.5,-13.5
       parent: 1
-- proto: SpawnPointGhostVoxRaider
+- proto: SpawnPointNukies
   entities:
-  - uid: 552
-    components:
-    - type: Transform
-      pos: 0.5,-7.5
-      parent: 1
-  - uid: 553
-    components:
-    - type: Transform
-      pos: -0.5,-8.5
-      parent: 1
   - uid: 554
     components:
     - type: Transform
