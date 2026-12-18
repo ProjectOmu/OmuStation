@@ -230,6 +230,15 @@
   commands: [ Silicon ]
 
 - type: jobSkills
+  id: Drone
+  jobs: [ Drone ]
+  skills:
+    Cargo: 3 #For dragging tanks around a bit faster
+    Engineering: 5 #This is their soul purpose
+  departments: [ Silicon ]
+  commands: [ Silicon ]
+
+- type: jobSkills
   id: ScienceStaff
   jobs: [ ResearchAssistant, Scientist ]
   skills:
