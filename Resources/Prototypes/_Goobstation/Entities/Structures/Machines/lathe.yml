@@ -65,6 +65,7 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NailgunEvilStatic
+    - RocketEngineerEmag
     emagDynamicPacks:
     - SecurityBoards # TF2 reference, go build fucking turrets
     - MiningBoards
@@ -118,7 +119,7 @@
     - CargoStatic
     - RecipePackShipmentNoticesStatic
     dynamicPacks:
-    - AdvancedTools 
+    - AdvancedTools
     - Mining
     - MiningLavaland # Lavaland Change
     - PowerCells

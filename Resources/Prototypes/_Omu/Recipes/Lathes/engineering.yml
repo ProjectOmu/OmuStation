@@ -5,3 +5,14 @@
   - DiodeDiscElectroBehavioural
   - DiodeDiscExcitatory
   - DiodeDiscEmissive
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeRocketEmagged
+  result: CartridgeRocket
+  materials:
+    Steel: 400
+    Plastic: 200
+    Gold: 75
+    Plasma: 1000
+    Diamond: 50
