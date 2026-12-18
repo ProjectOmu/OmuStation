@@ -10,7 +10,7 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/demon.rsi
     state: daemon
-    scale: 1.5, 1.5
+    scale: 1.5, 1.5 # OMU
   - type: Stamina
     baseCritThreshold: 150
   - type: NightVision
@@ -149,7 +149,7 @@
       fix1:
         shape:
           !type:PhysShapeCircle
-          radius: 0.45
+          radius: 0.45 # OMU
         density: 666
         mask:
         - MobMask
