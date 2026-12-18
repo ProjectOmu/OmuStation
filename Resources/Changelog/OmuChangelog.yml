@@ -10929,3 +10929,252 @@ Entries:
       message: Basilisks will no longer be attacked by other Vgroid monsters.
   id: 1392
   time: '2026-12-10T07:27:10.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Internal Affairs Agent can no longer activate after 90 minutes into the
+        round.
+  id: 1393
+  time: '2026-12-10T22:18:27.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Fixed reinforced plating being able to be removed with axes or welders.
+  id: 1394
+  time: '2026-12-11T04:04:21.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: Command consoles no longer have a panic attack when used off station.
+  id: 1395
+  time: '2026-12-11T05:14:17.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Tweak
+      message: >-
+        SecretDoublePlus has been rebalanced to a new gamemode called
+        SecretDoublePlusReweighted. 
+  id: 1396
+  time: '2026-12-11T14:04:19.0000000+00:00'
+- author: feistyfedora
+  changes:
+    - type: Fix
+      message: >-
+        Harpy, Rodentia, Vulpkanin, Shadowkin, and Feroxi should visually align
+        better between character editor and in-game. 
+    - type: Tweak
+      message: 'Feroxi now renders the back slot under the neck slot. '
+  id: 1397
+  time: '2026-12-11T16:31:49.0000000+00:00'
+- author: Willfullyheretical
+  changes:
+    - type: Add
+      message: Crew morale crates can now contain Veron-612 plushies.
+  id: 1398
+  time: '2026-12-11T23:22:44.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Remove
+      message: >-
+        Sprinting was removed turning stamina once again into only stun health
+        only used in combat
+  id: 1399
+  time: '2026-12-12T13:08:24.0000000+00:00'
+- author: Thesia, Natch, nnif, thetrashpanda657
+  changes:
+    - type: Add
+      message: >-
+        All characters have skill levels, two available to freely allocate and
+        the rest dependent on their job, that affect various gameplay aspects.
+    - type: Add
+      message: >-
+        Harpies have cawtism now: they gain one skill level in their job and
+        lose one skill level in all others.
+  id: 1400
+  time: '2026-12-12T13:08:53.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Nuclear operatives now start with free skill trainers.
+    - type: Tweak
+      message: >-
+        "Unknown piece of equipment" (Syndicate skill trainer) is no longer
+        marked as Syndicate contraband.
+  id: 1401
+  time: '2026-12-12T14:46:26.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Add
+      message: The Sniffs-the-Glue plushie is now filled with milk.
+    - type: Tweak
+      message: >-
+        The Sniffs-the-Glue plushie is now found in the sectoral plushie crate
+        instead of the crew morale initiative crate.
+  id: 1402
+  time: '2026-12-13T14:00:23.0000000+00:00'
+- author: Lamission877
+  changes:
+    - type: Tweak
+      message: Pilk doesn't poison you or make you throw up more than Ipecac anymore.
+  id: 1403
+  time: '2026-12-13T14:01:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Aghost has skillexaminer by default
+    - type: Tweak
+      message: >-
+        BSO and Corpsman now have a engineering skill along side hyperfixation
+        engineering, to fix there IPC coworkers
+    - type: Fix
+      message: Robotesist harpies get there skill bonus now
+    - type: Fix
+      message: RD now has command 2 and engi 3 as intended
+    - type: Fix
+      message: >-
+        ERT chaplin no longer has specialisation in medical (hyperfixation
+        bonus)
+  id: 1404
+  time: '2026-12-13T16:30:48.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Add
+      message: NTR and BSO now use the Nanotrasen mindrole.
+  id: 1405
+  time: '2026-12-13T17:45:58.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Diona now have a higher max size
+  id: 1406
+  time: '2026-12-14T00:11:00.0000000+00:00'
+- author: EctoplasmIsGood, SirCannonFodder
+  changes:
+    - type: Tweak
+      message: Xenomorph queen spit now stuns borgs on hit
+  id: 1407
+  time: '2026-12-14T01:53:26.0000000+00:00'
+- author: Moxxie
+  changes:
+    - type: Add
+      message: New Hos Knuckle Dusters
+  id: 1408
+  time: '2026-12-14T03:52:13.0000000+00:00'
+- author: Cryptisy
+  changes:
+    - type: Add
+      message: >-
+        Added 11 new head accessories, accessible through your trinkets in
+        loadout, or through HoP's uniform printer!
+    - type: Fix
+      message: Ensured that Plural scarf and cloak are under the pride trinket group.
+  id: 1409
+  time: '2026-12-14T11:21:47.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Add
+      message: Tools now tell you what skill they use
+    - type: Add
+      message: Tools now tell you what skill level you dont get a skill penalty
+    - type: Add
+      message: >-
+        The admin assistant now has command 2 and there command skill ONLY
+        effects COMMAND, now go assist them
+    - type: Tweak
+      message: >-
+        Surgery tools now have there own scaling independent of topicals, only
+        lower speed for beeing bellow the reference level
+    - type: Fix
+      message: MedicalEngi combined skills no longer use debug values
+  id: 1410
+  time: '2026-12-14T11:56:31.0000000+00:00'
+- author: TheGoatSinofIust
+  changes:
+    - type: Add
+      message: added 6 new foldable chairs!
+    - type: Add
+      message: added chairs as selectable trinkets.
+  id: 1411
+  time: '2026-12-14T17:54:28.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Bagel atmos being spaced roundstart and having distro mix in every
+        miner.
+  id: 1412
+  time: '2026-12-14T17:58:35.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Add
+      message: There is now a guidebook entry for the skills system.
+  id: 1413
+  time: '2026-12-14T19:12:44.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Add
+      message: >-
+        Harpies can now make feroxi sounds. This affects screaming, crying,
+        chirping, and squeaking.
+  id: 1414
+  time: '2026-12-14T19:18:27.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        Wrestlers are now confident enough to dropkick again. Hold Space
+        (rebindable) and shove someone while running.
+  id: 1415
+  time: '2026-12-14T20:36:37.0000000+00:00'
+- author: Duuckie
+  changes:
+    - type: Tweak
+      message: >-
+        Bluespace bags have a heavily reduced 9x5 inventory instead of a 15x6
+        inventory.
+  id: 1416
+  time: '2026-12-14T22:30:15.0000000+00:00'
+- author: Mariki
+  changes:
+    - type: Fix
+      message: Hristov price fixed, it costs 75TC again
+  id: 1417
+  time: '2026-12-15T01:03:43.0000000+00:00'
+- author: Aureu, Mason
+  changes:
+    - type: Tweak
+      message: Shadowling can no longer convert Heretics
+  id: 1418
+  time: '2026-12-15T03:12:54.0000000+00:00'
+- author: ishkab
+  changes:
+    - type: Add
+      message: 43 new traitor objectives
+  id: 1419
+  time: '2026-12-15T11:43:08.0000000+00:00'
+- author: TheGreatNacho
+  changes:
+    - type: Add
+      message: >-
+        Service cyborgs now come with a chef cyborg module. It contains a
+        cleaver, a rolling pin, a slot for edible objects, a slot for beakers,
+        an internal microwave, and an internal food storage.
+  id: 1420
+  time: '2026-12-15T13:38:23.0000000+00:00'
+- author: Mariki
+  changes:
+    - type: Tweak
+      message: Diona are now less dense.
+  id: 1421
+  time: '2026-12-15T17:42:52.0000000+00:00'
+- author: SirCannonFodder
+  changes:
+    - type: Add
+      message: Added a new disease type called supernatural. Cured with holy water.
+    - type: Tweak
+      message: reworked and rebalanced a number things about plague wraith.
+    - type: Fix
+      message: Fixed a number of bugs with plague wraith.
+  id: 1422
+  time: '2026-12-15T19:09:57.0000000+00:00'

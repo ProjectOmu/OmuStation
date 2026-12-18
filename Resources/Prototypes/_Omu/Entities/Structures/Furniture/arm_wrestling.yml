@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  parent: TableWood
+  id: ArmWrestlingTable
+  name: arm wrestling table
+  description: A standard arm wrestling table. Despite simple appearances, it allows for multiple adjustments in order to facilitate fair matches between different species.
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/arm_wrestling_table.rsi
+    state: table
+  - type: Icon
+    sprite: _Omu/Structures/Furniture/arm_wrestling_table.rsi
+    state: table
+  - type: IconSmooth
+    key: armwrestlingtable
+    mode: NoSprite
+  - type: Construction
+    graph: ArmWrestlingTable
+    node: table
+  - type: ArmWrestlingTable
