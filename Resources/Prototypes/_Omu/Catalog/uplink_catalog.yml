@@ -367,3 +367,13 @@
     Telecrystal: 15
   categories:
   - UplinkSkills
+
+- type: listing
+  id: UplinkWehHewChair
+  name: uplink-WehHewChair-name
+  description: uplink-WehHewChair-desc
+  productEntity: CrateWehHewChairBundle
+  cost:
+    Telecrystal: 30
+  categories:
+  - UplinkWeaponry

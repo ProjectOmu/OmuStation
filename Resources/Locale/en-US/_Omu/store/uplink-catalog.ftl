@@ -80,3 +80,6 @@ uplink-MedicalSkilltrainer-desc = A device inserted into the eye that rapidly re
 
 uplink-CombatSkilltrainer-name = Operative Combat Skill Trainer
 uplink-CombatSkilltrainer-desc = A device inserted into the eye that rapidly restructures the user's mind with the techniques of our most skilled operatives. Brings you up to combat skill level 3.
+
+uplink-WehHewChair-name = Weh & Hew Chairs Bundle
+uplink-WehHewChair-desc = Hold the ultimate power of both Weh and Hew in your hands, each chair packing a punch and injecting with regeants, hit someone with both of them to cause an explosion!
