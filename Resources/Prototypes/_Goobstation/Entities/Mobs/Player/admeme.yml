@@ -310,45 +310,44 @@
     nameFormat: name-format-standard
 
 # HECU
-# Omu start - replace HECU with our own ERT
-#- type: entity
-#  id: RandomHumanoidHECUSpawner
-#  parent: RandomHumanoidERTHECUSpawner
-#  name: HECU Operative
-#  suffix: ERTRole
-#  components:
-#  - type: Sprite
-#    sprite: Mobs/Species/Human/parts.rsi
-#    state: full
-#  - type: RandomMetadata
-#    nameSegments:
-#    - NamesMilitaryFirst
-#    - NamesMilitaryLast
-#    nameFormat: name-format-standard
-#  - type: RandomHumanoidSpawner
-#    settings: HecuSoldier
-#
+- type: entity
+  id: RandomHumanoidHECUSpawner
+  parent: RandomHumanoidERTHECUSpawner
+  name: HECU Operative
+  suffix: ERTRole
+  categories: [ HideSpawnMenu ] # Omu - replaced by our own ERT version, dont want confustion in spawn menu
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: HecuSoldier
 
-#- type: randomHumanoidSettings
-#  id: HecuSoldier
-#  parent: EventHumanMindShielded
-#  components:
-#  - type: AutoImplant
-#    implants: [ FreedomImplant ]
-#  - type: GhostRole
-#    name: ghost-role-information-Hecu-name
-#    description: ghost-role-information-Hecu-description
-#    rules: ghost-role-information-Hecu-rules
-#    raffle:
-#      settings: short
-#  - type: Loadout
-#    prototypes: [HECUOperativeGear]
-#  - type: RandomMetadata
-#    nameSegments:
-#    - NamesMilitaryFirstLeader
-#    - NamesMilitaryLast
-#    nameFormat: name-format-standard
-# Omu end
+
+- type: randomHumanoidSettings
+  id: HecuSoldier
+  parent: EventHumanMindShielded
+  components:
+  - type: AutoImplant
+    implants: [ FreedomImplant ]
+  - type: GhostRole
+    name: ghost-role-information-Hecu-name
+    description: ghost-role-information-Hecu-description
+    rules: ghost-role-information-Hecu-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [HECUOperativeGear]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
 
 # G-Man
 
