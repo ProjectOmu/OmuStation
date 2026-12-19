@@ -183,6 +183,8 @@
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/shuttle_syndicate.rsi
+  - type: Occluder
+    enabled: false
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsSyndicateAgent ]
