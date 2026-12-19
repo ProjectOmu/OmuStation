@@ -53,9 +53,6 @@
       - id: Flash
       - id: CombatMedipen
       - id: CombatMedipen
-      - id: CombatSkilltrainer
-      - id: EngineeringSkilltrainer
-      - id: MedicalSkilltrainer
 
 - type: entity
   parent: ClothingBackpack
@@ -75,10 +72,6 @@
       - id: CombatMedipen
       - id: CombatMedipen
       - id: StimulantAutoInjector
-      - id: CombatSkilltrainer
-      - id: EngineeringSkilltrainer
-      - id: MedicalSkilltrainer
-
 - type: entity
   parent: ClothingBackpackDuffelClownBundle
   id: ClothingBackpackDuffelClownFilledFakeTaiwanPond

@@ -344,6 +344,7 @@
     rules: ghost-role-information-specops-rules
     raffle:
       settings: short
+    job: SpecialOperative
   - type: Loadout
     prototypes: [SpecialOperativeGear]
   - type: RandomMetadata
@@ -364,6 +365,7 @@
     rules: ghost-role-information-specops-rules
     raffle:
       settings: short
+    job: SpecialOperativeBreacher
   - type: Loadout
     prototypes: [SpecialOperativeGearBreacher]
   - type: RandomMetadata
