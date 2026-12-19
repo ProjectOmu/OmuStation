@@ -306,7 +306,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             {
                 var tile = availableTiles.RemoveSwap(random.Next(availableTiles.Count));
 
-                if (!_anchorable.TileFree(grid, tile, (int)CollisionGroup.MachineLayer,
+                if (!_anchorable.TileFree(grid.Owner, grid, tile, (int)CollisionGroup.MachineLayer, // Omu RT276.0.6
                         (int)CollisionGroup.MachineLayer))
                 {
                     continue;

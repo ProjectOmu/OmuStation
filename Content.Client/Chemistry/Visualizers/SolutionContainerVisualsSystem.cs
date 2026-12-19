@@ -142,7 +142,10 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
             _sprite.LayerSetRsiState((uid, args.Sprite), fillLayer, stateName);
 
             if (component.InsertedItemSlotID != null && solutionComponent != null) // Goobstation start
-                _sprite.LayerSetColor((uid, args.Sprite), fillLayer, solutionComponent.Solution.GetColor(_prototype));
+            {
+                var soln = solutionComponent.Solution; // Omu - Wizden compatibility
+                _sprite.LayerSetColor((uid, args.Sprite), fillLayer, soln.GetColor(_prototype)); // Omu - Wizden compatibility
+            }
             else if (changeColor && AppearanceSystem.TryGetData<Color>(uid, SolutionContainerVisuals.Color, out var color, args.Component))
                 _sprite.LayerSetColor((uid, args.Sprite), fillLayer, color); // Goobstation end
             else

@@ -34,7 +34,7 @@ public sealed class CyberneticBeastSystem : EntitySystem
     private bool IsWearingMantle(Entity<CyberneticBeastComponent> ent)
     {
         // if the passed entity has an inventory component, and in that inventory one item has a cybernetic mantle component, the player must be wearing a cybernetic mantle.
-        if (EntityManager.TryGetComponent<InventoryComponent>(ent, out var inventoryComponent))
+        if (TryComp<InventoryComponent>(ent, out var inventoryComponent))
             if (_inventorySystem.TryGetInventoryEntity<CyberneticMantleComponent>(new Entity<InventoryComponent?>(ent, inventoryComponent), out var cyberneticMantle))
                 return true;
 

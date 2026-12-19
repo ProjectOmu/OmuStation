@@ -45756,7 +45756,6 @@ entities:
       parent: 2
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: Timer
   - uid: 6586
     components:
     - type: Transform
@@ -45772,7 +45771,6 @@ entities:
       parent: 2
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: Timer
   - uid: 6589
     components:
     - type: Transform
@@ -46195,7 +46193,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 4.5,16.5
       parent: 2
-    - type: Timer
   - uid: 6650
     components:
     - type: Transform

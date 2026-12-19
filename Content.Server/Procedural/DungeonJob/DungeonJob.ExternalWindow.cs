@@ -50,7 +50,7 @@ public sealed partial class DungeonJob
                 break;
 
             // Room tile / already used.
-            if (!_anchorable.TileFree(_grid, tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask) ||
+            if (!_anchorable.TileFree(_gridUid, _grid, tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask) || // Omu RT276.0.6
                 takenTiles.Contains(tile))
             {
                 continue;
@@ -70,7 +70,7 @@ public sealed partial class DungeonJob
 
                     if (!allExterior.Contains(neighbor) ||
                         takenTiles.Contains(neighbor) ||
-                        !_anchorable.TileFree(_grid, neighbor, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
+                        !_anchorable.TileFree(_gridUid, _grid, neighbor, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask)) // Omu RT276.0.6
                     {
                         isValid = false;
                         break;
@@ -85,7 +85,7 @@ public sealed partial class DungeonJob
 
                         if (allExterior.Contains(perpTile) ||
                             takenTiles.Contains(neighbor) ||
-                            !_anchorable.TileFree(_grid, perpTile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
+                            !_anchorable.TileFree(_gridUid, _grid, perpTile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask)) // Omu RT276.0.6
                         {
                             isValid = false;
                             break;

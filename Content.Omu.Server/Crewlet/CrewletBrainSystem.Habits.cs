@@ -219,7 +219,8 @@ public sealed partial class CrewletBrainSystem
 
             foreach (var reagent in brain.FormReagents)
             {
-                var quantity = solution.Comp.Solution.GetTotalPrototypeQuantity(reagent);
+                var soln = solution.Comp.Solution; // Omu - Wizden compatibility
+                var quantity = soln.GetTotalPrototypeQuantity(reagent); // Omu - Wizden compatibility
                 if (quantity <= FixedPoint2.Zero)
                     continue;
 

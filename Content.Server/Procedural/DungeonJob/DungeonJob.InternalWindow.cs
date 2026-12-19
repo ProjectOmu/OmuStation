@@ -70,7 +70,7 @@ public sealed partial class DungeonJob
                     if (reservedTiles.Contains(windowTile))
                         continue;
 
-                    if (!_anchorable.TileFree(_grid, windowTile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
+                    if (!_anchorable.TileFree(_gridUid, _grid, windowTile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask)) // Omu RT276.0.6
                         continue;
 
                     validTiles.Add(windowTile);

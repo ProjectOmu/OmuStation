@@ -34,9 +34,9 @@ public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
             if (puddle.Solution == null)
                 continue;
 
-            var soln = puddle.Solution.Value;
+            var soln = puddle.Solution.Value.Comp.Solution; // Omu - Wizden compatibility
 
-            if (!soln.Comp.Solution.ContainsPrototype(Reagent))
+            if (!soln.ContainsPrototype(Reagent)) // Omu - Wizden compatibility
                 continue;
 
             uids.Add(ent);

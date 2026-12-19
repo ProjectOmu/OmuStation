@@ -71,7 +71,7 @@ public sealed class BilliardsSimulation
 
     public float Elapsed => _steps * StepSeconds;
 
-    public static List<BilliardsBall> Rack(System.Random random)
+    public static List<BilliardsBall> Rack(IRobustRandom random)
     {
         var balls = new BilliardsBall[BallCount];
         balls[CueBall] = new BilliardsBall(HeadSpot, false);
@@ -82,7 +82,7 @@ public sealed class BilliardsSimulation
             for (var column = 0; column <= row; column++)
             {
                 var offset = new Vector2(row * RackRowSpacing, (column - row / 2f) * RackSpacing);
-                var nudge = random.NextPolarVector2(0f, RackJitter);
+                var nudge = random.NextVector2(0f, RackJitter);
                 balls[RackOrder[slot++]] = new BilliardsBall(FootSpot + offset + nudge, false);
             }
         }

@@ -54,6 +54,19 @@ namespace Content.Server.Light.EntitySystems
                 var position = _transformSystem.GetGridOrMapTilePosition(match, xform);
 
                 _atmosphereSystem.HotspotExpose(gridUid, position, 400, 50, match, true);
+
+                // Omu start - RT276.0.6
+                if (!match.Comp.StartBurnt)
+                    continue;
+
+                match.Comp.Duration -= TimeSpan.FromSeconds(frameTime);
+                if (match.Comp.Duration <= TimeSpan.Zero)
+                {
+                    match.Comp.StartBurnt = false;
+                    SetState((match, match.Comp), SmokableState.Burnt);
+                    _litMatches.Remove(match);
+                }
+                // Omu end - RT276.0.6
             }
         }
 
@@ -87,11 +100,14 @@ namespace Content.Server.Light.EntitySystems
             // Change state
             SetState((matchstick, component), SmokableState.Lit); // Shitmed Change
             _litMatches.Add(matchstick);
-            matchstick.Owner.SpawnTimer(component.Duration * 1000, delegate
-            {
-                SetState((matchstick, component), SmokableState.Burnt); // Shitmed Change
-                _litMatches.Remove(matchstick);
-            });
+            // Omu start - RT276.0.6
+            //matchstick.Owner.SpawnTimer(component.Duration * 1000, delegate
+            //{
+            //    SetState((matchstick, component), SmokableState.Burnt); // Shitmed Change
+            //    _litMatches.Remove(matchstick);
+            //});
+            component.StartBurnt = true;
+            // Omu end - RT276.0.6
         }
 
         // Shitmed Change Start

@@ -130,8 +130,9 @@ public sealed class FloorCleanerSystem : EntitySystem
         if (!_solutionContainer.TryGetSolution(uid, absorb.SolutionName, out var absorberSoln))
             return false;
 
+        var soln = absorberSoln.Value.Comp.Solution; // Omu - Wizden compatibility
         if (FixedPoint2.Zero ==
-            absorberSoln.Value.Comp.Solution.GetTotalPrototypeQuantity(
+            soln.GetTotalPrototypeQuantity( // Omu - Wizden compatibility
                 _puddle.GetAbsorbentReagents(absorberSoln.Value.Comp.Solution)))// no cleaning reagent in scrubber
             return true;
 

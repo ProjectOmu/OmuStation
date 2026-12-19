@@ -141,7 +141,7 @@ public sealed class ActionsSystem : EntitySystem
             return true;
 
         var tileIndices = _mapSystem.TileIndicesFor(grid, mapGrid, coordinates);
-        return !_anchorable.TileFree(mapGrid, tileIndices, collisionLayer, collisionMask);
+        return !_anchorable.TileFree(grid, mapGrid, tileIndices, collisionLayer, collisionMask); // Omu RT276.0.6
     }
 
     #endregion
