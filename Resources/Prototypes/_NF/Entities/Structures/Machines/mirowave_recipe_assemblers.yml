@@ -13,7 +13,8 @@
     beginCookingSound: /Audio/_NF/Machines/egg-timer.ogg
     foodDoneSound: /Audio/Machines/ding.ogg
     loopingSound: /Audio/_NF/Effects/silence.ogg # need to change this sound
-    validRecipeTypes: Oven
+#    validRecipeTypes: Oven # Omu edit
+    cookTimeMultiplier: 0.5 # Omu edit
     canHeat: true
     canIrradiate: false
     key: ElectricRangeKey
@@ -130,9 +131,10 @@
   id: SyndicateKitchenElectricRange
   parent: KitchenElectricRange
   name: donk co. electric range
+  description: For cooking while on the run. # Omu edit
   components:
   - type: Microwave
-    cookTimeMultiplier: 0.5
+    cookTimeMultiplier: 0.3 # Omu edit
   - type: Sprite
     sprite: _NF/Structures/Machines/oven_syndie.rsi
   - type: Machine
@@ -154,7 +156,8 @@
     beginCookingSound: /Audio/Machines/machine_switch.ogg
     foodDoneSound: /Audio/Machines/ding.ogg
     loopingSound: /Audio/_NF/Machines/assembler.ogg
-    validRecipeTypes: Assembler
+#    validRecipeTypes: Assembler # Omu edit
+    cookTimeMultiplier: 0 # Omu edit
     canHeat: false
     canIrradiate: false
     key: AssemblerKey
