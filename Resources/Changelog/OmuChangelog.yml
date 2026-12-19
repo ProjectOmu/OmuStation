@@ -11178,3 +11178,35 @@ Entries:
       message: Fixed a number of bugs with plague wraith.
   id: 1422
   time: '2026-12-15T19:09:57.0000000+00:00'
+- author: DuskTheSnep
+  changes:
+    - type: Add
+      message: Engivends now carry 3 bottles of IPC coolant.
+  id: 1423
+  time: '2026-12-18T11:45:37.0000000+00:00'
+- author: Trashpanda657
+  changes:
+    - type: Tweak
+      message: changed the sprites for the command tablets to fit the UI.
+  id: 1424
+  time: '2026-12-18T22:38:21.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Fix
+      message: >-
+        Combat skill wont be used to calculate accuracy if the user doesn't have
+        Skills (Hecu, etc)
+  id: 1425
+  time: '2026-12-19T02:32:33.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: The BSO's Combat Injector now use the Hypospray sound
+  id: 1426
+  time: '2026-12-19T03:05:25.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Slaughter Demons can now use NV while jaunted.
+  id: 1427
+  time: '2026-12-19T11:12:34.0000000+00:00'
