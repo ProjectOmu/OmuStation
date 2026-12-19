@@ -16,9 +16,6 @@
       - id: ClothingUniformEnvirosuitCentcomAgent
         prob: 1
         orGroup: GiftPool
-      - id: ClothingNeckMantleCCOMantle
-        prob: 1
-        orGroup: GiftPool
       - id: ClothingBeltSheathCentralCommand
         prob: 1
         orGroup: GiftPool
@@ -1298,9 +1295,6 @@
       - id: ClothingBeltCorporateJudo
         prob: 1
         orGroup: GiftPool
-      - id: ClothingOuterHardsuitCybersunDreadnought
-        prob: .5
-        orGroup: GiftPool
       - id: ClothingOuterHardsuitERTChaplain
         prob: .5
         orGroup: GiftPool
@@ -1451,9 +1445,6 @@
       - id: ClothingHandsGlovesEmergencyResponseTeam
         prob: .5
         orGroup: GiftPool
-      - id: ClothingHandsGlovesWizard
-        prob: .5
-        orGroup: GiftPool
 
 # Weapons
       - id: WeaponShotgunAntelope
@@ -1471,16 +1462,10 @@
       - id: WeaponPistolCobra
         prob: .1
         orGroup: GiftPool
-      - id: WeaponPistolCentcommAgent
-        prob: .1
-        orGroup: GiftPool
       - id: WeaponPistolDualetta
-        prob: 1
+        prob: .1
         orGroup: GiftPool
       - id: WeaponPistolEchis
-        prob: .1
-        orGroup: GiftPool
-      - id: WeaponShotgunBulldogLegallyDistinct
         prob: .1
         orGroup: GiftPool
       - id: GangGL06Bundle
@@ -1535,7 +1520,7 @@
         prob: 1
         orGroup: GiftPool
       - id: CrateSyndicateBulkMosin
-        prob: .1
+        prob: .5
         orGroup: GiftPool
       - id: WeaponTaser
         prob: .1
@@ -1547,12 +1532,6 @@
         prob: .1
         orGroup: GiftPool
       - id: WeaponRifleLecterXL8
-        prob: .1
-        orGroup: GiftPool
-      - id: WeaponAlien
-        prob: .1
-        orGroup: GiftPool
-      - id: ArcaneBarrage
         prob: .1
         orGroup: GiftPool
       - id: ArrythmicKnife
@@ -1630,9 +1609,6 @@
       - id: HighFrequencyBlade
         prob: .1
         orGroup: GiftPool
-      - id: HobbyistSpellBook
-        prob: 2
-        orGroup: GiftPool
       - id: WeaponLauncherHydra
         prob: 1
         orGroup: GiftPool
@@ -1680,9 +1656,6 @@
         orGroup: GiftPool
       - id: SnapPopExplosive
         prob: 1
-        orGroup: GiftPool
-      - id: WeaponStaffSlipping
-        prob: .1
         orGroup: GiftPool
       - id: SyndicateTennisRacket
         prob: 1
@@ -2068,9 +2041,6 @@
       - id: LuxuryMedipen
         prob: 1
         orGroup: GiftPool
-      - id: MagicBroomstickVehicleFolded
-        prob: 1
-        orGroup: GiftPool
       - id: CosmicMedipen
         prob: 1
         orGroup: GiftPool
@@ -2159,6 +2129,12 @@
   parent: [PresentBase, BaseItem]
   suffix: Filled Evil
   components:
+  - type: PointLight
+    color: "#a81700"
+    radius: 2
+    energy: 1
+    softness: 1
+    castShadows: false
   - type: SpawnItemsOnUse
     items:
 # AI controlled Mobs
@@ -2235,7 +2211,7 @@
         prob: 1
         orGroup: GiftPool
       - id: BeePax
-        prob: 1
+        prob: 2
         orGroup: GiftPool
       - id: MobBluespaceHarvesterBlankBody
         prob: 1
@@ -2410,9 +2386,6 @@
       - id: ClosetCursed
         prob: .1
         orGroup: GiftPool
-      - id: CluwnePDA
-        prob: 1
-        orGroup: GiftPool
       - id: GeneratorRTGDamaged
         prob: 1
         orGroup: GiftPool
@@ -2435,7 +2408,7 @@
         prob: 1
         orGroup: GiftPool
       - id: FoodBoxPizzaBomb
-        prob: 1
+        prob: 1.5
         orGroup: GiftPool
       - id: XenoExtractChronofield
         prob: 1
