@@ -328,12 +328,14 @@
 - type: guideEntry
   id: NanotrasenRepSOP
   name: guide-entry-sop-ntr
-  text: "/ServerInfo/_Goobstation/Guidebook/SoP/Jobs/Command/NanotrasenRepSOP.xml"
+#  text: "/ServerInfo/_Goobstation/Guidebook/SoP/Jobs/Command/NanotrasenRepSOP.xml" # Omu
+  text: "/ServerInfo/_Omu/Guidebook/SoP/Jobs/Command/NanotrasenRepSOP.xml" # Omu, use Omu's SOP instead of Goob's
 
 - type: guideEntry
   id: BlueshieldOfficerSOP
   name: guide-entry-sop-bso
-  text: "/ServerInfo/_Goobstation/Guidebook/SoP/Jobs/Command/BlueshieldOfficerSOP.xml"
+#  text: "/ServerInfo/_Goobstation/Guidebook/SoP/Jobs/Command/BlueshieldOfficerSOP.xml" # Omu
+  text: "/ServerInfo/_Omu/Guidebook/SoP/Jobs/Command/BlueshieldOfficerSOP.xml" # Omu, use Omu's SOP instead of Goob's
 
 - type: guideEntry
   id: CaptainSOP
