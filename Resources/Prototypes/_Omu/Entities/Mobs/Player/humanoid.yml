@@ -1,9 +1,9 @@
 - type: randomHumanoidSettings
   id: EventHumanHECU
   parent: EventHumanoid
-  speciesWhitelist: Human
-#  - Human Uncomment this after whitelist gets multi species support
-#  - Dwarf
+  speciesWhitelist:
+  - Human
+  - Dwarf
 
 - type: entity
   parent: MobOvinia
