@@ -201,3 +201,38 @@
       path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/revolver_magin.ogg
+
+- type: entity
+  name: SC30 "Thunder" Heavy Revolver
+  parent: [BaseWeaponRevolver, BaseCommandContraband]
+  id: WeaponRevolverInspector2
+  description: A hefty beast of a revolver, forged from meteoric gold for the Head of Security. Chambered in .30 LRM. Due to its heavy cartridge, firing it too rapidly results in terrible accuracy falloff; the slower you fire the more accurate you are.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Revolvers/SC30.rsi
+  - type: Clothing
+    sprite: _Omu/Objects/Weapons/Guns/Revolvers/SC30.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    damageModifier: 1.1 # 32 > 35 dmg, same as inspector
+    minAngle: 1
+    maxAngle: 25
+    angleIncrease: 20
+    angleDecay: 60
+    selectedMode: SemiAuto
+    fireRate: 1.5 # 0.5 less than inspector
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/_Omu/Weapons/heavyrevolverfire.ogg
+  - type: RevolverAmmoProvider
+    capacity: 5
+    chambers: [ True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null ]
+    whitelist:
+      tags:
+        - CartridgeLongRifle
+    proto: CartridgeLongRifle
+  - type: StealTarget
+    stealGroup: WeaponEnergyGunLawbringer
