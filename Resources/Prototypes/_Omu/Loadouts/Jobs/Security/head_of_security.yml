@@ -48,3 +48,17 @@
   id: HosHeadHatKepi
   equipment:
     head: ClothingHeadHatKepiHos
+
+- type: loadout
+  id: HosHeadHatCowboy
+  equipment:
+    head: ClothingHeadHatHoSCowboy
+
+# Boots
+- type: loadout
+  id: HoSCowboyBoots
+  effects:
+    - !type:GroupLoadoutEffect
+      proto: MasterHoS
+  equipment:
+    shoes: ClothingShoesBootsCowboyHos

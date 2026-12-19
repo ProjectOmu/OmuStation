@@ -432,3 +432,58 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatBeretSecurity
+  id: ClothingHeadHatSecurityCowboy
+  name: security's western hat
+  description: Rumors says that everyday, a couple dozens of officers has theses hats lost in shootouts.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/cowboy_sec.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/cowboy_sec.rsi
+
+- type: entity
+  parent: ClothingHeadHatBeretSecurity
+  id: ClothingHeadHatSecurityCowboyVet
+  name: security's veteran western hat
+  description: You have lost your hat more than you had your head shot, that means something.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/cowboy_veteran.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/cowboy_veteran.rsi
+
+- type: entity
+  parent: ClothingHeadHatBeretSergeant
+  id: ClothingHeadHatSergeantCowboy
+  name: sergeant's western hat
+  description: In the frontier, hats tells the stories of what one goes through.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/cowboy_sergeant.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/cowboy_sergeant.rsi
+
+- type: entity
+  parent: ClothingHeadHatWarden
+  id: ClothingHeadHatWardenCowboy
+  name: warden's sheriff hat
+  description: Criminals know you are about to serve some western justice with this on.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/cowboy_warden.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/cowboy_warden.rsi
+
+- type: entity
+  parent: ClothingHeadHatBeretHoS
+  id: ClothingHeadHatHoSCowboy
+  name: head of security's marshall hat
+  description: This gold star blinds right into the eyes before you even use your flash.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/cowboy_hos.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/cowboy_hos.rsi
