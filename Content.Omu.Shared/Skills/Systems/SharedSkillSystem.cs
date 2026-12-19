@@ -3,11 +3,13 @@
 using System.Linq;
 using Content.Omu.Common.DoAfter;
 using Content.Omu.Shared.Skills.Components;
+using Content.Shared._DV.Weapons.Ranged.Systems;
 using Content.Shared._Omu.Skills;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Wieldable;
 using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Shared.Skills.Systems;
@@ -25,7 +27,7 @@ public abstract class SharedSkillSystem : EntitySystem
 
         SubscribeLocalEvent<SkillRequirementComponent, DoAfterUsedDelayEvent>(OnUsedDelay);
         SubscribeLocalEvent<SkillRequirementComponent, ExaminedEvent>(OnRequirementExamined);
-        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers);
+        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
     }
 
     private void OnUsedDelay(Entity<SkillRequirementComponent> ent, ref DoAfterUsedDelayEvent args)
@@ -78,8 +80,16 @@ public abstract class SharedSkillSystem : EntitySystem
 
         var spread = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
             / GetCommandBonus(holder, mind);
-        args.MinAngle *= spread;
-        args.MaxAngle *= spread;
+        //args.MinAngle *= spread; we dont edit min angle
+        if (args.MaxAngle * spread > args.MinAngle)
+        {
+            args.MaxAngle *= spread;
+        }
+        else
+        {
+            args.MaxAngle /= args.MaxAngle;//set to one then make equal to min angle
+            args.MaxAngle *= args.MinAngle;
+        }
     }
 
     private float GetSpeed(EntityUid user, EntityUid mind, SkillRequirementComponent requirement)
@@ -127,11 +137,12 @@ public abstract class SharedSkillSystem : EntitySystem
         var coordinates = Transform(user).Coordinates;
         var bonus = 1f;
         using var query = EntityQueryEnumerator<SkillCommandComponent, TransformComponent>();
-        while (query.MoveNext(out var command, out var xform))
+        while (query.MoveNext(out var commandUid, out var command, out var xform))
         {
             if (command.Multiplier > bonus
                 && command.Departments.Overlaps(holder.Departments)
-                && _transform.InRange(coordinates, xform.Coordinates, command.Range))
+                && _transform.InRange(coordinates, xform.Coordinates, command.Range)
+                && user != commandUid)
                 bonus = command.Multiplier;
         }
 
