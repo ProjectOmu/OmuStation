@@ -7,6 +7,15 @@
       role: JobDetective
       time: 360000 #100 hours
 
+- type: loadoutEffectGroup
+  id: JuniorDetective
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobDetective
+      time: 72000 #20 hours
+
 # Blah Blah Blah CopyRight Blah Blah Blah
 # Head
 - type: loadout
@@ -51,3 +60,15 @@
   equipment:
     belt: ClothingBeltHolsterFilledR3Compleat # Has revolver + ammo inside
   groupBy: "Main weapon"
+
+# Trinkets
+
+- type: loadout
+  id: DetectiveTrinketVeteranDetectivesFlask
+  dummyEntity: VeteranDetectivesFlask
+  effects:
+    - !type:GroupLoadoutEffect
+        proto: JuniorDetective
+  equipment:
+    pocket1: VeteranDetectivesFlask
+  groupBy: "Job Trinkets"

@@ -32,7 +32,7 @@
 
 - type: entity
   id: ActionWraithWhisper
-  parent: DemonicWhisperAction
+  parent: ActionTelepathy # Omu edit
   name: Ethereal Whisper
   description: Send an ethereal message to a living being.
   components:
@@ -43,6 +43,12 @@
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: whisper
+    raiseOnUser: true # Omu edit start
+    checkCanInteract: false
+    checkConsciousness: false
+    itemIconStyle: NoItem
+  - type: TelepathyAction
+    popupType: Medium # Omu edit end
 
 - type: entity
   id: ActionBloodWriting
@@ -129,6 +135,7 @@
       components:
       - BorgChassis
       - BibleUser
+      - MaterialReclaimer # Omu edit
     event: !type:DecayEvent
   - type: ActionWraithPoints
     wpConsume: 30
@@ -500,14 +507,21 @@
 - type: entity
   id: ActionSummonPlagueRat
   name: Summon Plague rat
-  description: Attempt to breach the veil between worlds to allow a plague rat to enter this realm.
+  description: Attempt to summon a plague rat though an air vent or scrubber. # Omu edit: added the fact you need to use it on a vent for it to work.
   components:
   - type: Action
     useDelay: 150
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: summon_rats
-  - type: InstantAction
+    itemIconStyle: BigAction # Omu edit start
+  - type: TargetAction
+    deselectOnMiss: true
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - NodeCrawlVentAccess
+    canTargetSelf: false # Omu edit end
     event: !type:SummonPlagueRatEvent
 
 - type: entity

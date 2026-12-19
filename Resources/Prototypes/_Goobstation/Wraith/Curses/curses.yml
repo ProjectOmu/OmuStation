@@ -38,27 +38,31 @@
     - !type:Emote
       emote: Cough
       showInChat: true
-    - !type:SpawnEntity
-      entity: PuddleBloodSmall
+    - !type:SpillBlood # Omu edit: Thank you heretic code for saving me from needing to write a system for this. since oddly there isn't a effect for spilling a container
+      amount: 1
     0.3:
     - !type:PopupMessage
       type: Pvs
       visualType: MediumCaution
       messages: ["curse-blood-1"]
-    - !type:ModifyBloodLevel
-      amount: -40
-    - !type:SpawnEntity
-      entity: PuddleBlood
+    - !type:SpillBlood # Omu edit
+      amount: 40
 
 - type: curse # TO DO: Make them emote "blinks"
   id: CurseBlindness
   name: Curse of Blindness
   statusIcon: CurseBlindnessIcon
-  update: 90 #1.5 minutes
+  update: 75 #1.5 minutes # Omu edit: changed update interval
   effects:
-    0.8:
-    - !type:EyeDamage
-      amount: 2
+    0.7: # Omu edit start
+    - !type:GenericStatusEffect
+      key: TemporaryBlindness
+      component: TemporaryBlindness
+      time: 30
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 0.3
+      sprintSpeedModifier: 0.3
+      time: 5 # Omu edit end
     - !type:PopupMessage
       type: Local
       visualType: MediumCaution
@@ -115,8 +119,8 @@
     - !type:Emote
       emote: Scream
       showInChat: true
-    - !type:SpawnEntity
-      entity: PuddleBloodSmall
+    - !type:SpillBlood # Omu edit start
+      amount: 10 # Omu edit end
     - !type:HealthChange
       damage:
         groups:

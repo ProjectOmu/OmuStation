@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+
+- type: constructionGraph
+  id: ArmWrestlingTable
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DeleteEntity {}
+    edges:
+    - to: table
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: MetalRod
+        amount: 2
+        doAfter: 1
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1
+  - node: table
+    entity: ArmWrestlingTable
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 1
+      - !type:SpawnPrototype
+        prototype: PartRodMetal
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 1
+      - tool: Anchoring
+        doAfter: 1
