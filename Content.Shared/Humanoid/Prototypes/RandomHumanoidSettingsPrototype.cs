@@ -34,10 +34,12 @@ public sealed partial class RandomHumanoidSettingsPrototype : IPrototype, IInher
 
     /// <summary>
     ///     Goobstation
-    ///     Specie that will be used.
+    ///     Omu edit, make this a hashset
+    ///     todo, upstream this.
+    ///     Species that will be used.
     /// </summary>
     [DataField]
-    public string? SpeciesWhitelist { get; private set; }
+    public HashSet<string>? SpeciesWhitelist { get; private set; }
 
     /// <summary>
     ///     Extra components to add to this entity.
