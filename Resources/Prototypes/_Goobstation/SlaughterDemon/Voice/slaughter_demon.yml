@@ -10,5 +10,10 @@
   sounds:
     Laugh:
       collection: demonLaugh
+    # OMU START
     Scream:
-      path: /Audio/_Goobstation/SlaughterDemon/demon_scream.ogg
+      collection: slaughterDemonScreams
+      params:
+        maxDistance: 45
+        pitch: 0.75
+    # OMU END
