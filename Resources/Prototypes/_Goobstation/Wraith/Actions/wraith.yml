@@ -136,6 +136,7 @@
       - BorgChassis
       - BibleUser
       - MaterialReclaimer # Omu edit
+      - Lathe # Omu edit
     event: !type:DecayEvent
   - type: ActionWraithPoints
     wpConsume: 30
@@ -378,6 +379,10 @@
       components:
       - StatusEffects
       - Body
+    blacklist: # Omu edit start: stops wraith from cursing changlings and heretics.
+      components:
+      - Changeling
+      - WeakToHoly # Omu edit end
     canTargetSelf: false
     event: !type:ApplyCurseActionEvent
   - type: CurseAction # refreshes all curses when a curse is used
@@ -510,7 +515,7 @@
   description: Attempt to summon a plague rat though an air vent or scrubber. # Omu edit: added the fact you need to use it on a vent for it to work.
   components:
   - type: Action
-    useDelay: 150
+    useDelay: 210 # Omu edit
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: summon_rats
@@ -530,7 +535,7 @@
   description: Assimilate the filth in an area and create an unstable servant.
   components:
   - type: Action
-    useDelay: 90
+    useDelay: 150 # Omu edit
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: summon_goo
