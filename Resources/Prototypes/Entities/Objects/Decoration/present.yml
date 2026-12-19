@@ -10,6 +10,15 @@
     sprite: Objects/Decoration/present.rsi
     layers:
       - state: present
+  # Omu start
+  - type: FingerprintReader
+  - type: Delivery
+    baseSpesoReward: 0
+    baseSpesoPenalty: 0
+  - type: MultiHandedItem
+  - type: Item
+    size: Huge
+  # Omu end
 
 - type: entity
   id: Present
