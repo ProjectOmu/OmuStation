@@ -4,7 +4,7 @@ meta:
   engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 12/19/2026 13:54:06
+  time: 12/19/2026 14:04:01
   entityCount: 32129
 maps:
 - 1
@@ -9893,7 +9893,8 @@ entities:
             0: 65535
           -13,-12:
             0: 52428
-            3: 4112
+            4: 16
+            3: 4096
           -12,-11:
             0: 65535
           -13,-11:
@@ -9932,8 +9933,8 @@ entities:
             0: 65535
           -13,-14:
             0: 52428
-            4: 16
-            5: 4096
+            5: 16
+            6: 4096
           -13,-13:
             0: 52428
             3: 4112
@@ -9986,7 +9987,8 @@ entities:
           -14,-8:
             0: 63931
           -14,-12:
-            3: 49344
+            4: 192
+            3: 49152
           -14,-13:
             3: 49344
           -16,-14:
@@ -10015,8 +10017,8 @@ entities:
           -14,-17:
             0: 61695
           -14,-14:
-            4: 192
-            5: 49152
+            5: 192
+            6: 49152
           -13,0:
             0: 53597
           -12,1:
@@ -10821,17 +10823,20 @@ entities:
           immutable: True
           moles: {}
         - volume: 2500
-          temperature: 293.14975
-          moles:
-            Oxygen: 20.078888
-            Nitrogen: 75.53487
-        - volume: 2500
           temperature: 293.15
           moles: {}
         - volume: 2500
           temperature: 293.15
           moles:
             Plasma: 6666.982
+        - volume: 2500
+          temperature: 293.15
+          moles:
+            Nitrogen: 6666.982
+        - volume: 2500
+          temperature: 293.15
+          moles:
+            Oxygen: 6666.982
         chunkSize: 4
     - type: BecomesStation
       id: Origin
@@ -81785,7 +81790,7 @@ entities:
       pos: -36.5,-19.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -33713.523
+      secondsUntilStateChange: -33783.195
       state: Closing
 - proto: d10Dice
   entities:
