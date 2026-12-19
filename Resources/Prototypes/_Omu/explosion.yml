@@ -1,0 +1,12 @@
+- type: explosion
+  id: IncendiaryRocket
+  damagePerIntensity:
+    types:
+      Heat: 4
+      Blunt: 2
+      Slash: 2
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+  fireStacks: 5
+  temperature: 3000
