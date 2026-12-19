@@ -11238,3 +11238,18 @@ Entries:
       message: 'Replaced the 02 miner in the N2 chamber of Origin. '
   id: 1430
   time: '2026-12-19T18:37:07.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Add
+      message: >-
+        There is now a Special Operations Breacher operative. They are a ghost
+        role spawnable by admins.
+    - type: Tweak
+      message: >-
+        Special Operations Unit operatives now receive skill points in Combat
+        (4) and Medical (2). The Special Operations Breacher additionally
+        receives skill points in Engineering (2).
+    - type: Tweak
+      message: Special Operations Unit operatives now get their own SWAT helmets.
+  id: 1431
+  time: '2026-12-19T18:44:35.0000000+00:00'
