@@ -171,3 +171,20 @@
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+
+### Syndicate Airlocks
+
+# Glass
+
+- type: entity
+  parent: AirlockSyndicate
+  id: AirlockSyndicateInternalGlassLocked
+  suffix: Syndicate, Locked
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/Airlocks/Glass/shuttle_syndicate.rsi
+  - type: Occluder
+    enabled: false
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSyndicateAgent ]
