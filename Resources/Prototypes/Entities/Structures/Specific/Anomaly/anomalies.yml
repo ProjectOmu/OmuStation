@@ -1186,11 +1186,11 @@
         maxAmount: 5
         maxRange: 5
       spawns:
-      #- PresentRandomUnsafe #Omu edit
-      - PresentRandom
-      - PresentRandomCoal
-      - PresentRandomCash
-      - PresentRandomFun # Omu start
+      #- PresentRandomUnsafe #Omu start
+      - PresentRandomDelivery
+      - PresentRandomCoalDelivery
+      - PresentRandomCashDelivery
+      - PresentRandomFun
       - PresentRandomEvil
       - PresentRandomToys # Omu end
       - ClothingHeadHatSantahat
@@ -1202,7 +1202,7 @@
         maxRange: 6
       spawns:
       #- PresentRandomInsane #Omu etart
-      - PresentRandomCoal
+      - PresentRandomCoalDelivery
       - PresentRandomCrazy
       - PresentRandomEvil
       - PresentRandomEvil
