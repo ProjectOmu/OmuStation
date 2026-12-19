@@ -11190,3 +11190,11 @@ Entries:
       message: changed the sprites for the command tablets to fit the UI.
   id: 1424
   time: '2026-12-18T22:38:21.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Fix
+      message: >-
+        Combat skill wont be used to calculate accuracy if the user doesn't have
+        Skills (Hecu, etc)
+  id: 1425
+  time: '2026-12-19T02:32:33.0000000+00:00'
