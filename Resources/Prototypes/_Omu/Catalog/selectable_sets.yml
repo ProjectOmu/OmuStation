@@ -61,6 +61,17 @@
   - MagazineCaselessRifleFMJ
 
 - type: selectableSet
+  id: HosRevolverSet
+  name: selectable-set-hos-revolver-name
+  description: selectable-set-hos-revolver-description
+  sprite:
+    sprite: _Omu/Objects/Weapons/Guns/Revolvers/SC30.rsi
+    state: icon
+  content:
+  - WeaponThunderRevolver
+  - MagazineBoxLongRifle
+
+- type: selectableSet
   id: SargeMagnumSet
   name: selectable-set-sarge-magnum-name
   description: selectable-set-sarge-magnum-description

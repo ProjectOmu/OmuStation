@@ -65,6 +65,12 @@ selectable-set-hos-brdi-description=
     Once wielded by an unknown member of the Biesel Foreign Legion,
     this beloved rifle has seen battle with Sol on every world in the colonies.
 
+selectable-set-hos-revolver-name = SC30 "Thunder" Heavy Revolver
+selectable-set-hos-revolver-description=
+    This revolver will rip through the troublemaker infront of you,
+    the fridge behind them, and a couple more panels of drywall
+    just for good measure. That damn station is YOURS, mister cowboy!
+
 selectable-set-sarge-magnum-name = Energy Magnum
 selectable-set-sarge-magnum-description =
     Self-recharging energy magnum that can switch between lethal
