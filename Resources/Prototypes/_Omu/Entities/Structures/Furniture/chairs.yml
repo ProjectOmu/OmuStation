@@ -34,3 +34,212 @@
     - NonEnergy
     soundOnReflect:
       path: /Audio/Weapons/Guns/Hits/ric2.ogg
+
+#Folding chair trinkets start
+
+- type: entity
+  parent: ChairFolding # The Lizard Chair is a reskin of the folding chair.
+  id: ChairLizard
+  name: weh chair
+  description: This chair makes you go weh!
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/weh_chair.rsi
+    layers:
+    - state: lizard_chair
+      map: ["unfoldedLayer"]
+    - state: lizard_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/weh_chair.rsi
+      state: lizard_chair_storage
+  - type: Construction
+    graph: folding
+    node: chairLizard
+
+- type: entity
+  parent: ChairLizard
+  id: ChairLizardSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairFolding # it's a smaller folding chair.
+  id: ChairStepLadder
+  name: step ladder
+  description: convenient and compact ladder, popular among short people in order to reach higher places.
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/step_ladder.rsi
+    layers:
+    - state: step_ladder
+      map: ["unfoldedLayer"]
+    - state: step_ladder_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    shape:
+    - 0,0,2,0 #it's a smaller folding chair.
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/step_ladder.rsi
+      state: step_ladder_storage
+  - type: Construction
+    graph: folding
+    node: chairStepLadder
+
+- type: entity
+  parent: ChairStepLadder
+  id: ChairStepLadderSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairFolding
+  id: ChairCrate
+  name: small crate
+  description: shappy collapsible crate that smells of soap, you demand the attention of the room by standing on top of it.
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    layers:
+    - state: crate_chair
+      map: ["unfoldedLayer"]
+    - state: crate_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    shape:
+    - 0,0,1,1 # 2x2 for storage.
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      state: crate_chair_storage
+  - type: Construction
+    graph: folding
+    node: chairCrate
+
+- type: entity
+  parent: ChairCrate
+  id: ChairCrateSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairFolding
+  id: ChairBlueBean
+  name: blue beanbag chair
+  description: A soft beanbag chair, perfect for relaxing. This one is blue!
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    layers:
+    - state: blue_bean_chair
+      map: ["unfoldedLayer"]
+    - state: blue_bean_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    shape:
+      - 0,0,2,0 # 1x3 because they do no damage.
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      state: blue_bean_chair_storage
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+    soundHit:
+      collection: ToySqueak
+      params:
+        volume: -4
+  - type: Construction
+    graph: folding
+    node: chairBlueBean
+
+- type: entity
+  parent: ChairBlueBean
+  id: ChairBlueBeanSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairBlueBean #parented for other bean bags for the attack and size values.
+  id: ChairYellowBean
+  name: Yellow beanbag chair
+  description: A soft beanbag chair, perfect for relaxing. This one is yellow!
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    layers:
+    - state: yellow_bean_chair
+      map: ["unfoldedLayer"]
+    - state: yellow_bean_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      state: yellow_bean_chair_storage
+  - type: Construction
+    graph: folding
+    node: chairYellowBean
+
+- type: entity
+  parent: ChairYellowBean
+  id: ChairYellowBeanSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairBlueBean #parented for other bean bags for the attack and size values.
+  id: ChairSlimeBean
+  name: slime beanbag chair
+  description: A soft beanbag chair, perfect for relaxing. This one is slime shaped!
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    layers:
+    - state: slime_bean_chair
+      map: ["unfoldedLayer"]
+    - state: slime_bean_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      state: slime_bean_chair_storage
+  - type: Construction
+    graph: folding
+    node: chairSlimeBean
+
+- type: entity
+  parent: ChairSlimeBean
+  id: ChairSlimeBeanSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
