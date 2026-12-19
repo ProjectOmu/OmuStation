@@ -210,7 +210,7 @@
   name: SC30 "Thunder" Heavy Revolver
   parent: [BaseWeaponRevolver, BaseGrandTheftContraband]
   id: WeaponThunderRevolver
-  description: A hefty beast of a revolver, forged from meteoric gold for the Head of Security. Chambered in .30 LRM. Due to its heavy cartridge, firing it too rapidly results in terrible accuracy falloff; the slower you fire the more accurate you are.
+  description: A hefty beast of a revolver, forged from meteoric gold for the Head of Security. Chambered in .30 LRM. Due to its heavy cartridge, firing it too rapidly results in worrysome accuracy; the slower you fire the more accurate you are.
   components:
   - type: Sprite
     sprite: _Omu/Objects/Weapons/Guns/Revolvers/SC30.rsi
@@ -219,7 +219,7 @@
   - type: Item
     storedOffset: 0,-2
   - type: Gun
-    damageModifier: 1.1 # 32 > 35 dmg, same as inspector
+    damageModifier: 1.5 # 32 > 48 dmg
     minAngle: 1
     maxAngle: 25
     angleIncrease: 20
