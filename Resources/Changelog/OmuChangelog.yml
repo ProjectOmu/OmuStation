@@ -11216,3 +11216,17 @@ Entries:
       message: '"Philliards" is now in the lobby art selection.'
   id: 1428
   time: '2026-12-19T16:54:19.0000000+00:00'
+- author: Toast
+  changes:
+    - type: Tweak
+      message: Presents now work like package deliveries.
+    - type: Tweak
+      message: Less smite cranberry on pulse.
+    - type: Tweak
+      message: Spawn rates of different types of presents changed on supercrit.
+    - type: Remove
+      message: Various items in the present's loot pool.
+    - type: Fix
+      message: '''Crazy'' Presents no longer spawn on pulse.'
+  id: 1429
+  time: '2026-12-19T18:18:58.0000000+00:00'
