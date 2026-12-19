@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 11/23/2026 05:12:40
-  entityCount: 28358
+  time: 12/19/2026 22:53:25
+  entityCount: 28360
 maps:
 - 1
 grids:
@@ -14685,7 +14685,7 @@ entities:
       pos: 45.5,55.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -84359.36
+      secondsUntilStateChange: -84532.09
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -84778,7 +84778,7 @@ entities:
       pos: 25.5,49.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -11301.875
+      secondsUntilStateChange: -11474.608
       state: Closing
   - uid: 12433
     components:
@@ -178692,138 +178692,268 @@ entities:
     - type: Transform
       pos: 30.5,-93.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 17117
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 28.5,-104.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17197
     components:
     - type: Transform
       pos: 18.5,-89.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 17198
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 12.5,-104.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17209
     components:
     - type: Transform
       pos: 5.5,-85.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17210
     components:
     - type: Transform
       pos: 5.5,-94.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17216
     components:
     - type: Transform
       pos: 35.5,-85.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17217
     components:
     - type: Transform
       pos: 29.5,-83.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17218
     components:
     - type: Transform
       pos: 11.5,-83.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17221
     components:
     - type: Transform
       pos: 5.5,-100.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17222
     components:
     - type: Transform
       pos: 35.5,-100.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17223
     components:
     - type: Transform
       pos: 35.5,-94.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 17630
     components:
     - type: Transform
       pos: 20.5,-108.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28360
   - uid: 19811
     components:
     - type: Transform
       pos: 22.5,-89.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 19988
     components:
     - type: Transform
       pos: 10.5,-93.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21713
     components:
     - type: Transform
       pos: 33.5,-98.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21758
     components:
     - type: Transform
       pos: 16.5,-102.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21759
     components:
     - type: Transform
       pos: 24.5,-106.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21760
     components:
     - type: Transform
       pos: 16.5,-106.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21762
     components:
     - type: Transform
       pos: 10.5,-98.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21829
     components:
     - type: Transform
       pos: 33.5,-87.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21861
     components:
     - type: Transform
       pos: 7.5,-87.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21862
     components:
     - type: Transform
       pos: 7.5,-98.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21872
     components:
     - type: Transform
       pos: 24.5,-102.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 21882
     components:
     - type: Transform
       pos: 30.5,-98.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 26680
     components:
     - type: Transform
       pos: 12.5,-93.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
   - uid: 26681
     components:
     - type: Transform
       pos: 28.5,-93.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 28359
+- proto: WeaponEnergyTurretAIControlPanel
+  entities:
+  - uid: 28359
+    components:
+    - type: MetaData
+      name: internal turret control panel
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 19.5,-104.5
+      parent: 2
+    - type: DeviceList
+      devices:
+      - 21760
+      - 21758
+      - 21872
+      - 21759
+      - 21713
+      - 21882
+      - 9685
+      - 26681
+      - 21829
+      - 19811
+      - 17197
+      - 21861
+      - 19988
+      - 26680
+      - 21862
+      - 21762
+  - uid: 28360
+    components:
+    - type: MetaData
+      name: external turret control panel
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 21.5,-104.5
+      parent: 2
+    - type: DeviceList
+      devices:
+      - 17630
+      - 17117
+      - 17222
+      - 17223
+      - 17216
+      - 17217
+      - 17218
+      - 17209
+      - 17210
+      - 17221
+      - 17198
 - proto: WeaponLaserCarbinePractice
   entities:
   - uid: 26113
