@@ -384,6 +384,26 @@
       - Screwdriver
       - Wrench
       - HolofanProjector
+# OMU START
+      - Powerdrill
+      - Flashlight
+      - GeigerCounter
+      - Flare
+      - CableCoil
+      - Radio
+      - Multitool
+      - JawsOfLife
+      - GPS
+      - WeldingMask
+      - GasMask
+      - RemoteSignaller
+      - UtilityKnife
+      - Hammer
+      - EmergencyOxygenTank
+      - EmergencyNitrogenTank
+      - ExtendedEmergencyOxygenTank
+      - ClownEmergencyOxygenTank
+# OMU END
       components:
       - NetworkConfigurator
       - RCD
@@ -391,6 +411,13 @@
       - Welder
       - TrayScanner
       - GasAnalyzer
+# OMU START
+      - StationMap
+      - SprayPainter
+      - SprayPainterAmmo
+      - PowerCell
+      - HandLabeler
+# OMU END
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
     mapLayers:
