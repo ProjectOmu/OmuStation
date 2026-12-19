@@ -1,7 +1,40 @@
+- type: entity
+  id: PresentBaseDelivery
+  name: present
+  description: A little box with incredible surprises inside.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Decoration/present.rsi
+    layers:
+      - state: present
+  - type: FingerprintReader
+  - type: Delivery
+    baseSpesoReward: 0
+    baseSpesoPenalty: 0
+  - type: MultiHandedItem
+  - type: Item
+    size: Huge
+
+- type: entity
+  id: PresentRandomDelivery
+  parent: [PresentRandom, PresentBaseDelivery, BaseItem]
+  suffix: Filled Safe Deliver
+
+- type: entity
+  id: PresentRandomCoalDelivery
+  parent: [PresentRandomCoal,PresentBaseDelivery, BaseItem]
+  suffix: Filled Coal Deliver
+
+- type: entity
+  id: PresentRandomCashDelivery
+  parent: [PresentRandomCash, PresentBaseDelivery, BaseItem]
+  suffix: Filled Cash Deliver
+
 # This one is for random items that are neither too useful or too harmful
 - type: entity
   id: PresentRandomFun
-  parent: [PresentBase, BaseItem]
+  parent: [PresentBaseDelivery, BaseItem]
   suffix: Filled Fun
   components:
   - type: SpawnItemsOnUse
@@ -2120,7 +2153,7 @@
 # This one is for things that are likely to harm whoever opens the gift, be it mentally or phisically
 - type: entity
   id: PresentRandomEvil
-  parent: [PresentBase, BaseItem]
+  parent: [PresentBaseDelivery, BaseItem]
   suffix: Filled Evil
   components:
   - type: PointLight
@@ -2430,7 +2463,7 @@
 # This one is toys and other fun related things that dont fit on the other categories
 - type: entity
   id: PresentRandomToys
-  parent: [PresentBase, BaseItem]
+  parent: [PresentBaseDelivery, BaseItem]
   suffix: Filled Toys
   components:
   - type: SpawnItemsOnUse
