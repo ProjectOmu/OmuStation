@@ -8,6 +8,8 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Drunk;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Atmos.Components;
+using Content.Shared.Body.Systems;
 
 namespace Content.Server._Impstation.Thaven.Systems;
 
@@ -105,18 +107,41 @@ public sealed class ThavenBreatherSystem : EntitySystem
             _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
             return;
         }
-
-        if (_respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp)))
+        // Omu: use fixed breathing check
+        if (CanBreatheCurrentAir(ent, lung.Comp1))
         {
             args.Cancelled = true;
             return;
         }
-
         // No adequate atmosphere - drain saturation so normal suffocation kicks in.
         // Skip the needs-air check to avoid recursively re-raising the same event.
         _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
     }
+    // Omu start: Instead of taking a real gulp of gas from the tank to check whether the gas is breathable, create a clone of the tank and take a gulp from it for the check.
+    private bool CanBreatheCurrentAir(Entity<RespiratorComponent> ent, ThavenBreatherComponent lung)
+    {
+        if (TryComp<InternalsComponent>(ent, out var internals))
+        {
+            if (internals.GasTankEntity == null)
+            {
+                return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
+            }
+            var tank = Comp<GasTankComponent>(internals.GasTankEntity.Value);
+            var preview = tank.Air.Clone();
+            var molesToTake = tank.OutputPressure * ent.Comp.BreathVolume
+                            / (Atmospherics.R * preview.Temperature);
 
+            preview = preview.Remove(molesToTake);
+            preview.Volume = ent.Comp.BreathVolume;
+
+            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp), preview);
+        }
+        else
+        {
+            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
+        }
+    }
+    // Omu end
     private bool TryGetActiveThavenLung(
         EntityUid uid,
         [NotNullWhen(true)] out Entity<ThavenBreatherComponent, OrganComponent> lung)
