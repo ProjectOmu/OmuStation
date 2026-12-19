@@ -131,3 +131,18 @@
     icon: { sprite: Structures/Furniture/folding_chair.rsi, state: folding_folded }
   - type: InstantAction
     event: !type:SummonSteelChairActionEvent
+
+- type: entity
+  parent: BaseImplantAction
+  id: ActionActivateGearAcidifier
+  name: Activate Gear Acidifier
+  description: Dissolves all of your carried items without harming you.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    priority: -20
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: gib
+  - type: ConfirmableAction
+    popup: gear-acidifier-action-popup
