@@ -72,3 +72,16 @@
   - type: ComponentsImplant
     added:
     - type: TargetObjectiveImmune
+
+- type: entity
+  parent: MicroBombImplant
+  id: SyndiCritterMicroBombImplant
+  name: syndicate critter micro-bomb implant
+  description: This implant detonates its host upon activation or upon death.
+  components:
+  - type: Explosive
+    explosionType: SyndiCritterMicroBomb
+    totalIntensity: 140
+    intensitySlope: 7
+    maxIntensity: 30
+    canCreateVacuum: false
