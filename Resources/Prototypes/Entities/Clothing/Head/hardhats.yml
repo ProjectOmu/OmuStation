@@ -85,11 +85,13 @@
         Slash: 0.9
         Piercing: 0.9
         Heat: 0.9
-  - type: HideLayerClothing
-    layers:
-      Hair: HEAD
-      HeadTop: HEAD
-      HeadSide: HEAD
+# Omu start - De-balding engi
+#  - type: HideLayerClothing
+#    layers:
+#      Hair: HEAD
+#      HeadTop: HEAD
+#      HeadSide: HEAD
+# Omu end
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -98,9 +100,9 @@
   description: A hard hat, painted in blue, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/blue.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/blue.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/blue.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/blue.rsi # Omu
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -109,9 +111,9 @@
   description: A hard hat, painted in orange, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/orange.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/orange.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/orange.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/orange.rsi # Omu
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -120,9 +122,9 @@
   description: A hard hat, painted in red, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/red.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/red.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/red.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/red.rsi # Omu
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -131,9 +133,9 @@
   description: A hard hat, painted in white, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/white.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/white.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/white.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/white.rsi # Omu
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -142,9 +144,9 @@
   description: A hard hat, painted in yellow, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/yellow.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/yellow.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/yellow.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/yellow.rsi # Omu
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -164,9 +166,9 @@
   description: An armored hard hat. Provides the best of both worlds in both protection & utility - perfect for the engineer on the frontlines.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/armored.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/armored.rsi # Omu
   - type: Armor #Copied from the sec helmet, as it's hard to give these sane values without locational damage existing.
     coverage:
     - Head

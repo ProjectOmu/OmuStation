@@ -50,7 +50,8 @@
       - id: ClothingHeadHatHardhatOrange
       - id: ClothingHeadHatHardhatWhite
       - id: ClothingHeadHatHardhatYellow
-      - id: ClothingHeadHatHardhatYellowDark
+      #- id: ClothingHeadHatHardhatYellowDark # Omu
+      - id: ClothingHeadHatHardhatPurple # Omu
     - id: CableApcStack
       prob: 0.3
       rolls: !type:ConstantNumberSelector
