@@ -47,6 +47,7 @@
           maxDistance: 10
           variation: 0.01
   - type: VoidPortal
+    offsetForSpawn: 0 # Omu edit: Spawn on top of the portal rather then a range around it.
     mobEntries:
     - prototype: VoidPortalSkeletonGoonWraith
       cost: 3
