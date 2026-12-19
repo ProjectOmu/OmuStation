@@ -312,7 +312,6 @@
 # HECU
 - type: entity
   id: RandomHumanoidHECUSpawner
-  parent: RandomHumanoidERTHECUSpawner
   name: HECU Operative
   suffix: ERTRole
   categories: [ HideSpawnMenu ] # Omu - replaced by our own ERT version, dont want confustion in spawn menu
