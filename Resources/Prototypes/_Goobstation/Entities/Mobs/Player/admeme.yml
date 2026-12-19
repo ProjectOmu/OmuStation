@@ -310,11 +310,11 @@
     nameFormat: name-format-standard
 
 # HECU
-
 - type: entity
   id: RandomHumanoidHECUSpawner
   name: HECU Operative
   suffix: ERTRole
+  categories: [ HideSpawnMenu ] # Omu - replaced by our own ERT version, dont want confustion in spawn menu
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi
@@ -326,6 +326,7 @@
     nameFormat: name-format-standard
   - type: RandomHumanoidSpawner
     settings: HecuSoldier
+
 
 - type: randomHumanoidSettings
   id: HecuSoldier
