@@ -1,0 +1,25 @@
+- type: listing
+  id: NanolinkPlushieThesiaOmuStaff
+  name: nanolink-thesia-plushie-name
+  description: nanolink-thesia-plushie-desc
+  productEntity: PlushieThesiaOmuStaffAmnestic
+  icon:
+    entity: PlushieThesiaOmuStaff
+  categories:
+  - NanolinkDeception
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: NanolinkInternalAffairsBusinessCard
+  name: nanolink-nt-business-card-name
+  description: nanolink-nt-business-card-desc
+  productEntity: InternalAffairsBusinessCard
+  icon:
+    entity: InternalAffairsBusinessCard
+  categories:
+  - NanolinkPointless
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
