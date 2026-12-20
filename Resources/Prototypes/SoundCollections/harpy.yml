@@ -36,6 +36,10 @@
     - /Audio/Machines/robotscream_2.ogg
     - /Audio/Machines/robotscream_3.ogg
     - /Audio/Voice/Xenoborg/xenoborg_scream.ogg # Omu end
+    # Omu start - missing feroxi emotes
+    - /Audio/_Omu/Voice/Feroxi/feroxi-scream1.ogg
+    - /Audio/_Omu/Voice/Feroxi/feroxi-scream2.ogg
+    # Omu end
 
 
 - type: soundCollection
@@ -103,6 +107,10 @@
     - /Audio/_Mono/Voice/Hydrakin/hydrakin-cry-1.ogg
     - /Audio/_Goobstation/Voice/Vox/vox_cry.ogg
     - /Audio/_EinsteinEngines/Voice/IPC/cry_robot_1.ogg # Omu end
+    # Omu start - missing feroxi emotes
+    - /Audio/_Omu/Voice/Feroxi/feroxi-cry1.ogg
+    - /Audio/_Omu/Voice/Feroxi/feroxi-cry2.ogg
+    # Omu end
 
 - type: soundCollection
   id: HarpyMeows
@@ -275,6 +283,9 @@
   files:
     - /Audio/Voice/Moth/moth_squeak.ogg
     - /Audio/Animals/mouse_squeak.ogg
+    # Omu start - missing feroxi emotes
+    - /Audio/_Omu/Voice/Feroxi/feroxi-squeak.ogg
+    # Omu end
 
 - type: soundCollection
   id: HarpyCaws
@@ -293,3 +304,8 @@
     - /Audio/_Starlight/Voice/Resomi/resomi_chirp3.ogg
     - /Audio/_Starlight/Voice/Resomi/resomi_chirp4.ogg
     - /Audio/_Starlight/Voice/Resomi/resomi_chirp5.ogg
+    # Omu start - missing feroxi emotes
+    - /Audio/_Omu/Voice/Feroxi/feroxi-chirp1.ogg
+    - /Audio/_Omu/Voice/Feroxi/feroxi-chirp2.ogg
+    - /Audio/_Omu/Voice/Feroxi/feroxi-chirp3.ogg
+    # Omu end

@@ -17,6 +17,9 @@ public sealed partial class CrewletComponent : Component
     public EntityUid? CrewletOwner;
 
     [DataField]
+    public EntityUid? Template;
+
+    [DataField]
     public string TemplateName = string.Empty;
 
     [DataField]
