@@ -1,0 +1,90 @@
+- type: entity
+  parent: [SeatBase, BaseDeployFoldable, BaseSyndicateContraband]
+  id: ChairToady # in code called "Toady" due to original request, labelled as "weh chair" in game so the concept works.
+  name: Weh Chair
+  description: An evil version of the Weh chair, packs quite a punch and injects those hit with weh juice.
+  components:
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/weh_chair.rsi
+    layers:
+    - state: lizard_chair
+      map: ["unfoldedLayer"]
+    - state: lizard_chair_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,0 
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/weh_chair.rsi
+      state: lizard_chair_storage
+  - type: Appearance
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 20
+    soundHit:
+      collection: MetalThud
+  - type: SolutionContainerManager
+    solutions:
+      melee:
+        maxVol: 30
+  - type: SolutionRegeneration
+    solution: melee
+    generated:
+      reagents:
+      - ReagentId: JuiceThatMakesYouWeh
+        Quantity: 5
+  - type: MeleeChemicalInjector
+    transferAmount: 5
+    solution: melee
+  - type: DamageExaminable
+  - type: Destructible
+    thresholds: []
+  
+- type: entity
+  parent: ChairToady
+  id: ChairToadySpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairToady
+  id: ChairHew
+  name: Hew Chair
+  description: An eviler version of the Weh chair, packs quite a punch and injects those hit with hew juice.
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Furniture/hew_chair.rsi
+    layers:
+    - state: hew
+      map: ["unfoldedLayer"]
+    - state: hew_folded
+      map: ["foldedLayer"]
+      visible: false
+  - type: Item
+    storedSprite:
+      sprite: _Omu/Structures/Furniture/hew_chair.rsi
+      state: hew_storage
+  - type: SolutionRegeneration
+    solution: melee
+    generated:
+      reagents:
+      - ReagentId: JuiceThatMakesYouHew
+        Quantity: 5
+
+- type: entity
+  parent: ChairHew
+  id: ChairHewSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False

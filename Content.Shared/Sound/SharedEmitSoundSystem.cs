@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Trauma.Hands;
 using Content.Shared.Audio;
 using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
+using Content.Shared.Objectives.Components;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Sound.Components;
+using Content.Shared.Strip.Components;
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
@@ -41,6 +44,7 @@ public abstract class SharedEmitSoundSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly PredictedHandsSystem _predictedHands = default!; // Goob
 
     public override void Initialize()
     {
@@ -100,8 +104,9 @@ public abstract class SharedEmitSoundSystem : EntitySystem
         if (xform.GridUid != xform.MapUid && _turf.IsSpace(tile))
             return;
 
-        // hand throwing not predicted sadly
-        TryEmitSound(uid, component, args.User, false);
+        // Trauma - throwing is predicted by the thrower now
+        var thrower = CompOrNull<Content.Shared._Trauma.Throwing.PredictedThrownItemComponent>(uid)?.Thrower; // Omu
+        TryEmitSound(uid, component, thrower ?? args.User, predict: thrower != null); // Omu
     }
 
     private void OnEmitSoundOnUseInHand(EntityUid uid, EmitSoundOnUseComponent component, UseInHandEvent args)
@@ -129,12 +134,24 @@ public abstract class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnPickup(EntityUid uid, EmitSoundOnPickupComponent component, GotEquippedHandEvent args)
     {
-        if (!HasComp<BorgChassisComponent>(args.User)) /// Omu edit: Cyborgs no longer make a ton of noise when switching modules.
-            TryEmitSound(uid, component, args.User);
+        // Omu Start --------------
+        if (HasComp<BorgChassisComponent>(args.User)) /// Omu edit: Cyborgs no longer make a ton of noise when switching modules.
+            return;
+
+        if (HasComp<ThievingComponent>(args.User) // Omu edit: If the target is a thief,
+            && Comp<ThievingComponent>(args.User).Stealthy // has stealthy on,
+            && HasComp<StealTargetComponent>(uid)) // and the thing they are stealing is a steal target, no noise
+            return;
+
+        TryEmitSound(uid, component, args.User);
+        // Omu End --------------
     }
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)
     {
+        if (_predictedHands.ThrowDropping == uid) // Goob
+            return;
+
         TryEmitSound(uid, component, args.User);
     }
 
