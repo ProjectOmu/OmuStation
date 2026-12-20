@@ -9,7 +9,7 @@ using Content.Shared.Body.Organ;
 using Content.Shared.Drunk;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Atmos.Components;
-using Content.Shared.Body.Systems;
+using Content.Server.Atmos.EntitySystems;
 
 namespace Content.Server._Impstation.Thaven.Systems;
 
@@ -24,6 +24,7 @@ public sealed class ThavenBreatherSystem : EntitySystem
     [Dependency] private readonly RespiratorSystem _respirator = default!;
     [Dependency] private readonly SharedDrunkSystem _drunk = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly GasTankSystem _gasTank = default!;
 
     private const float MinIntoxicatingGasMoles = 0.01f;
 
@@ -117,7 +118,9 @@ public sealed class ThavenBreatherSystem : EntitySystem
         // Skip the needs-air check to avoid recursively re-raising the same event.
         _respirator.UpdateSaturation(ent.Owner, -lung.Comp1.SaturationPerBreath, skipNeedsAirCheck: true);
     }
-    // Omu start: Instead of taking a real gulp of gas from the tank to check whether the gas is breathable, create a clone of the tank and take a gulp from it for the check.
+    /// <summary>
+    /// Omu start: Check if the entity can breathe the current air based on the pressure in their internals gas tank.
+    /// </summary>
     private bool CanBreatheCurrentAir(Entity<RespiratorComponent> ent, ThavenBreatherComponent lung)
     {
         if (TryComp<InternalsComponent>(ent, out var internals))
@@ -127,21 +130,15 @@ public sealed class ThavenBreatherSystem : EntitySystem
                 return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
             }
             var tank = Comp<GasTankComponent>(internals.GasTankEntity.Value);
-            var preview = tank.Air.Clone();
-            var molesToTake = tank.OutputPressure * ent.Comp.BreathVolume
-                            / (Atmospherics.R * preview.Temperature);
-
-            preview = preview.Remove(molesToTake);
-            preview.Volume = ent.Comp.BreathVolume;
-
-            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp), preview);
+            var pressure = _gasTank.GetTankPressure(
+                    new Entity<GasTankComponent>(internals.GasTankEntity.Value, tank),
+               ent.Comp.BreathVolume);
+            return pressure >= lung.MinPressure;
         }
-        else
-        {
-            return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
-        }
+        return _respirator.CanMetabolizeInhaledAir((ent.Owner, ent.Comp));
     }
     // Omu end
+
     private bool TryGetActiveThavenLung(
         EntityUid uid,
         [NotNullWhen(true)] out Entity<ThavenBreatherComponent, OrganComponent> lung)
