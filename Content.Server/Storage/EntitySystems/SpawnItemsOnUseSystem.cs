@@ -5,6 +5,7 @@ using Content.Server.Cargo.Systems;
 using Content.Server.Storage.Components;
 using Content.Shared.Cargo;
 using Content.Shared.Database;
+using Content.Shared.Delivery;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Robust.Shared.Audio.Systems;
@@ -71,7 +72,10 @@ namespace Content.Server.Storage.EntitySystems
             // If starting with zero or less uses, this component is a no-op
             if (component.Uses <= 0)
                 return;
-
+            //Omu start - allowed locked items
+            if (TryComp<DeliveryComponent>(uid, out var item) && item.IsLocked)
+                return;
+            //Omu end
             var coords = Transform(args.User).Coordinates;
             var spawnEntities = GetSpawns(component.Items, _random);
             EntityUid? entityToPlaceInHands = null;
