@@ -46,6 +46,7 @@
   footstepSounds:
     collection: FootstepHull
   itemDrop: FloorTileItemSteel
+  deconstructTools: [] # Omu we do this terribleness because the parent can be deconstructed but we dont want the child to be
   heatCapacity: 100000 #/tg/ has this set as "INFINITY." I don't know if that exists here so I've just added an extra 0
   indestructible: true
 

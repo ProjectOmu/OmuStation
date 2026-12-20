@@ -198,6 +198,8 @@
     endSound:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: AmmoCounter
+  - type: StealTarget # Omu
+    stealGroup: OfficerHandgun # Omu
 
 # EL-20 HAMRR
 - type: entity
