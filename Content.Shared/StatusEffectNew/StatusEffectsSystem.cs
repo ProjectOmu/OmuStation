@@ -24,7 +24,6 @@ public sealed partial class StatusEffectsSystem : EntitySystem
     private EntityQuery<StatusEffectComponent> _effectQuery;
 
     public static HashSet<string> StatusEffectPrototypes = [];
-    private readonly System.Threading.Lock _lock = new(); // Omu - lock prevent concurrent crashes
 
     public override void Initialize()
     {
@@ -79,16 +78,16 @@ public sealed partial class StatusEffectsSystem : EntitySystem
 
     private void ReloadStatusEffectsCache()
     {
-        lock (_lock) // Omu - lock prevent concurrent crashes
-        { // Omu
-            StatusEffectPrototypes.Clear();
+        // Goobstation
+        var prototypes = new HashSet<string>();
 
-            foreach (var ent in _proto.EnumeratePrototypes<EntityPrototype>())
-            {
-                if (ent.TryGetComponent<StatusEffectComponent>(out _, _factory))
-                    StatusEffectPrototypes.Add(ent.ID);
-            }
-        } // Omu - lock prevent concurrent crashes
+        foreach (var ent in _proto.EnumeratePrototypes<EntityPrototype>())
+        {
+            if (ent.TryGetComponent<StatusEffectComponent>(out _, _factory))
+                prototypes.Add(ent.ID);
+        }
+
+        StatusEffectPrototypes = prototypes;
     }
 
     private void OnStatusContainerInit(Entity<StatusEffectContainerComponent> ent, ref ComponentInit args)
