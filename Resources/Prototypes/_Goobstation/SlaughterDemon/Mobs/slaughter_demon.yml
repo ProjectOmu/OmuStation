@@ -93,7 +93,7 @@
   # OMU START
   - type: EmitSoundOnSpawn
     sound:
-      collection: slaughterDemonSpawn
+      path: /Audio/_Goobstation/Misc/Hastur/growl.ogg
       params:
         volume: 1
         maxDistance: 10
@@ -183,7 +183,7 @@
       path: /Audio/_RMC14/Xeno/xenos_roaring.ogg
       params:
         volume: 4
-        maxDistance: 250
+        maxDistance: 30
         pitch: 0.6
     # OMU END
   - type: Vocal
@@ -228,7 +228,6 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/demon.rsi
     state: bowmon
-    scale: 1.5, 1.5 # Omu
   - type: MobThresholds
     thresholds:
       0: Alive
