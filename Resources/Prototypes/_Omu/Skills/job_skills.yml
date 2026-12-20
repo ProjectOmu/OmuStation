@@ -280,7 +280,10 @@
 - type: jobSkills
   id: AdministrativeAssistant
   jobs: [ AdministrativeAssistant ]
+  skills:
+    Command: 2
   departments: [ Command, Crew ]
+  commands: [ Command ]
 
 - type: jobSkills
   id: Roboticist
@@ -510,3 +513,18 @@
   specialties: [ Combat, Command ]
   departments: [ Crew, Security ]
   commands: [ Security ]
+
+- type: jobSkills
+  id: SpecialOperative
+  jobs: [ SpecialOperative ]
+  skills:
+    Combat: 4
+    Medical: 2
+
+- type: jobSkills
+  id: SpecialOperativeBreacher
+  jobs: [ SpecialOperativeBreacher ]
+  skills:
+    Combat: 4
+    Medical: 2
+    Engineering: 2

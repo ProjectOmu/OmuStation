@@ -1,0 +1,21 @@
+- type: entity
+  parent: GrenadeFoamDart
+  id: GrenadeFoamDartDespawn
+  name: Foam Dart Grenade
+  suffix: Despawn
+  components:
+  - type: ScatteringGrenade
+    fillPrototype: BulletFoamDespawn
+    capacity: 30
+    velocity: 30
+
+- type: entity
+  parent: GrenadeFoamDart
+  id: GrenadeFoamDartDespawnFast
+  name: Foam Dart Grenade
+  suffix: Despawn, Fast
+  components:
+  - type: ScatteringGrenade
+    fillPrototype: BulletFoamDespawnFast
+    capacity: 30
+    velocity: 30
