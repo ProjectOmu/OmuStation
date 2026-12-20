@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 12/20/2026 09:46:32
-  entityCount: 18972
+  time: 12/20/2026 17:14:05
+  entityCount: 18978
 maps:
 - 12140
 grids:
@@ -3599,7 +3599,7 @@ entities:
             0: 61440
           -4,-1:
             1: 61440
-            6: 238
+            3: 238
           -4,1:
             0: 65535
           -5,0:
@@ -3617,7 +3617,7 @@ entities:
             0: 11854
           -4,4:
             1: 4369
-            3: 1092
+            4: 1092
           -3,0:
             1: 255
             0: 61440
@@ -3630,10 +3630,10 @@ entities:
             1: 3840
           -3,-1:
             1: 61440
-            6: 51
+            3: 51
             0: 8
           -3,4:
-            4: 273
+            5: 273
             2: 1092
           -2,0:
             1: 51
@@ -3649,7 +3649,7 @@ entities:
             1: 12288
             0: 32783
           -2,4:
-            5: 273
+            6: 273
             2: 1092
           -1,4:
             2: 1365
@@ -3821,7 +3821,7 @@ entities:
             0: 3847
           -8,4:
             0: 8751
-            4: 2048
+            5: 2048
           -7,0:
             0: 65520
           -7,1:
@@ -3986,13 +3986,13 @@ entities:
           8,3:
             0: 65527
           -4,-12:
-            6: 4095
+            3: 4095
             0: 32768
           -4,-13:
-            6: 61440
+            3: 61440
             1: 143
           -5,-12:
-            6: 2184
+            3: 2184
             1: 305
           -4,-11:
             0: 65535
@@ -4003,11 +4003,11 @@ entities:
           -4,-10:
             0: 61160
           -3,-12:
-            6: 4095
+            3: 4095
           -3,-11:
             0: 65535
           -3,-13:
-            6: 61440
+            3: 61440
             1: 15
           -3,-10:
             0: 61152
@@ -4056,7 +4056,7 @@ entities:
             0: 48655
           -5,-13:
             1: 4990
-            6: 32768
+            3: 32768
           1,-12:
             1: 1270
           1,-11:
@@ -4173,7 +4173,7 @@ entities:
           8,-7:
             0: 58606
           9,-8:
-            6: 3
+            3: 3
             0: 65288
           9,-7:
             0: 45567
@@ -5209,6 +5209,11 @@ entities:
           temperature: 293.15
           moles: {}
         - volume: 2500
+          temperature: 235
+          moles:
+            Oxygen: 27.225372
+            Nitrogen: 102.419266
+        - volume: 2500
           temperature: 293.15
           moles:
             Oxygen: 6666.982
@@ -5220,11 +5225,6 @@ entities:
           temperature: 293.15
           moles:
             Plasma: 6666.982
-        - volume: 2500
-          temperature: 235
-          moles:
-            Oxygen: 27.225372
-            Nitrogen: 102.419266
         chunkSize: 4
     - type: GasTileOverlay
     - type: RadiationGridResistance
@@ -7418,7 +7418,7 @@ entities:
       pos: -11.5,32.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -159224.75
+      secondsUntilStateChange: -159997.31
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -7609,7 +7609,7 @@ entities:
       pos: -16.5,-28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -624834.44
+      secondsUntilStateChange: -625607
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -7634,7 +7634,7 @@ entities:
       pos: 5.5,2.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -636589.94
+      secondsUntilStateChange: -637362.5
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8334,7 +8334,7 @@ entities:
       pos: 22.5,-15.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -15698.364
+      secondsUntilStateChange: -16470.926
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -9106,7 +9106,7 @@ entities:
       pos: 44.5,-23.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -555625.8
+      secondsUntilStateChange: -556398.4
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -78817,11 +78817,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 23.5,-40.5
       parent: 2
-  - uid: 3855
-    components:
-    - type: Transform
-      pos: 19.5,-42.5
-      parent: 2
   - uid: 3901
     components:
     - type: Transform
@@ -82957,6 +82952,11 @@ entities:
       parent: 2
 - proto: GrilleSpawner
   entities:
+  - uid: 3855
+    components:
+    - type: Transform
+      pos: 19.5,-42.5
+      parent: 2
   - uid: 5550
     components:
     - type: Transform
@@ -83216,6 +83216,36 @@ entities:
     components:
     - type: Transform
       pos: 26.5,-52.5
+      parent: 2
+  - uid: 18658
+    components:
+    - type: Transform
+      pos: 19.5,-30.5
+      parent: 2
+  - uid: 18974
+    components:
+    - type: Transform
+      pos: -17.5,-42.5
+      parent: 2
+  - uid: 18975
+    components:
+    - type: Transform
+      pos: -24.5,-35.5
+      parent: 2
+  - uid: 18976
+    components:
+    - type: Transform
+      pos: 35.5,-3.5
+      parent: 2
+  - uid: 18977
+    components:
+    - type: Transform
+      pos: 48.5,-33.5
+      parent: 2
+  - uid: 18978
+    components:
+    - type: Transform
+      pos: 43.5,-36.5
       parent: 2
 - proto: GunSafeDisabler
   entities:
@@ -83825,7 +83855,7 @@ entities:
       pos: 7.5,-23.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -620432.4
+      secondsUntilStateChange: -621204.94
       state: Opening
   - uid: 2029
     components:
@@ -83855,7 +83885,7 @@ entities:
       pos: 5.5,-28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -51610.547
+      secondsUntilStateChange: -52383.11
       state: Closing
   - uid: 5716
     components:
@@ -83873,7 +83903,7 @@ entities:
       pos: -25.5,9.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -94264.8
+      secondsUntilStateChange: -95037.36
       state: Closing
 - proto: hydroponicsSoil
   entities:
@@ -102517,7 +102547,7 @@ entities:
       pos: 34.5,28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -47224.652
+      secondsUntilStateChange: -47997.215
       state: Opening
 - proto: SpaceCash
   entities:
@@ -102952,10 +102982,10 @@ entities:
       parent: 2
 - proto: SpawnPointEngineeringForeman
   entities:
-  - uid: 18658
+  - uid: 18973
     components:
     - type: Transform
-      pos: 5.5,24.5
+      pos: 20.5,21.5
       parent: 2
 - proto: SpawnPointHeadOfPersonnel
   entities:
