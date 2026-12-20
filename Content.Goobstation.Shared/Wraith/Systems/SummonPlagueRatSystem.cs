@@ -20,7 +20,7 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SummonPlagueRatComponent, SummonPlagueRatEvent>(OnSummonRat);
+        // SubscribeLocalEvent<SummonPlagueRatComponent, SummonPlagueRatEvent>(OnSummonRat); // Omu - System moved to Content.Omu.Shared/Wraith/Systems/SummonPlagueRatSystem.cs
     }
 
     // Part 2 TO DO: Only allow one summoned plaguerat to exist on station at any given time.

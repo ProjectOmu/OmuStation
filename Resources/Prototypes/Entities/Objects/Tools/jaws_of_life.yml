@@ -2,7 +2,7 @@
 
 - type: entity
   name: jaws of life
-  parent: [BaseItem , BaseParamedicEngineeringContraband ] #omu
+  parent: [BaseItem , BaseParamedicEngineeringContraband, BaseEngineeringMedicalSkillHard ] #omu
   id: JawsOfLifeBase # Goobstation - Recycler Update
   abstract: true
   description: A set of jaws of life, compressed through the magic of science.
@@ -63,6 +63,9 @@
   - type: SurgeryTool # Shitmed
     startSound: /Audio/Items/change_jaws.ogg
     endSound: /Audio/Items/change_jaws.ogg
+  - type: Utensil # Omu - yeah technically this makes it "cut" in all modes but multipletools comp is weird.
+    types:
+    - Scissor
 
 - type: entity # Goobstation - Recycler Update
   parent: JawsOfLifeBase
@@ -77,7 +80,8 @@
 
 - type: entity
   name: syndicate jaws of life
-  parent: [JawsOfLifeBase, BaseSyndicateContraband]
+  # parent: [JawsOfLifeBase, BaseSyndicateContraband] # Omu
+  parent: [BaseEngineeringMedicalSkill, JawsOfLifeBase, BaseSyndicateContraband] # Omu
   id: SyndicateJawsOfLife
   description: Useful for entering the station or its departments.
   components:
