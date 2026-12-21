@@ -1303,12 +1303,12 @@
     unkept_back: Chest
     unkept_front: Hair
   colorLinks:
-    unkept_front: unkept_back
+    unkept_back: unkept_front
   sprites:
     - sprite: _Omu/Mobs/Customization/human_hair.rsi
-      state: unkept_back
+      state: unkept_front
     - sprite: _Omu/Mobs/Customization/human_hair.rsi
-      state: unkept_front # Omu end
+      state: unkept_back # Omu end
 - type: marking
   id: HumanHairUpdo
   bodyPart: Hair
