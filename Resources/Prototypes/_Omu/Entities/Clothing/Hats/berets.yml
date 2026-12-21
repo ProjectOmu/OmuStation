@@ -1,0 +1,22 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCCOBeret
+  name: centcomm beret
+  description: For the more fashionable officers.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/beret_cc.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/beret_cc.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - MouseWearable # Goobstation
+    - WhitelistChameleon
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Cloth: 25
