@@ -212,8 +212,7 @@
           state: e-cautery
         components:
         - type: Cautery
-          # speed: 3 # Omu
-          speed: 1.5 # Omu
+          speed: 3 # Omu
         soundStateActivate:
           collection: WelderOn
           params:
