@@ -118,7 +118,7 @@ public sealed partial class InjectorModePrototype : IPrototype, IInheritingProto
     /// It's imperative that this is not null when <see cref="MobTime"/> is instant.
     /// </summary>
     [DataField]
-    public LocId? InjectPopupTarget;
+    public LocId? InjectPopupTarget = "injector-component-feel-prick-message"; //Omu
 
 }
 

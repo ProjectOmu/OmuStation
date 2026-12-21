@@ -9,7 +9,7 @@
     sprite: _Omu/Mobs/MailGoblin/mail_goblin.rsi
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
-      state: mail_goblin
+      state: alive
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -49,10 +49,15 @@
     - FloorGoblin
     - TauCetiBasic
   - type: MobState
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      60: Dead
+    allowedStates:
+    - Alive
+    - Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
