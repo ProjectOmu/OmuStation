@@ -82,4 +82,4 @@ uplink-WehHewChair-name = Weh & Hew Chairs Bundle
 uplink-WehHewChair-desc = Hold the ultimate power of both Weh and Hew in your hands, each chair packing a punch and injecting with regeants, hit someone with both of them to cause an explosion!
 
 uplink-WehHewChairMulti-name = Advanced Weh & Hew Chairs Bundle
-uplink-WehHewChairMulti-desc = An advanced version of the Weh and Hew chairs, having the capability to dual weild and attack at the same time.
+uplink-WehHewChairMulti-desc = An advanced version of the Weh and Hew chairs, having the capability to dual wield and attack at the same time.
