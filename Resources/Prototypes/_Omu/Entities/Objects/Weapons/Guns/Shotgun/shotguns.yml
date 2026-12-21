@@ -4,6 +4,7 @@
   suffix: Shotgun
   components:
   - type: BallisticAmmoProvider
+    cycleable: false
     whitelist:
       tags:
       - CaneShotgunShell

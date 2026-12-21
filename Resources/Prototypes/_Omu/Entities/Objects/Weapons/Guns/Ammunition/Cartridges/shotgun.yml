@@ -18,6 +18,8 @@
   id: ShellShotgunCaneCarpshot
   name: shell (8 Gauge carpshot)
   components:
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
   - type: Tag
     tags:
     - Cartridge
@@ -28,6 +30,8 @@
   id: ShellShotgunCaneSlug
   name: shell (8 Gauge slug)
   components:
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
   - type: Tag
     tags:
     - Cartridge
