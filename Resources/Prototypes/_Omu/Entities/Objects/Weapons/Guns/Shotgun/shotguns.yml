@@ -6,9 +6,9 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-      - ShellShotgunHeavy
+      - CaneShotgunShell
     capacity: 1
-    proto: ShellShotgunHighCaliber
+    proto: null
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: ContainerContainer
