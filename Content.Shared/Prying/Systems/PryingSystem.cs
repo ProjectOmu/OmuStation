@@ -164,7 +164,7 @@ public sealed class PryingSystem : EntitySystem
             BreakOnDamage = true,
             BreakOnMove = true,
             NeedHand = tool != user,
-            Hidden = (prying?.DoAfterIsHiddenForOthers) ?? false,
+            Hidden = (prying?.DoAfterIsHiddenForOthers) ?? false, // Omu
         };
 
         if (tool != user && tool != null)
