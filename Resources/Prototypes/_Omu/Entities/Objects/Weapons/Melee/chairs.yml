@@ -88,3 +88,49 @@
     folded: true
   - type: Strap
     enabled: False
+
+# nuke ops chairs - trust me you don't want multihit with these for regular version.
+
+- type: entity
+  parent: ChairToady
+  id: ChairToadyMulti
+  components:
+  - type: Multihit
+    multihitWhitelist:
+      tags:
+      - ChairToadyMulti
+  - type: Tag
+    tags:
+    - ChairToadyMulti
+
+- type: entity
+  parent: ChairToadyMulti
+  id: ChairToadyMultiSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: ChairHew
+  id: ChairHewMulti
+  components:
+  - type: Multihit
+    multihitWhitelist:
+      tags:
+      - ChairToadyMulti
+  - type: Tag
+    tags:
+    - ChairToadyMulti
+
+- type: entity
+  parent: ChairHewMulti
+  id: ChairHewMultiSpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
