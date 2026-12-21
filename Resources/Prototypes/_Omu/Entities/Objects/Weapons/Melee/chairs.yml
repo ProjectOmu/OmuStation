@@ -107,7 +107,7 @@
 - type: entity
   parent: ChairToadyMulti
   id: ChairToadyMultiSpawnFolded
-  suffix: folded
+  suffix: [folded, Multihit]
   components:
   - type: Foldable
     folded: true
@@ -130,7 +130,7 @@
 - type: entity
   parent: ChairHewMulti
   id: ChairHewMultiSpawnFolded
-  suffix: folded
+  suffix: [folded, Multihit]
   components:
   - type: Foldable
     folded: true
