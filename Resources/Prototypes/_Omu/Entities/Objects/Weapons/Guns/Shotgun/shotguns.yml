@@ -1,4 +1,47 @@
 - type: entity
+  parent: [ Cane, BaseCombatSkill ]
+  id: WeaponShotgunCane
+  suffix: Shotgun
+  components:
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellShotgunHeavy
+    capacity: 1
+    proto: ShellShotgunHighCaliber
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: ItemSwitch
+    state: cane
+    onUse: false
+    states:
+      cane: !type:ItemSwitchState
+        verb: Use as cane
+      shotgun: !type:ItemSwitchState
+        verb: Enable shotgun
+        components:
+        - type: GunRequiresWield
+        - type: Gun
+          fireRate: 2
+          minAngle: 1
+          maxAngle: 2
+          showExamineText: false
+          selectedMode: SemiAuto
+          availableModes:
+          - SemiAuto
+          soundGunshot:
+            path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+          soundEmpty:
+            path: /Audio/Weapons/Guns/Empty/empty.ogg
+        - type: GunWieldBonus
+          minAngle: 0
+          maxAngle: 0
+
+- type: entity
   id: WeaponShotgunCombatCentComm
   parent: WeaponShotgunCombat
   description: An old design with a beefier shell intended to repel boarding parties; this time, you are the boarding party. A Nanotrasen logo is stamped on the barrel.

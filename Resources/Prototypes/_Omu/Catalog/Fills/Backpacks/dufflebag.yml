@@ -23,6 +23,17 @@
         amount: 3
 
 - type: entity
+  id: ClothingBackpackDuffelFilledCaneShotgun
+  parent: ClothingBackpackDuffelSyndicateBundle
+  name: cane shotgun bundle
+  description: Contains a normal-looking cane shotgun and a box of 8 Gauge carpshot shells.
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponShotgunCane
+      - id: MagazineBoxShotgunHighCaliber
+
+- type: entity
   id: BackpackPermaSalvage
   parent: ClothingBackpackMerc
   suffix: Merc
