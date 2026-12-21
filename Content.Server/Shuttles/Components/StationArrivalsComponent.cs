@@ -14,5 +14,5 @@ public sealed partial class StationArrivalsComponent : Component
     [DataField("shuttle")]
     public EntityUid Shuttle;
 
-    [DataField("shuttlePath")] public ResPath ShuttlePath = new("/Maps/_Omu/Shuttles/arrivals.yml"); // Omu - Arrivals Winterdrobe
+    [DataField("shuttlePath")] public ResPath ShuttlePath = new("/Maps/Shuttles/arrivals.yml");
 }
