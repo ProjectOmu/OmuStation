@@ -55,6 +55,7 @@ command-console-group-AlertLevel = Alert codes
 command-console-group-Armory = Pods
 command-console-group-GameRule = Response teams
 command-console-group-EmergencyAccess = Station access
+command-console-group-EscapePods = Evacuation
 command-console-group-NukeCodes = Special
 
 command-console-tag-vote = VOTE
@@ -305,6 +306,12 @@ command-request-station-access-desc = Lifts access restrictions on every station
 command-request-station-access-end-desc = Restores access restrictions on every station airlock.
 command-request-station-access-announcement = Access restrictions on all station airlocks have been lifted. Trespassing rules still apply unless Command says otherwise.
 command-request-station-access-end-announcement = Access restrictions on all station airlocks are back on. Ask the station AI or a coworker for help if you're stuck.
+
+command-request-abandon-station = Abandon Station
+command-request-abandon-station-desc = Orders all personnel to abandon the station and releases every escape pod for launch. Pods are routed to a nearby planet where personnel are to await recovery.
+command-request-abandon-station-announcement = ABANDON STATION. All personnel are ordered to evacuate immediately. Proceed to the nearest escape pod and launch. This is not a drill.
+
+    Escape pods unlock in {$seconds} seconds.
 
 command-request-self-destruct = Self Destruct Code
 command-request-self-destruct-desc = Requests the station self-destruct code from Central Command. Misuse will not be tolerated. Release is at Central Command's discretion.

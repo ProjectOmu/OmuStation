@@ -80,6 +80,9 @@ public sealed partial class CommandRequestPrototype : IPrototype
     [DataField]
     public SoundSpecifier? Voice;
 
+    [DataField]
+    public SoundSpecifier? AnnouncementSound;
+
     /// <summary>Time to collect signatures before the request times out and refunds. Zero never times out.</summary>
     [DataField]
     public TimeSpan Expiry;
@@ -146,6 +149,7 @@ public enum CommandRequestEffect : byte
     GameRule,
     EmergencyAccess,
     NukeCodes,
+    EscapePods,
 }
 
 [Serializable, NetSerializable]

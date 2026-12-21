@@ -208,8 +208,10 @@ public sealed partial class EmergencyShuttleSystem
                 continue;
             }
 
-            // Don't dock them. If you do end up doing this then stagger launch.
-            _shuttle.FTLToDock(uid, shuttle, centcomm.Entity.Value, hyperspaceTime: TransitTime);
+            // Omu start
+            // pods land on the escape island, only the evac shuttle gets you to centcomm
+            _podConsole.TryLaunch(uid, shuttle, TransitTime);
+            // Omu end
             RemCompDeferred<EscapePodComponent>(uid);
         }
 

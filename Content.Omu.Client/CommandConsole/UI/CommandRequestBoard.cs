@@ -26,6 +26,7 @@ public sealed class CommandRequestBoard
         CommandRequestEffect.Armory,
         CommandRequestEffect.GameRule,
         CommandRequestEffect.EmergencyAccess,
+        CommandRequestEffect.EscapePods,
         CommandRequestEffect.NukeCodes,
     ];
 

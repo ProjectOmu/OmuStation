@@ -13,3 +13,11 @@
     group: Glass
   - type: Wires
     layoutId: AirlockScience
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockGlassShuttleEscapePod
+  suffix: Glass, Docking, Escape Pod
+  components:
+  - type: Sprite
+    sprite: _Omu/Structures/Doors/Airlocks/Glass/shuttle_escape_pod.rsi

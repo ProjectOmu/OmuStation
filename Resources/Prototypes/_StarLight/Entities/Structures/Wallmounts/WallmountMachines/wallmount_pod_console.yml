@@ -1,0 +1,22 @@
+- type: entity
+  parent: BaseWallmountMachine
+  id: WallmountPodConsole
+  name: pod console
+  description: A computer that controls the escape pod. It stays locked until Command authorizes the use of escape pods.
+  components:
+  - type: PodConsole
+  - type: Sprite
+    sprite: _Starlight/Structures/Wallmounts/pod_console.rsi
+    layers:
+    - state: base
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

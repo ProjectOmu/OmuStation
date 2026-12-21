@@ -17,6 +17,7 @@ using Content.Server.Nuke;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
+using Content.Shared._Starlight.Computers.PodConsole;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo;
@@ -521,19 +522,24 @@ public sealed class CommandConsoleSystem : EntitySystem
         }
 
         if (proto.Effect != CommandRequestEffect.AlertLevel)
-            Announce(proto, vote);
+            Announce(station, proto, vote);
     }
 
-    private void Announce(CommandRequestPrototype proto, CommandRequestVoteData vote)
+    private void Announce(EntityUid station, CommandRequestPrototype proto, CommandRequestVoteData vote)
     {
         if ((vote.Ending ? proto.EndAnnouncement : proto.Announcement) is not { } text)
             return;
 
         var delay = proto.DelayFor(vote.Ending);
         var arrival = (int) Math.Ceiling((vote.Ending ? delay : delay + proto.Transit).TotalMinutes);
+        // seconds are for abandon station, its 30s delay would show up as "1 minute"
         _chat.DispatchGlobalAnnouncement(Loc.GetString("command-console-announcement",
-                ("text", Loc.GetString(text, ("minutes", arrival))), ("signers", Signers(vote))),
+                ("text", Loc.GetString(text, ("minutes", arrival), ("seconds", (int) delay.TotalSeconds))),
+                ("signers", Signers(vote))),
+            // makes the announcement come from the station's name instead of defaulting to "Central Command Announcement" like the others
+            sender: proto.Effect == CommandRequestEffect.EscapePods ? Name(station) : null,
             playSound: proto.Effect != CommandRequestEffect.AlertLevel,
+            announcementSound: proto.AnnouncementSound,
             colorOverride: proto.Color);
     }
 
@@ -563,7 +569,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         station.Comp.Vote = null;
         Execute(station, proto, vote.Ending);
         if (proto.Effect == CommandRequestEffect.AlertLevel)
-            Announce(proto, vote);
+            Announce(station, proto, vote);
 
         var now = _timing.CurTime;
         if (vote.Ending)
@@ -631,6 +637,22 @@ public sealed class CommandConsoleSystem : EntitySystem
             case CommandRequestEffect.EmergencyAccess:
                 SetDoorAccess(station, proto, !ending);
                 break;
+            case CommandRequestEffect.EscapePods:
+                UnlockEscapePods(station);
+                break;
+        }
+    }
+
+    private void UnlockEscapePods(EntityUid station)
+    {
+        var query = EntityQueryEnumerator<PodConsoleComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var console, out var xform))
+        {
+            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != station)
+                continue;
+
+            console.Locked = false;
+            Dirty(uid, console);
         }
     }
 

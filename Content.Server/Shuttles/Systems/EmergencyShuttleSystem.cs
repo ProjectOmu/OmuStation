@@ -44,6 +44,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared._Omu.Shuttles.Components;
+using Content.Server._Starlight.Computers.PodConsole; // Omu
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -75,6 +76,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     [Dependency] private readonly TransformSystem _transformSystem = default!;
     [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly ExplosionSystem _explosion = default!; // Goob edit
+    [Dependency] private readonly PodConsoleSystem _podConsole = default!; // Omu
 
     private const float ShuttleSpawnBuffer = 1f;
 
