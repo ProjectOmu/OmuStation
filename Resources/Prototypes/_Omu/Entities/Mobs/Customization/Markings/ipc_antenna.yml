@@ -1,0 +1,64 @@
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadTopBlink
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_flashAntenna
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_flashAntenna_blink
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaStraight
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_straight
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaStraightThin
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_straight_thin
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaDiamond
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_diamond
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaDiagonal
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_diagonal
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaCup
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_cup
+
+- type: marking
+  speciesRestriction: [ IPC ]
+  id: HeadSideAntennaCrown
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  sprites:
+    - sprite: _Omu/Mobs/Species/IPC/ipc_head.rsi
+      state: ipc_antenna_crown
