@@ -1,6 +1,6 @@
 skill-name-cargo = Cargo
 skill-description-cargo = Lifting crates and hauling speed.
-skill-name-combat = Combat
+skill-name-combat = Marksman
 skill-description-combat = Ranged weapon accuracy and recoil controll.
 skill-name-command = Command
 skill-description-command = Speeds up the crew working near you.
