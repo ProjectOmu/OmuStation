@@ -99,6 +99,7 @@ command-console-need-duress = Nuclear Duress
 command-console-need-no-duress = Nuclear Duress ends
 
 command-console-screen-locked = !! LOCKED UNTIL {$need}.
+command-console-screen-locked-during = !! LOCKED DURING {$level}.
 command-console-screen-used = !! ALREADY USED THIS SHIFT.
 command-console-screen-cooldown = !! COOLING DOWN. {$time} LEFT.
 command-console-screen-alert-lockout = !! ALERT LOCKOUT IN EFFECT. {$time} LEFT.

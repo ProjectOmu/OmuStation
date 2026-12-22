@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Omu.Shared.CommandConsole;
 using Content.Server._Starlight.Administration.Systems;
 using Content.Server._Starlight.AlertArmory;
+using Content.Server._Starlight.Computers.PodConsole;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.AlertLevel;
@@ -69,6 +70,7 @@ public sealed class CommandConsoleSystem : EntitySystem
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly SharedIdCardSystem _idCard = default!;
     [Dependency] private readonly NukeCodePaperSystem _nukeCodes = default!;
+    [Dependency] private readonly PodConsoleSystem _podConsole = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
@@ -735,6 +737,10 @@ public sealed class CommandConsoleSystem : EntitySystem
         var comp = station.Comp;
         if (comp.Vote is { } vote && vote.Id == proto.ID)
             return new CommandRequestEntry(proto.ID, vote.Status, vote.Until);
+
+        // before used, so it still shows as locked if it was already approved
+        if (proto.EscapePods && _podConsole.InLockdown(station))
+            return new CommandRequestEntry(proto.ID, CommandRequestStatus.Locked, null);
 
         if (comp.Used.Contains(proto.ID))
             return new CommandRequestEntry(proto.ID, CommandRequestStatus.Used, null);

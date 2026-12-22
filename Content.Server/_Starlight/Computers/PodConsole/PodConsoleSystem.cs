@@ -1,9 +1,12 @@
 using System.Numerics;
+using Content.Server.AlertLevel;
 using Content.Server.Parallax;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Server.Station.Systems;
 using Content.Shared._Starlight.Computers.PodConsole;
 using Content.Shared.Popups;
+using Content.Shared.Station.Components;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -19,6 +22,7 @@ public sealed class PodConsoleSystem : SharedPodConsoleSystem
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly ShuttleSystem _shuttle = default!;
+    [Dependency] private readonly StationSystem _station = default!;
 
     private readonly ResPath _mapPath = new("Maps/_Omu/Nonstations/escape_island.yml");
 
@@ -29,6 +33,7 @@ public sealed class PodConsoleSystem : SharedPodConsoleSystem
         base.Initialize();
 
         SubscribeLocalEvent<PodConsoleComponent, PodLaunchDoAfterEvent>(OnLaunch);
+        SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
     }
 
     private void OnLaunch(Entity<PodConsoleComponent> ent, ref PodLaunchDoAfterEvent args)
@@ -48,10 +53,32 @@ public sealed class PodConsoleSystem : SharedPodConsoleSystem
         Popup.PopupEntity(Loc.GetString("pod-launching"), ent, PopupType.LargeCaution);
     }
 
+    private void OnAlertLevelChanged(AlertLevelChangedEvent ev)
+    {
+        var lockdown = InLockdown(ev.Station);
+        var query = EntityQueryEnumerator<PodConsoleComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var console, out var xform))
+        {
+            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != ev.Station)
+                continue;
+
+            console.Lockdown = lockdown;
+            Dirty(uid, console);
+        }
+    }
+
+    public bool InLockdown(EntityUid? station)
+    {
+        return TryComp<AlertLevelComponent>(station, out var alert)
+            && alert.AlertLevels != null
+            && alert.AlertLevels.Levels.TryGetValue(alert.CurrentLevel, out var level)
+            && level.LockEscapePods;
+    }
+
     // evac uses this too, so pods nobody launched still end up on the island instead of centcomm
     public bool TryLaunch(EntityUid grid, ShuttleComponent shuttle, float hyperspaceTime)
     {
-        if (!TryGetLanding(out var landing, out var angle))
+        if (InLockdown(_station.GetOwningStation(grid)) || !TryGetLanding(out var landing, out var angle))
             return false;
 
         _shuttle.FTLToCoordinates(grid, shuttle, landing, angle, hyperspaceTime: hyperspaceTime);

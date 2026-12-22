@@ -191,6 +191,9 @@ public sealed class CommandRequestBoard
                 : Loc.GetString("command-console-need-alert", ("level", level));
         }
 
+        if (proto.EscapePods)
+            return AlertName(CurrentAlert).ToUpperInvariant();
+
         var required = proto.Duress == CommandRequestDuress.Required;
         if (tag)
             return Loc.GetString(required ? "command-console-tag-need-duress" : "command-console-tag-no-duress");

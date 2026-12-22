@@ -23,7 +23,7 @@ public abstract class SharedPodConsoleSystem : EntitySystem
         if (args.Handled || !args.Complex)
             return;
 
-        if (ent.Comp.Locked)
+        if (ent.Comp.Locked || ent.Comp.Lockdown)
         {
             Popup.PopupClient(Loc.GetString("pod-locked"), ent, args.User);
             return;
