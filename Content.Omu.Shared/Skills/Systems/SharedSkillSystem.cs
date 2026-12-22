@@ -27,7 +27,8 @@ public abstract class SharedSkillSystem : EntitySystem
 
         SubscribeLocalEvent<SkillRequirementComponent, DoAfterUsedDelayEvent>(OnUsedDelay);
         SubscribeLocalEvent<SkillRequirementComponent, ExaminedEvent>(OnRequirementExamined);
-        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
+        SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiersSpread, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
+        SubscribeLocalEvent<SkillRecoilComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiersRecoil, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
     }
 
     private void OnUsedDelay(Entity<SkillRequirementComponent> ent, ref DoAfterUsedDelayEvent args)
@@ -46,7 +47,7 @@ public abstract class SharedSkillSystem : EntitySystem
 
     private void OnRequirementExamined(Entity<SkillRequirementComponent> ent, ref ExaminedEvent args)
     {
-        if (ent.Comp.HideExamine || !MindSystem.TryGetMind(args.Examiner, out var mind, out _))
+        if (!MindSystem.TryGetMind(args.Examiner, out var mind, out _))
             return;
 
         if (ent.Comp.RequiredSkill is { } required && PrototypeManager.TryIndex(required, out var skill))
@@ -66,20 +67,24 @@ public abstract class SharedSkillSystem : EntitySystem
             args.PushMarkup(Loc.GetString("skill-requirement-reference-level",
                 ("level", referenceLevel)));
         }
-        args.PushMarkup(Loc.GetString("skill-requirement-examine-speed",
-            ("speed", Math.Round(GetSpeed(args.Examiner, mind, ent.Comp), 2))));
+        if (!ent.Comp.HideExamine)
+        {
+            args.PushMarkup(Loc.GetString("skill-requirement-examine-speed",
+                ("speed", Math.Round(GetSpeed(args.Examiner, mind, ent.Comp), 2))));
+        }
+
     }
 
-    private void OnGunRefreshModifiers(Entity<SkillSpreadComponent> ent, ref GunRefreshModifiersEvent args)
+    private void OnGunRefreshModifiersSpread(Entity<SkillSpreadComponent> ent, ref GunRefreshModifiersEvent args)
     {
         if (args.Gun.Comp.Holder is not { } holder || !MindSystem.TryGetMind(holder, out var mind, out _))
             return;
 
         if (!HasComp<SkillHolderComponent>(mind))
             return; // If they don't have skill holder, don't take it into account; Awebo
-
+        var commandMod = (1.0) / (1.0 + GetCommandBonus(holder, mind) * 0.5);
         var spread = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
-            / GetCommandBonus(holder, mind);
+            * commandMod;
         //args.MinAngle *= spread; we dont edit min angle
         if (args.MaxAngle * spread > args.MinAngle)
         {
@@ -90,6 +95,19 @@ public abstract class SharedSkillSystem : EntitySystem
             args.MaxAngle /= args.MaxAngle;//set to one then make equal to min angle
             args.MaxAngle *= args.MinAngle;
         }
+    }
+    private void OnGunRefreshModifiersRecoil(Entity<SkillRecoilComponent> ent, ref GunRefreshModifiersEvent args)
+    {
+        if (args.Gun.Comp.Holder is not { } holder || !MindSystem.TryGetMind(holder, out var mind, out _))
+            return;
+
+        if (!HasComp<SkillHolderComponent>(mind))
+            return; // If they don't have skill holder, don't take it into account; Awebo
+        var commandMod = (1.0) / (1.0 + GetCommandBonus(holder, mind) * 0.5);
+        var recoil = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
+            * commandMod;
+
+        args.AngleIncrease *= recoil;
     }
 
     private float GetSpeed(EntityUid user, EntityUid mind, SkillRequirementComponent requirement)

@@ -32,7 +32,7 @@
   components:
   - type: SkillGranting
     skills:
-      Cargo: 2
+      Cargo: 4
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, CargoSkilltrainer ]
@@ -68,7 +68,7 @@
   components:
   - type: SkillGranting
     skills:
-      Engineering: 2
+      Engineering: 4
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, EngineeringSkilltrainer ]
@@ -104,7 +104,7 @@
   components:
   - type: SkillGranting
     skills:
-      Medical: 2
+      Medical: 4
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, MedicalSkilltrainer ]
@@ -139,7 +139,7 @@
   components:
   - type: SkillGranting
     skills:
-      Medical: 3
+      Medical: 6
   - type: ExtendDescription
     descriptionList:
     - description: skill-trainer-syndicate-extended-medical-nuclear
@@ -169,7 +169,7 @@
   components:
   - type: SkillGranting
     skills:
-      Combat: 2
+      Combat: 4
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, CombatSkilltrainer ]
@@ -178,7 +178,7 @@
   components:
   - type: SkillGranting
     skills:
-      Combat: 3
+      Combat: 6
   - type: ExtendDescription
     descriptionList:
     - description: skill-trainer-syndicate-extended-combat
@@ -209,11 +209,11 @@
   components:
   - type: SkillGranting
     skills:
-      Cargo: 5
-      Combat: 5
-      Command: 5
-      Engineering: 5
-      Medical: 5
+      Cargo: 10
+      Combat: 10
+      Command: 10
+      Engineering: 10
+      Medical: 10
 
 - type: entity
   parent: BaseSkillTrainer
@@ -223,9 +223,9 @@
   components:
   - type: SkillGranting
     skills:
-      Combat: 3
-      Engineering: 2
-      Medical: 1
+      Combat: 6
+      Engineering: 4
+      Medical: 2
   - type: Sprite
     sprite: _Omu/Objects/SkillTrainers/NinjaSkillTrainer.rsi
     state: SC
