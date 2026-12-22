@@ -1,0 +1,32 @@
+- type: entity
+  parent: BaseSpeedLoaderCasull
+  id: SpeedLoaderBatteryPulse
+  name: "speed loader (Pulse)"
+  description: Designed to quickly load up to six rounds of special pulse laser cartridges
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeBatteryPulse
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: base-6
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: base
+    steps: 7
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-ammo
+      - state: inhand-left-stripe
+        color: "#66ccff"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-ammo
+      - state: inhand-right-stripe
+        color: "#66ccff"
