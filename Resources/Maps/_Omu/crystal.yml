@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.10
   forkId: ""
   forkVersion: ""
-  time: 12/20/2026 17:14:05
-  entityCount: 18978
+  time: 12/22/2026 00:54:58
+  entityCount: 18982
 maps:
 - 12140
 grids:
@@ -7418,7 +7418,7 @@ entities:
       pos: -11.5,32.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -159997.31
+      secondsUntilStateChange: -167549.28
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -7609,7 +7609,7 @@ entities:
       pos: -16.5,-28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -625607
+      secondsUntilStateChange: -633159
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -7634,7 +7634,7 @@ entities:
       pos: 5.5,2.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -637362.5
+      secondsUntilStateChange: -644914.5
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8334,7 +8334,7 @@ entities:
       pos: 22.5,-15.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -16470.926
+      secondsUntilStateChange: -24022.9
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -9106,7 +9106,7 @@ entities:
       pos: 44.5,-23.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -556398.4
+      secondsUntilStateChange: -563950.4
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -83855,7 +83855,7 @@ entities:
       pos: 7.5,-23.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -621204.94
+      secondsUntilStateChange: -628756.94
       state: Opening
   - uid: 2029
     components:
@@ -83885,7 +83885,7 @@ entities:
       pos: 5.5,-28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -52383.11
+      secondsUntilStateChange: -59935.086
       state: Closing
   - uid: 5716
     components:
@@ -83903,7 +83903,7 @@ entities:
       pos: -25.5,9.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -95037.36
+      secondsUntilStateChange: -102589.336
       state: Closing
 - proto: hydroponicsSoil
   entities:
@@ -85335,6 +85335,9 @@ entities:
     - type: Transform
       pos: 35.5,-43.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Research
   - uid: 4027
     components:
     - type: Transform
@@ -102547,7 +102550,7 @@ entities:
       pos: 34.5,28.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -47997.215
+      secondsUntilStateChange: -55549.19
       state: Opening
 - proto: SpaceCash
   entities:
@@ -102859,6 +102862,11 @@ entities:
     - type: Transform
       pos: 40.5,-12.5
       parent: 2
+  - uid: 18982
+    components:
+    - type: Transform
+      pos: 41.5,-11.5
+      parent: 2
 - proto: SpawnPointBotanist
   entities:
   - uid: 1470
@@ -103026,6 +103034,23 @@ entities:
     components:
     - type: Transform
       pos: -20.5,-12.5
+      parent: 2
+- proto: SpawnPointLogisticsAssistant
+  entities:
+  - uid: 18979
+    components:
+    - type: Transform
+      pos: 44.5,9.5
+      parent: 2
+  - uid: 18980
+    components:
+    - type: Transform
+      pos: 44.5,8.5
+      parent: 2
+  - uid: 18981
+    components:
+    - type: Transform
+      pos: 44.5,7.5
       parent: 2
 - proto: SpawnPointMedicalDoctor
   entities:
