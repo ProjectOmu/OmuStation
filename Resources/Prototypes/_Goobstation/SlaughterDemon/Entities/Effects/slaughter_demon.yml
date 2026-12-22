@@ -12,6 +12,7 @@
     noRot: false
     sprite: _Goobstation/SlaughterDemon/effects.rsi
     state: jaunt
+    scale: 1.5, 1.5 # Omu
     netsync: false
     drawdepth: Effects
   - type: PointLight
@@ -33,6 +34,7 @@
     noRot: false
     sprite: _Goobstation/SlaughterDemon/effects.rsi
     state: jauntup
+    scale: 1.5, 1.5 # Omu
     netsync: false
     drawdepth: Effects
   - type: PointLight

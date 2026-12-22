@@ -10,6 +10,7 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/demon.rsi
     state: daemon
+    scale: 1.5, 1.5 # OMU
   - type: Stamina
     baseCritThreshold: 150
   - type: NightVision
@@ -41,6 +42,18 @@
   - type: Butcherable
     butcherDelay: 15
     spawned: [ ]
+# OMU START
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - StunImmune
+    - FootstepSound
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepThud
+      params:
+        volume: -1
+# OMU END
   - type: GhostRole
     allowMovement: true
     allowSpeech: true
@@ -77,6 +90,16 @@
       collection: bloodCrawl
       params:
         volume: 2
+  # OMU START
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_Goobstation/Misc/Hastur/growl.ogg
+      params:
+        volume: 1
+        maxDistance: 10
+        pitch: 0.6
+        variation: 0.3
+  # OMU END
   - type: SlaughterDevour # allows the demon to devour
     toHeal: # Healing done when eating someone
       groups:
@@ -129,7 +152,7 @@
       fix1:
         shape:
           !type:PhysShapeCircle
-          radius: 0.35
+          radius: 0.45 # OMU
         density: 666
         mask:
         - MobMask
@@ -155,8 +178,14 @@
     mobState:
     - Dead
   - type: EmitSoundOnTrigger
+    # OMU START
     sound:
-      path: /Audio/Effects/demon_dies.ogg
+      path: /Audio/_RMC14/Xeno/xenos_roaring.ogg
+      params:
+        volume: 4
+        maxDistance: 30
+        pitch: 0.6
+    # OMU END
   - type: Vocal
     sounds:
       Male: SlaughterDemon
