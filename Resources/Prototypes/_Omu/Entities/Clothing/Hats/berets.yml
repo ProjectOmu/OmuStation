@@ -20,3 +20,53 @@
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Cloth: 25
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMystaCCChalant
+  name: reserved centcomm muffin cap
+  description: for the more scientifically minded official that likes to keep things simple.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/mysta_cc_chalant.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/mysta_cc_chalant.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - MouseWearable # Goobstation
+    - WhitelistChameleon
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Cloth: 25
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMystaCCNonChalant
+  name: extravagant centcomm muffin cap
+  description: for the more scientifically minded official that wants to show it off.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Omu/Clothing/Hats/mysta_cc_nonchalant.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hats/mysta_cc_nonchalant.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - MouseWearable # Goobstation
+    - WhitelistChameleon
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Cloth: 25
