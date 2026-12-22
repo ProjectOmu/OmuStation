@@ -10,3 +10,5 @@ skill-name-medical = Medical
 skill-description-medical = Speed with topicals and surgery.
 skill-name-endurance = Endurance
 skill-description-endurance = Speed of stamina recovery.
+skill-name-janitorial = Janitorial
+skill-description-janitorial = Clean the station more efficently, mopping and trashbags
