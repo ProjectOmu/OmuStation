@@ -157,7 +157,7 @@
     foodDoneSound: /Audio/Machines/ding.ogg
     loopingSound: /Audio/_NF/Machines/assembler.ogg
 #    validRecipeTypes: Assembler # Omu edit
-    cookTimeMultiplier: 0 # Omu edit
+    cookTimeMultiplier: 0.8 # Omu edit
     canHeat: false
     canIrradiate: false
     key: AssemblerKey
