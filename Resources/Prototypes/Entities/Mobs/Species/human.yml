@@ -35,8 +35,8 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  - type: Sprinter # Goob Change: human major
-    staminaDrainRate: 8
+  #- type: Sprinter # Goob Change: human major #omu
+  #  staminaDrainRate: 8
   - type: ToggleableWagging # Omu - Tail wagging
 
 

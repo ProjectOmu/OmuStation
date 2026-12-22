@@ -63,6 +63,7 @@
   - ClothingNeckCloakProgressPride
   - ClothingNeckEnsembleTrans
   - ClothingNeckCloakTrans
+  - ClothingNeckCloakPlural
   - ClothingNeckCloakGenderfluid
   - ClothingNeckCloakAro
   - ClothingNeckCloakAce
@@ -84,6 +85,7 @@
   - ClothingNeckScarfStripedRainbow
   - ClothingNeckScarfStripedTrans
   - ClothingNeckScarfStripedGenderfluid
+  - ClothingNeckScarfStripedPlural
   - ClothingNeckChameleonPride
   - BarberScissors
   - ClothingNeckUnathiMantle
@@ -91,7 +93,21 @@
   - DiscountDanLighter
   - CheapLighter
   - FlippoLighter
+  - Vape
   - MysteryStaffPlushieBox
+  - ClothingEarmuffsPink
+  - ClothingEarmuffsBlue
+  - ClothingEarmuffsGreen
+  - ClothingEarmuffsBlack
+  - ClothingEarmuffsWhite
+  - ClothingHatHairRibbon
+  - ClothingHatHairIceCream
+  - ClothingHatHairPinkClip
+  - ClothingHatHairBlueClip
+  - ClothingHatHairYellowClip
+  - ClothingHatHairWhiteClip
+  - ClothingHatHairBlackClip
+  - ClothingHatHairPinkFlowers
   # Omu end
   - TowelColorBlack
   - TowelColorRed
@@ -119,6 +135,15 @@
   - CardBoxTarot
   # End Imp Additions
   - MusicianMemoryLeek  #Omu - Horrid miku
+  # omu start - chairs as selectable trinket
+  - ChairFoldingSpawnFolded
+  - ChairLizardSpawnFolded
+  - ChairStepLadderSpawnFolded
+  - ChairCrateSpawnFolded
+  - ChairBlueBeanSpawnFolded
+  - ChairYellowBeanSpawnFolded
+  - ChairSlimeBeanSpawnFolded
+  # omu end - chairs as selectable trinket
 
 - type: loadoutGroup
   id: Glasses
@@ -226,6 +251,7 @@
   - CaptainMantle
   - CaptainCloakLong # Ganimed14
   - VeteranCaptainCloak # goob
+  - CaptainOffcoat # Omu
   - CaptainEnsemble # goob
 
 - type: loadoutGroup
@@ -283,6 +309,7 @@
   - HoPCloak
   - HoPMantle
   - HoPCloakLong # Ganimed14
+  - HeadofPersonnelOffcoat # Omu
   - HeadOfPersonnelEnsemble # goob
 
 - type: loadoutGroup
@@ -320,7 +347,31 @@
   name: loadout-group-passenger-jumpsuit
   loadouts:
   - GreyJumpsuit
+  - JumpsuitWhite #omustart
+  - JumpsuitBlack
+  - JumpsuitBlue
+  - JumpsuitYellow
+  - JumpsuitGreen
+  - JumpsuitOrange
+  - JumpsuitRed
+  - JumpsuitPurple
+  - JumpsuitPink
+  - JumpsuitDarkBlue
+  - JumpsuitDarkGreen
+  - JumpsuitTeal #omuend
   - GreyJumpskirt
+  - JumpskirtWhite #omustart
+  - JumpskirtBlack
+  - JumpskirtBlue
+  - JumpskirtYellow
+  - JumpskirtGreen
+  - JumpskirtOrange
+  - JumpskirtRed
+  - JumpskirtPurple
+  - JumpskirtPink
+  - JumpskirtDarkBlue
+  - JumpskirtDarkGreen
+  - JumpskirtTeal #omuend
   - AncientJumpsuit
   - RainbowJumpsuit
   - RainbowJumpskirt
@@ -328,7 +379,7 @@
   - OverallsJumpsuit
  # goob changes start
   - JumpsuitRecruit
-  - OverallsJumpsuit
+  # - OverallsJumpsuit #omu
   - GreyMJ
   - BlackMJ
   - BlueMJ
@@ -349,6 +400,17 @@
   - ContractorJumpsuitTac
   - BlackMJAlt
  # goob changes end
+ # omu changes start
+  - JumpsuitHawaiYellow
+  - JumpsuitHawaiRed
+  - JumpsuitHawaiBlue
+  - JumpsuitHawaiBlack
+  - JumpskirtBlackElegantDress
+  - JumpskirtBlueElegantDress
+  - JumpskirtGreenElegantDress
+  - JumpskirtPurpleElegantDress
+  - JumpskirtRedElegantDress
+ # omu changes end
 
 - type: loadoutGroup
   id: PassengerFace
@@ -380,6 +442,16 @@
   loadouts:
   - Mantle
   - OldNeckWrap # EE
+  - PonchoSmallPurple #omu start
+  - PonchoSmallRed
+  - PonchoSmallPink
+  - PonchoSmallBlack
+  - PonchoSmallWhite
+  - ArmbandMedOD
+  - ArmbandSciOD
+  - ArmbandEngiOD
+  - ArmbandCargoOD
+  - ArmbandServiceOD #omu end
 
 - type: loadoutGroup
   id: PassengerOuterClothing
@@ -387,6 +459,18 @@
   minLimit: 0
   loadouts:
   - PassengerWintercoat
+  - WintercoatRed # omu start
+  - WintercoatOrange
+  - WintercoatYellow
+  - WintercoatGreen
+  - WintercoatBlue
+  - WintercoatPurple
+  - WintercoatLightBrown
+  - WintercoatBrown
+  - WintercoatGray
+  - WintercoatWhite
+  - WintercoatBlack
+  - CoatBomber # omu end
   - LongcoatBlack # DeltaV Longcoats
   - LongcoatBrown # DeltaV Longcoats
   - LongcoatNanoTrasen # DeltaV Longcoats
@@ -406,6 +490,13 @@
   minLimit: 0
   loadouts:
   - LizardPlushiePassenger
+  - BookEngineer # omu start
+  - BookSecurity
+  - BookBar
+  - BookPlant
+  - BookChem
+  - BookScientist
+  - BookMed # omu end
 
 - type: loadoutGroup
   id: BartenderHead
@@ -880,6 +971,7 @@
   - MusicalLung #OMU
   - ReverseCymbals #OMU
   - Seashell #OMU
+  - Squawkarina #OMU
   - Marmonica # OMU
   - Wehpet #OMU
   - BikeHorn #OMU
@@ -923,6 +1015,7 @@
   - QuartermasterCloak
   - QuartermasterMantle
   - QuartermasterCloakLong #Ganimed14
+  - QuartermasterOffcoat # Omu
   - QuartermasterEnsemble # goob
 
 - type: loadoutGroup
@@ -1082,6 +1175,8 @@
   - ClothingNeckCloakGreenCe # goob
   - ClothingNeckMantleWhiteCE # goob
   - ClothingNeckMantleOrangeCE # goob
+  - ChiefEngineerWhiteOffcoat #Omu
+  - ChiefEngineerGreenOffcoat #Omu
   - ClothingNeckEnsembleChiefEngineerWhite # goob
   - ClothingNeckEnsembleChiefEngineerGreen # goob
 
@@ -1272,6 +1367,7 @@
   - ResearchDirectorCloak
   - ResearchDirectorDecoratedCloak
   - ResearchDirectorCloakLong #Ganimed14
+  - ResearchDirectorOffcoat #Omu
   - ResearchDirectorEnsemble # goob
 
 - type: loadoutGroup
@@ -1454,6 +1550,7 @@
   - HeadofSecurityMantle
   - Bodycam # Goobstation - Body cameras
   - HeadofSecurityCloakLong #Ganimed14
+  - HeadofSecurityOffcoat # Omu
   - HeadOfSecurityEnsemble # goob
 
 - type: loadoutGroup
@@ -1467,6 +1564,7 @@
   - HeadofSecurityVestWeb # Goobstation
   - HeadofSecurityGreatCoatDV # Omu
   - HeadofSecurityLongcoat # DeltaV Longcoats
+  - HeadofSecurityGloveJacket # Omu
 
 - type: loadoutGroup
   id: HeadofSecurityJobTrinkets
@@ -1645,9 +1743,11 @@
   id: DetectiveJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2 # Omu - was 1
   loadouts:
   - LizardPlushieDetective
   - SecStar
+  - DetectiveTrinketVeteranDetectivesFlask # Omu
 
 - type: loadoutGroup
   id: SecurityCadetJumpsuit
@@ -1732,6 +1832,7 @@
   - ChiefMedicalOfficerModernMantle # Omu
   - ChiefMedicalOfficerShawl #DV
   - ChiefMedicalOfficerOverShoulder #DV
+  - ChiefMedicalOfficerOffcoat # Omu
   - ChiefMedicalOfficerCloakLong #Ganimed14
   - ChiefMedicalOfficerEnsemble # goob
 

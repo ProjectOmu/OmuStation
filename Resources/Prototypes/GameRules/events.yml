@@ -27,7 +27,7 @@
     - id: SpiderClownSpawn
     - id: SpiderSpawn
     - id: VentClog
-    - id: TidemindDevelop # Goobstation - Tidemind
+    # - id: TidemindDevelop # Goobstation - Tidemind #omu disable tidemind
     - id: MothroachSpawn # DeltaV
     #- id: DerelictCyborgSyndicateSpawn # Goobstation - usually calm # Omu edit: Replaced by Wizden Syndicate Derelict
     - id: MalignRiftSpawn # DeltaV
@@ -46,6 +46,8 @@
     - id: UtilityLineRupture # Funky Station
     - id: LightsOutMajor # Omu
     - id: LightsOutMinor # Omu
+    - id: CrewletOmen # Omu
+    - id: Polybius # Omu
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -64,24 +66,24 @@
     - id: DragonSpawn
     - id: ColossusSpawn # DeltaV
     - id: NinjaSpawn
-    #- id: ParadoxCloneSpawn # omu weird bug casuing extreme lag
+    - id: ParadoxCloneSpawn
     #- id: RevenantSpawn  # GoobStation - removed till rework
     - id: SleeperAgents
     - id: ZombieOutbreak
     - id: LoneOpsSpawn
     # - id: DerelictCyborgSpawn #Goobstation?
-    - id: BlobSpawn # Goobstation - Blob
+    #- id: BlobSpawn # Goobstation - Blob -- #Omu Properly Disable
     - id: LoneAbductorSpawn # Shitmed - Starlight Abductors
     - id: DuoAbductorSpawn # Shitmed - Starlight Abductors
     - id: BingleSpawn #Goobstation - Bingle
     - id: SlaughterDemonMidround # Goobstation - Slaughter Demon
-    - id: XenomorphsInfestation # WD EDIT
+    #- id: XenomorphsInfestation # WD EDIT -- #Omu Properly Disable
     #- id: SlasherSpawn # Goobstation - The Slasher # Omu, disable this
     #- id: SpacePirates # Omu - Yar, Mald pr for Mason, Yar
     #- id: GreyTideAntagMidround # Goobstation - New Midrounds -- Omu Change Removed
-    - id: SingulothKnightsMidround # Goobstation - New Midrounds
+    #- id: SingulothKnightsMidround # Goobstation - New Midrounds -- #Omu Properly Disable
     #- id: DarkLordMidround # Goobstation - New Midrounds
-    - id: MimeAssassinMidround # Goobstation - New Midrounds
+    #- id: MimeAssassinMidround # Goobstation - New Midrounds -- #Omu Properly Disable
     #- id: DarkPriestMidround # Goobstation - New Midrounds -- Omu Change Removed
     - id: VoxRaidersMidround # Goobstation - New Midrounds
     - id: TunnelClownMidround # Goobstation
@@ -94,7 +96,7 @@
     #TODO when midrounds are "reviewed" by the chudmins add them back
     #TODO When Slasher is Ready - id: SlasherSpawn # Goobstation - The Slasher
     #- id: WizardSpawn # Goob. Unless?
-    - id: LoneXenomorph # Omu
+    #- id: LoneXenomorph # Omu -- Mason Mald Pr, Take lone xeno out back
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 
@@ -389,7 +391,7 @@
   id: ParadoxCloneSpawn
   components:
   - type: StationEvent
-    weight: 10 # OMU change - Make paradox more likely
+    weight: 2 # Omu - balance for midrounds
     duration: null
     earliestStart: 20
     reoccurrenceDelay: 20
@@ -397,7 +399,7 @@
     eventType: Chaotic # Goobstation
   # Goobstation
   - type: GameRule
-    chaosScore: 80
+    chaosScore: 150 # Omu - balance for midrounds
   - type: ParadoxCloneRule
     objectiveBlacklist:
       tags:
@@ -406,6 +408,7 @@
       components:
       - BorgBrain # No copying the AI or borgs.
       - AntagImmune # No copying people who are immune to antags. (Gemini Hologram, Ghost bar, etcetera.)
+      - TargetObjectiveImmune # omu prevents the NTR and BSO from getting targeted by paradox clones
 
   - type: AntagObjectives
     objectives:
