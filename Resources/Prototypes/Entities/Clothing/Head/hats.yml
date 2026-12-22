@@ -367,9 +367,9 @@
   description: Feels good being the king.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/captain.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/captain.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hats/captain.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/captain.rsi # Omu
   - type: Tag
     tags:
     - PetWearable
@@ -419,9 +419,9 @@
   description: Feels good being the king's boss.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/centcom.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/centcomm.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Head/Hats/centcom.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/centcomm.rsi # Omu
   - type: Armor # Goob
     coverage:
     - Head
@@ -441,6 +441,8 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - HamsterWearable # Omu
+    - MouseWearable # Omu
 
 - type: entity
   parent: ClothingHeadBase
