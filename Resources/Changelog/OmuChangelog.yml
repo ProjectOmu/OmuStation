@@ -11279,3 +11279,116 @@ Entries:
       message: added Trainer roles & the Logistics Assistant roles to Oasis
   id: 1435
   time: '2026-12-19T21:19:40.0000000+00:00'
+- author: TheGoatSinofIust
+  changes:
+    - type: Fix
+      message: >-
+        Fixed inaccuracies and missing information in Oni and Allulalo guidebook
+        entries.
+  id: 1436
+  time: '2026-12-20T10:40:53.0000000+00:00'
+- author: DuskTheSnep
+  changes:
+    - type: Tweak
+      message: >-
+        Insulated gloves, Atmos Insulated gloves, Fingerless insulated gloves,
+        and both the Utility and CE Toolbelts have received new sprites,
+        alongside many of their tool overlays.
+    - type: Add
+      message: >-
+        The Chief Engineer now has their own pair of Advanced Insulated Gloves,
+        and can find it in their locker. It has no special features, only drip.
+  id: 1437
+  time: '2026-12-20T22:10:30.0000000+00:00'
+- author: cheetah1984
+  changes:
+    - type: Tweak
+      message: Hydrakin speed bonus from Nitrous oxide lowered to 15%.
+    - type: Tweak
+      message: >-
+        Hydrakin can no longer be put to sleep, or benefit from the overdose of
+        Healium.
+  id: 1438
+  time: '2026-12-20T22:50:25.0000000+00:00'
+- author: DuskTheSnep
+  changes:
+    - type: Tweak
+      message: Engineering, Captain, And Centcomm hardhats have been given new sprites.
+    - type: Tweak
+      message: To match, the Atmos Firesuit has also been given a resprite.
+    - type: Add
+      message: The Atmos Firesuit now has hi-vis emissives.
+  id: 1439
+  time: '2026-12-20T23:07:38.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Slaughter demon is now much bigger, louder, and scarier.
+  id: 1440
+  time: '2026-12-21T04:30:50.0000000+00:00'
+- author: TheGreatNacho
+  changes:
+    - type: Fix
+      message: Fixed the unkept hairstyle rendering over the top of vulpkanin snoots.
+  id: 1441
+  time: '2026-12-21T16:51:28.0000000+00:00'
+- author: Trashpanda657
+  changes:
+    - type: Add
+      message: Judicial Affairs Jacket
+  id: 1442
+  time: '2026-12-21T18:59:50.0000000+00:00'
+- author: Waterwithoutanyice
+  changes:
+    - type: Tweak
+      message: >-
+        Cargo skill now also lets a character pull certain engineering machines
+        faster.
+  id: 1443
+  time: '2026-12-21T19:59:00.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: PunPun now has a visible job icon
+  id: 1444
+  time: '2026-12-21T20:00:00.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Fix
+      message: Xenoborgs, Devil, and Chimera can now be targeted by NPC turrets
+  id: 1445
+  time: '2026-12-21T20:21:33.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Changelings DNA swap no longer changes their ID cards/Crew manifest
+  id: 1446
+  time: '2026-12-21T21:45:18.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Free Agent text now matches rules text
+  id: 1447
+  time: '2026-12-22T07:10:34.0000000+00:00'
+- author: Toast
+  changes:
+    - type: Tweak
+      message: >-
+        Changed the list of crazy present item drops again at admin request (we
+        missed a few).
+    - type: Tweak
+      message: >-
+        postal modules should be able to pickup presents in their package
+        modules.
+    - type: Tweak
+      message: opening gifts now gives the station budget a small boost.
+  id: 1448
+  time: '2026-12-22T16:23:22.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Cogni working on hostile mobs again, it now requires mobs to be
+        non-hostile
+  id: 1449
+  time: '2026-12-22T17:58:46.0000000+00:00'
