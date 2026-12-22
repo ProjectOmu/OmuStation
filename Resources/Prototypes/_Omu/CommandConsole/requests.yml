@@ -273,7 +273,8 @@
   announcement: command-request-abandon-station-announcement
   announcementSound: /Audio/_FarHorizons/Machines/meltdown_siren.ogg
   color: Red
-  effect: EscapePods
+  effect: Evacuation
+  escapePods: true
   signers:
   - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
   - [ Command ]

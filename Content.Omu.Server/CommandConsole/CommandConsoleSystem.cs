@@ -537,7 +537,7 @@ public sealed class CommandConsoleSystem : EntitySystem
                 ("text", Loc.GetString(text, ("minutes", arrival), ("seconds", (int) delay.TotalSeconds))),
                 ("signers", Signers(vote))),
             // makes the announcement come from the station's name instead of defaulting to "Central Command Announcement" like the others
-            sender: proto.Effect == CommandRequestEffect.EscapePods ? Name(station) : null,
+            sender: proto.EscapePods ? Name(station) : null,
             playSound: proto.Effect != CommandRequestEffect.AlertLevel,
             announcementSound: proto.AnnouncementSound,
             colorOverride: proto.Color);
@@ -637,7 +637,7 @@ public sealed class CommandConsoleSystem : EntitySystem
             case CommandRequestEffect.EmergencyAccess:
                 SetDoorAccess(station, proto, !ending);
                 break;
-            case CommandRequestEffect.EscapePods:
+            case CommandRequestEffect.Evacuation when proto.EscapePods:
                 UnlockEscapePods(station);
                 break;
         }

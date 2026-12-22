@@ -55,7 +55,7 @@ command-console-group-AlertLevel = Alert codes
 command-console-group-Armory = Pods
 command-console-group-GameRule = Response teams
 command-console-group-EmergencyAccess = Station access
-command-console-group-EscapePods = Evacuation
+command-console-group-Evacuation = Evacuation
 command-console-group-NukeCodes = Special
 
 command-console-tag-vote = VOTE
