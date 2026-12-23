@@ -14,7 +14,7 @@ public sealed class SkillLevelBar : Control
     public const string StylePropertyTrack = "skill-bar-track";
     public const string StylePropertyBorder = "skill-bar-border";
 
-    private const int MaxLevel = 6;
+    private const int MaxLevel = 2;//this should prob be turned into a cvar in the future
     private const float PendingAlpha = 0.5f;
     private const float GradientStep = 4f;
     private const float GreenHue = 1f / 3f;
