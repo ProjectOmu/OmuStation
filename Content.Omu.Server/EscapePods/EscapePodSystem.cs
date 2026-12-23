@@ -25,6 +25,7 @@ namespace Content.Omu.Server.EscapePods;
 
 public sealed class EscapePodSystem : EntitySystem
 {
+    private const float TravelTime = 20f; // pods arrival time in seconds. always applies including during evac
     private static readonly ResPath IslandPath = new("/Maps/_Omu/Nonstations/escape_island.yml");
 
     [Dependency] private readonly BiomeSystem _biome = default!;
@@ -88,7 +89,7 @@ public sealed class EscapePodSystem : EntitySystem
         if (args.Cancelled || args.Handled
             || Transform(ent).GridUid is not { } pod
             || !HasComp<EscapePodComponent>(pod)
-            || !TryLaunch(pod, ent.Comp.TravelTime))
+            || !TryLaunch(pod))
             return;
 
         args.Handled = true;
@@ -98,7 +99,7 @@ public sealed class EscapePodSystem : EntitySystem
 
     private void OnEvac(Entity<EscapePodComponent> ent, ref EscapePodEvacEvent args)
     {
-        TryLaunch(ent, args.TravelTime);
+        TryLaunch(ent);
     }
 
     public void Unlock(EntityUid station)
@@ -143,7 +144,7 @@ public sealed class EscapePodSystem : EntitySystem
         return false;
     }
 
-    private bool TryLaunch(EntityUid pod, float travelTime)
+    private bool TryLaunch(EntityUid pod)
     {
         if (!TryComp<ShuttleComponent>(pod, out var shuttle)
             || InLockdown(_station.GetOwningStation(pod))
@@ -151,7 +152,7 @@ public sealed class EscapePodSystem : EntitySystem
             || !TryGetLanding(out var landing, out var angle))
             return false;
 
-        _shuttle.FTLToCoordinates(pod, shuttle, landing, angle, hyperspaceTime: travelTime);
+        _shuttle.FTLToCoordinates(pod, shuttle, landing, angle, hyperspaceTime: TravelTime);
         return true;
     }
 

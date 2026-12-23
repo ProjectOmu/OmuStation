@@ -211,7 +211,7 @@ public sealed partial class EmergencyShuttleSystem
 
             // Omu start
             // pods land on the escape island, only the evac shuttle gets you to centcomm
-            var ev = new EscapePodEvacEvent(TransitTime);
+            var ev = new EscapePodEvacEvent();
             RaiseLocalEvent(uid, ref ev);
             // Omu end
             RemCompDeferred<EscapePodComponent>(uid);
