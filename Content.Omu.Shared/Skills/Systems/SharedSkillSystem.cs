@@ -8,6 +8,7 @@ using Content.Shared._Omu.Skills;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
+using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Wieldable;
 using Robust.Shared.Prototypes;
@@ -20,6 +21,7 @@ public abstract class SharedSkillSystem : EntitySystem
     [Dependency] protected readonly SharedMindSystem MindSystem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
@@ -39,6 +41,7 @@ public abstract class SharedSkillSystem : EntitySystem
         if (ent.Comp.RequiredSkill is { } required && GetLevel(mind, [required]) < ent.Comp.RequiredLevel)
         {
             args.Cancelled = true;
+            _popup.PopupEntity(Loc.GetString("skill-requirment-unmet"), args.User, args.User, PopupType.SmallCaution);
             return;
         }
 

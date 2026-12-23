@@ -1,0 +1,1 @@
+skill-requirment-unmet = You do not know how to use this item

@@ -436,8 +436,8 @@
   - type: Tag
     tags:
     - DroneUsable # Goobstation
-  - type: SkillRequirement #OMU HARD skill requirment you NEED SL 1 to use this item
-    requiredSkill: [ Engineering ]
+  - type: SkillRequirement #OMU
+    requiredSkill: Engineering
 
 - type: entity
   id: RPD
