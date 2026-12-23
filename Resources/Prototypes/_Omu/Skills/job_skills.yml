@@ -51,10 +51,11 @@
     Combat: 10
     Command: 6
     Engineering: 2
+    ToolSkill: 2
     Medical: 2
     Endurance: 5
   specialties: [ Combat ]
-  ignoredHyperspecialisation: [ Cargo, Command, Engineering, Medical, Endurance ]
+  ignoredHyperspecialisation: [ Cargo, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -86,9 +87,10 @@
   skills:
     Combat: 6
     Engineering: 8
+    ToolSkill: 8
     Medical: 4
     Endurance: 3
-  specialties: [ Engineering ]
+  specialties: [ Engineering, ToolSkill ]
   ignoredHyperspecialisation: [ Combat, Medical, Endurance ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
@@ -112,9 +114,10 @@
     Cargo: 8
     Combat: 8
     Engineering: 8
+    ToolSkill: 8
     Medical: 8
     Endurance: 4
-  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance ]
+  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -126,6 +129,7 @@
     Combat: 2
     Command: 10
     Engineering: 2
+    ToolSkill: 2
     Medical: 2
     Endurance: 2
   specialties: [ Command ]
@@ -162,6 +166,7 @@
     Combat: 4
     Command: 6
     Engineering: 4
+    ToolSkill: 4
     Medical: 4
     Endurance: 2
   specialties: [ Command ]
@@ -176,6 +181,7 @@
     Combat: 2
     Command: 4
     Engineering: 2
+    ToolSkill: 2
     Medical: 2
     Endurance: 2
   specialties: [ Command ]
@@ -187,7 +193,8 @@
   jobs: [ AtmosphericTechnician, StationEngineer, TechnicalAssistant ]
   skills:
     Engineering: 4
-  specialties: [ Engineering ]
+    ToolSkill: 4
+  specialties: [ Engineering, ToolSkill ]
   departments: [ Crew, Engineering ]
   commands: [ Engineering ]
 
@@ -197,7 +204,8 @@
   skills:
     Command: 4
     Engineering: 6
-  specialties: [ Command, Engineering ]
+    ToolSkill: 6
+  specialties: [ Command, Engineering, ToolSkill ]
   departments: [ Command, Crew, Engineering ]
   commands: [ Engineering ]
 
@@ -240,6 +248,7 @@
     Cargo: 4
     Combat: 4
     Engineering: 4
+    ToolSkill: 4
     Medical: 4
     Endurance: 2
   departments: [ Silicon ]
@@ -249,8 +258,8 @@
   id: ScienceStaff
   jobs: [ ResearchAssistant, Scientist ]
   skills:
-    Engineering: 4
-  specialties: [ Engineering ]
+    ToolSkill: 4
+  specialties: [ ToolSkill ]
   departments: [ Crew, Science ]
   commands: [ Science ]
 
@@ -258,9 +267,9 @@
   id: ResearchDirector
   jobs: [ ResearchDirector ]
   skills:
-    Engineering: 6
+    ToolSkill: 6
     Command: 4
-  specialties: [ Engineering, Command ]
+  specialties: [ ToolSkill, Command ]
   departments: [ Command, Crew, Science ]
   commands: [ Science, Silicon ]
 
@@ -308,9 +317,9 @@
   id: Roboticist
   jobs: [ Roboticist ]
   skills:
-    Engineering: 4
+    ToolSkill: 4
     Medical: 2
-  specialties: [ Engineering ]
+  specialties: [ ToolSkill ]
   ignoredHyperspecialisation: [ Medical ]
   departments: [ Crew, Science ]
   commands: [ Science ]
@@ -321,10 +330,10 @@
   skills:
     Combat: 6
     Medical: 4
-    Engineering: 4
+    ToolSkill: 4
     Endurance: 3
   specialties: [ Combat, Endurance ]
-  ignoredHyperspecialisation: [ Medical, Engineering ]
+  ignoredHyperspecialisation: [ Medical, ToolSkill ]
   departments: [ CentralCommand, Command ]
   commands: [ CentralCommand ]
 
@@ -335,9 +344,10 @@
     Cargo: 8
     Combat: 8
     Engineering: 8
+    ToolSkill: 8
     Medical: 8
     Endurance: 4
-  specialties: [ Cargo, Combat, Engineering, Medical, Endurance ]
+  specialties: [ Cargo, Combat, Engineering, Medical, Endurance,ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -356,10 +366,10 @@
   skills:
     Combat: 2
     Medical: 4
-    Engineering: 2
+    ToolSkill: 2
     Endurance: 2
   specialties: [ Combat, Endurance ]
-  ignoredHyperspecialisation: [ Medical, Engineering ]
+  ignoredHyperspecialisation: [ Medical, ToolSkill ]
   departments: [ Crew, Medical, Security ]
   commands: [ Security ]
 
@@ -369,8 +379,8 @@
   skills:
     Cargo: 2
     Combat: 2
-    Command: 2
     Engineering: 2
+    ToolSkill: 2
     Medical: 2
     Endurance: 2
   departments: [ Command, Crew ]
@@ -412,6 +422,7 @@
     Combat: -5
     Command: 8
     Engineering: 2
+    ToolSkill: 2
     Medical: 10
     Endurance: 5
   specialties: [ Cargo, Command, Medical ]
@@ -474,9 +485,10 @@
     Cargo: 6
     Combat: 6
     Engineering: 6
+    ToolSkill: 6
     Medical: 6
     Endurance: 3
-  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance ]
+  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -486,10 +498,11 @@
   skills:
     Combat: 6
     Engineering: 6
+    ToolSkill: 6
     Medical: 4
     Endurance: 3
   specialties: [ Engineering ]
-  ignoredHyperspecialisation: [ Combat, Medical,Endurance ]
+  ignoredHyperspecialisation: [ Combat, Medical,Endurance, ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
 
@@ -498,10 +511,10 @@
   jobs: [ NanoTrasenSpectre ]
   skills:
     Combat: 10
-    Engineering: 4
+    ToolSkill: 4
     Medical: 4
     Endurance: 5
-  specialties: [ Combat, Engineering, Medical, Endurance ]
+  specialties: [ Combat, ToolSkill, Medical, Endurance ]
   departments: [ InternalAffairs ]
   commands: [ InternalAffairs ]
 
@@ -511,7 +524,8 @@
   skills:
     Command: 2
     Engineering: 4
-  specialties: [ Command, Engineering ]
+    ToolSkill: 4
+  specialties: [ Command, Engineering, ToolSkill ]
   ignoredHyperspecialisation: [ Command ]
   departments: [ Crew, Engineering ]
   commands: [ Engineering ]
@@ -540,8 +554,8 @@
   jobs: [ ScienceProfessor ]
   skills:
     Command: 2
-    Engineering: 4
-  specialties: [ Engineering ]
+    ToolSkill: 4
+  specialties: [ ToolSkill ]
   ignoredHyperspecialisation: [ Command ]
   departments: [ Crew, Science ]
   commands: [ Science ]
@@ -576,9 +590,9 @@
   skills:
     Combat: 8
     Medical: 4
-    Engineering: 4
+    ToolSkill: 4
     Endurance: 4
-  specialties: [ Engineering ]
+  specialties: [ ToolSkill ]
   ignoredHyperspecialisation: [ Medical, Combat, Endurance ]
   departments: [ SpecialOperation ]
   commands: [ SpecialOperation ]
