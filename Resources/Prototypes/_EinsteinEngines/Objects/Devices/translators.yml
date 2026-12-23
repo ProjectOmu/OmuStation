@@ -222,6 +222,8 @@
   components:
   - type: HandheldTranslator
     spoken:
+    - TauCetiBasic
+    understood:
     - Cat
     - Dog
     - Fox
@@ -238,7 +240,7 @@
     - Hissing
     - Deer
     - Carptongue # goob edit - carp language
-    understood:
+    requires:
     - TauCetiBasic
     setLanguageOnInteract: false
 
