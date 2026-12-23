@@ -3,6 +3,7 @@ using Content.Server.Speech.Components;
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.Mind.Components;
+using Content.Shared.NPC.Systems; // Omu
 
 namespace Content.Server.EntityEffects.Effects;
 
@@ -13,8 +14,18 @@ namespace Content.Server.EntityEffects.Effects;
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
 public sealed partial class MakeSentientEntityEffectSystem : EntityEffectSystem<MetaDataComponent, MakeSentient>
 {
+    [Dependency] private readonly NpcFactionSystem _npcFactionSystem = default!; // Omu
+    
     protected override void Effect(Entity<MetaDataComponent> entity, ref EntityEffectEvent<MakeSentient> args)
     {
+        // Omu start
+        var nanotrasenFaction = "NanoTrasen";
+        if (_npcFactionSystem.IsFactionHostile(nanotrasenFaction, entity.Owner)) // If its hostile to NT then don't allow cognizine to work (Without using xenobio to pacify the mob first)
+        {
+            return;
+        }
+        // Omu end
+    
         // Let affected entities speak normally to make this effect different from, say, the "random sentience" event
         // This also works on entities that already have a mind
         // We call this before the mind check to allow things like player-controlled mice to be able to benefit from the effect
