@@ -226,50 +226,6 @@
       - tomato
       - spicy
 
-- type: entity
-  parent: BasePlushie
-  id: PlushieNagollOmuStaff
-  name: loming plushie
-  description: A happy, dumb little caged plushie. He likes playing music on his super synth!
-  components:
-  - type: Sprite
-    sprite: _Omu/Objects/Fun/Plushies/nagoll.rsi
-    state: icon
-  - type: Item
-    sprite: _Omu/Objects/Fun/Plushies/nagoll.rsi
-  - type: Clothing
-    quickEquip: false
-    sprite: _Omu/Objects/Fun/Plushies/nagoll.rsi
-    slots:
-    - HEAD
-  - type: EmitSoundOnPickup
-    sound:
-      collection: Trill
-  - type: EmitSoundOnUse
-    sound:
-      collection: Trill
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_EinsteinEngines/Voice/Shadowkin/wurble.ogg
-  - type: EmitSoundOnTrigger
-    sound:
-      collection: Trill
-  - type: EmitSoundOnCollide
-    sound:
-      path: /Audio/_Floofstation/Voice/Avali/avali_cry.ogg
-  - type: Edible
-    requiresSpecialDigestion: true
-  - type: MeleeWeapon
-    wideAnimationRotation: 180
-    soundHit:
-      path: /Audio/_EinsteinEngines/Voice/Shadowkin/wurble.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 15
 
 - type: entity
   parent: BasePlushie
@@ -1091,3 +1047,101 @@
   id: PlushieLizardJobWrestler
   name: wrestler lizard plushie
   description: An adorable stuffed toy, now mass-produced by the Nanotrasen Wrestling Federation for the low low price of 49.99 spesos.
+
+- type: entity
+  parent: PlushieLizard
+  id: PlushieSniffsOmuStaff
+  name: sniffs-the-glue plushie
+  description: This plushie feels heavy... is... is it sopping wet with milk?
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/sniffs.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnUse
+    sound:
+      collection: Yip
+  - type: EmitSoundOnActivate
+    sound:
+      collection: Yip
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: Yip
+  - type: EmitSoundOnLand
+    sound:
+      collection: Yip
+  - type: EmitSoundOnCollide
+    sound: /Audio/Effects/hit_kick.ogg
+  - type: Edible
+    edible: Drink # Namesake. This entity is a sort of cup you can drink directly from.
+    solution: &sol drink # solution name alias
+    destroyOnEmpty: false
+    useSound:
+      collection: Yip
+  - type: MeleeWeapon
+    soundHit:
+      collection: Yip
+  - type: DrainableSolution
+    solution: *sol
+  - type: Spillable
+    solution: *sol
+  - type: ExaminableSolution
+    solution: *sol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Milk
+          Quantity: 30
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 1
+    duration: 60
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieWaterOmuStaff
+  name: helen lowstetter plushie
+  description: Not much smaller than the real thing.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/helen.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnPickup
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnUse
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnActivate
+    sound:
+      collection: Trill
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: HarpyCaws
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ResomiScrees
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      collection: ResomiSquawk
+  - type: TileFrictionModifier
+    modifier: 0.005

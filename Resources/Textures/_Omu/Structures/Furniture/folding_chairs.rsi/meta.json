@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Textures by HotPotFam (Discord)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "blue_bean_chair",
+			"directions": 4
+        },
+        {
+            "name": "blue_bean_chair_folded"
+        },
+        {
+            "name": "blue_bean_chair_storage"
+        },
+        {
+            "name": "yellow_bean_chair",
+			"directions": 4
+        },
+        {
+            "name": "yellow_bean_chair_folded"
+
+        },
+        {
+            "name": "yellow_bean_chair_storage"
+        },
+        {
+            "name": "slime_bean_chair",
+			"directions": 4
+        },
+        {
+            "name": "slime_bean_chair_folded"
+        },
+        {
+            "name": "slime_bean_chair_storage"
+        },
+        {
+            "name": "crate_chair",
+			"directions": 4
+        },
+        {
+            "name": "crate_chair_folded"
+        },
+        {
+            "name": "crate_chair_storage"
+        }
+    ]
+}

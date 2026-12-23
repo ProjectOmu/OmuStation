@@ -95,6 +95,19 @@
   - FlippoLighter
   - Vape
   - MysteryStaffPlushieBox
+  - ClothingEarmuffsPink
+  - ClothingEarmuffsBlue
+  - ClothingEarmuffsGreen
+  - ClothingEarmuffsBlack
+  - ClothingEarmuffsWhite
+  - ClothingHatHairRibbon
+  - ClothingHatHairIceCream
+  - ClothingHatHairPinkClip
+  - ClothingHatHairBlueClip
+  - ClothingHatHairYellowClip
+  - ClothingHatHairWhiteClip
+  - ClothingHatHairBlackClip
+  - ClothingHatHairPinkFlowers
   # Omu end
   - TowelColorBlack
   - TowelColorRed
@@ -122,6 +135,15 @@
   - CardBoxTarot
   # End Imp Additions
   - MusicianMemoryLeek  #Omu - Horrid miku
+  # omu start - chairs as selectable trinket
+  - ChairFoldingSpawnFolded
+  - ChairLizardSpawnFolded
+  - ChairStepLadderSpawnFolded
+  - ChairCrateSpawnFolded
+  - ChairBlueBeanSpawnFolded
+  - ChairYellowBeanSpawnFolded
+  - ChairSlimeBeanSpawnFolded
+  # omu end - chairs as selectable trinket
 
 - type: loadoutGroup
   id: Glasses
@@ -949,6 +971,7 @@
   - MusicalLung #OMU
   - ReverseCymbals #OMU
   - Seashell #OMU
+  - Squawkarina #OMU
   - Marmonica # OMU
   - Wehpet #OMU
   - BikeHorn #OMU
@@ -1720,9 +1743,11 @@
   id: DetectiveJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2 # Omu - was 1
   loadouts:
   - LizardPlushieDetective
   - SecStar
+  - DetectiveTrinketVeteranDetectivesFlask # Omu
 
 - type: loadoutGroup
   id: SecurityCadetJumpsuit

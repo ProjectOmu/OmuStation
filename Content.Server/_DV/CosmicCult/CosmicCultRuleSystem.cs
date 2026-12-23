@@ -186,6 +186,7 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
 
             var sender = Loc.GetString("cosmiccult-announcement-sender");
             var mapData = _map.GetMap(_transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()));
+            component.CultMap = _transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()); // Omu -- Setting map ID so we can check it later; See function EndRoundVoid
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-pre-finale-progress"), sender, false, null, Color.FromHex("#4cabb3"));
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-pre-finale-warning"), null, false, null, Color.FromHex("#cae8e8"));
             _audio.PlayGlobal(_tier3Sound, Filter.Broadcast(), false, AudioParams.Default);
@@ -440,20 +441,19 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
 
     private void EndRoundVoid(EntityUid player, EntityCoordinates spawnTgt, CosmicCultRuleComponent cultRule)
     {
-        if (!_mind.TryGetMind(player, out var mind, out _) || _mobStateSystem.IsDead(player))
+        if (!_mind.TryGetMind(player, out var mind, out _) || _mobStateSystem.IsDead(player)
+            || Transform(player).MapID != cultRule.CultMap) // Omu
             return;
-        if (cultRule.Cultists.Contains(player))
-        {
-            var mob = Spawn(cultRule.CosmicAscended, spawnTgt);
-            _mind.TransferTo(mind, mob);
-            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ascendant", ("name", player))); //Renames cultists' ascendant forms to "[CharacterName], Ascendant"
-        }
-        else
-        {
-            var mob = Spawn(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
-            _mind.TransferTo(mind, mob);
-            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames non-cultists to "[CharacterName], Malign"
-        }
+
+        // Omu start
+        bool isCultist = cultRule.Cultists.Contains(player);
+        var mob = Spawn(isCultist? cultRule.CosmicAscended : _rand.Pick(cultRule.CosmicMobs), spawnTgt);
+        _mind.TransferTo(mind, mob);
+        // Renames cultists' ascendant forms to "[CharacterName], Ascendant"
+        // Renames non-cultists to "[CharacterName], Malign"
+        _metaData.SetEntityName(mob, Loc.GetString(isCultist? "cosmiccult-astral-ascendant" : "cosmiccult-astral-minion", ("name", player)));
+        // Omu end
+
         Spawn(cultRule.WarpVFX, spawnTgt);
         Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
@@ -684,8 +684,9 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
             }
 
             _monument.MonumentTier3(uid);
+            cult.Comp.CurrentTier = 3; // Omu
             _monument.UpdateMonumentReqsForTier(uid, cult.Comp.CurrentTier);
-            cult.Comp.CurrentTier = 3;
+            // cult.Comp.CurrentTier = 3; Omu removed
 
             cult.Comp.Tier3DelayTimer = _timing.CurTime + _t3RevealDelay;
         }

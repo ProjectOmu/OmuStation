@@ -54,7 +54,8 @@ ghost-role-information-nonantagonist-rules = You are [color={role-type-crew-alig
                                              You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
                                              You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
                                              You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
-ghost-role-information-freeagent-rules = You are a [color={role-type-free-agent-color}][bold]{role-type-free-agent-name}[/bold][/color]. You are free to act as either an antagonist or a non-antagonist.
+ghost-role-information-freeagent-rules = You are a [color={role-type-free-agent-color}][bold]{role-type-free-agent-name}[/bold][/color]. Free agents may act outside the realm of regular crew-sided roles; however, [bold]free agents should still prioritize their own life above all[/bold].
+                                         Ask in admin help (F1) before taking [color={role-type-solo-antagonist-color}][bold]any action that may have significant impact[/bold][/color] on the round. Significance is defined by any action that may require extensive efforts to reverse or prevent by crew-sided roles.
                                          You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
                                          You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
                                          You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
