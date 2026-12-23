@@ -1,4 +1,5 @@
 # Generation presets for gas deposits
+# omu start buffs all values and adds valuable gas deposits because this is not worth the hustle
 - type: gasDeposit
   id: AirLike
   gases:
@@ -6,11 +7,16 @@
   - 15000, 20000  # nitrogen
   -     0,  1500  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   -     0,   500  # ammonia
   -     0,   200  # nitrous oxide
-  -     0,     0  # frezon
+  -     0,     1  # frezon # frezon leak medbay
+  -     0,     0  # BZ
+  -     0,     0  # Healium
+  -     0,     0  # Nitrium
+  -     0,     0  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyNitrogen
@@ -19,11 +25,16 @@
   - 20000, 25000  # nitrogen
   -     0,  1500  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   -     0,   500  # ammonia
   -     0,   200  # nitrous oxide
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyOxygen
@@ -32,11 +43,15 @@
   -     0,  2000  # nitrogen
   -     0,  1500  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   -     0,   500  # ammonia
   -     0,   200  # nitrous oxide
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
 
 - type: gasDeposit
   id: MostlyCarbonDioxide
@@ -45,11 +60,16 @@
   -     0,  1500  # nitrogen
   - 20000, 25000  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   -     0,   500  # ammonia
   -     0,   200  # nitrous oxide
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyNitrousOxide
@@ -58,11 +78,16 @@
   -     0,  1500  # nitrogen
   -     0,   200  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   -     0,   500  # ammonia
   - 20000, 25000  # n2o
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyAmmonia
@@ -71,11 +96,16 @@
   -     0,  1500  # nitrogen
   -     0,   200  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,   500  # water vapor
   - 20000, 25000  # ammonia
   -     0,   500  # n2o
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyWaterVapor
@@ -84,11 +114,16 @@
   -     0,  1500  # nitrogen
   -     0,   200  # carbon dioxide
   -     0,   200  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   - 20000, 25000  # water vapor
   -     0,   500  # ammonia
   -     0,   500  # n2o
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MostlyPlasma
@@ -97,11 +132,16 @@
   -     0,  2000  # nitrogen
   -     0,   200  # carbon dioxide
   - 15000, 20000  # plasma
-  -     0,    50  # tritium
+  -     0,   100  # tritium
   -     0,  3000  # water vapor
   -     0,  2000  # ammonia
   -     0,  1000  # n2o
-  -     0,     0  # frezon
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
 
 - type: gasDeposit
   id: MuddleEven
@@ -110,11 +150,16 @@
   -  2000,  4000  # nitrogen
   -  2000,  4000  # carbon dioxide
   -  2000,  4000  # plasma
-  -     0,   400  # tritium
+  -     0,   100  # tritium
   -  2000,  4000  # water vapor
   -  2000,  4000  # ammonia
   -  2000,  4000  # n2o
-  -     0,     0  # frezon
+  -     0,   400  # frezon
+  -     0,   400  # BZ
+  -     0,   400  # Healium
+  -     0,   400  # Nitrium
+  -     0,  1000  # pluoxium
+
 
 - type: gasDeposit
   id: MuddlePlasma
@@ -127,4 +172,113 @@
   -  1000,  2000  # water vapor
   -  1000,  2000  # ammonia
   -  2000,  4000  # n2o
-  -     0,     0  # frezon
+  -     0,   300  # frezon
+  -     0,   200  # BZ
+  -     0,   200  # Healium
+  -     0,   200  # Nitrium
+  -     0,   500  # pluoxium
+
+
+- type: gasDeposit
+  id: MostlyFrezon
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  -     0,   100  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  - 10000, 15000  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
+
+- type: gasDeposit
+  id: MostlyTritium
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  - 15000, 20000  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
+- type: gasDeposit
+  id: MostlyBZ
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  -     0,   100  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  -     0,    50  # frezon
+  -  5000,  8000  # BZ # please dont kill everyone
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
+- type: gasDeposit
+  id: MostlyNitrium
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  -     0,   100  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -  8000, 10000  # Nitrium
+  -     0,    10  # pluoxium
+
+- type: gasDeposit
+  id: MostlyHealium
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  -     0,   100  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  - 10000, 12000  # Healium
+  -     0,    10  # Nitrium
+  -     0,    10  # pluoxium
+
+- type: gasDeposit
+  id: MostlyPluoxium
+  gases:
+  -     0,  1000  # oxygen
+  -     0,  2000  # nitrogen
+  -     0,   200  # carbon dioxide
+  -     0,   200  # plasma
+  -     0,   100  # tritium
+  -     0,  3000  # water vapor
+  -     0,  2000  # ammonia
+  -     0,  1000  # n2o
+  -     0,    50  # frezon
+  -     0,    10  # BZ
+  -     0,    10  # Healium
+  -     0,    10  # Nitrium
+  -  10000, 20000  # pluoxium
+# omu end 

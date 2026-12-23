@@ -157,6 +157,66 @@
     depositPrototype: MuddlePlasma
   - type: Sprite
     color: "#F0DDF0"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositFrezon
+  suffix: Frezon
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyFrezon
+  - type: Sprite
+    color: "#3a758c"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositTritium
+  suffix: Tritium 
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyTritium
+  - type: Sprite
+    color: "#66ff33"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositBZ
+  suffix: BZ
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyBZ
+  - type: Sprite
+    color: "#9370db"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositNitrium
+  suffix: Nitrium
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyNitrium
+  - type: Sprite
+    color: "#90560b"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositHealium
+  suffix: Healium
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyHealium
+  - type: Sprite
+    color: "#90560b"
+
+- type: entity
+  parent: BaseGasDeposit
+  id: GasDepositPluoxium
+  suffix: Pluoxium
+  components:
+  - type: RandomGasDeposit
+    depositPrototype: MostlyPluoxium
+  - type: Sprite
+    color: "#7b68ee"
 # endregion Standard Deposits
 
 # region Very Small Deposits
@@ -229,6 +289,48 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaVerySmall
   suffix: Muddled P+, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositFrezon
+  id: GasDepositFrezonVerySmall
+  suffix: Frezon, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositTritium
+  id: GasDepositTritiumVerySmall
+  suffix: Tritium, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositBZ
+  id: GasDepositBZVerySmall
+  suffix: BZ, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositNitrium
+  id: GasDepositNitriumVerySmall
+  suffix: Nitrium, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositHealium
+  id: GasDepositHealiumVerySmall
+  suffix: Healium, Very Small
+
+- type: entity
+  parent:
+  - BaseGasDepositVerySmall
+  - GasDepositPluoxium
+  id: GasDepositPluoxiumVerySmall
+  suffix: Pluoxium, Very Small
 # endregion Very Small Deposits
 
 # region Small Deposits
@@ -301,6 +403,48 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaSmall
   suffix: Muddled P+, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositFrezon
+  id: GasDepositFrezonSmall
+  suffix: Frezon, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositTritium
+  id: GasDepositTritiumSmall
+  suffix: Tritium, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositBZ
+  id: GasDepositBZSmall
+  suffix: BZ, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositNitrium
+  id: GasDepositNitriumSmall
+  suffix: Nitrium, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositHealium
+  id: GasDepositHealiumSmall
+  suffix: Healium, Small
+
+- type: entity
+  parent:
+  - BaseGasDepositSmall
+  - GasDepositPluoxium
+  id: GasDepositPluoxiumSmall
+  suffix: Pluoxium, Small
 # endregion Small Deposits
 
 # region Large Deposits
@@ -373,6 +517,48 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaLarge
   suffix: Muddled P+, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositFrezon
+  id: GasDepositFrezonLarge
+  suffix: Frezon, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositTritium
+  id: GasDepositTritiumLarge
+  suffix: Tritium, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositBZ
+  id: GasDepositBZLarge
+  suffix: BZ, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositNitrium
+  id: GasDepositNitriumLarge
+  suffix: Nitrium, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositHealium
+  id: GasDepositHealiumLarge
+  suffix: Healium, Large
+
+- type: entity
+  parent:
+  - BaseGasDepositLarge
+  - GasDepositPluoxium
+  id: GasDepositPluoxiumLarge
+  suffix: Pluoxium, Large
 # endregion Large Deposits
 
 # region Very Large Deposits
@@ -445,6 +631,48 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaVeryLarge
   suffix: Muddled P+, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositFrezon
+  id: GasDepositFrezonVeryLarge
+  suffix: Frezon, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositTritium
+  id: GasDepositTritiumVeryLarge
+  suffix: Tritium, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositBZ
+  id: GasDepositBZVeryLarge
+  suffix: BZ, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositNitrium
+  id: GasDepositNitriumVeryLarge
+  suffix: Nitrium, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositHealium
+  id: GasDepositHealiumVeryLarge
+  suffix: Healium, Very Large
+
+- type: entity
+  parent:
+  - BaseGasDepositVeryLarge
+  - GasDepositPluoxium
+  id: GasDepositPluoxiumVeryLarge
+  suffix: Pluoxium, Very Large
 # endregion Very Large Deposits
 
 # Debug item for detecting gas deposits
