@@ -58,7 +58,11 @@ jobs:
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --logger "console;verbosity=detailed" --blame-hang-timeout 15m --blame-hang-dump-type none --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
+        --logger "console;verbosity=normal" `
+        --blame-hang-timeout 15m --blame-hang-dump-type none `
+        --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest" `
+        -- NUnit.MapWarningTo=Failed
 
     - name: Run Mem-Heavy Content.IntegrationTests
       shell: pwsh
