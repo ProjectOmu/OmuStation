@@ -899,7 +899,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString(meWrapMessage,
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // Goob - Fix (malformed markup throws)
+            ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(action)))); // Goob - Fix (malformed markup throws)
 
         if (checkEmote && !TryEmoteChatInput(source, action))
             return;
