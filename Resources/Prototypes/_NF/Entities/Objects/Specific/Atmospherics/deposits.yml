@@ -157,7 +157,7 @@
     depositPrototype: MuddlePlasma
   - type: Sprite
     color: "#F0DDF0"
-
+# omu start
 - type: entity
   parent: BaseGasDeposit
   id: GasDepositFrezon
@@ -217,6 +217,7 @@
     depositPrototype: MostlyPluoxium
   - type: Sprite
     color: "#7b68ee"
+# omu end
 # endregion Standard Deposits
 
 # region Very Small Deposits
@@ -289,7 +290,7 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaVerySmall
   suffix: Muddled P+, Very Small
-
+# omu start
 - type: entity
   parent:
   - BaseGasDepositVerySmall
@@ -331,6 +332,7 @@
   - GasDepositPluoxium
   id: GasDepositPluoxiumVerySmall
   suffix: Pluoxium, Very Small
+# omu end
 # endregion Very Small Deposits
 
 # region Small Deposits
@@ -403,7 +405,7 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaSmall
   suffix: Muddled P+, Small
-
+# omu start
 - type: entity
   parent:
   - BaseGasDepositSmall
@@ -445,6 +447,7 @@
   - GasDepositPluoxium
   id: GasDepositPluoxiumSmall
   suffix: Pluoxium, Small
+# omu end
 # endregion Small Deposits
 
 # region Large Deposits
@@ -517,7 +520,7 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaLarge
   suffix: Muddled P+, Large
-
+# omy start
 - type: entity
   parent:
   - BaseGasDepositLarge
@@ -559,6 +562,7 @@
   - GasDepositPluoxium
   id: GasDepositPluoxiumLarge
   suffix: Pluoxium, Large
+# omu end
 # endregion Large Deposits
 
 # region Very Large Deposits
@@ -631,7 +635,7 @@
   - GasDepositMuddlePlasma
   id: GasDepositMuddlePlasmaVeryLarge
   suffix: Muddled P+, Very Large
-
+# omu start
 - type: entity
   parent:
   - BaseGasDepositVeryLarge
@@ -673,6 +677,7 @@
   - GasDepositPluoxium
   id: GasDepositPluoxiumVeryLarge
   suffix: Pluoxium, Very Large
+# omu end
 # endregion Very Large Deposits
 
 # Debug item for detecting gas deposits
