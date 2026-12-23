@@ -43,3 +43,52 @@
   - type: Appearance
   - type: Gun
     fireRate: 6
+
+
+
+- type: entity
+  parent: [BaseWeaponRifle, BaseSecurityContraband] # Ok so like. The videos I was shown of this weapon, EVERY single one of them they have two hands firmly on the weapon. But it's chambered as an SMG. SMGs, by default are one handed weapons for SOME fucking reason so yeah. :3
+  id: WeaponRifleRemingtonM81
+  name: Remington M81
+  description: A barbaric, ancient instrument of destruction that has been passed down from HOS to HOS. It fires .30 LRM and is approximately 800 years old based on our estimates.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Rifles/QBZ-24.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Omu/Objects/Weapons/Guns/Rifles/QBZ-24.rsi
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolSubMachineGun
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazinePistolSubMachineGun
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgePistol
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgePistol
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Gun
+    fireRate: 6
+    damageModifier: 1.2
