@@ -86,6 +86,7 @@
   - type: SlaughterDemon # main component
     speedModWalk: 2.0 # OMU
     speedModRun: 2.0 # OMU
+    nextUpdate: 4s # OMU
     bloodCrawlSounds:
       collection: bloodCrawl
       params:
