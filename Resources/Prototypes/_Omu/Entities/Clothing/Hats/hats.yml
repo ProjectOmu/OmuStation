@@ -389,9 +389,20 @@
   description: A hard hat, painted in black, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: _Omu/Clothing/Hats/hardhat_black.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/black.rsi
   - type: Clothing
-    sprite: _Omu/Clothing/Hats/hardhat_black.rsi
+    sprite: _Omu/Clothing/Head/Hardhats/black.rsi
+
+- type: entity
+  parent: ClothingHeadHatHardhatBase
+  id: ClothingHeadHatHardhatPurple
+  name: purple hard hat
+  description: A hard hat, painted in purple, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hardhats/purple.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hardhats/purple.rsi
 
 - type: entity
   parent: [ ClothingHeadBase, BaseCentcommContraband ]

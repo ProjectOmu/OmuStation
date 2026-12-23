@@ -624,7 +624,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             Comp<FingerprintComponent>(newEnt).Fingerprint = data.Fingerprint;
             Comp<DnaComponent>(newEnt).DNA = data.DNA;
             _humanoid.CloneAppearance(data.Appearance.Owner, newEnt);
-            _metaData.SetEntityName(newEnt, data.Name);
+            _metaData.SetEntityName(newEnt, data.Name,raiseEvents:false); // #Omu dont change ID name with the changeling, there is risk to transforming
             // Omu start
             var formAssumed = new ChangelingFormAssumedEvent(data.Appearance.Owner);
             RaiseLocalEvent(newEnt, ref formAssumed);
