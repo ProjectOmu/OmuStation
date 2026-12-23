@@ -69,6 +69,7 @@
   - type: SkillGranting
     skills:
       Engineering: 4
+      ToolSkill: 4
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, EngineeringSkilltrainer ]
@@ -213,6 +214,8 @@
       Combat: 10
       Command: 10
       Engineering: 10
+      ToolSkill: 10
+      Janitorial: 10
       Medical: 10
 
 - type: entity
@@ -224,7 +227,7 @@
   - type: SkillGranting
     skills:
       Combat: 6
-      Engineering: 4
+      ToolSkill: 4
       Medical: 2
   - type: Sprite
     sprite: _Omu/Objects/SkillTrainers/NinjaSkillTrainer.rsi
