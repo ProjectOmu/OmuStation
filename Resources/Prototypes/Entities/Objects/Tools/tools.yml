@@ -382,7 +382,7 @@
 - type: entity
   id: RCD
   # parent: [ BaseItem, BaseEngineeringContraband ] # Omu
-  parent: [ BaseItem, BaseEngineeringContraband, BaseEngineeringSkillHard ] # Omu
+  parent: [ BaseItem, BaseEngineeringContraband, BaseEngineeringSkill ] # Omu
   name: RCD
   description: The rapid construction device can be used to quickly place and remove various station structures and fixtures. Requires compressed matter to function.
   components:
@@ -436,6 +436,8 @@
   - type: Tag
     tags:
     - DroneUsable # Goobstation
+  - type: SkillRequirement #OMU HARD skill requirment you NEED SL 1 to use this item
+    requiredSkill: [ Engineering ]
 
 - type: entity
   id: RPD
