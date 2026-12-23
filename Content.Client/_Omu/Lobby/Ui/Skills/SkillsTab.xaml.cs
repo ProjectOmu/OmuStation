@@ -121,6 +121,7 @@ public sealed partial class SkillsTab : BoxContainer
             row.LevelLabel.Text = row.Allocated.ToString();
             row.Minus.Disabled = row.Allocated == 0;
             row.Plus.Disabled = remaining <= 0;
+            row.Plus.Disabled = row.Allocated + 1 > _maxPointsInSkill;
             row.Warning.Visible = !AppliesToTopJobs(row);
         }
 
