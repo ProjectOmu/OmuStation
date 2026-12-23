@@ -11384,3 +11384,11 @@ Entries:
       message: opening gifts now gives the station budget a small boost.
   id: 1448
   time: '2026-12-22T16:23:22.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Cogni working on hostile mobs again, it now requires mobs to be
+        non-hostile
+  id: 1449
+  time: '2026-12-22T17:58:46.0000000+00:00'
