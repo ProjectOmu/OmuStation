@@ -416,7 +416,7 @@
 
 
 - type: accent
-  id: medieval
+  id: medieval # OMU | Commented out a large amount of replacements, and renumbered a ton aswell, this accent is a shell of its former self and nothing alligns anymore so don't expect it to.
   wordReplacements:
     # OMU | Why is this even here???
     # accent-medieval-words-1: accent-medieval-words-replace-1
@@ -631,18 +631,18 @@
     accent-medieval-words-199: accent-medieval-words-replace-199
     accent-medieval-words-200: accent-medieval-words-replace-200
     accent-medieval-words-201: accent-medieval-words-replace-201
-    # OMU | I HATE FUN
-    # accent-medieval-words-209: accent-medieval-words-replace-209
     accent-medieval-words-202: accent-medieval-words-replace-202
     accent-medieval-words-203: accent-medieval-words-replace-203
+    # OMU | I HATE FUN
+    # accent-medieval-words-209: accent-medieval-words-replace-209
     accent-medieval-words-204: accent-medieval-words-replace-204
     accent-medieval-words-205: accent-medieval-words-replace-205
+    accent-medieval-words-206: accent-medieval-words-replace-206
+    accent-medieval-words-207: accent-medieval-words-replace-207
     # OMU START | Nobody knows what these words mean, and they come up too often in conversation
     # accent-medieval-words-214: accent-medieval-words-replace-214
     # accent-medieval-words-215: accent-medieval-words-replace-215
     # OMU END
-    accent-medieval-words-206: accent-medieval-words-replace-206
-    accent-medieval-words-207: accent-medieval-words-replace-207
     accent-medieval-words-208: accent-medieval-words-replace-208
     accent-medieval-words-209: accent-medieval-words-replace-209
     accent-medieval-words-210: accent-medieval-words-replace-210
@@ -650,14 +650,16 @@
     accent-medieval-words-212: accent-medieval-words-replace-212
     accent-medieval-words-213: accent-medieval-words-replace-213
     accent-medieval-words-214: accent-medieval-words-replace-214
+    accent-medieval-words-215: accent-medieval-words-replace-215
+    accent-medieval-words-216: accent-medieval-words-replace-216
     # OMU START | Weird name, also we don't have assistants anymore
     # accent-medieval-words-225: accent-medieval-words-replace-225
     # accent-medieval-words-226: accent-medieval-words-replace-226
     # accent-medieval-words-227: accent-medieval-words-replace-227
     # accent-medieval-words-228: accent-medieval-words-replace-228
     # OMU END
-    accent-medieval-words-215: accent-medieval-words-replace-215
-    accent-medieval-words-216: accent-medieval-words-replace-216
+    accent-medieval-words-217: accent-medieval-words-replace-217
+    accent-medieval-words-218: accent-medieval-words-replace-218
     # OMU START | Haha get it the joke is sex
     # accent-medieval-words-231: accent-medieval-words-replace-231
     # accent-medieval-words-232: accent-medieval-words-replace-232
@@ -665,8 +667,6 @@
     # accent-medieval-words-234: accent-medieval-words-replace-234
     # accent-medieval-words-235: accent-medieval-words-replace-235
     # OMU END
-    accent-medieval-words-217: accent-medieval-words-replace-217
-    accent-medieval-words-218: accent-medieval-words-replace-218
     accent-medieval-words-219: accent-medieval-words-replace-219
     accent-medieval-words-220: accent-medieval-words-replace-220
     accent-medieval-words-221: accent-medieval-words-replace-221

@@ -447,260 +447,267 @@ accent-medieval-words-replace-122 = Kingsguard
 accent-medieval-words-123 = sorry
 accent-medieval-words-replace-123 = pardon me
 
-accent-medieval-words-124 = apologies
-accent-medieval-words-replace-124 = I repenteth from mine own soul
 
-accent-medieval-words-125 = loneop
-accent-medieval-words-replace-125 = lonesome harbinger o' death
+accent-medieval-words-124 = my sincerest apologies
+accent-medieval-words-replace-124 = I offer mine most sincere apologies
 
-accent-medieval-words-126 = lone op
-accent-medieval-words-replace-126 = lonesome harbinger o' death
+accent-medieval-words-125 = my apologies
+accent-medieval-words-replace-125 = I offer thee mine apologies
 
-accent-medieval-words-127 = guy
-accent-medieval-words-replace-127 = lord
+accent-medieval-words-126 = apologies
+accent-medieval-words-replace-126 = I repenteth from mine own soul
 
-accent-medieval-words-128 = guys
-accent-medieval-words-replace-128 = lords
+accent-medieval-words-127 = loneop
+accent-medieval-words-replace-127 = lonesome harbinger o' death
 
-accent-medieval-words-129 = man
-accent-medieval-words-replace-129 = gent
+accent-medieval-words-128 = lone op
+accent-medieval-words-replace-128 = lonesome harbinger o' death
 
-accent-medieval-words-130 = men
-accent-medieval-words-replace-130 = messieurs
+accent-medieval-words-129 = guy
+accent-medieval-words-replace-129 = lord
 
-accent-medieval-words-131 = blob
-accent-medieval-words-replace-131 = abomination
+accent-medieval-words-130 = guys
+accent-medieval-words-replace-130 = lords
 
-accent-medieval-words-132 = changeling
-accent-medieval-words-replace-132 = abomination
+accent-medieval-words-131 = man
+accent-medieval-words-replace-131 = gent
 
-accent-medieval-words-133 = cling
+accent-medieval-words-132 = men
+accent-medieval-words-replace-132 = messieurs
+
+accent-medieval-words-133 = blob
 accent-medieval-words-replace-133 = abomination
 
-accent-medieval-words-134 = shuttle
-accent-medieval-words-replace-134 = carriage
+accent-medieval-words-134 = changeling
+accent-medieval-words-replace-134 = abomination
 
-accent-medieval-words-135 = bring
-accent-medieval-words-replace-135 = bringeth
+accent-medieval-words-135 = cling
+accent-medieval-words-replace-135 = abomination
 
-accent-medieval-words-136 = price
-accent-medieval-words-replace-136 = fee
+accent-medieval-words-136 = shuttle
+accent-medieval-words-replace-136 = carriage
 
-accent-medieval-words-137 = in the
-accent-medieval-words-replace-137 = i' the
+accent-medieval-words-137 = bring
+accent-medieval-words-replace-137 = bringeth
 
-accent-medieval-words-138 = clowns
-accent-medieval-words-replace-138 = harlequins
+accent-medieval-words-138 = price
+accent-medieval-words-replace-138 = fee
 
-accent-medieval-words-139 = clown
-accent-medieval-words-replace-139 = harlequin
+accent-medieval-words-139 = in the
+accent-medieval-words-replace-139 = i' the
 
-accent-medieval-words-140 = botanists
-accent-medieval-words-replace-140 = farmers
+accent-medieval-words-140 = clowns
+accent-medieval-words-replace-140 = harlequins
 
-accent-medieval-words-141 = med bay
-accent-medieval-words-replace-141 = the Apothecary
+accent-medieval-words-141 = clown
+accent-medieval-words-replace-141 = harlequin
 
-accent-medieval-words-142 = medical
-accent-medieval-words-replace-142 = the Apothecary
+accent-medieval-words-142 = botanists
+accent-medieval-words-replace-142 = farmers
 
-accent-medieval-words-143 = med
-accent-medieval-words-replace-143 = Apothecary
+accent-medieval-words-143 = med bay
+accent-medieval-words-replace-143 = the Apothecary
 
-accent-medieval-words-144 = doctor
-accent-medieval-words-replace-144 = plague doctor
+accent-medieval-words-144 = medical
+accent-medieval-words-replace-144 = the Apothecary
 
-accent-medieval-words-145 = paramed
-accent-medieval-words-replace-145 = traveling apothecary
+accent-medieval-words-145 = med
+accent-medieval-words-replace-145 = Apothecary
 
-accent-medieval-words-146 = paramedic
-accent-medieval-words-replace-146 = traveling apothecary
+accent-medieval-words-146 = doctor
+accent-medieval-words-replace-146 = plague doctor
 
-accent-medieval-words-147 = parameds
-accent-medieval-words-replace-147 = traveling apothecaries
+accent-medieval-words-147 = paramed
+accent-medieval-words-replace-147 = traveling apothecary
 
-accent-medieval-words-148 = cmo
-accent-medieval-words-replace-148 = Head Apothecary
+accent-medieval-words-148 = paramedic
+accent-medieval-words-replace-148 = traveling apothecary
 
-accent-medieval-words-149 = Chief Medical Officer
-accent-medieval-words-replace-149 = Head Apothecary
+accent-medieval-words-149 = parameds
+accent-medieval-words-replace-149 = traveling apothecaries
 
-accent-medieval-words-150 = chem
-accent-medieval-words-replace-150 = potion vendor
+accent-medieval-words-150 = cmo
+accent-medieval-words-replace-150 = Head Apothecary
 
-accent-medieval-words-151 = chemists
-accent-medieval-words-replace-151 = potion sellers
+accent-medieval-words-151 = Chief Medical Officer
+accent-medieval-words-replace-151 = Head Apothecary
 
-accent-medieval-words-152 = alarm
-accent-medieval-words-replace-152 = alarum
+accent-medieval-words-152 = chem
+accent-medieval-words-replace-152 = potion vendor
+
+accent-medieval-words-153 = chemists
+accent-medieval-words-replace-153 = potion sellers
+
+accent-medieval-words-154 = alarm
+accent-medieval-words-replace-154 = alarum
 
 # OMU START | Artificers guild is clearer than wizards tower.
-accent-medieval-words-153 = engi
-accent-medieval-words-replace-153 = Artificer
+accent-medieval-words-155 = engi
+accent-medieval-words-replace-155 = Artificer
 
-accent-medieval-words-154 = engineering
-accent-medieval-words-replace-154 = Artificers' Guild
+accent-medieval-words-156 = engineering
+accent-medieval-words-replace-156 = Artificers' Guild
 
-accent-medieval-words-155 = engineers
-accent-medieval-words-replace-155 = Artificers
+accent-medieval-words-157 = engineers
+accent-medieval-words-replace-157 = Artificers
 
-accent-medieval-words-156 = CE
-accent-medieval-words-replace-156 = Master Artificer
+accent-medieval-words-158 = CE
+accent-medieval-words-replace-158 = Master Artificer
 
-accent-medieval-words-157 = chief engineer
-accent-medieval-words-replace-157 = Master Artificer
+accent-medieval-words-159 = chief engineer
+accent-medieval-words-replace-159 = Master Artificer
 
-accent-medieval-words-158 = atmos tech
-accent-medieval-words-replace-158 = Airwright
+accent-medieval-words-160 = atmos tech
+accent-medieval-words-replace-160 = Airwright
 
-accent-medieval-words-159 = atmos
-accent-medieval-words-replace-159 = The Great Airworks
+accent-medieval-words-161 = atmos
+accent-medieval-words-replace-161 = The Great Airworks
 # OMU END
 
 # OMU | Change "ward" to quarters to avoid setting off auto highlight for warden players
-accent-medieval-words-160 = departments
-accent-medieval-words-replace-160 = quarters
+accent-medieval-words-162 = departments
+accent-medieval-words-replace-162 = quarters
 
-accent-medieval-words-161 = heretic
-accent-medieval-words-replace-161 = blashphemer
+accent-medieval-words-163 = heretic
+accent-medieval-words-replace-163 = blashphemer
 
-accent-medieval-words-162 = heretics
-accent-medieval-words-replace-162 = blasphemers
+accent-medieval-words-164 = heretics
+accent-medieval-words-replace-164 = blasphemers
 
-accent-medieval-words-163 = revolutionaries
-accent-medieval-words-replace-163 = Usurpers
+accent-medieval-words-165 = revolutionaries
+accent-medieval-words-replace-165 = Usurpers
 
-accent-medieval-words-164 = revs
-accent-medieval-words-replace-164 = Usurpers
+accent-medieval-words-166 = revs
+accent-medieval-words-replace-166 = Usurpers
 
-accent-medieval-words-165 = revolution
-accent-medieval-words-replace-165 = coup
+accent-medieval-words-167 = revolution
+accent-medieval-words-replace-167 = coup
 
-accent-medieval-words-166 = head rev
-accent-medieval-words-replace-166 = Deceiver
-
-accent-medieval-words-167 = headrevs
-accent-medieval-words-replace-167 = Deceivers
-
-accent-medieval-words-168 = headrev
+accent-medieval-words-168 = head rev
 accent-medieval-words-replace-168 = Deceiver
 
-accent-medieval-words-169 = zombie
-accent-medieval-words-replace-169 = deadite
+accent-medieval-words-169 = headrevs
+accent-medieval-words-replace-169 = Deceivers
 
-accent-medieval-words-170 = zombies
-accent-medieval-words-replace-170 = deadites
+accent-medieval-words-170 = headrev
+accent-medieval-words-replace-170 = Deceiver
 
-accent-medieval-words-171 = zed
+accent-medieval-words-171 = zombie
 accent-medieval-words-replace-171 = deadite
 
-accent-medieval-words-172 = zeds
+accent-medieval-words-172 = zombies
 accent-medieval-words-replace-172 = deadites
 
-accent-medieval-words-173 = neato
-accent-medieval-words-replace-173 = groovy
+accent-medieval-words-173 = zed
+accent-medieval-words-replace-173 = deadite
 
-accent-medieval-words-174 = chef
-accent-medieval-words-replace-174 = cook
+accent-medieval-words-174 = zeds
+accent-medieval-words-replace-174 = deadites
 
-accent-medieval-words-175 = chefs
-accent-medieval-words-replace-175 = cooks
+accent-medieval-words-175 = neato
+accent-medieval-words-replace-175 = groovy
+
+accent-medieval-words-176 = chef
+accent-medieval-words-replace-176 = cook
+
+accent-medieval-words-177 = chefs
+accent-medieval-words-replace-177 = cooks
 
 # OMU START | Master Artificer instead of arch wizard
-accent-medieval-words-176 = sm
-accent-medieval-words-replace-176 = Master Artificer's Scrying Stone
-
-accent-medieval-words-177 = super matter
-accent-medieval-words-replace-177 = Master Artificer's Scrying Stone
-
-accent-medieval-words-178 = supermatter
+accent-medieval-words-178 = sm
 accent-medieval-words-replace-178 = Master Artificer's Scrying Stone
 
-accent-medieval-words-179 = singularity
-accent-medieval-words-replace-179 = Master Artificer's Inconceivable Orb
+accent-medieval-words-179 = super matter
+accent-medieval-words-replace-179 = Master Artificer's Scrying Stone
 
-accent-medieval-words-180 = singulo
-accent-medieval-words-replace-180 = Master Artificer's Inconceivable Orb
+accent-medieval-words-180 = supermatter
+accent-medieval-words-replace-180 = Master Artificer's Scrying Stone
 
-accent-medieval-words-181 = tesla
-accent-medieval-words-replace-181 = Master Artificer's God-den Thunder Boll
+accent-medieval-words-181 = singularity
+accent-medieval-words-replace-181 = Master Artificer's Inconceivable Orb
 
-accent-medieval-words-182 = tesloose
-accent-medieval-words-replace-182 = thine Artificers hath released yon Master Artificer's God-den Thunder Boll upon yon castle
+accent-medieval-words-182 = singulo
+accent-medieval-words-replace-182 = Master Artificer's Inconceivable Orb
 
-accent-medieval-words-183 = singuloose
-accent-medieval-words-replace-183 = thine Artificers hath released yon Master Artificer's Inconceivable Orb upon yon castle
+accent-medieval-words-183 = tesla
+accent-medieval-words-replace-183 = Master Artificer's God-den Thunder Boll
 
-accent-medieval-words-184 = ball
-accent-medieval-words-replace-184 = boll
+accent-medieval-words-184 = tesloose
+accent-medieval-words-replace-184 = thine Artificers hath released yon Master Artificer's God-den Thunder Boll upon yon castle
 
-accent-medieval-words-185 = tesloosed
-accent-medieval-words-replace-185 = enfreed yon Master Artificer's God-den Thunder Boll
+accent-medieval-words-185 = singuloose
+accent-medieval-words-replace-185 = thine Artificers hath released yon Master Artificer's Inconceivable Orb upon yon castle
 
-accent-medieval-words-186 = singuloosed
-accent-medieval-words-replace-186 = enfreed yon Master Artificer's Inconceivable Orb
+accent-medieval-words-186 = ball
+accent-medieval-words-replace-186 = boll
+
+accent-medieval-words-187 = tesloosed
+accent-medieval-words-replace-187 = enfreed yon Master Artificer's God-den Thunder Boll
+
+accent-medieval-words-188 = singuloosed
+accent-medieval-words-replace-188 = enfreed yon Master Artificer's Inconceivable Orb
 # OMU END
 
-accent-medieval-words-187 = chapel
-accent-medieval-words-replace-187 = sanctuary
+accent-medieval-words-189 = chapel
+accent-medieval-words-replace-189 = sanctuary
 
-accent-medieval-words-188 = church
-accent-medieval-words-replace-188 = temple
+accent-medieval-words-190 = church
+accent-medieval-words-replace-190 = temple
 
-accent-medieval-words-189 = chaplain
-accent-medieval-words-replace-189 = abbot
+accent-medieval-words-191 = chaplain
+accent-medieval-words-replace-191 = abbot
 
-accent-medieval-words-190 = free
-accent-medieval-words-replace-190 = deliver
+accent-medieval-words-192 = free
+accent-medieval-words-replace-192 = deliver
 
-accent-medieval-words-191 = freed
-accent-medieval-words-replace-191 = delivered
+accent-medieval-words-193 = freed
+accent-medieval-words-replace-193 = delivered
 
-accent-medieval-words-192 = freedom
-accent-medieval-words-replace-192 = clearness
+accent-medieval-words-194 = freedom
+accent-medieval-words-replace-194 = clearness
 
-accent-medieval-words-193 = spesos
-accent-medieval-words-replace-193 = shillings
-
-accent-medieval-words-194 = speso
-accent-medieval-words-replace-194 = shilling
-
-accent-medieval-words-195 = money
+accent-medieval-words-195 = spesos
 accent-medieval-words-replace-195 = shillings
 
-accent-medieval-words-196 = dollar
+accent-medieval-words-196 = speso
 accent-medieval-words-replace-196 = shilling
 
-accent-medieval-words-197 = dollars
+accent-medieval-words-197 = money
 accent-medieval-words-replace-197 = shillings
 
-accent-medieval-words-198 = criminal
-accent-medieval-words-replace-198 = ruffian
+accent-medieval-words-198 = dollar
+accent-medieval-words-replace-198 = shilling
 
-accent-medieval-words-199 = shitter
-accent-medieval-words-replace-199 = ruffian
+accent-medieval-words-199 = dollars
+accent-medieval-words-replace-199 = shillings
 
-accent-medieval-words-200 = shitters
-accent-medieval-words-replace-200 = ruffians
+accent-medieval-words-200 = criminal
+accent-medieval-words-replace-200 = ruffian
 
-accent-medieval-words-201 = criminals
-accent-medieval-words-replace-201 = ruffians
+accent-medieval-words-201 = shitter
+accent-medieval-words-replace-201 = ruffian
+
+accent-medieval-words-202 = shitters
+accent-medieval-words-replace-202 = ruffians
+
+accent-medieval-words-203 = criminals
+accent-medieval-words-replace-203 = ruffians
 
 # OMU | I HATE FUN
 # accent-medieval-words-209 = skibidi
 # accent-medieval-words-replace-209 = skee bee dee
 
-accent-medieval-words-202 = nuke
-accent-medieval-words-replace-202 = shell o' holy fire
+accent-medieval-words-204 = nuke
+accent-medieval-words-replace-204 = shell o' holy fire
 
-accent-medieval-words-203 = attacked
-accent-medieval-words-replace-203 = assailed
+accent-medieval-words-205 = attacked
+accent-medieval-words-replace-205 = assailed
 
-accent-medieval-words-204 = rotten
-accent-medieval-words-replace-204 = addle
+accent-medieval-words-206 = rotten
+accent-medieval-words-replace-206 = addle
 
-accent-medieval-words-205 = rotted
-accent-medieval-words-replace-205 = desicrated
+accent-medieval-words-207 = rotted
+accent-medieval-words-replace-207 = desicrated
 
 # OMU START | Nobody knows what these words mean, and they come up too often in conversation
 # accent-medieval-words-214 = busy
@@ -710,32 +717,32 @@ accent-medieval-words-replace-205 = desicrated
 # accent-medieval-words-replace-215 = rapt
 # OMU END
 
-accent-medieval-words-206 = duel
-accent-medieval-words-replace-206 = brawl
+accent-medieval-words-208 = duel
+accent-medieval-words-replace-208 = brawl
 
-accent-medieval-words-207 = fight
-accent-medieval-words-replace-207 = brawl
+accent-medieval-words-209 = fight
+accent-medieval-words-replace-209 = brawl
 
-accent-medieval-words-208 = obliterated
-accent-medieval-words-replace-208 = razed
+accent-medieval-words-210 = obliterated
+accent-medieval-words-replace-210 = razed
 
-accent-medieval-words-209 = obliterate
-accent-medieval-words-replace-209 = raze
+accent-medieval-words-211 = obliterate
+accent-medieval-words-replace-211 = raze
 
-accent-medieval-words-210 = shoot
-accent-medieval-words-replace-210 = fire upon
+accent-medieval-words-212 = shoot
+accent-medieval-words-replace-212 = fire upon
 
-accent-medieval-words-211 = shot at
-accent-medieval-words-replace-211 = fired upon
+accent-medieval-words-213 = shot at
+accent-medieval-words-replace-213 = fired upon
 
-accent-medieval-words-212 = shot
-accent-medieval-words-replace-212 = fired upon
+accent-medieval-words-214 = shot
+accent-medieval-words-replace-214 = fired upon
 
-accent-medieval-words-213 = dance
-accent-medieval-words-replace-213 = do a jig
+accent-medieval-words-215 = dance
+accent-medieval-words-replace-215 = do a jig
 
-accent-medieval-words-214 = danced
-accent-medieval-words-replace-214 = did a jig
+accent-medieval-words-216 = danced
+accent-medieval-words-replace-216 = did a jig
 
 # OMU START | Weird name, also we don't have assistants anymore
 # accent-medieval-words-225 = tider
@@ -750,11 +757,11 @@ accent-medieval-words-replace-214 = did a jig
 # accent-medieval-words-228 = assistants
 # accent-medieval-words-replace-228 = blacksguards
 
-accent-medieval-words-215 = bot
-accent-medieval-words-replace-215 = the farmers
+accent-medieval-words-217 = bot
+accent-medieval-words-replace-217 = the farmers
 
-accent-medieval-words-216 = bartenders
-accent-medieval-words-replace-216 = pubkeepers
+accent-medieval-words-218 = bartenders
+accent-medieval-words-replace-218 = pubkeepers
 
 # OMU START | Haha get it the joke is sex
 # accent-medieval-words-231 = dorms 4
@@ -774,25 +781,19 @@ accent-medieval-words-replace-216 = pubkeepers
 # OMU END
 
 # OMU | Aura...
-accent-medieval-words-217 = atmospherics
-accent-medieval-words-replace-217 = The Great Airworks
+accent-medieval-words-219 = atmospherics
+accent-medieval-words-replace-219 = The Great Airworks
 
-accent-medieval-words-218 = do
-accent-medieval-words-replace-218 = dost
+accent-medieval-words-220 = do
+accent-medieval-words-replace-220 = dost
 
-accent-medieval-words-219 = know
-accent-medieval-words-replace-219 = knoweth
+accent-medieval-words-221 = know
+accent-medieval-words-replace-221 = knoweth
 
 # OMU START
-accent-medieval-words-220 = Blueshield
-accent-medieval-words-replace-220 = Kingsguard
+accent-medieval-words-222 = Blueshield
+accent-medieval-words-replace-222 = Kingsguard
 
-accent-medieval-words-221 = Blue shield
-accent-medieval-words-replace-221 = Kingsguard
-
-accent-medieval-words-222 = my sincerest apologies
-accent-medieval-words-replace-222 = I offer mine most sincere apologies
-
-accent-medieval-words-223 = my apologies
-accent-medieval-words-replace-223 = I offer thee mine apologies
+accent-medieval-words-223 = Blue shield
+accent-medieval-words-replace-223 = Kingsguard
 # OMU END
