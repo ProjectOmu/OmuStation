@@ -34,12 +34,18 @@ public sealed class RestrictedRangeSystem : SharedRestrictedRangeSystem
         var cShape = new ChainShape();
         // Don't need it to be a perfect circle, just need it to be loosely accurate.
         cShape.CreateLoop(Vector2.Zero, range + 0.25f, false, count: 4);
-        _fixtures.TryCreateFixture(
-            boundaryUid,
-            cShape,
-            "boundary",
-            collisionLayer: (int) (CollisionGroup.HighImpassable | CollisionGroup.Impassable | CollisionGroup.LowImpassable),
-            body: boundaryPhysics);
+        // Omu start
+        // separate segments, touching two parts of one big loop crashes debug. the loop also had a hole in the east
+        for (var i = 1; i < cShape.Vertices.Length; i++)
+        {
+            _fixtures.TryCreateFixture(
+                boundaryUid,
+                new EdgeShape(cShape.Vertices[i - 1], cShape.Vertices[i]),
+                $"boundary{i}",
+                collisionLayer: (int) (CollisionGroup.HighImpassable | CollisionGroup.Impassable | CollisionGroup.LowImpassable),
+                body: boundaryPhysics);
+        }
+        // Omu end
         _physics.WakeBody(boundaryUid, body: boundaryPhysics);
         AddComp<BoundaryComponent>(boundaryUid);
         return boundaryUid;

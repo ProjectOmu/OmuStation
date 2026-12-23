@@ -1234,7 +1234,7 @@
       board: [ DoorElectronicsExternal ]
 
 - type: entity
-  parent: AirlockGlassShuttle
+  parent: AirlockGlassShuttleEscapePod # Omu, escape pod red airlock
   id: AirlockExternalGlassShuttleEscape
   suffix: External, Escape 3x4, Glass, Docking
   components:

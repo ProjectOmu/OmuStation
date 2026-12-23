@@ -70,6 +70,7 @@
       emergencyLightColor: DarkViolet
       forceEnableEmergencyLights: true
       shuttleTime: 1200
+      lockEscapePods: true # Omu
     omicron: # Goobstation
       announcement: alert-level-omicron-announcement
       selectable: false
@@ -80,6 +81,7 @@
       emergencyLightColor: Ivory
       forceEnableEmergencyLights: true
       shuttleTime: 2400
+      lockEscapePods: true # Omu
     octarine: # DeltaV - Cosmic Cult
       announcement: alert-level-octarine-announcement
       selectable: false

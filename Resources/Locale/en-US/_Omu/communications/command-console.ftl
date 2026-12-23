@@ -55,6 +55,7 @@ command-console-group-AlertLevel = Alert codes
 command-console-group-Armory = Pods
 command-console-group-GameRule = Response teams
 command-console-group-EmergencyAccess = Station access
+command-console-group-Evacuation = Evacuation
 command-console-group-NukeCodes = Special
 
 command-console-tag-vote = VOTE
@@ -62,12 +63,14 @@ command-console-tag-review = CENTCOMM
 command-console-tag-inbound = INBOUND
 command-console-tag-on = ON
 command-console-tag-used = USED
+command-console-tag-blocked = BLOCKED
 command-console-tag-need = NEED {$need}
 command-console-tag-need-duress = NEED DURESS
 command-console-tag-no-duress = DURESS
 
 command-console-screen-status-Ready = READY
 command-console-screen-status-Locked = LOCKED
+command-console-screen-status-Blocked = BLOCKED
 command-console-screen-status-Cooldown = COOLDOWN
 command-console-screen-status-Used = USED
 command-console-screen-status-Open = VOTE OPEN
@@ -98,6 +101,8 @@ command-console-need-duress = Nuclear Duress
 command-console-need-no-duress = Nuclear Duress ends
 
 command-console-screen-locked = !! LOCKED UNTIL {$need}.
+command-console-screen-locked-during = !! LOCKED DURING {$level}.
+command-console-screen-blocked = !! BLOCKED.
 command-console-screen-used = !! ALREADY USED THIS SHIFT.
 command-console-screen-cooldown = !! COOLING DOWN. {$time} LEFT.
 command-console-screen-alert-lockout = !! ALERT LOCKOUT IN EFFECT. {$time} LEFT.
@@ -305,6 +310,12 @@ command-request-station-access-desc = Lifts access restrictions on every station
 command-request-station-access-end-desc = Restores access restrictions on every station airlock.
 command-request-station-access-announcement = Access restrictions on all station airlocks have been lifted. Trespassing rules still apply unless Command says otherwise.
 command-request-station-access-end-announcement = Access restrictions on all station airlocks are back on. Ask the station AI or a coworker for help if you're stuck.
+
+command-request-abandon-station = Abandon Station
+command-request-abandon-station-desc = Orders all personnel to abandon the station and releases every escape pod for launch. Pods are routed to a nearby planet where personnel are to await recovery.
+command-request-abandon-station-announcement = ABANDON STATION. All personnel are ordered to evacuate immediately. Proceed to the nearest escape pod and launch. This is not a drill.
+
+    Escape pods unlock in {$seconds} seconds.
 
 command-request-self-destruct = Self Destruct Code
 command-request-self-destruct-desc = Requests the station self-destruct code from Central Command. Misuse will not be tolerated. Release is at Central Command's discretion.

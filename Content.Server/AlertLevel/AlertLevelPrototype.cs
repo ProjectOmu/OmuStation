@@ -80,4 +80,10 @@ public sealed partial class AlertLevelDetail
     /// Exists so checks run in the right order.
     /// </summary>
     [DataField] public bool EmagSelectable { get; private set; }
+
+    /// <summary>
+    /// Omu
+    /// Escape pods can't launch during this alert level.
+    /// </summary>
+    [DataField] public bool LockEscapePods { get; private set; }
 }

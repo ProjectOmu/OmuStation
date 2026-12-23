@@ -55,6 +55,9 @@ public sealed partial class CommandRequestPrototype : IPrototype
     [DataField]
     public EntProtoId? GameRule;
 
+    [DataField]
+    public bool EscapePods;
+
     /// <summary>Airlocks get emergency access. Empty means every airlock.</summary>
     [DataField]
     public List<ProtoId<AccessLevelPrototype>> Doors = new();
@@ -79,6 +82,9 @@ public sealed partial class CommandRequestPrototype : IPrototype
 
     [DataField]
     public SoundSpecifier? Voice;
+
+    [DataField]
+    public SoundSpecifier? AnnouncementSound;
 
     /// <summary>Time to collect signatures before the request times out and refunds. Zero never times out.</summary>
     [DataField]
@@ -146,6 +152,7 @@ public enum CommandRequestEffect : byte
     GameRule,
     EmergencyAccess,
     NukeCodes,
+    Evacuation,
 }
 
 [Serializable, NetSerializable]
