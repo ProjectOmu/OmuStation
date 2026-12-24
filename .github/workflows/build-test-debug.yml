@@ -57,6 +57,7 @@ jobs:
       run: |
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
         --filter "FullyQualifiedName~Fluids.AbsorbentTest" `
+        --logger "console;verbosity=detailed" `
         --blame-hang-timeout 2m --blame-hang-dump-type none
 
     # - name: Run Content.IntegrationTests
