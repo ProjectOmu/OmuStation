@@ -136,3 +136,19 @@
   chatTriggers:
   - hoot
   - hoots
+
+- type: emote
+  id: Cackle
+  name: chat-emote-name-cackle
+  category: Vocal
+  available: false
+  icon: Interface/Emotes/laugh.png
+  whitelist:
+    components:
+    - Vocal
+  chatMessages: ["chat-emote-msg-cackle"]
+  chatTriggers:
+    - cackle
+    - cackles
+    - cackled
+    - cackling

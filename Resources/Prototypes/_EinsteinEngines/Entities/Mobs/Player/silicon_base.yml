@@ -258,6 +258,8 @@
       sprite: Objects/Misc/ensnare.rsi
     - type: Speech
       speechSounds: Pai
+      allowedEmotes:
+      - Cackle # OMU
     - type: Vocal
       wilhelm: "/Audio/_EinsteinEngines/Voice/IPC/wilhelm.ogg"
       sounds:
