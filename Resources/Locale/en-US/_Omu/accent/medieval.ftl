@@ -403,8 +403,8 @@ accent-medieval-words-replace-120 = ooze beast
 accent-medieval-words-121 = changeling
 accent-medieval-words-replace-121 = skin-thief
 
-accent-medieval-words-122 = cling
-accent-medieval-words-replace-122 = abomination
+accent-medieval-words-122 = ling
+accent-medieval-words-replace-122 = skin-thief
 
 accent-medieval-words-123 = shuttle
 accent-medieval-words-replace-123 = carriage
