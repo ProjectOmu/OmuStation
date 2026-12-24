@@ -184,7 +184,7 @@
       - state: inhand-left
         color: "#A43A3A" # Omu
       right:
-      - state: inhand-righ
+      - state: inhand-right #added "t" at the end to fix a typo - Omu
         color: "#A43A3A" # Omu
   - type: Clothing
     #sprite: Clothing/Hands/Gloves/Color/color.rsi # Omu

@@ -160,6 +160,14 @@
     sprite: /Textures/_Omu/Interface/Misc/job_icons.rsi
     state: inspector
 
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCCHeadOfRD
+  icon:
+    sprite: /Textures/_Omu/Interface/Misc/job_icons.rsi
+    state: ccrd
+  jobName: job-name-head-of-rd
+
 # Mentor Roles
 
 - type: jobIcon
