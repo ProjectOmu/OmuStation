@@ -853,7 +853,7 @@
     canShuttle: false
     global: true
   - type: CommandConsole # Omu
-    access: None # Omu
+    access: CentComm # Omu
     shuttleLocked: true # Omu
   - type: Computer
     board: CentcommCommsComputerCircuitboard

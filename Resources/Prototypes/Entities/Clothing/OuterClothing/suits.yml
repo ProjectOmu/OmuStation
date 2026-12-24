@@ -119,10 +119,60 @@
   name: atmos fire suit
   description: An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame.
   components:
+  # Omu start - New textures and emissives
   - type: Sprite
-    sprite: Clothing/OuterClothing/Suits/atmos_firesuit.rsi
+    sprite: _Omu/Clothing/OuterClothing/Suits/atmos_firesuit.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+    - state: icon-unshaded
+      shader: shaded
   - type: Clothing
-    sprite: Clothing/OuterClothing/Suits/atmos_firesuit.rsi
+    sprite: _Omu/Clothing/OuterClothing/Suits/atmos_firesuit.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: shaded
+      outerClothing-harpy:
+      - state: equipped-OUTERCLOTHING-harpy
+      - state: equipped-OUTERCLOTHING-unshaded-harpy
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-harpy
+        shader: shaded
+      outerClothing-hydrakin:
+      - state: equipped-OUTERCLOTHING-hydrakin
+      - state: equipped-OUTERCLOTHING-unshaded-hydrakin
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-hydrakin
+        shader: shaded
+      outerClothing-reptilian:
+      - state: equipped-OUTERCLOTHING-reptilian
+      - state: equipped-OUTERCLOTHING-unshaded-reptilian
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-reptilian
+        shader: shaded
+      outerClothing-resomi:
+      - state: equipped-OUTERCLOTHING-resomi
+      - state: equipped-OUTERCLOTHING-unshaded-resomi
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-resomi
+        shader: shaded
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-vox
+      - state: equipped-OUTERCLOTHING-unshaded-vox
+        shader: unshaded
+      - state: equipped-OUTERCLOTHING-unshaded-vox
+        shader: shaded
+  - type: Reflect # Hazard vest has the same thing, reflective stripes = miniscule reflect chance
+    reflectProb: 0.02
+    reflects:
+    - Energy
+    reflectingInHands: false
+  # Omu end
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -168,7 +218,8 @@
     - jumpsuit
   - type: Tag
     tags:
-    - CorgiWearable
+    - HiViz # Omu
+    #- CorgiWearable # Omu
     - WhitelistChameleon
 
 - type: entity
