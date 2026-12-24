@@ -398,3 +398,18 @@
   - type: Clothing
     sprite: _Omu/Clothing/OuterClothing/Coats/refereejacket.rsi
 
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseMedium, AllowSuitStorageClothing, BaseCentcommContraband]
+  id: ClothingJACoat
+  name: Judicial Affairs Jacket
+  description: A thick winter coat made for the judicial agents of central command.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/OuterClothing/Coats/judicialaffairs_coat.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/OuterClothing/Coats/judicialaffairs_coat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ClothingJACoat]
+  id: ClothingJAArmoredCoatOpened
+  name: Judicial Affairs Jacket
