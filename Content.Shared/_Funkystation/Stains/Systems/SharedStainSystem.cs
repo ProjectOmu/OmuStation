@@ -11,6 +11,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
+using Content.Goobstation.Maths.FixedPoint; //omu
 
 namespace Content.Shared._Funkystation.Stains.Systems;
 
@@ -62,7 +63,7 @@ public abstract class SharedStainSystem : EntitySystem
         if (!_solution.TryGetSolution(ent.Owner, ent.Comp.SolutionName, out var stainSolution))
             return;
 
-        var transferAmount = FixedPoint.FixedPoint2.Min(args.Args.Solution.Volume, ent.Comp.SpillTransferAmount);
+        var transferAmount = FixedPoint2.Min(args.Args.Solution.Volume, ent.Comp.SpillTransferAmount); //omu goob fixedpoint
         var split = args.Args.Solution.SplitSolution(transferAmount);
 
         for (var i = split.Contents.Count - 1; i >= 0; i--)

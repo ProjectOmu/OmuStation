@@ -4,7 +4,7 @@ using Content.Shared._Funkystation.Stains.Components;
 using Content.Shared._Funkystation.Stains.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Clothing;
-using Content.Shared.FixedPoint;
+using Content.Goobstation.Maths.FixedPoint; //omu goob fixedpoint
 using Content.Shared.Hands;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;

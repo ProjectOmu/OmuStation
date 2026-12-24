@@ -1,5 +1,5 @@
 ﻿using Content.Shared.DoAfter;
-using Content.Shared.FixedPoint;
+using Content.Goobstation.Maths.FixedPoint; //omu - goob fixedpoint
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 

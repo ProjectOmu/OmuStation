@@ -15,6 +15,7 @@ using Robust.Shared.Random;
 using System.Linq;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Forensics.Components; //omu
 
 namespace Content.Server._Funkystation.WashingMachine;
 
