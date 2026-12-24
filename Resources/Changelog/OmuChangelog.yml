@@ -11364,3 +11364,49 @@ Entries:
       message: Changelings DNA swap no longer changes their ID cards/Crew manifest
   id: 1446
   time: '2026-12-21T21:45:18.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Free Agent text now matches rules text
+  id: 1447
+  time: '2026-12-22T07:10:34.0000000+00:00'
+- author: Toast
+  changes:
+    - type: Tweak
+      message: >-
+        Changed the list of crazy present item drops again at admin request (we
+        missed a few).
+    - type: Tweak
+      message: >-
+        postal modules should be able to pickup presents in their package
+        modules.
+    - type: Tweak
+      message: opening gifts now gives the station budget a small boost.
+  id: 1448
+  time: '2026-12-22T16:23:22.0000000+00:00'
+- author: CliveOcelot
+  changes:
+    - type: Fix
+      message: >-
+        Fixed Cogni working on hostile mobs again, it now requires mobs to be
+        non-hostile
+  id: 1449
+  time: '2026-12-22T17:58:46.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Remove
+      message: AKMs are no longer mapped on lambda and bagel
+  id: 1450
+  time: '2026-12-23T02:40:07.0000000+00:00'
+- author: Haemophilu
+  changes: []
+  id: 1451
+  time: '2026-12-23T03:31:39.0000000+00:00'
+- author: nnif1
+  changes:
+    - type: Add
+      message: Added New HECU sniper rifle the Frolovka-Mosin and HECU NV googles
+    - type: Tweak
+      message: The Mateba BFR can now fire new pulse rounds
+  id: 1452
+  time: '2026-12-24T00:00:45.0000000+00:00'
