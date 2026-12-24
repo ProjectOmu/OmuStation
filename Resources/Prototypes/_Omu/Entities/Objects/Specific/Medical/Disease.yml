@@ -68,7 +68,7 @@
     energy: 3.0
     color: "#2FEA17"
   - type: AccessReader
-    access: [["Chemistry"]] #prevents interns from accessing it
+    access: [["Medical"]]
   - type: Sprite
     sprite: _Omu/Structures/Machines/virofridge.rsi
     snapCardinals: true
