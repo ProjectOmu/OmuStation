@@ -536,6 +536,8 @@
     - PowerCells
   - type: EmagLatheRecipes
     emagStaticPacks:
+    - RocketEngineerEmag #Omu
+    - FabricatorSelfDestruct #Omu
     - SyndicateAmmoStatic
     - SyndicateAmmoLightStatic # Goobstation
     - SyndicateAmmoHeavyStatic # Goobstation
@@ -575,6 +577,8 @@
       - SecurityAmmoStaticOmu # Omu
     - type: EmagLatheRecipes
       emagStaticPacks:
+      - RocketEngineerEmag #Omu
+      - FabricatorSelfDestruct #Omu
       - SyndicateAmmoStatic
       - SyndicateAmmoLightStatic # Goobstation Packs
       - SyndicateAmmoHeavyStatic # Goobstation Packs
@@ -647,6 +651,7 @@
   - type: EmagLatheRecipes # Goobstation Packs
     emagStaticPacks:
     - SyndicateCatridgesStatic
+    - FabricatorSelfDestruct #Omu
   - type: StealTarget
     stealGroup: MedicalTechFabCircuitboard
   - type: MaterialStorage

@@ -13,3 +13,15 @@
   id: MultitoolOmu
   recipes:
   - Multitool
+
+- type: latheRecipePack
+  id: RocketEngineerEmag # Emag-locked
+  recipes:
+  - CartridgeRocketEmagged
+  - CartridgeRocketEMPEmagged
+  - CartridgeRocketIncendiaryEmagged
+
+- type: latheRecipePack
+  id: FabricatorSelfDestruct
+  recipes:
+  - FabricatorExplosiveTrap

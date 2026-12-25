@@ -72,3 +72,91 @@
       types:
         Heat: 8 # regular base damage
         Shock: 1 # the X-8 rifle deals 2 Shock per hit, so why shouldn't this deal a bit too?
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: BulletRocketEMP
+  name: emp rocket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: frag
+  - type: EmpOnTrigger
+    range: 8
+    energyConsumption: 580
+    disableDuration: 10
+  - type: ExplodeOnTrigger
+  - type: Explosive #Pipebomb sized boom, mostly so the rocket has an 'oomf' instead of just suprise emp
+    explosionType: Default
+    totalIntensity: 50
+    intensitySlope: 5
+    maxIntensity: 6
+    canCreateVacuum: false
+  - type: PointLight
+    radius: 5
+    color: blue
+    energy: 1
+  - type: SmartLinkBlacklist
+  - type: RadarBlip
+    scale: 1
+    shape: Circle
+    requireNoGrid: true
+  - type: PDTarget
+
+- type: entity
+  id: BulletRocketIncendiary
+  name: incendiary rocket
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: frag
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: IncendiaryRocket
+    maxIntensity: 60
+    intensitySlope: 8
+    totalIntensity: 220
+    canCreateVacuum: false
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 1
+  - type: SmartLinkBlacklist
+  - type: RadarBlip
+    scale: 1
+    shape: Circle
+    requireNoGrid: true
+  - type: PDTarget
+
+- type: entity
+  id: FabricatorSelfDestruct
+  name: "!SELF DESTRUCT PROTOCOL!"
+  parent: BaseBulletTrigger
+  description: Immediately causes the lathe to start producing an explosive that will set off by the time you, the security officer, finished reading this message.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/bomb.rsi
+    layers:
+      - state: syndicate-bomb
+  - type: ExplodeOnTrigger
+  - type: Explosive #Much weaker than a minibomb, doesnt gib someone wearing zero armor, but can kill seccies. Extremely smol explosion size.
+    explosionType: Minibomb
+    totalIntensity: 25
+    intensitySlope: 15
+    maxIntensity: 25
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 1
+  - type: SmartLinkBlacklist
+  - type: RadarBlip
+    scale: 1
+    shape: Circle
+    requireNoGrid: true
+  - type: PDTarget

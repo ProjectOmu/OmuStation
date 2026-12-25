@@ -1,0 +1,9 @@
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: FabricatorExplosiveTrap
+  result: FabricatorSelfDestruct
+  materials:
+    Steel: 800
+    Plastic: 400
+    Gold: 125
+    Plasma: 2000
