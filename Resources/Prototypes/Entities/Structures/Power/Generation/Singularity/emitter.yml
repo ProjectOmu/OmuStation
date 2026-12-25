@@ -3,7 +3,7 @@
 - type: entity
   id: Emitter
   name: emitter
-  parent: SmallConstructibleMachine
+  parent: [SmallConstructibleMachine, BaseCargoSkill] #Omu
   description: A heavy duty industrial laser. Shoots non-stop when turned on.
   placement:
     mode: SnapgridCenter

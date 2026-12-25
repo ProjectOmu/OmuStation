@@ -1171,7 +1171,7 @@ RightHandCyber: null
 WeaponIonRifle: WeaponEnergyIonRifle
 WeaponMechCombatAMLG90: null
 WeaponMechCombatXray: null
-# Omu end
+
 
 # 2026-10-16 Staff enrichment - Omu
 # https://github.com/ProjectOmu/OmuStation/pull/2009
@@ -1185,3 +1185,9 @@ ClothingNeckMantleHOS: ClothingNeckMantleHOSFormal
 
 # 2026-11-01 commenting out old Hyneh sweater sprites from Nyanotrasen
 ClothingOuterCoatHyenhSweater: ClothingOuterCoatComfySweater
+
+# 2026-12-16 removal of loming/nagoll and Rouge plushies - Omu
+PlushieNagollOmuStaff: PlushieSniffsOmuStaff
+PlushieRouge: PlushieJohnOmuStaff
+EvilPlushieRouge: PlushieJohnOmuStaff
+# Omu end
