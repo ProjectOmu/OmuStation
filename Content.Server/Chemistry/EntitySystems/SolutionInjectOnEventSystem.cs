@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Armor;
+using Content.Server.Atmos.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Chemistry.Components;
 using Content.Shared.Chemistry.Components;
@@ -181,7 +182,9 @@ public sealed class SolutionInjectOnCollideSystem : EntitySystem
             var pierce = injector.Comp.PierceArmorOverride ?? injector.Comp.PierceArmor;
             if (_inventory.TryGetSlotEntity(target, "outerClothing", out var suit)) // attempt to apply armor injection speed multiplier or block the syringe
             {
-                var blocked = _tag.HasTag(suit.Value, SyringeArmorTag);
+                var blocked = _tag.HasTag(suit.Value, SyringeArmorTag)
+                              || (injector.Comp.BlockedByHardsuits // Omu, additionally check for blocking on hardsuits/modsuits/bombsuits
+                                  && (TryComp<PressureProtectionComponent>(suit, out _) || _tag.HasTag(suit.Value, HardsuitTag))); 
                 // bool syringeArmor = _tag.HasTag(suit.Value, "SyringeArmor");
                 // bool blocked = syringeArmor && !pierce; // if we have syringe armor and it's not piercing just block it outright
                 // pierce = pierce && !syringeArmor; // if we have syringe armor and it IS piercing, downgrade it
