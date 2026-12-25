@@ -11,7 +11,7 @@
   id: HellRipMoves
   combos:
   - DropKick
-  # - HeadRip
+  # - HeadRip # Omu
   - Slam
   - TearDown
 
@@ -28,6 +28,7 @@
   staminaDamage: 80
   canDoWhileProne: false
 
+# Omu start
 # - type: combo
 #   id: HeadRip
 #   name: Head Rip
@@ -41,6 +42,7 @@
 #   damageType: Slash
 #   extraDamage: 100
 #   canDoWhileProne: false
+# Omu end
 
 - type: combo
   id: TearDown
