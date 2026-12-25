@@ -154,6 +154,9 @@ job-name-alt-ntr-3 = Nanotrasen Advisor
 job-name-alt-ntr-4 = Corporate Delegate
 job-name-alt-ntr-5 = Nanotrasen Assigned Supervisor
 job-name-alt-ntr-6 = SOP Enforcement Supervisor
+job-name-alt-ntr-7 = Nanotrasen Reeve
+job-name-alt-ntr-8 = Corporate Legate
+job-name-alt-ntr-9 = Company Magistrate
 
 job-name-alt-admin-assistant-1 = Command Secretary
 job-name-alt-admin-assistant-2 = Bridge Clerk
