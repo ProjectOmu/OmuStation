@@ -265,7 +265,7 @@
   - type: Tackler # Trauma
   # Omu start important update IPC file in case of command skill ajustments
   - type: SkillBody
-    staminaSkills: [ Combat ]
+    staminaSkills: [ Endurance ]
     staminaModifiers:
       -1: 0.2
       0: 0.5

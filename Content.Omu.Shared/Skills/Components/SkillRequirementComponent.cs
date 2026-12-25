@@ -14,7 +14,13 @@ public sealed partial class SkillRequirementComponent : BaseSkillModifierCompone
 
     [DataField]
     public int RequiredLevel = 1;
-
+    /// <summary>
+    /// Hides the examin text of:
+    /// - current sppeed is X
+    /// Does NOT hide the examin texht of:
+    /// - reference SL
+    /// - scaling Skill
+    /// </summary>
     [DataField]
     public bool HideExamine;
 }

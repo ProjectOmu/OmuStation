@@ -21,7 +21,12 @@ public sealed partial class OmuCVars
         CVarDef.Create("omu.alternate_job_titles", true, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<int> SkillAllocationPoints =
-        CVarDef.Create("omu.skill_allocation_points", 2, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("omu.skill_allocation_points", 3, CVar.SERVER | CVar.REPLICATED);
+    /// <summary>
+    /// Max amount of points a player can put into one skill
+    /// </summary>
+    public static readonly CVarDef<int> SkillAllocationMaxPoints =
+        CVarDef.Create("omu.skill_allocation_max_points", 2, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float> DecalPreviewOpacity =
         CVarDef.Create("omu.decal_preview_opacity", 0.75f, CVar.ARCHIVE | CVar.CLIENTONLY);

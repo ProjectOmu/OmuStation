@@ -3,7 +3,7 @@
 - type: entity
   name: trash bag
   id: TrashBag
-  parent: BaseStorageItem
+  parent: [ BaseStorageItem, BaseJanitorialSkill ]
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/trashbag.rsi

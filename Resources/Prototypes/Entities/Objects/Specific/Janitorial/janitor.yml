@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, BaseJanitorialSkill ] #omu skills
   name: mop
   id: MopItem
   description: A mop that can't be stopped, viscera cleanup detail awaits.

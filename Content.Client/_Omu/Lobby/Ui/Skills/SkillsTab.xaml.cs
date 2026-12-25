@@ -24,6 +24,7 @@ public sealed partial class SkillsTab : BoxContainer
     private readonly IPrototypeManager _prototypeManager;
     private readonly List<SkillRow> _rows = new();
     private readonly int _points;
+    private readonly int _maxPointsInSkill;
     private List<ProtoId<JobPrototype>> _topJobs = new();
 
     private bool IsComplete => Remaining <= 0;
@@ -36,6 +37,7 @@ public sealed partial class SkillsTab : BoxContainer
 
         _prototypeManager = prototypeManager;
         _points = configManager.GetCVar(OmuCVars.SkillAllocationPoints);
+        _maxPointsInSkill = configManager.GetCVar(OmuCVars.SkillAllocationMaxPoints);
         foreach (var skill in prototypeManager.EnumeratePrototypes<SkillPrototype>().OrderBy(skill => skill.ID))
         {
             AddRow(skill);
@@ -102,6 +104,7 @@ public sealed partial class SkillsTab : BoxContainer
 
     private void Adjust(SkillRow row, int delta)
     {
+        if (row.Allocated + delta > _maxPointsInSkill) return;
         row.Allocated += delta;
         Refresh();
         OnAllocationChanged?.Invoke(_rows.Where(r => r.Allocated > 0).ToDictionary(r => r.Id, r => r.Allocated));
@@ -118,6 +121,7 @@ public sealed partial class SkillsTab : BoxContainer
             row.LevelLabel.Text = row.Allocated.ToString();
             row.Minus.Disabled = row.Allocated == 0;
             row.Plus.Disabled = remaining <= 0;
+            row.Plus.Disabled = row.Allocated + 1 > _maxPointsInSkill;
             row.Warning.Visible = !AppliesToTopJobs(row);
         }
 
