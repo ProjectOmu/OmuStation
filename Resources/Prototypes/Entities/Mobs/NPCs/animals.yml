@@ -273,6 +273,8 @@
     spawned:
     - id: FoodMeatChicken
       amount: 1
+    - id: FoodMeatChickenButt
+      amount: 1
   - type: InteractionPopup
     successChance: 0.8
     interactSuccessString: petting-success-bird
