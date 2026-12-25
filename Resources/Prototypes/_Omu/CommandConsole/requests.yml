@@ -267,6 +267,24 @@
   cooldown: 10m
 
 - type: commandRequest
+  id: AbandonStation
+  name: command-request-abandon-station
+  voice: /Audio/_Omu/Effects/CommandConsole/Requests/abandon_station.ogg
+  description: command-request-abandon-station-desc
+  announcement: command-request-abandon-station-announcement
+  announcementSound: /Audio/_FarHorizons/Machines/meltdown_siren.ogg
+  color: Red
+  effect: Evacuation
+  escapePods: true
+  signers:
+  - [ Captain, HeadOfSecurity, NanotrasenRepresentative ]
+  - [ Command ]
+  delay: 30s
+  expiry: 30s
+  oneTime: true
+  reason: true
+
+- type: commandRequest
   id: SelfDestructCode
   name: command-request-self-destruct
   voice: /Audio/_Omu/Effects/CommandConsole/Requests/self_destruct_code.ogg

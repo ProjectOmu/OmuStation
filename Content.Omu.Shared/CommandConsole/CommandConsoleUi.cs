@@ -25,6 +25,7 @@ public enum CommandRequestStatus : byte
 {
     Ready,
     Locked,
+    Blocked,
     Cooldown,
     Used,
     Open,

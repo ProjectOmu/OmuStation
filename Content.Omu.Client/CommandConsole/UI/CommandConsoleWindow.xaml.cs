@@ -461,7 +461,8 @@ public sealed partial class CommandConsoleWindow : ConsoleWindow
             _ => null,
         }, status is CommandRequestStatus.Open or CommandRequestStatus.Review or CommandRequestStatus.Inbound);
 
-        var dim = status is CommandRequestStatus.Locked or CommandRequestStatus.Used or CommandRequestStatus.Cooldown;
+        var dim = status is CommandRequestStatus.Locked or CommandRequestStatus.Blocked or CommandRequestStatus.Used
+            or CommandRequestStatus.Cooldown;
         var tag = _board.Tag(proto, status, entry);
         var row = new ContainerButton
         {
@@ -661,9 +662,13 @@ public sealed partial class CommandConsoleWindow : ConsoleWindow
         var vote = _board.State?.Vote;
         switch (status)
         {
+            case CommandRequestStatus.Locked when proto.EscapePods:
+                return Loc.GetString("command-console-screen-locked-during", ("level", _board.Need(proto, true)));
             case CommandRequestStatus.Locked:
                 return Loc.GetString("command-console-screen-locked",
                     ("need", _board.Need(proto, false).ToUpperInvariant()));
+            case CommandRequestStatus.Blocked:
+                return Loc.GetString("command-console-screen-blocked");
             case CommandRequestStatus.Used:
                 return Loc.GetString("command-console-screen-used");
             case CommandRequestStatus.Cooldown:

@@ -21,6 +21,7 @@ using Timer = Robust.Shared.Timing.Timer;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
+using Content.Omu.Common.EscapePods; // Omu
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -208,8 +209,11 @@ public sealed partial class EmergencyShuttleSystem
                 continue;
             }
 
-            // Don't dock them. If you do end up doing this then stagger launch.
-            _shuttle.FTLToDock(uid, shuttle, centcomm.Entity.Value, hyperspaceTime: TransitTime);
+            // Omu start
+            // pods land on the escape island, only the evac shuttle gets you to centcomm
+            var ev = new EscapePodEvacEvent();
+            RaiseLocalEvent(uid, ref ev);
+            // Omu end
             RemCompDeferred<EscapePodComponent>(uid);
         }
 
