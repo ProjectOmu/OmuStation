@@ -15,12 +15,13 @@
   table: !type:AllSelector
     children:
     - id: ClothingOuterArmorBasicSlim
-    - id: WeaponShotgunDoubleBarreledRubber
+   #- id: WeaponShotgunDoubleBarreledRubber # Omu
     - id: DrinkShaker
     - id: ClothingEyesHudBeer
     - id: HandLabeler
     - id: WeaponRussianRevolver # Goobstation
     - id: MagazineBoxMagnumPractice # Goobstation
+    - id: BartenderWeaponCase # Omu
     - id: DrinkBeerBottleFull
       amount: !type:BinomialNumberSelector
         trials: 3

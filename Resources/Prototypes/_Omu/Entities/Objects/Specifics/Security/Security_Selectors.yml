@@ -176,3 +176,19 @@
     - BladeNTSet
     - BrellaNTSet
     maxSelectedSets: 1
+
+- type: entity
+  id: BartenderWeaponCase
+  name: Bartender's weapon case
+  description: A case, used to securely store your weapon of choice.
+  parent: [ BaseItem, BaseSetSelector, BaseSecurityBartenderContraband]
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Misc/GunCases/Bartendercase.rsi
+    state: icon
+  - type: SetSelector
+    possibleSets:
+    - DoubleBarrelShotgunSet
+    - BarTenderizerSet
+    maxSelectedSets: 1
+
