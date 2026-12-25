@@ -145,8 +145,8 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
     {
         var itemName = prototype.Name;
 
-        if (prototype.TryComp<LabelComponent>(out var label, _componentFactory) &&
-            label.LocalizedLabel is { } locId)
+        if (prototype.TryGetComponent<LabelComponent>(out var label, _componentFactory) && //omu
+            label.CurrentLabel is { } locId) //omu
         {
             itemName = _loc.GetString("comp-label-format",
                 ("baseName", itemName),
