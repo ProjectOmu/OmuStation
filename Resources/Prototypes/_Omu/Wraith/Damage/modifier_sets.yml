@@ -4,7 +4,7 @@
     Heat: 1.5
     Poison: 0.0
     Radiation: 0.3 # Resistent but not immune to rads.
-    Holy: 0.5 # while unholy it's not fully metaphysical like demons and what not
+    Holy: 1.5
 
 - type: damageModifierSet
   id: Wraith
@@ -25,3 +25,4 @@
     Blunt: 0.8
     Slash: 0.9
     Heat: 1.5
+    Holy: 1.5
