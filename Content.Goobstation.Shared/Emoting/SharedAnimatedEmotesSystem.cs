@@ -7,6 +7,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emoting;
+using Content.Shared.Hands.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Silicons.Borgs.Components;
@@ -65,6 +66,15 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
 
     private void OnBeforeEmote(Entity<AnimatedEmotesComponent> ent, ref BeforeEmoteEvent args)
     {
+        // begin Omu
+        if (args.Emote.ID == "Sixseven"
+            && !(TryComp<HandsComponent>(ent.Owner, out var hands) && hands.Count > 1))
+        {
+            args.Cancel();
+            return;
+        }
+        // end Omu
+
         if (args.Emote.ID != "Flip") // todo pending emote for other anims.
             return;
         var uid = ent.Owner;
