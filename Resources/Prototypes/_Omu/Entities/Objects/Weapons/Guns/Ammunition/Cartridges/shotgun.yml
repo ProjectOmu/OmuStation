@@ -12,3 +12,73 @@
     proto: PelletShotgunAPDS
   - type: SpentAmmoVisuals
     state: "APDS"
+
+- type: entity
+  parent: ShellShotgunHighCaliber
+  id: ShellShotgunCaneCarpshot
+  name: shell (8 Gauge carpshot)
+  components:
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+  - type: Tag
+    tags:
+    - Cartridge
+    - CaneShotgunShell
+
+- type: entity
+  parent: ShellShotgunSlugHighCaliber
+  id: ShellShotgunCaneSlug
+  name: shell (8 Gauge slug)
+  components:
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+  - type: Tag
+    tags:
+    - Cartridge
+    - CaneShotgunShell
+
+- type: entity
+  parent: BaseAmmoProvider
+  id: AmmoCaneShotgunCarpshot
+  name: cane shotgun loader (8 Gauge carpshot)
+  description: A single-round loader for the cane shotgun, loaded with 8 Gauge carpshot.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Ammunition/Cartridges/cane_loader.rsi
+    layers:
+    - state: base
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CaneShotgunShell
+    capacity: 1
+    proto: ShellShotgunCaneCarpshot
+    fillDelay: 5
+    cycleable: false
+  - type: Tag
+    tags:
+    - CaneShotgunAmmoContainer
+
+- type: entity
+  parent: BaseAmmoProvider
+  id: AmmoCaneShotgunSlug
+  name: cane shotgun loader (8 Gauge slug)
+  description: A single-round loader for the cane shotgun, loaded with an 8 Gauge slug.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Ammunition/Cartridges/cane_loader.rsi
+    layers:
+    - state: base
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CaneShotgunShell
+    capacity: 1
+    proto: ShellShotgunCaneSlug
+    fillDelay: 5
+    cycleable: false
+  - type: Tag
+    tags:
+    - CaneShotgunAmmoContainer

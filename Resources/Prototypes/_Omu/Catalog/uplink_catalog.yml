@@ -25,6 +25,51 @@
     - Clown
 
 - type: listing
+  id: UplinkCaneShotgun
+  name: Cane Shotgun Bundle
+  description: A normal-looking cane concealing a single-shot 8 Gauge shotgun, bundled with three carpshot loaders and three slug loaders. Must be wielded to fire, and will likely be discovered on close examination.
+  icon: { sprite: Objects/Weapons/Melee/cane.rsi, state: cane }
+  productEntity: ClothingBackpackDuffelFilledCaneShotgun
+  cost:
+    Telecrystal: 45
+  categories:
+  - UplinkWeaponry
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Librarian
+
+- type: listing
+  id: UplinkCaneShotgunCarpshot
+  name: Cane Shotgun 8 Gauge carpshot loader
+  description: A cane-compatible loader containing one 8 Gauge carpshot shell. Use it on the cane to transfer the shell; loading takes five seconds.
+  icon: { sprite: _Omu/Objects/Weapons/Guns/Ammunition/Cartridges/cane_loader.rsi, state: base }
+  productEntity: AmmoCaneShotgunCarpshot
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Librarian
+
+- type: listing
+  id: UplinkCaneShotgunSlug
+  name: Cane Shotgun 8 Gauge slug loader
+  description: A cane-compatible loader containing one 8 Gauge slug. Use it on the cane to transfer the shell; loading takes five seconds.
+  icon: { sprite: _Omu/Objects/Weapons/Guns/Ammunition/Cartridges/cane_loader.rsi, state: base }
+  productEntity: AmmoCaneShotgunSlug
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Librarian
+
+- type: listing
   id: UplinkReinforcementRadioSyndicateCyborgMedical
   name:  uplink-reinforcement-radio-cyborg-medical-name
   description: uplink-reinforcement-radio-cyborg-medical-desc
