@@ -828,24 +828,25 @@
   - SpellbookEquipment
   disableRefund: true
 
-- type: listing
-  id: SpellOrganMagicSlaughterHeart
-  name: spellbook-demon-heart-name
-  description: spellbook-demon-heart-desc
-  productEntity: OrganMagicSlaughterHeart
-  cost:
-    WizCoin: 6
-  categories:
-  - SpellbookEquipment
-  conditions:
-  - !type:BuyBeforeCondition
-    whitelist:
-    - SpellbookHellRipScroll
-    - SpellbookBottleOfBlood
-  disableRefund: true
-  blockRefundListings:
-  - SpellbookHellRipScroll
-  - SpellbookBottleOfBlood
+# OMU | Doesn't properly interact with new sdemon systems, and can jaunt on their own blood.
+#- type: listing
+#  id: SpellOrganMagicSlaughterHeart
+#  name: spellbook-demon-heart-name
+#  description: spellbook-demon-heart-desc
+#  productEntity: OrganMagicSlaughterHeart
+#  cost:
+#    WizCoin: 6
+#  categories:
+#  - SpellbookEquipment
+#  conditions:
+#  - !type:BuyBeforeCondition
+#    whitelist:
+#    - SpellbookHellRipScroll
+#    - SpellbookBottleOfBlood
+#  disableRefund: true
+#  blockRefundListings:
+#  - SpellbookHellRipScroll
+#  - SpellbookBottleOfBlood
 
 # Summons
 - type: listing
