@@ -300,7 +300,7 @@
     whitelist:
       components:
       - EntityStorage
-      - HumanoidAppearance
+#      - HumanoidAppearance # Omu edit: would allow them to gib rotting bodies. not sure it's a good idea to let them keep this
     event: !type:RaiseSkeletonEvent
   - type: ActionWraithPoints
     wpConsume: 100
@@ -363,6 +363,7 @@
     event: !type:MakeRevenantEvent
   - type: ActionWraithPoints
     wpConsume: 1000
+    corpsesRequired: 4 # Omu
 
 # Plaguebringer Actions
 

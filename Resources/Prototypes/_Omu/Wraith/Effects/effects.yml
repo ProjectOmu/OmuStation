@@ -1,0 +1,25 @@
+- type: entity
+  id: WraithInstantEffectBerserkGas
+  suffix: Wraith Berserk Gas
+  parent: AdminInstantEffectBase
+  components:
+  - type: SmokeOnTrigger
+    duration: 2
+    spreadAmount: 1
+    solution:
+      reagents:
+      - ReagentId: BerserkToxin
+        Quantity: 2
+
+- type: entity
+  id: WraithInstantEffectToxicGas
+  suffix: Wraith Toxic Gas
+  parent: AdminInstantEffectBase
+  components:
+  - type: SmokeOnTrigger
+    duration: 14
+    spreadAmount: 3
+    solution:
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 4

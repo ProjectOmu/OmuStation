@@ -13,4 +13,10 @@ public sealed partial class ActionWraithPointsComponent : Component
 
     [DataField]
     public LocId Popup = "wraith-action-generic-fail";
+    // Omu edit start
+    [DataField]
+    public int CorpsesRequired = 0;
+
+    [DataField]
+    public LocId CorpsesRequiredPopup = "wraith-action-corpses-required-fail"; // Omu edit end
 }
