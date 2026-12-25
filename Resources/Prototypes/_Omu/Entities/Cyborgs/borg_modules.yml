@@ -46,6 +46,8 @@
         whitelist:
           components:
           - Edible
+          tags:
+          - Kitchenware
     - hand:
         emptyRepresentative: LargeBeaker
         emptyLabel: borg-slot-beakers-empty
