@@ -398,7 +398,12 @@
     delayDelta: 2
     knockdownTimeDelta: -2
   - type: StaminaResistance
-    damageCoefficient: 0.8 # Omu end
+    damageCoefficient: 0.8 
+  - type: ClothingGrantComponent
+    component:
+    - type: StealthOnMove
+      passiveVisibilityRate: -0.7
+      movementVisibilityRate: 0.45 # Omu end
 
 
 # Detective's Hardsuit
