@@ -10,10 +10,11 @@
       types:
         Blunt: 6
   - type: StaminaDamageOnHit
-    damage: 18
+    damage: 10
   - type: Sprite
     sprite: _Omu/Clothing/Hands/Gloves/BarTenderizers.rsi
     state: icon
   - type: Clothing
     sprite: _Omu/Clothing/Hands/Gloves/BarTenderizers.rsi
     slots: [gloves]
+    
