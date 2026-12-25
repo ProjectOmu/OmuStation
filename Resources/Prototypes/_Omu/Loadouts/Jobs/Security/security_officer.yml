@@ -44,6 +44,19 @@
   equipment:
     head: ClothingHeadHatKepiSecoffSenior
 
+- type: loadout
+  id: SecoffHeadHatCowboy
+  equipment:
+    head: ClothingHeadHatSecurityCowboy
+
+- type: loadout
+  id: SecoffSeniorHeadHatCowboy
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  equipment:
+    head: ClothingHeadHatSecurityCowboyVet
+
 #Secoff
 - type: loadout
   id: SecurityOfficerGunCase
@@ -84,3 +97,10 @@
     - PowerCellIRRevolver
     - PowerCellIRRevolver
   groupBy: "Main weapon"
+
+# Boots
+
+- type: loadout
+  id: SecurityCowboyBoots
+  equipment:
+    shoes: ClothingShoesBootsCowboySecurity
