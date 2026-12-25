@@ -35,5 +35,10 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 
         /*if ((prot == "Flip") && _flipDodgeEnabled) Omu kill
             ApplyFlipEffects(ent);*/
+
+        // Begin Omustation
+        if (prot == "Sixseven")
+            ApplySixsevenEffects(ent);
+        // end Omustation
     }
 }

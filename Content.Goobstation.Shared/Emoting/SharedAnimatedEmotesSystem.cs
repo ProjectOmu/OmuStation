@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Maths.FixedPoint;
 using Content.Goobstation.Shared.Projectiles;
 using Content.Shared.Chat;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emoting;
+using Content.Shared.Hands.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Emoting;
@@ -19,10 +24,17 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
 {
     // todo marty this is dogshit
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // Omu
+    [Dependency] private readonly DamageableSystem _damageable = default!; // Omu
 
     private const float DodgeStaminaCost = 20f;
     private const float BorgDodgeBatteryCost = 20f;
     private const string FlipDodgeEffect = "EffectParry";
+
+    // Omustation
+    private const int SixsevenDamage = 670;
+    private const string SixsevenDamageType = "Cellular"; // genetic
+    // end Omustation
 
     public static readonly TimeSpan FlipDuration = TimeSpan.FromMilliseconds(500);
 
@@ -55,6 +67,15 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
 
     private void OnBeforeEmote(Entity<AnimatedEmotesComponent> ent, ref BeforeEmoteEvent args)
     {
+        // begin Omu
+        if (args.Emote.ID == "Sixseven"
+            && !(TryComp<HandsComponent>(ent.Owner, out var hands) && hands.Count > 1))
+        {
+            args.Cancel();
+            return;
+        }
+        // end Omu
+
         if (args.Emote.ID != "Flip") // todo pending emote for other anims.
             return;
         var uid = ent.Owner;
@@ -113,4 +134,17 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
         Dirty(uid, immunity);
     }
     */
+
+    // begin Omustation
+    public void ApplySixsevenEffects(EntityUid uid)
+    {
+        if (!TryComp<DamageableComponent>(uid, out var damageableComponent))
+            return;
+
+        DamageSpecifier damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(SixsevenDamageType), FixedPoint2.FromHundredths(SixsevenDamage));
+
+        _damageable.TryChangeDamage(uid, damage);
+
+    }
+    // End omustation
 }
