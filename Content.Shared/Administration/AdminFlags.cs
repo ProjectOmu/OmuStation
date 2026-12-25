@@ -137,6 +137,13 @@ namespace Content.Shared.Administration
         /// </summary>
         Polls = 1 << 23,
 
+        // Omu begin
+        /// <summary>
+        /// Flag for maintainers in Omu.
+        /// </summary>
+        Maintainer = 1 << 29,
+        // Omu end
+
         /// <summary>
         ///     Dangerous host permissions like scsi.
         /// </summary>
