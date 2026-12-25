@@ -20,3 +20,21 @@
   result: MagazineBoxLongRifle
   materials:
     Steel: 500
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: BoxShotgunLumen
+  result: BoxShotgunLumen
+  materials:
+    Steel: 80
+    Plastic: 320
+    Plasma: 80
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: ShellShotgunLumen
+  result: ShellShotgunLumen
+  materials:
+    Plastic: 20
+    Steel: 5
+    Plasma: 5

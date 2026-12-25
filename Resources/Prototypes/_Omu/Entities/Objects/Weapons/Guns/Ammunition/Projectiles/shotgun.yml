@@ -15,3 +15,32 @@
         Piercing: 10 # Your just going to overpen everything.
         Structural: 20
       armorPenetration: 1 # 100% AP is very balanced.
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: PelletShotgunLumen
+  categories: [ HideSpawnMenu ]
+  name: pellet (.50 lumenblast)
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: buckshot-flare
+      color: "#fff94d"
+  - type: FlashOnTrigger
+    range: 3
+    duration: 2
+  - type: SpawnOnTrigger
+    proto: GrenadeFlashEffect
+  - type: Ammo
+    muzzleFlash: null
+  - type: PointLight
+    radius: 1.5
+    color: yellow
+    energy: 1
+  - type: StaminaDamageOnCollide
+    damage: 40
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3
