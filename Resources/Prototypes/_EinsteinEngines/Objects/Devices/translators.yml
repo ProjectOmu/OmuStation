@@ -221,6 +221,8 @@
   description: Translates all the cutes noises that most animals make into a more understandable form!
   components:
   - type: HandheldTranslator
+    spoken:
+    - TauCetiBasic
     understood:
     - Cat
     - Dog
