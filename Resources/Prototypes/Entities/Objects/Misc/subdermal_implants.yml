@@ -358,6 +358,10 @@
     implantationTimeMultiplier: 4 # Goobstation - Traitor suicide implants
     permanent: true
     implantAction: ActionActivateDeathAcidifier
+  - type: ReplacementImplant #OMU
+    whitelist:
+      tags:
+      - AcidifierImplant
   - type: TriggerOnMobstateChange
     mobState:
     - Dead
@@ -372,6 +376,7 @@
     tags:
     - SubdermalImplant
     - HideContextMenu
+    - AcidifierImplant #OMU
 
 - type: entity
   parent: BaseSubdermalImplant

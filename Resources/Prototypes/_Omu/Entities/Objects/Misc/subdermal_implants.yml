@@ -72,3 +72,53 @@
   - type: ComponentsImplant
     added:
     - type: TargetObjectiveImmune
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: GearAcidifierImplant
+  name: gear acidifier implant
+  description: Dissolves all items carried by the user when activated or on death, leaving their body unharmed.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    implantationTimeMultiplier: 4
+    permanent: true
+    implantAction: ActionActivateGearAcidifier
+  - type: ReplacementImplant
+    whitelist:
+      tags:
+      - AcidifierImplant
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
+  - type: TriggerOnActivateImplant
+  - type: CleanContainersOnTrigger
+    targetUser: true
+    container:
+    - shoes
+    - jumpsuit
+    - outerClothing
+    - gloves
+    - neck
+    - mask
+    - eyes
+    - ears
+    - head
+    - pocket1
+    - pocket2
+    - suitstorage
+    - id
+    - belt
+    - back
+    - storagebase
+    - left hand
+    - right hand
+    - hand_left
+    - hand_right
+    - Cuffable
+  - type: DeleteOnTrigger
+  - type: Tag
+    tags:
+    - SubdermalImplant
+    - HideContextMenu
+    - AcidifierImplant
