@@ -80,6 +80,7 @@
   name: blast door frame
   description: This one says 'BLAST DONGER'.
   components:
+  - type: VoidConduitTarget # Omu
   - type: Sprite
     sprite: Structures/Doors/Shutters/blastdoor.rsi
     state: assembly
