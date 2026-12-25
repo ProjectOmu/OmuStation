@@ -336,8 +336,8 @@ public sealed class AdminSystem : EntitySystem
         var hasAdmins = false;
         foreach (var admin in _adminManager.AllAdmins)
         {
-            // Omu begin - Skip maintainers
-            if (_config.GetCVar(CCVars.PanicBunkerSkipMaintainersForCount) && _adminManager.HasAdminFlag(admin, AdminFlags.Maintainer, includeDeAdmin: PanicBunker.CountDeadminnedAdmins))
+            // Omu begin - Skip anyone with the IgnoreInPbAdminCheck flag
+            if (_adminManager.HasAdminFlag(admin, AdminFlags.IgnoreInPbAdminCheck, includeDeAdmin: PanicBunker.CountDeadminnedAdmins))
                 continue;
             // Omu end
 

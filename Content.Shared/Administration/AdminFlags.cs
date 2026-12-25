@@ -139,12 +139,14 @@ namespace Content.Shared.Administration
 
         // Omu begin
         /// <summary>
-        /// Flag for maintainers in Omu.
+        /// Flag to set admins title as dead chat channel name instead of "ADMIN".
         /// </summary>
-        /// <remarks>Admins with this permission show up as "MAINTAINER" in dead chat,
-        /// additionally they also don't count towards the panic bunker anymore provided
-        /// <see cref="Content.Shared.CCVar.CCVars.PanicBunkerSkipMaintainersForCount"/> is set.</remarks>
-        Maintainer = 1 << 29,
+        UseTitleInDeadChat = 1 << 28,
+
+        /// <summary>
+        /// Flag to ignore anyone with this role in the panic bunker admin check.
+        /// </summary>
+        IgnoreInPbAdminCheck = 1 << 29,
         // Omu end
 
         /// <summary>

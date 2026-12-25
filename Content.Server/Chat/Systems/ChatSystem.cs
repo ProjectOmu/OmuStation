@@ -982,16 +982,19 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         if (_adminManager.IsAdmin(player))
         {
-            // Omu begin - Maints get a different dead chat channel name
-            var isMaintainer = _adminManager.HasAdminFlag(player, AdminFlags.Maintainer);
-            var channelName = isMaintainer
-                ? "chat-manager-admin-maintainer-channel-name"
-                : "chat-manager-admin-channel-name";
+            // Omu - Different channel name for admins with the UseRankInDeadChat admin flag
+            var channelName = Loc.GetString("chat-manager-admin-channel-name");
+            if (_adminManager.HasAdminFlag(player, AdminFlags.UseTitleInDeadChat))
+            {
+                var title = _adminManager.GetAdminData(player)?.Title?.ToUpper(CultureInfo.InvariantCulture);
+                if (!string.IsNullOrWhiteSpace(title))
+                    channelName = title;
+            }
             // Omu end
 
             wrappedMessage = Loc.GetString("chat-manager-send-admin-dead-chat-wrap-message",
                 ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))), // Goobstation - Dead chat verbs
-                ("adminChannelName", Loc.GetString(channelName)), // Omu - Maints get a different dead chat channel name
+                ("adminChannelName", Loc.GetString(channelName)), // Omu - Different channel name for admins with the UseRankInDeadChat admin flag
                 ("userName", player.Channel.UserName),
                 ("message", FormattedMessage.EscapeText(message)));
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin dead chat from {source}: {message}");
