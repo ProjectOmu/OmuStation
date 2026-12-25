@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Maths.FixedPoint;
 using Content.Goobstation.Shared.Projectiles;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -31,7 +32,7 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
     private const string FlipDodgeEffect = "EffectParry";
 
     // Omustation
-    private const float SixsevenDamage = 5.0f;
+    private const int SixsevenDamage = 670;
     private const string SixsevenDamageType = "Cellular"; // genetic
     // end Omustation
 
@@ -140,7 +141,7 @@ public abstract class SharedAnimatedEmotesSystem : EntitySystem
         if (!TryComp<DamageableComponent>(uid, out var damageableComponent))
             return;
 
-        DamageSpecifier damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(SixsevenDamageType), SixsevenDamage);
+        DamageSpecifier damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(SixsevenDamageType), FixedPoint2.FromHundredths(SixsevenDamage));
 
         _damageable.TryChangeDamage(uid, damage);
 
