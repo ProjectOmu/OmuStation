@@ -358,3 +358,18 @@
     Telecrystal: 30
   categories:
   - UplinkWeaponry
+
+- type: listing
+  id: UplinkWehHewChairMulti
+  name: uplink-WehHewChairMulti-name
+  description: uplink-WehHewChairMulti-desc
+  productEntity: CrateWehHewChairMultiBundle
+  cost:
+    Telecrystal: 40
+  categories:
+  - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
