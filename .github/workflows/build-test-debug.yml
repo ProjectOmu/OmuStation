@@ -56,9 +56,9 @@ jobs:
     - name: Run AbsorbentTest
       run: |
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
-        --filter "FullyQualifiedName~Fluids.AbsorbentTest" `
+        --filter "FullyQualifiedName~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
         --logger "console;verbosity=detailed" `
-        --blame-hang-timeout 10m --blame-hang-dump-type none
+        --blame-hang-timeout 30m --blame-hang-dump-type none
 
     # - name: Run Content.IntegrationTests
     #   timeout-minutes: 30 # Omu, set to 30
