@@ -63,6 +63,7 @@ namespace Content.Shared.Cuffs
         [Dependency] private readonly UseDelaySystem _delay = default!;
         [Dependency] private readonly SharedHulkSystem _hulk = default!;
         [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
+        [Dependency] private readonly SharedStunSystem _stun = default!; // Omu
 
         public override void Initialize()
         {
@@ -763,6 +764,10 @@ namespace Content.Shared.Cuffs
                 RaiseLocalEvent(target, ref eventArgs);
                 shoved = true;
             }
+            // Omu start
+            if (shoved && cuffable.CuffedHandCount == 0)
+                shoved = _stun.TryKnockdown(target, TimeSpan.FromSeconds(2), drop: false);
+            // Omu end
 
             if (cuffable.CuffedHandCount == 0)
             {
@@ -771,7 +776,7 @@ namespace Content.Shared.Cuffs
                     if (shoved)
                     {
                         _popup.PopupClient(Loc.GetString("cuffable-component-remove-cuffs-push-success-message",
-                            ("otherName", Identity.Name(user.Value, EntityManager, user))),
+                            ("otherName", Identity.Name(target, EntityManager, user))), // Omu
                             user.Value,
                             user.Value);
                     }
