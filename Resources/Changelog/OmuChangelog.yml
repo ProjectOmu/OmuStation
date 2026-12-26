@@ -11392,3 +11392,57 @@ Entries:
         non-hostile
   id: 1449
   time: '2026-12-22T17:58:46.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Remove
+      message: AKMs are no longer mapped on lambda and bagel
+  id: 1450
+  time: '2026-12-23T02:40:07.0000000+00:00'
+- author: Haemophilu
+  changes: []
+  id: 1451
+  time: '2026-12-23T03:31:39.0000000+00:00'
+- author: nnif1
+  changes:
+    - type: Add
+      message: Added New HECU sniper rifle the Frolovka-Mosin and HECU NV googles
+    - type: Tweak
+      message: The Mateba BFR can now fire new pulse rounds
+  id: 1452
+  time: '2026-12-24T00:00:45.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Add
+      message: Added new gas deposits on the VGroid.
+    - type: Tweak
+      message: Increased tritium amount in most gas deposits found on VGroid.
+  id: 1453
+  time: '2026-12-24T09:53:53.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Slaughter demon is now slower.
+  id: 1454
+  time: '2026-12-25T17:41:35.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Vinyl and ad crates now cost 1000 spesos.
+  id: 1455
+  time: '2026-12-25T22:15:46.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Remove
+      message: Removed headrip from Slaughter Demon.
+    - type: Fix
+      message: Slaughter Demon emotes should work again.
+    - type: Tweak
+      message: 'Slaughter demon devour can only be used on dead entities. '
+  id: 1456
+  time: '2026-12-26T04:20:55.0000000+00:00'
+- author: MadameGino
+  changes:
+    - type: Fix
+      message: Fixed Hos Locker on Origin spawning with unintended items.
+  id: 1457
+  time: '2026-12-26T20:29:34.0000000+00:00'
