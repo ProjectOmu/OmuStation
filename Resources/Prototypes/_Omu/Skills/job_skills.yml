@@ -253,13 +253,14 @@
   id: Borg
   jobs: [ Borg ]
   skills:
-    Cargo: 4
-    Combat: 4
-    Engineering: 4
-    ToolSkill: 4
-    Medical: 4
-    Endurance: 2
-    Janitorial: 4
+    Cargo: 7
+    Combat: 6
+    Engineering: 7
+    ToolSkill: 7
+    Medical: 7
+    Endurance: 3
+    Janitorial: 7
+  noBackgroundSkillBonus: true
   departments: [ Silicon ]
   commands: [ Silicon ]
 

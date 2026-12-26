@@ -92,7 +92,13 @@ public sealed class SkillSystem : SharedSkillSystem
     {
         if (ev.Profile.SkillAllocation.Count == 0 || !MindSystem.TryGetMind(ev.Mob, out var mind, out _))
             return;
-
+        if (!_jobs.MindTryGetJobId(mind, out var job)
+            || job is not { } jobId)
+            return;
+        var jobSkills = PrototypeManager.EnumeratePrototypes<JobSkillsPrototype>()
+            .FirstOrDefault(proto => proto.Jobs.Contains(jobId));
+        if (jobSkills == null || jobSkills.NoBackgroundSkillBonus)//no skills for you in case your roll states so
+            return;
         foreach (var (skill, points) in ev.Profile.SkillAllocation)
         {
             EnsureAdjustSkill(mind, skill, points, batchOverride: true);

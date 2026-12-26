@@ -31,4 +31,9 @@ public sealed partial class JobSkillsPrototype : IPrototype
 
     [DataField]
     public HashSet<ProtoId<SkillDepartmentPrototype>> Commands = new();
+    /// <summary>
+    /// Disables background skill
+    /// </summary>
+    [DataField]
+    public bool NoBackgroundSkillBonus = false;
 }
