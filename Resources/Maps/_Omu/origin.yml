@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.12
   forkId: ""
   forkVersion: ""
-  time: 11/23/2026 22:41:21
+  time: 12/22/2026 12:10:34
   entityCount: 32133
 maps:
 - 1
@@ -10020,14 +10020,14 @@ entities:
             0: 52476
           -15,-16:
             2: 4369
-            0: 52352
+            0: 52428
           -15,-17:
             2: 4369
+            0: 49152
           -14,-16:
             0: 30719
           -14,-15:
-            0: 631
-            3: 1024
+            0: 1655
           -14,-17:
             0: 61695
           -14,-14:
@@ -10837,17 +10837,16 @@ entities:
           immutable: True
           moles: {}
         - volume: 2500
-          temperature: 293.14975
-          moles:
-            Oxygen: 20.078888
-            Nitrogen: 75.53487
-        - volume: 2500
           temperature: 293.15
           moles: {}
         - volume: 2500
           temperature: 293.15
           moles:
-            Plasma: 6666.982
+            Nitrogen: 6666.982
+        - volume: 2500
+          temperature: 293.15
+          moles:
+            Oxygen: 6666.982
         chunkSize: 4
     - type: BecomesStation
       id: Origin
@@ -35754,6 +35753,11 @@ entities:
     - type: Transform
       pos: -54.5,-53.5
       parent: 2
+  - uid: 4502
+    components:
+    - type: Transform
+      pos: -50.5,-48.5
+      parent: 2
   - uid: 4508
     components:
     - type: Transform
@@ -45548,11 +45552,6 @@ entities:
     components:
     - type: Transform
       pos: -53.5,-51.5
-      parent: 2
-  - uid: 6553
-    components:
-    - type: Transform
-      pos: -50.5,-48.5
       parent: 2
   - uid: 6554
     components:
@@ -81861,7 +81860,7 @@ entities:
       pos: -36.5,-19.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -35502.723
+      secondsUntilStateChange: -36042.56
       state: Closing
 - proto: d10Dice
   entities:
@@ -97986,6 +97985,36 @@ entities:
       parent: 2
 - proto: GasOutletInjector
   entities:
+  - uid: 4481
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -51.5,-54.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
+  - uid: 4489
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -51.5,-44.5
+      parent: 2
+  - uid: 12786
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -51.5,-50.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
+  - uid: 15631
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -51.5,-46.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
   - uid: 15653
     components:
     - type: Transform
@@ -97994,38 +98023,6 @@ entities:
     - type: AtmosPipeColor
       color: '#947507FF'
   - uid: 15866
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-44.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
-  - uid: 15930
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-46.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
-  - uid: 15931
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-50.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#000000FF'
-  - uid: 17863
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-42.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 17864
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -98041,37 +98038,49 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 17895
+  - uid: 19745
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
-      pos: -51.5,-54.5
+      pos: -51.5,-42.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
 - proto: GasPassiveVent
   entities:
-  - uid: 135
+  - uid: 4578
     components:
     - type: Transform
-      pos: -53.5,-42.5
+      pos: -53.5,-52.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 4578
+      color: '#217EE8FF'
+  - uid: 7009
+    components:
+    - type: Transform
+      pos: -53.5,-50.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
+  - uid: 7013
+    components:
+    - type: Transform
+      pos: -53.5,-48.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#990000FF'
+  - uid: 13291
     components:
     - type: Transform
       pos: -53.5,-46.5
       parent: 2
     - type: AtmosPipeColor
       color: '#E921C1FF'
-  - uid: 11981
+  - uid: 13292
     components:
     - type: Transform
       pos: -53.5,-44.5
       parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
   - uid: 13929
     components:
     - type: Transform
@@ -98080,6 +98089,13 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 14433
+    components:
+    - type: Transform
+      pos: -53.5,-54.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
   - uid: 15654
     components:
     - type: Transform
@@ -98201,7 +98217,7 @@ entities:
   - uid: 17867
     components:
     - type: Transform
-      pos: -53.5,-54.5
+      pos: -53.5,-42.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
@@ -98221,29 +98237,16 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 19737
+- proto: GasPipeBend
+  entities:
+  - uid: 135
     components:
     - type: Transform
-      pos: -53.5,-50.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#000000FF'
-  - uid: 19739
-    components:
-    - type: Transform
-      pos: -53.5,-52.5
+      rot: 3.141592653589793 rad
+      pos: -53.5,-53.5
       parent: 2
     - type: AtmosPipeColor
       color: '#217EE8FF'
-  - uid: 19745
-    components:
-    - type: Transform
-      pos: -53.5,-48.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#990000FF'
-- proto: GasPipeBend
-  entities:
   - uid: 1854
     components:
     - type: Transform
@@ -98276,23 +98279,7 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 7004
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -53.5,-53.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#217EE8FF'
-  - uid: 7006
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -53.5,-43.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 7007
+  - uid: 4486
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -98300,35 +98287,19 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 7008
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -53.5,-47.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
-  - uid: 7010
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -53.5,-45.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
-  - uid: 7012
+  - uid: 4499
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -53.5,-51.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#000000FF'
-  - uid: 7014
+      color: '#333333FF'
+  - uid: 7015
     components:
     - type: Transform
       rot: 3.141592653589793 rad
-      pos: -53.5,-55.5
+      pos: -53.5,-43.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
@@ -98371,6 +98342,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 13379
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -53.5,-55.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
   - uid: 13651
     components:
     - type: Transform
@@ -98402,6 +98381,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
+  - uid: 14275
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -53.5,-47.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
   - uid: 14437
     components:
     - type: Transform
@@ -100374,6 +100361,12 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 17893
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -53.5,-45.5
+      parent: 2
   - uid: 17904
     components:
     - type: Transform
@@ -100692,11 +100685,9 @@ entities:
   - uid: 352
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-45.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-45.5
       parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
   - uid: 767
     components:
     - type: Transform
@@ -100789,78 +100780,22 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 4481
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -50.5,-54.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 4486
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-47.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
   - uid: 4487
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-49.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-48.5
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 4489
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-49.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#990000FF'
-  - uid: 4499
+  - uid: 4505
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
-      pos: -51.5,-55.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 4502
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -52.5,-55.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 4503
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -52.5,-49.5
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 4504
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-47.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
-  - uid: 4505
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-47.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
   - uid: 5576
     components:
     - type: Transform
@@ -100877,6 +100812,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 6553
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-51.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
   - uid: 6814
     components:
     - type: Transform
@@ -100887,43 +100830,49 @@ entities:
   - uid: 7003
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-53.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-44.5
+      parent: 2
+  - uid: 7004
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-50.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
+  - uid: 7007
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-52.5
       parent: 2
     - type: AtmosPipeColor
       color: '#217EE8FF'
-  - uid: 7009
+  - uid: 7010
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-51.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-42.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#000000FF'
+      color: '#DD463BFF'
   - uid: 7011
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-53.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-51.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#217EE8FF'
-  - uid: 7013
+      color: '#333333FF'
+  - uid: 7012
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-53.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-49.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#217EE8FF'
-  - uid: 7015
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-51.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#000000FF'
+      color: '#990000FF'
   - uid: 7023
     components:
     - type: Transform
@@ -101084,8 +101033,8 @@ entities:
   - uid: 9870
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-43.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-55.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
@@ -101116,11 +101065,11 @@ entities:
   - uid: 10210
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-50.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-55.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#000000FF'
+      color: '#DD463BFF'
   - uid: 10693
     components:
     - type: Transform
@@ -101178,11 +101127,11 @@ entities:
   - uid: 11918
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-51.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-53.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#000000FF'
+      color: '#217EE8FF'
   - uid: 11919
     components:
     - type: Transform
@@ -101204,10 +101153,34 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 11981
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-51.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
   - uid: 11982
     components:
     - type: Transform
       pos: -41.5,-39.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#990000FF'
+  - uid: 12124
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-55.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
+  - uid: 12247
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-49.5
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
@@ -101219,22 +101192,30 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 12786
+  - uid: 12784
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-45.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-43.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#333333FF'
+      color: '#DD463BFF'
+  - uid: 12785
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-43.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
   - uid: 12833
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-45.5
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-46.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#333333FF'
+      color: '#E921C1FF'
   - uid: 13101
     components:
     - type: Transform
@@ -101254,27 +101235,17 @@ entities:
   - uid: 13107
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-52.5
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-43.5
       parent: 2
     - type: AtmosPipeColor
-      color: '#217EE8FF'
-  - uid: 13291
+      color: '#DD463BFF'
+  - uid: 13152
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-48.5
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-45.5
       parent: 2
-    - type: AtmosPipeColor
-      color: '#990000FF'
-  - uid: 13292
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-46.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
   - uid: 13373
     components:
     - type: Transform
@@ -101283,14 +101254,6 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 13379
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-44.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
   - uid: 13418
     components:
     - type: Transform
@@ -101347,22 +101310,6 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 14275
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -50.5,-42.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
-  - uid: 14433
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -51.5,-43.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
   - uid: 14832
     components:
     - type: Transform
@@ -101402,14 +101349,6 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 15631
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-43.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
   - uid: 15636
     components:
     - type: Transform
@@ -101569,6 +101508,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#FF1212FF'
+  - uid: 15931
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-47.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
   - uid: 15958
     components:
     - type: Transform
@@ -114950,6 +114897,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#0335FCFF'
+  - uid: 17833
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-53.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#217EE8FF'
   - uid: 17851
     components:
     - type: Transform
@@ -114958,11 +114913,27 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#FF1212FF'
-  - uid: 17893
+  - uid: 17863
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
-      pos: -50.5,-55.5
+      pos: -52.5,-47.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
+  - uid: 17864
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -51.5,-47.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
+  - uid: 17895
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-54.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
@@ -124356,6 +124327,20 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 19737
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-45.5
+      parent: 2
+  - uid: 19739
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -50.5,-53.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#217EE8FF'
   - uid: 19781
     components:
     - type: Transform
@@ -128424,6 +128409,38 @@ entities:
       color: '#990000FF'
 - proto: GasPressurePump
   entities:
+  - uid: 4503
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -49.5,-51.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#333333FF'
+  - uid: 4504
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -49.5,-49.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#990000FF'
+  - uid: 7006
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -49.5,-53.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#217EE8FF'
+  - uid: 7008
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -49.5,-47.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#E921C1FF'
   - uid: 11873
     components:
     - type: Transform
@@ -128432,59 +128449,17 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#FF1212FF'
-  - uid: 12124
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.5,-43.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#DD463BFF'
   - uid: 12243
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -49.5,-45.5
       parent: 2
-    - type: AtmosPipeColor
-      color: '#333333FF'
   - uid: 12246
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
-      pos: -49.5,-47.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#E921C1FF'
-  - uid: 12247
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.5,-49.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#990000FF'
-  - uid: 12784
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.5,-51.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#000000FF'
-  - uid: 12785
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.5,-53.5
-      parent: 2
-    - type: AtmosPipeColor
-      color: '#217EE8FF'
-  - uid: 13152
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -49.5,-55.5
+      pos: -49.5,-43.5
       parent: 2
     - type: AtmosPipeColor
       color: '#DD463BFF'
@@ -128496,6 +128471,14 @@ entities:
       parent: 2
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 15930
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -49.5,-55.5
+      parent: 2
+    - type: AtmosPipeColor
+      color: '#DD463BFF'
   - uid: 19744
     components:
     - type: Transform
@@ -176815,6 +176798,11 @@ entities:
       rot: 3.141592653589793 rad
       pos: -60.5,-48.5
       parent: 2
+  - uid: 7014
+    components:
+    - type: Transform
+      pos: -52.5,-43.5
+      parent: 2
   - uid: 7029
     components:
     - type: Transform
@@ -177167,11 +177155,6 @@ entities:
     components:
     - type: Transform
       pos: -53.5,-43.5
-      parent: 2
-  - uid: 17833
-    components:
-    - type: Transform
-      pos: -52.5,-43.5
       parent: 2
   - uid: 17841
     components:
