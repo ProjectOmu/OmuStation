@@ -235,15 +235,15 @@
 - type: entity
   parent: [ClothingHandsGlovesColorYellow, BaseEngineeringContraband]
   id: ClothingHandsGlovesAtmosInsulated
-  name: insulated atmos gloves
-  description: Like normal insulated gloves, but simply better by virtue of being from the Atmospherics department.
+  name: atmos insulated gloves # Omu
+  description: Heavy duty gloves for firefighters. Slightly thicker than their regular counterparts, but just as effective. # Omu
   components:
   - type: Sprite
-    sprite: _Goobstation/Clothing/Hands/Gloves/atmos.rsi
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_atmos.rsi # Omu
   - type: Clothing
-    sprite: _Goobstation/Clothing/Hands/Gloves/atmos.rsi
-  - type: Fiber
-    fiberColor: fibers-blue
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_atmos.rsi # Omu
+  #- type: Fiber # Omu, fingers no longer blue
+  #  fiberColor: fibers-blue
 
 - type: entity
   parent: ClothingHandsBase

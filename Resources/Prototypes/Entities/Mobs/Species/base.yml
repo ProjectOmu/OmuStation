@@ -263,7 +263,7 @@
   #- type: VisibleContraband # Goobstation - Omu not here
   - type: MomentumSteering # Goobstation - No steer
   - type: Tackler # Trauma
-  # Omu start
+  # Omu start important update IPC file in case of command skill ajustments
   - type: SkillBody
     staminaSkills: [ Combat ]
     staminaModifiers:

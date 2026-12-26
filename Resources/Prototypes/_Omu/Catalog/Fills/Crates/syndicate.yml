@@ -27,3 +27,15 @@
       - id: ClothingUniformJumpsuitAncient
       - id: ClothingHandsGlovesColorYellow
       - id: PlushieNuke
+
+- type: entity
+  id: CrateWehHewChairBundle
+  suffix: Filled
+  parent: CrateSyndicate
+  name: Weh & Hew chair bundle
+  description: Contains a Weh chair and a Hew chair.
+  components:
+  - type: StorageFill
+    contents:
+      - id: ChairToadySpawnFolded
+      - id: ChairHewSpawnFolded
