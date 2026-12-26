@@ -9,6 +9,18 @@ ghost-role-information-slaughter-demon-rules =
     You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
     You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
 
+# OMU START | OLD RULES
+#     JUST SIT BACK AND ENJOY THE KILLING BECAUSE NOBODY ELSE WILL. HERE'S A COUPLE THINGS TO KEEP IN MIND THOUGH, DEMON TO DEMON.
+#         HIERARCHY:
+#         IT GOES LIKE THIS
+#             SATAN
+#             DEVILS
+#             DEMON KING, BUBBLEGUM
+#             DEMONS
+#             IMPS
+#             STUPID GOOBALLS WE CALL HUMANS
+#     MY FELLOW DEMONS, PLEASE [color=red] DO NOT KILL DEVILS[/color] BECAUSE SATAN WILL SMITE YOU REAL FAST AS SOON AS THE DEVIL SNITCHES ON YOU IN THE UNDERWORLD|
+# OMU END
 
 
 ghost-role-information-laughter-demon-name = Laughter Demon
