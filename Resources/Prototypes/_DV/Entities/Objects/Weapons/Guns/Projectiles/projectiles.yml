@@ -111,7 +111,7 @@
     impactEffect: BulletImpactEffectRedDisabler
     damage:
       types:
-        Blunt: 8 # Omu, 4 > 8
-        Heat: 27 # Omu, 20 > 27
+        Blunt: 5 # Omu, 4 > 5
+        Heat: 25 # Omu, 20 > 25
     soundHit:
       collection: MeatLaserImpact
