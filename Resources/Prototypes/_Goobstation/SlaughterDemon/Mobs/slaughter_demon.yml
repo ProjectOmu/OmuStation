@@ -138,6 +138,7 @@
   - type: Speech
     speechVerb: SlaughterDemon
     speechSounds: SlaughterDemon
+  - type: Emoting #OMU | Fix demon not being able to emote
   - type: TypingIndicator
     proto: guardian
   - type: Gibbable
