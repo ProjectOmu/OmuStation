@@ -137,6 +137,18 @@ namespace Content.Shared.Administration
         /// </summary>
         Polls = 1 << 23,
 
+        // Omu begin
+        /// <summary>
+        /// Flag to set admins title as dead chat channel name instead of "ADMIN".
+        /// </summary>
+        UseTitleInDeadChat = 1 << 28,
+
+        /// <summary>
+        /// Flag to ignore anyone with this role in the panic bunker admin check.
+        /// </summary>
+        IgnoreInPbAdminCheck = 1 << 29,
+        // Omu end
+
         /// <summary>
         ///     Dangerous host permissions like scsi.
         /// </summary>
