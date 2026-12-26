@@ -106,7 +106,7 @@
   id: AlternateTitlesChiefEngineer
   values:
     prefix: job-name-alt-ce-
-    count: 5
+    count: 6
 
 - type: localizedDataset
   id: AlternateTitlesChiefMedicalOfficer
@@ -118,13 +118,13 @@
   id: AlternateTitlesHeadOfSecurity
   values:
     prefix: job-name-alt-hos-
-    count: 7
+    count: 8
 
 - type: localizedDataset
   id: AlternateTitlesBlueshieldOfficer
   values:
     prefix: job-name-alt-blueshield-officer-
-    count: 6
+    count: 8
 
 - type: localizedDataset
   id: AlternateTitlesResearchDirector
@@ -136,13 +136,13 @@
   id: AlternateTitlesNanotrasenRepresentative
   values:
     prefix: job-name-alt-ntr-
-    count: 9
+    count: 7
 
 - type: localizedDataset
   id: AlternateTitlesAdministrativeAssistant
   values:
     prefix: job-name-alt-admin-assistant-
-    count: 4
+    count: 6
 
 - type: localizedDataset
   id: AlternateTitlesAtmosphericTechnician
@@ -154,7 +154,7 @@
   id: AlternateTitlesStationEngineer
   values:
     prefix: job-name-alt-engineer-
-    count: 8
+    count: 9
 
 - type: localizedDataset
   id: AlternateTitlesMedicalDoctor
@@ -196,13 +196,13 @@
   id: AlternateTitlesRoboticist
   values:
     prefix: job-name-alt-roboticist-
-    count: 4
+    count: 6
 
 - type: localizedDataset
   id: AlternateTitlesBorg
   values:
     prefix: job-name-alt-borg-
-    count: 1
+    count: 2
 
 - type: localizedDataset
   id: AlternateTitlesStationAi
@@ -220,13 +220,13 @@
   id: AlternateTitlesDetective
   values:
     prefix: job-name-alt-detective-
-    count: 7
+    count: 6
 
 - type: localizedDataset
   id: AlternateTitlesSecurityOfficer
   values:
     prefix: job-name-alt-security-officer-
-    count: 7
+    count: 6
 
 # - type: localizedDataset
 #   id: AlternateTitlesSecuritySergeant

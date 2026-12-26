@@ -124,6 +124,7 @@ job-name-alt-ce-2 = Engineering Supervisor
 job-name-alt-ce-3 = Facilities Supervisor
 job-name-alt-ce-4 = Lead Technician
 job-name-alt-ce-5 = Master Artificer
+job-name-alt-ce-6 = Chief Architect
 
 job-name-alt-cmo-1 = Medical Director
 job-name-alt-cmo-2 = Head of Medical
@@ -139,6 +140,7 @@ job-name-alt-hos-4 = Commander of the Guard
 job-name-alt-hos-5 = Castellan
 job-name-alt-hos-6 = Sheriff
 job-name-alt-hos-7 = Station Marshal
+job-name-alt-hos-8 = Chief of Police
 
 job-name-alt-rd-1 = Lead Researcher
 job-name-alt-rd-2 = Research Supervisor
@@ -153,15 +155,15 @@ job-name-alt-ntr-2 = Nanotrasen Compliance Executive
 job-name-alt-ntr-3 = Nanotrasen Advisor
 job-name-alt-ntr-4 = Corporate Delegate
 job-name-alt-ntr-5 = Nanotrasen Assigned Supervisor
-job-name-alt-ntr-6 = SOP Enforcement Supervisor
-job-name-alt-ntr-7 = Nanotrasen Reeve
-job-name-alt-ntr-8 = Corporate Legate
-job-name-alt-ntr-9 = Company Magistrate
+job-name-alt-ntr-6 = Corporate Legate
+job-name-alt-ntr-7 = Company Magistrate
 
 job-name-alt-admin-assistant-1 = Command Secretary
 job-name-alt-admin-assistant-2 = Bridge Clerk
 job-name-alt-admin-assistant-3 = Executive Aide
 job-name-alt-admin-assistant-4 = Command Mixologist
+job-name-alt-admin-assistant-5 = Command Intern
+job-name-alt-admin-assistant-6 = Command Caretaker
 
 job-name-alt-atmostech-1 = Fire Suppression Specialist
 job-name-alt-atmostech-2 = Life Support Technician
@@ -180,6 +182,7 @@ job-name-alt-engineer-5 = Emergency Damage Control Technician
 job-name-alt-engineer-6 = Artificer
 job-name-alt-engineer-7 = Electrical Systems Specialist
 job-name-alt-engineer-8 = Infrastructure Technician
+job-name-alt-engineer-9 = Architect
 
 job-name-alt-doctor-1 = Physician
 job-name-alt-doctor-2 = Nurse
@@ -223,8 +226,11 @@ job-name-alt-roboticist-1 = Biomechanical Engineer
 job-name-alt-roboticist-2 = Mechatronic Specialist
 job-name-alt-roboticist-3 = Cybertronic Technician
 job-name-alt-roboticist-4 = Ripperdoc
+job-name-alt-roboticist-5 = Positronic Technician
+job-name-alt-roboticist-6 = Silicon Engine Specialist
 
 job-name-alt-borg-1 = Station Automaton
+job-name-alt-borg-2 = Silicon Engine
 
 job-name-alt-station-ai-1 = Central Computer
 job-name-alt-station-ai-2 = Station Core
@@ -246,8 +252,7 @@ job-name-alt-detective-2 = Inspector
 job-name-alt-detective-3 = Lead Investigator
 job-name-alt-detective-4 = Crime Scene Analyst
 job-name-alt-detective-5 = Sleuth
-job-name-alt-detective-6 = Private Investigator
-job-name-alt-detective-7 = Criminal Investigator
+job-name-alt-detective-6 = Criminal Investigator
 
 # unused; Sergeant does not get alternative titles
 job-name-alt-security-sergeant-1 = Patrol Leader
@@ -276,10 +281,9 @@ job-name-alt-offduty-1 = On Leave
 job-name-alt-security-officer-1 = Security Ranger
 job-name-alt-security-officer-2 = Guardsman
 job-name-alt-security-officer-3 = Patrolman
-job-name-alt-security-officer-4 = Hall Monitor
-job-name-alt-security-officer-5 = Watchman
-job-name-alt-security-officer-6 = Constable
-job-name-alt-security-officer-7 = Bailiff
+job-name-alt-security-officer-4 = Watchman
+job-name-alt-security-officer-5 = Constable
+job-name-alt-security-officer-6 = Bailiff
 
 job-name-alt-blueshield-officer-1 = Blueshield Bulwark
 job-name-alt-blueshield-officer-2 = Blueshield Agent
@@ -287,3 +291,5 @@ job-name-alt-blueshield-officer-3 = Kingsguard
 job-name-alt-blueshield-officer-4 = Blueshield Cadet
 job-name-alt-blueshield-officer-5 = Blueshield
 job-name-alt-blueshield-officer-6 = Blueshield Deputy
+job-name-alt-blueshield-officer-7 = Shieldmaiden
+job-name-alt-blueshield-officer-8 = Command Bodyguard
