@@ -42,7 +42,7 @@
     #- id: WeaponShotgunHeavy # Omu redaction
     # - id: TeslaMiniEnergyBall # omu
     - id: TeslaToy # Omu
-    - id: WeaponFoamMinigun # Omu addition
+    - id: WeaponFoamMinigunDespawn # Omu addition
     - id: CargoBingleSpawnCoin #Omu
 
 # Qm Slot machine
@@ -73,7 +73,7 @@
     children:
     - !type:NestedSelector
       tableId: Plushies
-    # Omu start      
+    # Omu start
     - !type:NestedSelector
       tableId: OmuPlushiesTable
     - !type:NestedSelector
@@ -86,7 +86,7 @@
     children:
     - !type:NestedSelector
       tableId: Plushies
-    # Omu start      
+    # Omu start
     - !type:NestedSelector
       tableId: OmuPlushiesTable
     - !type:NestedSelector

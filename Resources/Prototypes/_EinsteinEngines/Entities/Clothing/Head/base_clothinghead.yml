@@ -25,6 +25,8 @@
     parts:
     - Head
   - type: Armor
+    coverage: # Omu edit: was applying to chest and groin rather then head.
+    - Head # Omu edit
     modifiers:
       coefficients:
         Caustic: 0.90
