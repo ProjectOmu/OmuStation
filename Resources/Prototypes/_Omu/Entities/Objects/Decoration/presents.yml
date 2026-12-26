@@ -9,12 +9,16 @@
     layers:
       - state: present
   - type: FingerprintReader
+  - type: DeliveryRandomMultiplier
   - type: Delivery
-    baseSpesoReward: 0
+    baseSpesoReward: 100
     baseSpesoPenalty: 0
   - type: MultiHandedItem
   - type: Item
     size: Huge
+  - type: Tag
+    tags:
+    - BoxCardboard
 
 - type: entity
   id: PresentRandomDelivery
@@ -1397,9 +1401,6 @@
       - id: ClothingBeltMilitaryWebbingAsakim
         prob: 1
         orGroup: GiftPool
-      - id: ClothingOuterWizardClownReal
-        prob: .5
-        orGroup: GiftPool
       - id: ClothingShoesBootsMagAsakim
         prob: .5
         orGroup: GiftPool
@@ -1616,8 +1617,6 @@
       - id: EldritchBlade
         prob: 1
         orGroup: GiftPool
-      - id: WeaponBoltActionEnchanted
-        prob: 1
       - id: EnergyCutlass
         prob: .1
         orGroup: GiftPool
@@ -1632,9 +1631,6 @@
         orGroup: GiftPool
       - id: GangDuffelBag
         prob: 1
-        orGroup: GiftPool
-      - id: GoheiWizard
-        prob: .1
         orGroup: GiftPool
       - id: WeaponLauncherHydra
         prob: 1
@@ -1659,12 +1655,6 @@
         orGroup: GiftPool
       - id: WeaponPlasmaRifle
         prob: 1
-        orGroup: GiftPool
-      - id: SlasherMacheteSpring
-        prob: .1
-        orGroup: GiftPool
-      - id: ReverbScythe
-        prob: .1
         orGroup: GiftPool
       - id: RitualDagger
         prob: 1
