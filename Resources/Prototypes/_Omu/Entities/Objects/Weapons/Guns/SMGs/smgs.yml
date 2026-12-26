@@ -96,7 +96,7 @@
   - type: Gun
     minAngle: 21
     maxAngle: 32
-    fireRate: 5 # Moved down from 8, Felt the best
+    fireRate: 6.5 # Halfway between the old values of 8 and 5
     soundGunshot:
       path: /Audio/_DV/Weapons/Guns/Gunshots/typewriter.ogg
   - type: ChamberMagazineAmmoProvider

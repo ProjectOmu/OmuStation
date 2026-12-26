@@ -69,6 +69,7 @@
     ears: ClothingHeadsetAltBlueshield
     #belt: ClothingBeltMilitaryWebbingFilled - Omu, moved to loadouts
     pocket1: UniqueBlueshieldOfficerLockerTeleporter
+    pocket2: BSOManual # Omu, Given alongside primary option. Spawns roundstart instead of in locker in case of a BSO Cryoing.
   storage:
     back:
     - Flash
