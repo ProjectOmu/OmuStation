@@ -53,18 +53,34 @@ jobs:
     - name: Run Content.Tests
       run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0
 
+    # - name: Run AbsorbentTest
+    #   run: |
+    #     dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
+    #     --filter "FullyQualifiedName~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
+    #     --logger "console;verbosity=detailed" `
+    #     --blame-hang-timeout 30m --blame-hang-dump-type none `
+    #     -- NUnit.MapWarningTo=Failed NUnit.DefaultTestNamePattern="{m}{a}"
+
     - name: Run Content.IntegrationTests
       timeout-minutes: 30 # Omu, set to 30
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
+        --logger "console;verbosity=detailed" `
+        --blame-hang-timeout 15m --blame-hang-dump-type none `
+        --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest&FullyQualifiedName!~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
+        -- NUnit.MapWarningTo=Failed NUnit.DefaultTestNamePattern="{m}{a}"
 
     - name: Run Mem-Heavy Content.IntegrationTests
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "FullyQualifiedName~Content.IntegrationTests.Tests.PostMapInitTest|FullyQualifiedName~Content.IntegrationTests.Tests.EntityTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
+        --logger "console;verbosity=detailed" `
+        --blame-hang-timeout 15m --blame-hang-dump-type none `
+        --filter "FullyQualifiedName~Content.IntegrationTests.Tests.PostMapInitTest|FullyQualifiedName~Content.IntegrationTests.Tests.EntityTest|FullyQualifiedName~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
+        -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
 
   ci-success:
     name: Build & Test Debug
