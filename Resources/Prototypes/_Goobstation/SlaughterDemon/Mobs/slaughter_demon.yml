@@ -84,8 +84,9 @@
         Slash: 25
         Structural: 50
   - type: SlaughterDemon # main component
-    speedModWalk: 2.5
-    speedModRun: 2.5
+    speedModWalk: 2.0 # OMU
+    speedModRun: 2.0 # OMU
+    nextUpdate: 4s # OMU
     bloodCrawlSounds:
       collection: bloodCrawl
       params:
@@ -137,6 +138,7 @@
   - type: Speech
     speechVerb: SlaughterDemon
     speechSounds: SlaughterDemon
+  - type: Emoting #OMU | Fix demon not being able to emote
   - type: TypingIndicator
     proto: guardian
   - type: Gibbable
