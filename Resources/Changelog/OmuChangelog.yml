@@ -11430,3 +11430,25 @@ Entries:
       message: Vinyl and ad crates now cost 1000 spesos.
   id: 1455
   time: '2026-12-25T22:15:46.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Remove
+      message: Removed headrip from Slaughter Demon.
+    - type: Fix
+      message: Slaughter Demon emotes should work again.
+    - type: Tweak
+      message: 'Slaughter demon devour can only be used on dead entities. '
+  id: 1456
+  time: '2026-12-26T04:20:55.0000000+00:00'
+- author: MadameGino
+  changes:
+    - type: Fix
+      message: Fixed Hos Locker on Origin spawning with unintended items.
+  id: 1457
+  time: '2026-12-26T20:29:34.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Tweak
+      message: Xelthia can now make the slime squish sound.
+  id: 1458
+  time: '2026-12-26T23:14:53.0000000+00:00'
