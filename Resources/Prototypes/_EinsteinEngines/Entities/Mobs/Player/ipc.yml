@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ PlayerSiliconHumanoidBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
+  parent: PlayerSiliconHumanoidBase
   id: MobIPC
   name: Urist McPositronic
   description: A positronic brain in a metal body.

@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: [ MobFelinidBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
+  parent: MobFelinidBase
   id: MobFelinid
   name: Urist McFelinid
   components:

@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: [ MobOniBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
+  parent: MobOniBase
   id: MobOni
   name: Urist McOni
   components:
