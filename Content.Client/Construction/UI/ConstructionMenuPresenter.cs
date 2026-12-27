@@ -146,18 +146,6 @@ namespace Content.Client.Construction.UI
             WindowOpen = args.Pressed;
         }
 
-        /// <inheritdoc />
-        public void Dispose()
-        {
-            _constructionView.Dispose();
-
-            SystemBindingChanged(null);
-            _systemManager.SystemLoaded -= OnSystemLoaded;
-            _systemManager.SystemUnloaded -= OnSystemUnloaded;
-
-            _placementManager.PlacementChanged -= OnPlacementChanged;
-        }
-
         private void OnPlacementChanged(object? sender, EventArgs e)
         {
             _constructionView.ResetPlacement();
@@ -483,7 +471,7 @@ namespace Content.Client.Construction.UI
                     IsTile = false,
                     PlacementOption = _selected.PlacementMode,
                 },
-                new ConstructionPlacementHijack(constructSystem, _selected));
+                new ConstructionPlacementHijack(_selected));
 
             _constructionView.BuildButtonPressed = true;
         }
@@ -541,8 +529,6 @@ namespace Content.Client.Construction.UI
 
             PopulateCategories(_selectedCategory);
         }
-
-        #endregion
 
         /// <inheritdoc />
         public void Dispose()
