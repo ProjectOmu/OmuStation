@@ -87,7 +87,7 @@ public abstract class SharedSkillSystem : EntitySystem
             return; // If they don't have skill holder, don't take it into account; Awebo
         var commandMod = (GetCommandBonus(holder, mind) - 1) * 0.5 + 1;
         var spread = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
-            * commandMod;
+            / commandMod;
         //args.MinAngle *= spread; we dont edit min angle
         if (args.MaxAngle * spread > args.MinAngle)
         {
@@ -108,7 +108,7 @@ public abstract class SharedSkillSystem : EntitySystem
             return; // If they don't have skill holder, don't take it into account; Awebo
         var commandMod = (GetCommandBonus(holder, mind) - 1) * 0.5 + 1;
         var recoil = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
-            * commandMod;
+            / commandMod;
 
         args.AngleIncrease *= recoil;
     }
