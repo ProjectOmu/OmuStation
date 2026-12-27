@@ -91,7 +91,7 @@
     minimumPlayers: 1
   - type: VentCrittersRule
     min: 1
-    max: 2
+    max: 2 # Omu
     playerRatio: 70
     table: !type:GroupSelector
       children:
