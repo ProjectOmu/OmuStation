@@ -33,6 +33,7 @@ public sealed class AlignAtmosPipeLayers : SnapgridCenter
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedTransformSystem _transformSystem;
     private readonly SpriteSystem _spriteSystem;
+    private readonly ConstructionSystem _constructionSystem;
 
     private const float SearchBoxSize = 2f;
     private EntityCoordinates _unalignedMouseCoords = default;
@@ -49,6 +50,7 @@ public sealed class AlignAtmosPipeLayers : SnapgridCenter
         _mapSystem = _entityManager.System<SharedMapSystem>();
         _transformSystem = _entityManager.System<SharedTransformSystem>();
         _spriteSystem = _entityManager.System<SpriteSystem>();
+        _constructionSystem = _entityManager.System<ConstructionSystem>();
     }
 
     /// <inheritdoc/>

@@ -14,7 +14,7 @@ namespace Content.Omu.Client.Decals;
 public sealed class DecalPreviewSystem : EntitySystem
 {
     [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
+    [Dependency] private readonly PlacementSystem _placement = default!;
     [Dependency] private readonly DecalRotationSystem _rotation = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
 
@@ -27,7 +27,7 @@ public sealed class DecalPreviewSystem : EntitySystem
         CommandBinds.Builder
             .BindBefore(EngineKeyFunctions.EditorRotateObject,
                 new PointerInputCmdHandler(HandleRotate, outsidePrediction: true),
-                typeof(PlacementManager))
+                typeof(PlacementSystem))
             .Register<DecalPreviewSystem>();
     }
 
