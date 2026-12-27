@@ -10,7 +10,7 @@
     maxOccurrences: 1
   - type: RuleGrids
   - type: LoadMapRule
-    gridPath: Maps/_Omu/Shuttles/HECUERT.yml
+    gridPath: /Maps/_Omu/Shuttles/HECUERT.yml
   - type: FTLToStationRule
     hyperspaceTime: 300
 
