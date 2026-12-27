@@ -118,7 +118,7 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
             return false;
         }
 
-        EntityManager.RaisePredictiveEvent(new ArmWrestlingLeaveEvent());
+        RaisePredictiveEvent(new ArmWrestlingLeaveEvent());
         return true;
     }
 
