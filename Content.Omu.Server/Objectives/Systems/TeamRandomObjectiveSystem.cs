@@ -14,33 +14,27 @@ public sealed class TeamRandomObjectiveSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<TeamRandomObjectiveComponent, ComponentStartup>(OnStartup);
+        //SubscribeLocalEvent<TeamRandomObjectiveComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<TeamRandomObjectiveComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
-    }
-
-    private void OnStartup(EntityUid uid, TeamRandomObjectiveComponent component, ComponentStartup args)
-    {
-        var objectives = component.Objectives;
-
-        if (objectives.Count == 0)
-        {
-            Log.Debug($"No objectives set on {ToPrettyString(uid):rule}");
-            return;
-        }
-
-        component.Objective = _random.Pick(objectives);
     }
 
     private void OnAntagSelected(EntityUid uid, TeamRandomObjectiveComponent component, ref AfterAntagEntitySelectedEvent args)
     {
-        if (component.Objective == null)
-        {
-            Log.Debug($"No objective set on {ToPrettyString(uid):rule}");
-            return;
-        }
-
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
             return;
+
+        if (component.Objective == null)
+        {
+            var objectives = component.Objectives;
+
+            if (objectives.Count == 0)
+            {
+                Log.Debug($"No objectives set on {ToPrettyString(uid):rule}");
+                return;
+            }
+
+            component.Objective = _random.Pick(objectives);
+        }
 
         _mind.TryAddObjective(mindId, mind, component.Objective);
     }
