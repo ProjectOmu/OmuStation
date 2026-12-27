@@ -1,22 +1,4 @@
-- type: marking
-  id: LizardHornsDragonCrag
-  bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Reptilian/dragon_horns.rsi
-    state: crag
-
-- type: marking
-  id: LizardHornsDragonHook
-  bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
-    state: doomed_antennae
-  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
-    state: doomed_antennae_1
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: marking
   id: LizardFrillsDoomed
@@ -29,7 +11,11 @@
 
 - type: marking
   id: LizardAntennaeDoomed
-# SPDX-License-Identifier: AGPL-3.0-or-later
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
+    state: doomed_antennae
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
+    state: doomed_antennae_1
 
 - type: marking
   id: LizardBugEyesFace
@@ -70,7 +56,23 @@
     state: krillion_tail
   - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_64x32.rsi
     state: krillion_tail_1
-  - sprite: _Omu/Mobs/Customization/Reptilian/dragon_horns.rsi
+
+- type: marking
+  id: LizardHornsDragonCrag
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
+    state: crag
+
+- type: marking
+  id: LizardHornsDragonHook
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
     state: fishhook
 
 - type: marking

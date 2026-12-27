@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "By BoiWab, inspired by the work of Orsoniks",
+  "copyright": "Krillion tail by BoiWab, inspired by the work of Orsoniks. Huge Serpent Tail by Redstonewolf, all variations of my reshading of the Large Snake Tail from White Dream.",
   "size": {"x": 64, "y": 32},
   "states": [
     {
@@ -10,6 +10,62 @@
     },
     {
       "name": "krillion_tail_1",
+      "directions": 4
+    },
+    {
+      "name": "flat",
+      "directions": 4
+    },
+    {
+      "name": "patterned",
+      "directions": 4
+    },
+    {
+      "name": "lattice",
+      "directions": 4
+    },
+    {
+      "name": "underside",
+      "directions": 4
+    },
+    {
+      "name": "ridged",
+      "directions": 4
+    },
+    {
+      "name": "frill",
+      "directions": 4
+    },
+    {
+      "name": "tuft",
+      "directions": 4
+    },
+    {
+      "name": "flat_front",
+      "directions": 4
+    },
+    {
+      "name": "patterned_front",
+      "directions": 4
+    },
+    {
+      "name": "lattice_front",
+      "directions": 4
+    },
+    {
+      "name": "underside_front",
+      "directions": 4
+    },
+    {
+      "name": "ridged_front",
+      "directions": 4
+    },
+    {
+      "name": "frill_front",
+      "directions": 4
+    },
+    {
+      "name": "tuft_front",
       "directions": 4
     }
   ]
