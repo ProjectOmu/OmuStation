@@ -1,0 +1,57 @@
+- type: startingGear
+  id: SyndicateStrikeTeamSoldierGear
+  parent: SyndicateOperativeGearFullNoUplink
+  equipment:
+    pocket2: BaseUplinkRadio50TCNukeOps #no buying tot only stuff, gamble for it
+    outerClothing: ClothingOuterArmorBasic # sec armor
+    head: ClothingHeadHelmetMerc
+    id: SyndiPDA
+  storage:
+    back:
+    - WeaponPistolViper
+    - DeathAcidifierImplanter
+    - EngineeringSkilltrainerSyndicate
+    - MedicalSkilltrainerSyndicate
+    - CombatSkilltrainerSyndicate
+
+- type: startingGear
+  id: SyndicateStrikeTeamLeaderGear
+  parent: SyndicateStrikeTeamSoldierGear
+  equipment:
+    pocket2: BaseUplinkRadio50TCNukeOps
+    outerClothing: ClothingOuterCoatSyndieCapArmored # worse but looks better :godo:
+    head: ClothingHeadHatSyndieMAA
+    id: SyndiPDA
+  storage:
+    back:
+    - WeaponRevolverPython #boss gets a fancy gun
+    - SpeedLoaderMagnumAP #no ammo on the ship
+    - SpeedLoaderMagnum
+    - DeathAcidifierImplanter
+    - EngineeringSkilltrainerSyndicate
+    - MedicalSkilltrainerSyndicate
+    - CombatSkilltrainerSyndicate
+
+- type: antag
+  id: StriketeamSoldier
+  name: roles-antag-striketeam-soldier-name
+  antagonist: true
+  objective: roles-antag-striketeam-soldier-objective
+  requirements: #same as nukie
+  - !type:OverallPlaytimeRequirement
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 10h
+
+- type: antag
+  id: StriketeamLeader
+  name: roles-antag-striketeam-leader-name
+  antagonist: true
+  objective: roles-antag-striketeam-leader-objective
+  requirements: #same as nukie
+  - !type:OverallPlaytimeRequirement
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 10h

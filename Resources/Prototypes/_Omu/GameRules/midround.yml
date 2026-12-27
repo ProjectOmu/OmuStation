@@ -1,0 +1,80 @@
+- type: entity
+  parent: BaseGameRule
+  id: SyndieStrikeTeamSpawn
+  components:
+  - type: RandomMetadata #take this from nukeis for larp i guess
+    nameSegments:
+    - NamesOperationPrefix
+    - NamesOperationSuffix
+    nameFormat: name-format-nuclear-operation
+  - type: StationEvent #cost and shit is copied directly from loneop
+    earliestStart: 60
+    latestStart: 100
+    weight: 5.5
+    minimumPlayers: 20
+    duration: 720
+    chaos:
+      Hostile: 200
+      Medical: 200
+      Death: 200
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 900 # OMU change - raises chaos cost
+  - type: RuleGrids
+  - type: LoadMapRule
+    gridPath: /Maps/_Omu/Shuttles/InstigatorGrid.yml
+  - type: TeamRandomObjective
+    objectives:
+    - StriketeamSecurityObjective
+    - StriketeamScienceObjective
+    - StriketeamMedicalObjective
+    - StriketeamCargoObjective
+    - StriketeamEngineeringObjective
+    - StriketeamServiceObjective
+  - type: AntagSelection
+    agentName: nukeops-roundend-name
+    definitions:
+    - spawnerPrototype: SpawnerSyndieStrikeTeamSoldier
+      min: 2
+      max: 2
+      pickPlayer: false
+      startingGear: SyndicateStrikeTeamSoldierGear
+      unequipOldGear: false
+      roleLoadout:
+      - RoleSurvivalSyndicate
+      components:
+      - type: NukeOperative # for visiblity on syndie hud
+      - type: TargetObjectiveImmune
+      - type: RandomMetadata
+        nameSegments: [NamesDeathCommando] #these are funny
+      - type: NpcFactionMember
+        factions:
+        - Syndicate
+      mindRoles:
+      - MindRoleSyndieStrikeSoldier
+    - spawnerPrototype: SpawnerSyndieStrikeTeamLeader
+      min: 1
+      max: 1
+      pickPlayer: false
+      startingGear: SyndicateStrikeTeamLeaderGear
+      unequipOldGear: false
+      roleLoadout:
+      - RoleSurvivalSyndicate
+      components:
+      - type: NukeOperative
+      - type: TargetObjectiveImmune
+      - type: RandomMetadata
+        nameSegments: [NamesDeathCommando] # could give leader nukie name but ehh
+      - type: NpcFactionMember
+        factions:
+        - Syndicate
+      mindRoles:
+      - MindRoleSyndieStrikeLeader
+  - type: DynamicRuleCost
+    cost: 75
+  - type: AntagLoadProfileRule
+    speciesOverride: Human
+    # alwaysUseSpeciesOverride: true
+    speciesOverrideBlacklist:
+    - Abductor
+    - Plasmaman

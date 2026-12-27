@@ -1,0 +1,59 @@
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnerSyndieStrikeTeamLeader
+  components:
+  - type: GhostRole
+    name: ghost-role-information-striketeam-leader-name
+    description: ghost-role-information-striketeam-leader-description
+    rules: ghost-role-information-striketeam-rules
+    mindRoles:
+    - MindRoleSyndieStrikeLeader
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: Structures/Wallmounts/signs.rsi
+        state: radiation
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnerSyndieStrikeTeamSoldier
+  components:
+  - type: GhostRole
+    name: ghost-role-information-striketeam-soldier-name
+    description: ghost-role-information-striketeam-soldier-description
+    rules: ghost-role-information-striketeam-rules
+    mindRoles:
+    - MindRoleSyndieStrikeSoldier
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: Structures/Wallmounts/signs.rsi
+        state: radiation
+
+- type: entity
+  id: SpawnPointSyndieStrikeLeader
+  parent: MarkerBase
+  name: StrikeLeader
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Objects/Fun/Plushies/nukie.rsi
+      state: icon
+
+- type: entity
+  id: SpawnPointSyndieStrikeSoldier
+  parent: MarkerBase
+  name: StrikeSoldier
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Objects/Fun/Plushies/nukie.rsi
+      state: icon

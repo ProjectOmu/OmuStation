@@ -1,0 +1,48 @@
+- type: entity
+  parent: BaseObjective
+  id: StriketeamBaseObjective
+  components:
+  - type: Objective
+    issuer: objective-issuer-syndicate
+    difficulty: 1
+    unique: true
+    icon:
+      sprite: Objects/Weapons/Melee/claymore.rsi
+      state: icon
+  - type: RoleplayObjective
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamSecurityObjective
+  name: Attack Security
+  description: Show Nanotrasen the might of the Syndicate by attacking Security directly. Kill security and disable the station's defenders for as long as possible. Your survival is not necessary.
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamScienceObjective
+  name: Attack Science
+  description: Disable this station's research output. Kill scientists, destroy the department, and keep Science from working for as long as possible. Your survival is not necessary.
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamCargoObjective
+  name: Attack Cargo
+  description: Disrupt the station's income by attacking Cargo. Kill the workers, destroy the shuttles, and keep control over Cargo for as long as possible. Your survival is not necessary.
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamEngineeringObjective
+  name: Attack Engineering
+  description: Sabotage the station's infrastructure by attacking Engineering. Cut power to the rest of the station, kill engineers, and keep the station dark for as long as you can. Don't destroy the station, we won't be able to get our agents out. Your survival is not necessary.
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamMedicalObjective
+  name: Attack Medical
+  description: Make the station fear death by attacking Medical. Kill doctors, destroy Chem, and keep people from being able to get treatment for as long as possible. Is this a warcrime? Probably, but you don't get paid to ask questions. Your survival is not necessary.
+
+- type: entity
+  parent: StriketeamBaseObjective
+  id: StriketeamServiceObjective
+  name: Attack Service
+  description: Make the station inhospitable by attacking Service. Destroy the bar, kill the Clown, and make life miserable for the crew for as long as possible. Your survival is not necessary.
