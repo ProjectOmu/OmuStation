@@ -58,6 +58,7 @@ public sealed class MappingState : GameplayStateBase
     private EntityMenuUIController _entityMenuController = default!;
 
     private DecalPlacementSystem _decal = default!;
+    private MapSystem _maps = default!;
     private SpriteSystem _sprite = default!;
     private TransformSystem _transform = default!;
     private VerbSystem _verbs = default!;
@@ -210,6 +211,7 @@ public sealed class MappingState : GameplayStateBase
 
         _decal = _entityManager.System<DecalPlacementSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
+        _maps = _entityManager.System<MapSystem>();
         _transform = _entityManager.System<TransformSystem>();
         _verbs = _entityManager.System<VerbSystem>();
         ReloadPrototypes();
@@ -796,7 +798,7 @@ public sealed class MappingState : GameplayStateBase
         {
             var mapPos = _transform.ToMapCoordinates(coords);
 
-            if (_mapSystem.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
+            if (_maps.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
                 _entityManager.System<SharedMapSystem>().TryGetTileRef(gridUid, grid, coords, out var tileRef) &&
                 _allPrototypesDict.TryGetValue(_entityManager.System<TurfSystem>().GetContentTileDefinition(tileRef), out button))
             {

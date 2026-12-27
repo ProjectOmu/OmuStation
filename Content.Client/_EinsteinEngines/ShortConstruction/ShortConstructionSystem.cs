@@ -12,7 +12,7 @@ namespace Content.Client._EinsteinEngines.ShortConstruction;
 public sealed class ShortConstructionSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
+    [Dependency] private readonly PlacementSystem _placement = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
 
     [Dependency] private readonly ConstructionSystem _construction = default!;
@@ -36,7 +36,7 @@ public sealed class ShortConstructionSystem : EntitySystem
             return;
         }
 
-        var hijack = new ConstructionPlacementHijack(_construction, prototype);
+        var hijack = new ConstructionPlacementHijack(prototype);
 
         _placement.BeginPlacing(new PlacementInformation
             {

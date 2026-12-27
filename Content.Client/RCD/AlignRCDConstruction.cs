@@ -81,8 +81,8 @@ public sealed class AlignRCDConstruction : PlacementMode
 
         var locations = pManager.PlacementType switch
         {
-            PlacementManager.PlacementTypes.Line => LineCoordinates(),
-            PlacementManager.PlacementTypes.Grid => GridCoordinates(),
+            PlacementSystem.PlacementTypes.Line => LineCoordinates(),
+            PlacementSystem.PlacementTypes.Grid => GridCoordinates(),
             _ => SingleCoordinate(),
         };
 
