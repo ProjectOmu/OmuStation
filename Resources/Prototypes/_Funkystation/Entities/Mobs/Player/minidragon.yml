@@ -5,10 +5,11 @@
 - type: entity
   name: mini dragon
   id: BaseMobMiniDragon
-  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
+  parent: [ SimpleSpaceMobBase, FlyingMobBase, DVNodeCrawler ] # Omu, add DVNodeCrawler
   description: It's a mini dragon, sometimes also known as a poodle dragon. These small and suprisingly hardy space dragons are not actually baby dragons, but are closely related to full sized dragons. While friendlier than your average dragon, they tend to have eccentric personalities and a penchant for greed to match their draconic ancestry.
   abstract: true
   components:
+    - type: WeatherImmune # Omu
     - type: InputMover
     - type: MobMover
     - type: HTN
@@ -138,6 +139,16 @@
           Blunt: -0.8
           Piercing: -0.8
           Slash: -0.8
+  - type: LanguageKnowledge # Omu
+    speaks:
+    - TauCetiBasic
+    - Carptongue
+    - type: Body # Omu
+      prototype: Carp
+    - type: NightVision
+      color: "#808080"
+      activateSound: null
+      deactivateSound: null
 
 - type: entity
   name: mini dragon
