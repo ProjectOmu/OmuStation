@@ -2,16 +2,11 @@
 
 - type: entity
   save: false
-  name: Urist McHarpy
-  parent: MobHarpyBase
+  parent: [ MobHarpyBase, InteractionPopupPatting] # Omu - Added parent for InteractionPopup
   id: MobHarpy
+  name: Urist McHarpy
   components:
   - type: CombatMode
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: MindContainer
   - type: MindExaminable
   - type: Input

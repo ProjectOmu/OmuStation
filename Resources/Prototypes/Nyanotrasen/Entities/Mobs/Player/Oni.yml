@@ -2,16 +2,11 @@
 
 - type: entity
   save: false
-  name: Urist McOni
-  parent: MobOniBase
+  parent: [ MobOniBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
   id: MobOni
+  name: Urist McOni
   components:
   - type: CombatMode
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: MindContainer
   - type: MindExaminable
   - type: Input

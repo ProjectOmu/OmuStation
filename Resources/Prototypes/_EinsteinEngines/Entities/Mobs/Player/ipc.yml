@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: [ PlayerSiliconHumanoidBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
   id: MobIPC
-  parent: PlayerSiliconHumanoidBase
   name: Urist McPositronic
   description: A positronic brain in a metal body.
   components:
@@ -72,11 +72,6 @@
     unlockOnClick: false
     lockTime: 5
     unlockTime: 5
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: NpcFactionMember
     factions:
     - NanoTrasen

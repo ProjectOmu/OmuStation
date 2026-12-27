@@ -8,6 +8,7 @@
   - MobPolymorphable
   - MobCombat
   - StripableInventoryBase
+  - InteractionPopupPatting # Omu - Added parent for InteractionPopup
   id: BaseMobSpecies
   abstract: true
   components:
@@ -183,11 +184,6 @@
   - type: MindContainer
   - type: MindExaminable
   - type: CanEnterCryostorage
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:

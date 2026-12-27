@@ -1,15 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: [ BaseMobSkeletonPerson, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
   save: false
-  parent: BaseMobSkeletonPerson
   id: MobSkeletonPerson
-  components:
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
 
 - type: entity
   name: skeleton pirate

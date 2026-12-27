@@ -2,16 +2,18 @@
 
 - type: entity
   save: false
-  name: Urist McVulp
   parent: BaseMobVulpkanin
   id: MobVulpkanin
+  name: Urist McVulp
   components:
     - type: CombatMode
+    # <Omu> - changed to Petting InteractionPopup
     - type: InteractionPopup
       successChance: 1
-      interactSuccessString: hugging-success-generic
+      interactSuccessString: petting-success-soft-floofy
       interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-      messagePerceivedByOthers: hugging-success-generic-others
+      messagePerceivedByOthers: petting-success-soft-floofy-others
+    # </Omu>
     - type: MindContainer
     - type: MindExaminable
     - type: Input

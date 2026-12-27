@@ -1,0 +1,8 @@
+- type: entity
+  id: InteractionPopupPatting
+  components:
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: patting-success-generic
+    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+    messagePerceivedByOthers: patting-success-generic-others
