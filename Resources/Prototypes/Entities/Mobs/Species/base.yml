@@ -12,6 +12,13 @@
   id: BaseMobSpecies
   abstract: true
   components:
+  # <Omu> - InteractionPopup inherited from InteractionPopupPatting
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  # </Omu>
   - type: Sprite
     layers:
     - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Floof

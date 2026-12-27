@@ -2,9 +2,9 @@
 
 - type: entity
   save: false
+  name: Urist McVulp
   parent: BaseMobVulpkanin
   id: MobVulpkanin
-  name: Urist McVulp
   components:
     - type: CombatMode
     # <Omu> - changed to Petting InteractionPopup

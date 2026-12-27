@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  name: Urist McTajaran
   parent: BaseMobSpeciesOrganic
   id: BaseMobTajaran
-  name: Urist McTajaran
   abstract: true
   components:
   - type: Hunger
