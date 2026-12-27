@@ -14,7 +14,6 @@ public sealed class TeamRandomObjectiveSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        //SubscribeLocalEvent<TeamRandomObjectiveComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<TeamRandomObjectiveComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
     }
 
@@ -23,7 +22,7 @@ public sealed class TeamRandomObjectiveSystem : EntitySystem
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
             return;
 
-        if (component.Objective == null)
+        if (component.Objective == null) //whatever bro it works
         {
             var objectives = component.Objectives;
 
