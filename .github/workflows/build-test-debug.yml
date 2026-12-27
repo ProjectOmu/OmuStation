@@ -69,7 +69,7 @@ jobs:
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
         --logger "console;verbosity=detailed" `
         --blame-hang-timeout 15m --blame-hang-dump-type none `
-        --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest&FullyQualifiedName!~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
+        --filter "FullyQualifiedName!~Content.IntegrationTests.Tests.PostMapInitTest&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest&FullyQualifiedName!~Content.IntegrationTests.Tests.Fluids.AbsorbentTest&FullyQualifiedName!~Content.IntegrationTests.Tests.GameRules" `
         -- NUnit.MapWarningTo=Failed NUnit.DefaultTestNamePattern="{m}{a}"
 
     - name: Run Mem-Heavy Content.IntegrationTests
@@ -79,7 +79,7 @@ jobs:
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj `
         --logger "console;verbosity=detailed" `
         --blame-hang-timeout 15m --blame-hang-dump-type none `
-        --filter "FullyQualifiedName~Content.IntegrationTests.Tests.PostMapInitTest|FullyQualifiedName~Content.IntegrationTests.Tests.EntityTest|FullyQualifiedName~Content.IntegrationTests.Tests.Fluids.AbsorbentTest" `
+        --filter "FullyQualifiedName~Content.IntegrationTests.Tests.PostMapInitTest|FullyQualifiedName~Content.IntegrationTests.Tests.EntityTest|FullyQualifiedName~Content.IntegrationTests.Tests.Fluids.AbsorbentTest|FullyQualifiedName~Content.IntegrationTests.Tests.GameRules" `
         -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
 
   ci-success:
