@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: [ MobHarpyBase, InteractionPopupPatting] # Omu - Added parent for InteractionPopup
+  parent: [ MobHarpyBase, InteractionPopupPatting ] # Omu - Added parent for InteractionPopup
   id: MobHarpy
   name: Urist McHarpy
   components:
