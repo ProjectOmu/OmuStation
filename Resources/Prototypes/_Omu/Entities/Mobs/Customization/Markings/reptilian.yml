@@ -76,6 +76,22 @@
     state: fishhook
 
 - type: marking
+  id: LizardTailTiny
+  bodyPart: Tail
+  markingCategory: Tail
+  speciesRestriction: [Reptilian]
+  layering:
+    tiny_tail: TailBehind
+    tiny_tail_front: TailOversuit
+  colorLinks:
+    tiny_tail_front: tiny_tail
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_32x32.rsi
+    state: tiny_tail
+  - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_32x32.rsi
+    state: tiny_tail_front
+
+- type: marking
   id: LizardTailBig
   bodyPart: Tail
   markingCategory: Tail
