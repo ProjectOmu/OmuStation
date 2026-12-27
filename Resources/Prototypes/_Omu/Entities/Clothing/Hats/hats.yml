@@ -448,7 +448,7 @@
   parent: ClothingHeadHatBeretSecurity
   id: ClothingHeadHatSecurityCowboyVet
   name: security's veteran western hat
-  description: You have lost your hat more than you had your head shot, that means something.
+  description: You've lost your hat more than you've lost your head, that means something.
   components:
   - type: Sprite
     sprite: _Omu/Clothing/Hats/cowboy_veteran.rsi
@@ -459,7 +459,7 @@
   parent: ClothingHeadHatBeretSergeant
   id: ClothingHeadHatSergeantCowboy
   name: sergeant's western hat
-  description: In the frontier, hats tells the stories of what one goes through.
+  description: In the frontier, hats tell the stories of what one goes through.
   components:
   - type: Sprite
     sprite: _Omu/Clothing/Hats/cowboy_sergeant.rsi
@@ -480,7 +480,7 @@
 - type: entity
   parent: ClothingHeadHatBeretHoS
   id: ClothingHeadHatHoSCowboy
-  name: head of security's marshall hat
+  name: head of security's marshal hat
   description: This gold star blinds right into the eyes before you even use your flash.
   components:
   - type: Sprite
