@@ -1,0 +1,15 @@
+- type: antag
+  id: MinidragonFreeAgentOmu
+  name: roles-antag-generic-free-agent-name
+  antagonist: true
+  objective: never-shown
+
+- type: entity
+  id: MindRoleGhostRoleFreeAgentMiniDragon
+  name: Mini Dragon
+  components:
+  - type: MindRole
+    antag: true
+    roleType: FreeAgent
+    antagPrototype: MinidragonFreeAgentOmu
+    sortWeight: 30
