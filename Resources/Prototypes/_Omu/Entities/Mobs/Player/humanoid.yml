@@ -457,6 +457,44 @@
       - NamesMilitaryLast
       nameFormat: name-format-standard
 
+# ERT HECU Sniper
+- type: entity
+  id: RandomHumanoidERTHECUSniperSpawner
+  name: ERT HECU Sniper
+  suffix: ERTRole, HECU
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: full
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ERTHecuSniper
+
+- type: randomHumanoidSettings
+  id: ERTHecuSniper
+  parent: EventHumanHECU
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ert-hecu-name
+      description: ghost-role-information-ert-hecu-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ ERTHECUSniperGear ]
+      roleLoadout: [ RoleSurvivalMilitaryDouble ]
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.2
+    - type: RandomMetadata
+      nameSegments:
+      - NamesMilitaryFirst
+      - NamesMilitaryLast
+      nameFormat: name-format-standard
+
 # ERT HECU
 - type: entity
   id: RandomHumanoidERTHECUSpawner

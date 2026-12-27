@@ -477,6 +477,69 @@
     - ChemistryBottleSaline
     - ChemistryBottleEpinephrine
 
+# ERT HECU Sniper
+- type: job
+  id: ERTHecuSniper
+  name: job-name-ert-hecu
+  description: job-description-ert-hecu
+  playTimeTracker: JobERTHecuSniper
+  setPreference: false
+  startingGear: ERTHECUSniperGear
+  icon: "JobIconNanotrasen"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  access:
+  - EmergencyResponseTeam
+  - CentralCommand
+  - Security
+  - Brig
+  - Maintenance
+  - Service
+  - Detective
+  - Cryogenics
+  - External
+  - Command
+  special:
+  - !type:AddImplantSpecial
+    implants: [FreedomImplant, NutrimentPumpImplant]
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 10h
+
+- type: startingGear
+  id: ERTHECUSniperGear
+  equipment:
+    jumpsuit: ClothingUniformHecu
+    back: ClothingBackpackMerc
+    mask: ClothingMaskGasHECU
+    eyes: ClothingEyesNightVisionGogglesHECU
+    ears: ClothingHeadsetAltHECU
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterVestWeb
+    shoes: ClothingShoesBootsCombatFilled
+    head: ClothingHeadHelmetMerc
+    neck: ClothingNeckPonchoArctic
+    id: HecuPDA
+    belt: ClothingBeltMercWebbing
+    pocket1: FlashlightSeclite
+    pocket2: WeaponPistolViper
+    suitstorage: WeaponSniperLaserMosin
+  storage:
+    back:
+    - MindShieldImplanter
+    - Zipties
+    - Zipties
+    - Flash
+    - CrowbarRed
+    belt:
+    - MagazineBoxHeavyBattery
+    - MagazineBoxHeavyBattery
+    - MagazineBoxHeavyBattery
+    - MagazineBoxHeavyBattery
+
 # ERT HECU
 - type: job
   id: ERTHecuOperative
