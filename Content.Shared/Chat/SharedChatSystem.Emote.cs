@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Frozen;
-using Content.Goobstation.Common.MisandryBox;
 using Content.Omu.Common.Chat; // Omu
 using Content.Shared._EinsteinEngines.Language.Components;
 using Content.Shared.Chat.Prototypes;

@@ -7,10 +7,11 @@ using Content.Shared.MedicalScanner;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffect;
 using Content.Shared.Coordinates;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.Manager;
+using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Mono.CorticalBorer;
 
@@ -73,7 +74,7 @@ public partial class SharedCorticalBorerSystem : EntitySystem
         }
 
         if (TryComp<DamageableComponent>(ent, out var damComp))
-            _damage.SetAllDamage(ent, damComp, 0);
+            _damage.SetAllDamage((ent, damComp), 0);
     }
 
     public bool TryEjectBorer(Entity<CorticalBorerComponent> ent)

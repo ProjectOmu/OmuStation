@@ -1,11 +1,12 @@
 using Content.Omu.Shared.RadiusBuff.Components;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Shared.RadiusBuff.Systems;
 
@@ -59,7 +60,6 @@ public sealed class ShredderStatusEffectSystem : EntitySystem
                 comp.HealBuff,
                 true,
                 false,
-                damageable,
                 targetPart: TargetBodyPart.All,
                 splitDamage: SplitDamageBehavior.SplitEnsureAll);
 

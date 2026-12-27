@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.MisandryBox;
-using Content.Goobstation.Shared.MisandryBox.Smites;
+/*
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
@@ -68,14 +67,14 @@ public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SpeechComponent, EmoteEvent>(OnEmoteEvent);
-        SubscribeLocalEvent<SpeechComponent, EmoteSoundPitchShiftEvent>(OnGetPitchShiftEvent);
+	//   SubscribeLocalEvent<SpeechComponent, EmoteSoundPitchShiftEvent>(OnGetPitchShiftEvent);
     }
 
-    private void OnGetPitchShiftEvent(Entity<SpeechComponent> ent, ref EmoteSoundPitchShiftEvent ev)
+      private void OnGetPitchShiftEvent(Entity<SpeechComponent> ent, ref EmoteSoundPitchShiftEvent ev)
     {
         var shift = GetCount(ent.Owner);
         ev.Pitch = shift * PitchModulo;
-    }
+	}
 
     private int GetCount(EntityUid entity)
     {
@@ -173,7 +172,7 @@ public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
     {
 	// todo marty2 this is kind of shit to leave commented out like this and needs clarifying
 	// Omu start
-	/*
+	
         var kill = killOverride ?? DrasticMeasures;
         if (kill)
         {
@@ -182,7 +181,7 @@ public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
         }
 
         _thunderstrike.Smite(uid, kill: kill);
-	*/
+	
 	_statusEffectNew.TrySetStatusEffectDuration(uid, MuteEffect, MuteDuration); // Omu edit start
         Log.Debug($"Entity {uid.Id} has been muted for {MuteDuration.Seconds} seconds.");
         // Omu end.
@@ -194,3 +193,5 @@ public sealed partial class CatEmoteSpamCountermeasureSystem : EntitySystem
 /// <remarks> Omu - We using the new Entity System raagh</remarks>
 [RegisterComponent]
 public sealed partial class EmoteMutedStatusEffectComponent : Component;
+
+*/

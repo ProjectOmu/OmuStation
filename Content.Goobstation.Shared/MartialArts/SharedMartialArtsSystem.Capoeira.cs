@@ -12,7 +12,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Physics.Components;
-using Content.Goobstation.Maths.FixedPoint; //omu
+using Content.Shared.FixedPoint;
 using Content.Shared.Clothing; //omu
 using Content.Shared.Clothing.Components; //omu
 using Content.Shared.Damage; // omu

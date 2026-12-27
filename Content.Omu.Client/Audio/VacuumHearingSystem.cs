@@ -26,7 +26,6 @@ public sealed class VacuumHearingSystem : EntitySystem
 {
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly SharedGravitySystem _gravity = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
@@ -370,7 +369,7 @@ public sealed class VacuumHearingSystem : EntitySystem
 
     private Placement GetOpenSpace(MapCoordinates position)
     {
-        if (!_mapManager.TryFindGridAt(position.MapId, position.Position, out var gridUid, out var gridComp))
+        if (!_maps.TryFindGridAt(position.MapId, position.Position, out var gridUid, out var gridComp))
             return new Placement(true, null);
 
         // if `TryGetTileRef` fails, empty is true, otherwise empty is the value of `tile.Tile.IsEmpty`.

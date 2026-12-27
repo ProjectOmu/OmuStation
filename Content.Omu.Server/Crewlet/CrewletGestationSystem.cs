@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Omu.Shared.Crewlet;
 using Content.Omu.Shared.EntityEffects.Effects;
 using Content.Server.Administration.Logs;

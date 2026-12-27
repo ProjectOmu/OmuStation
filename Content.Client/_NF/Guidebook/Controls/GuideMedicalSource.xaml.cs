@@ -2,7 +2,7 @@ using System.Linq;
 using Content.Client.Guidebook.Controls;
 using Content.Client.UserInterface.ControlExtensions;
 using Content.Shared.Chemistry.Reagent;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._NF.Medical;
 using Content.Shared.Kitchen;
 using JetBrains.Annotations;

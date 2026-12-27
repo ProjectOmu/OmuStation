@@ -8,6 +8,7 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.MansusMob;
 
@@ -19,6 +20,7 @@ public sealed class SharedMansusMobSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _aud = default!;
     [Dependency] private readonly SharedPoweredLightSystem _poweredLight = default!;
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IGameTiming GameTiming = default!;
 
     public override void Initialize()
     {
@@ -102,13 +104,11 @@ public sealed class SharedMansusMobSystem : EntitySystem
         {
             if (TryComp<PoweredLightComponent>(lookupUid, out var light))
             {
-                _poweredLight.ToggleBlinkingLight(lookupUid, light, true);
-#pragma warning disable CS0618
-                lookupUid.Owner.SpawnTimer(light.GhostBlinkingTime, () =>
-                {
-                    _poweredLight.ToggleBlinkingLight(lookupUid, light, false);
-                });
-#pragma warning restore CS0618
+		var curTime = GameTiming.CurTime;
+                var blinkingComp = EnsureComp<BlinkingPoweredLightComponent>(lookupUid);
+
+		blinkingComp.StopBlinkingTime = curTime + light.GhostBlinkingTime;
+		Dirty(lookupUid, blinkingComp);
             }
         }
         args.Handled = true;

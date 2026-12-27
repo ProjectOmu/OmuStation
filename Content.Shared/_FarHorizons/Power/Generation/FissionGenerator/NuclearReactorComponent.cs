@@ -8,7 +8,6 @@ using Content.Shared.Atmos;
 using Robust.Shared.Prototypes;
 using Content.Shared.Materials;
 using Content.Shared.DeviceLinking;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Robust.Shared.Serialization;
 using System.Numerics;
 
@@ -252,11 +251,11 @@ public sealed partial class NuclearReactorComponent : Component
 
     #endregion
 
-    [DataField("controlRodRetractPort", customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-    public string ControlRodRetractPort = "RetractControlRods";
+    [DataField("controlRodRetractPort")]
+    public ProtoId<SinkPortPrototype> ControlRodRetractPort = "RetractControlRods";
 
-    [DataField("controlRodInsertPort", customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-    public string ControlRodInsertPort = "InsertControlRods";
+    [DataField("controlRodInsertPort")]
+    public ProtoId<SinkPortPrototype> ControlRodInsertPort = "InsertControlRods";
 
     #region Debug
     [ViewVariables(VVAccess.ReadOnly)]

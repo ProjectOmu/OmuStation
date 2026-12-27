@@ -41,7 +41,7 @@ public sealed class StationPowerTests
         "Delta",
         //"Chloris", // Omu, not in rotation
         "Cog",
-	"Submarine" // AAAAAAA
+	"Submarine", // AAAAAAA
         "Snowball",
         "Exo",
         "Tram2", // Omu - Port tramstation from wizden

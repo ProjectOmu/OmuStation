@@ -245,9 +245,6 @@ public sealed class ReflectSystem : EntitySystem
         }
 
         // Starlight end
-        var spread = rand.NextAngle(-reflector.Comp.Spread / 2, reflector.Comp.Spread / 2); // Trauma - use predicted random
-        newDirection = -spread.RotateVec(direction);
-
         if (shooter != null)
             _adminLogger.Add(LogType.HitScanHit, LogImpact.Medium, $"{ToPrettyString(user)} reflected hitscan from {ToPrettyString(shotSource)} shot by {ToPrettyString(shooter.Value)}");
         else

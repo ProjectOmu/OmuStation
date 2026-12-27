@@ -46,10 +46,6 @@ public abstract partial class SharedShadowlingSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     // </Trauma>
-
-    // <Trauma>
-    [Dependency] private SharedStunSystem _stun = default!;
-    // </Trauma>
     [Dependency] private CommonPredictedRandomSystem _predictedRandom = default!; // Omu
 
     
@@ -79,7 +75,7 @@ public abstract partial class SharedShadowlingSystem : EntitySystem
         if (!rand.Prob(0.5f))
             return;
 
-        _damageable.TryChangeDamage(ent, ent.Comp.GunShootFailDamage, origin: ent);
+        _damageable.TryChangeDamage(ent.Owner, ent.Comp.GunShootFailDamage, origin: ent);
 
         _stun.TryUpdateParalyzeDuration(ent, ent.Comp.GunShootFailStunTime);
 

@@ -5,7 +5,7 @@ using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Forensics.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
@@ -16,8 +16,8 @@ using Content.Shared.StatusEffect;
 using Content.Shared.Verbs;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Prototypes;
 
 namespace Content.Shared._DV.Body.Systems;
 
@@ -166,7 +166,7 @@ public sealed class PreenableSystem : EntitySystem
 
         var damageSpecifier = new DamageModifierSet
         {
-            Coefficients = new Dictionary<string, float>(ent.Comp.VulnerabilityModifier.Coefficients),
+            Coefficients = new Dictionary<ProtoId<DamageTypePrototype>, float>(ent.Comp.VulnerabilityModifier.Coefficients),
         };
 
         foreach (var key in damageSpecifier.Coefficients.Keys)

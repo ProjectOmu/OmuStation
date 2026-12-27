@@ -38,7 +38,7 @@ public abstract class SharedTurbineSystem : EntitySystem
         SubscribeLocalEvent<TurbineComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
 
         SubscribeLocalEvent<TurbineComponent, InteractUsingEvent>(RepairTurbine);
-        SubscribeLocalEvent<TurbineComponent, RepairFinishedEvent>(OnRepairTurbineFinished);
+        SubscribeLocalEvent<TurbineComponent, RepairDoAfterEvent>(OnRepairTurbineFinished);
     }
 
     private void OnExamined(Entity<TurbineComponent> ent, ref ExaminedEvent args)
@@ -191,14 +191,14 @@ public abstract class SharedTurbineSystem : EntitySystem
         if (comp.BladeHealth >= comp.BladeHealthMax && !comp.Ruined)
             return;
 
-        args.Handled = _toolSystem.UseTool(args.Used, args.User, uid, comp.RepairDelay, comp.RepairTool, new RepairFinishedEvent()
+        args.Handled = _toolSystem.UseTool(args.Used, args.User, uid, comp.RepairDelay, comp.RepairTool, new RepairDoAfterEvent()
 , comp.RepairFuelCost);
     }
 
     //Gotta love server/client desync
     protected virtual void OnRepairTurbineFinished(
     Entity<TurbineComponent> ent, 
-    ref RepairFinishedEvent args)
+    ref RepairDoAfterEvent args)
     {
         if (args.Cancelled)
             return;

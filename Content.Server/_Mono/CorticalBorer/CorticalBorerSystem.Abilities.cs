@@ -9,8 +9,10 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Body.Components;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Medical;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 
 namespace Content.Server._Mono.CorticalBorer;
 
@@ -236,10 +238,12 @@ public sealed partial class CorticalBorerSystem
         LayEgg(borer);
         UpdateChems(borer, -borer.Comp.EggCost);
        //Omu start
+	if (!TryComp<DamageableComponent>(host, out var dmgComp))
+            return;
         var damage = new DamageSpecifier(); 
         damage.DamageDict.Add("Bloodloss", 40);
         damage.DamageDict.Add("Cellular", 10);
-        _damageable.TryChangeDamage(host, damage, interruptsDoAfters: false);
+        _damageable.TryChangeDamage((host, dmgComp), damage, interruptsDoAfters: false);
         //Omu end
         args.Handled = true;
     }

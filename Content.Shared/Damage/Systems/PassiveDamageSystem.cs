@@ -2,9 +2,6 @@ using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Components;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Timing;
-using Content.Shared._Shitmed.Targeting; // Shitmed Change
-using Content.Shared._Shitmed.Damage; // Omu
-namespace Content.Shared.Damage;
 
 namespace Content.Shared.Damage.Systems;
 

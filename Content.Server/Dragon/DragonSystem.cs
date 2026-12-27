@@ -15,6 +15,7 @@ using Content.Shared.Zombies;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Content.Server.Body.Systems;
 
 namespace Content.Server.Dragon;
 

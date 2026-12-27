@@ -179,19 +179,16 @@ public sealed class PredictedProjectileSystem : EntitySystem
         if (TryComp(uid, out ProjectileMissTargetPartChanceComponent? missComp) &&
             !missComp.PerfectHitEntities.Contains(target))
             targetPart = TargetBodyPart.Chest;
-        var modifiedDamage = _damageable.TryChangeDamage(target,
-            ev.Damage,
-            component.IgnoreResistances,
-            damageable: damageableComponent,
-            origin: component.Shooter,
-            targetPart: targetPart);
-        // Goob edit end
-        var deleted = Deleted(target);
+        // Goob end
 
-        if (modifiedDamage is not null && Exists(component.Shooter))
+        var damaged = _damageable.TryChangeDamage((target, damageableComponent), ev.Damage, out var damage, component.IgnoreResistances, origin: component.Shooter, targetPart: targetPart); // Goob - add shitmed targeting targetPart
+        var deleted = Deleted(target);
+        DamageSpecifier? modifiedDamage = damaged ? damage : null;
+
+        if (damaged && Exists(component.Shooter))
         {
             // intentionally not predicting so you know if color flashes its 100% a hit
-            if (modifiedDamage.AnyPositive() && !deleted && _net.IsServer)
+            if (!deleted && _net.IsServer)
             {
                 _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
             }
@@ -200,7 +197,7 @@ public sealed class PredictedProjectileSystem : EntitySystem
                 LogImpact.Medium,
                 $"Projectile {ToPrettyString(uid):projectile} shot by {ToPrettyString(component.Shooter!.Value):user} hit {otherName:target} and dealt {modifiedDamage.GetTotal():damage} damage");
 
-            component.ProjectileSpent = !TryPenetrate((uid, component), modifiedDamage, damageRequired,
+            component.ProjectileSpent = !TryPenetrate((uid, component), damage, damageRequired,
                 target); // Goob, also modifieddamage
 
         }

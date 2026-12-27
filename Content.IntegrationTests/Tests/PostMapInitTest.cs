@@ -481,24 +481,7 @@ namespace Content.IntegrationTests.Tests
         {
             foreach (var maps in GameMapsInCurrentPool.Chunk(2)) // Omu OOM issues // Goob edit - GameMapsInCurrentPool only
             {
-                Dirty = true // Stations spawn a bunch of nullspace entities and maps like centcomm.
-            });
-            var server = pair.Server;
-
-            var mapManager = server.System<SharedMapSystem>();
-            var entManager = server.ResolveDependency<IEntityManager>();
-            var mapLoader = entManager.System<MapLoaderSystem>();
-            var mapSystem = entManager.System<SharedMapSystem>();
-            var protoManager = server.ResolveDependency<IPrototypeManager>();
-            var ticker = entManager.EntitySysManager.GetEntitySystem<GameTicker>();
-            var shuttleSystem = entManager.EntitySysManager.GetEntitySystem<ShuttleSystem>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
-            Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
-
-            await server.WaitPost(() =>
-            {
-                MapId mapId;
-                try
+                await Task.WhenAll(maps.Select(async mapProto =>  // Omu OOM issues
                 {
                     await using var pair = await PoolManager.GetServerClient(new PoolSettings
                     {
@@ -506,7 +489,7 @@ namespace Content.IntegrationTests.Tests
                     });
                     var server = pair.Server;
 
-                    var mapManager = server.ResolveDependency<IMapManager>();
+                    var mapManager = server.ResolveDependency<SharedMapSystem>();
                     var entManager = server.ResolveDependency<IEntityManager>();
                     var mapLoader = entManager.System<MapLoaderSystem>();
                     var mapSystem = entManager.System<SharedMapSystem>();

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Omu.Shared.Fluids;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;

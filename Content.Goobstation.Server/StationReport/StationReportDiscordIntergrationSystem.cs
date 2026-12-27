@@ -18,6 +18,8 @@ public sealed partial class StationReportDiscordIntergrationSystem : EntitySyste
     private static readonly HttpClient client = new();
     [Dependency] private IConfigurationManager _cfg = default!;
 
+    private const int DiscordSoftLimit = 1800; // Omu - keep headroom under 2000
+
     private string? _webhookUrl;
 
     public override void Initialize()

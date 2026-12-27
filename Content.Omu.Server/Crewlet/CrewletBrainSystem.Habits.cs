@@ -2,7 +2,7 @@
 
 using System.Linq;
 using System.Reflection;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Access.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Clothing.Components;

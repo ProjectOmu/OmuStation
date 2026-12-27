@@ -12,7 +12,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Mobs.Systems; //omu
-using Content.Shared.Damage; //omu
+using Content.Shared.Damage.Systems; //omu
 
 namespace Content.Shared.Nutrition.EntitySystems;
 

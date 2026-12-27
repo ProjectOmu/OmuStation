@@ -55,6 +55,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.Crewlet;
 
@@ -313,7 +314,6 @@ public sealed class CrewletSystem : EntitySystem
                 regen.Damage,
                 true,
                 false,
-                damageable,
                 targetPart: TargetBodyPart.All,
                 splitDamage: SplitDamageBehavior.SplitEnsureAll);
         }

@@ -30,6 +30,8 @@ namespace Content.Goobstation.Server.ServerCurrency
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private LinkAccountManager _linkAccount = default!;
         [Dependency] private GameTicker _gameTicker = default!;
+	
+        [Dependency] private HolidaySystem _holidaySystem = default!;
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;

@@ -9,8 +9,8 @@ namespace Content.Shared._Mono.EntityEffects;
 // AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 public sealed partial class RevertPolymorph : EntityEffectBase<RevertPolymorph>
 {
-    [DataField(required: true, customTypeSerializer: typeof(PrototypeIdSerializer<PolymorphPrototype>))]
-    public string Prototype { get; set; } = default!;
+    [DataField(required: true)]
+    public ProtoId<PolymorphPrototype> Prototype { get; set; } = default!;
 
     public override string EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {

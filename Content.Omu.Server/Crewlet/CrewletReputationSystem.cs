@@ -24,6 +24,8 @@ using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.Damage.Systems;
+using Content.Shared.EntityEffects.Effects.Damage;
 
 namespace Content.Omu.Server.Crewlet;
 

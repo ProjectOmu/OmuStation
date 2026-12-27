@@ -29,6 +29,7 @@ using Robust.Shared.Random;
 using Content.Server._Impstation.CCVar;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Utility;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._Impstation.Thaven;
 
@@ -134,7 +135,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         _bui.TryToggleUi(uid, ThavenMoodsUiKey.Key, actor.PlayerSession);
     }
 
-    private bool TryPick(string datasetProto, [NotNullWhen(true)] out ThavenMoodPrototype? proto, IEnumerable<ThavenMood>? currentMoods = null, HashSet<string>? conflicts = null)
+    private bool TryPick(string datasetProto, [NotNullWhen(true)] out ThavenMoodPrototype? proto, IEnumerable<ThavenMood>? currentMoods = null, HashSet<ProtoId<ThavenMoodPrototype>>? conflicts = null)
     {
         var dataset = _proto.Index<DatasetPrototype>(datasetProto);
         var choices = dataset.Values.ToList();
@@ -315,9 +316,9 @@ var datasetProto = _proto.Index(GetMoodConfig(comp).RandomMoodDataset).Pick();
         }
     }
 
-    public HashSet<string> GetConflicts(IEnumerable<ThavenMood> moods)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetConflicts(IEnumerable<ThavenMood> moods)
     {
-        var conflicts = new HashSet<string>();
+        var conflicts = new HashSet<ProtoId<ThavenMoodPrototype>>();
 
         foreach (var mood in moods)
         {
@@ -328,7 +329,7 @@ var datasetProto = _proto.Index(GetMoodConfig(comp).RandomMoodDataset).Pick();
         return conflicts;
     }
 
-    public HashSet<string> GetConflicts(EntityUid uid, ThavenMoodsComponent? moods = null)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetConflicts(EntityUid uid, ThavenMoodsComponent? moods = null)
     {
         // TODO: Should probably cache this when moods get updated
 
@@ -340,9 +341,9 @@ var datasetProto = _proto.Index(GetMoodConfig(comp).RandomMoodDataset).Pick();
         return conflicts;
     }
 
-    public HashSet<string> GetMoodProtoSet(IEnumerable<ThavenMood> moods)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetMoodProtoSet(IEnumerable<ThavenMood> moods)
     {
-        var moodProtos = new HashSet<string>();
+        var moodProtos = new HashSet<ProtoId<ThavenMoodPrototype>>();
         foreach (var mood in moods)
             if (!string.IsNullOrEmpty(mood.ProtoId))
                 moodProtos.Add(mood.ProtoId);

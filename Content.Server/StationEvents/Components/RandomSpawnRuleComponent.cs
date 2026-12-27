@@ -2,7 +2,6 @@
 
 using Content.Server.StationEvents.Events;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Content.Shared.Radio;
 
 namespace Content.Server.StationEvents.Components;
@@ -27,7 +26,7 @@ public sealed partial class RandomSpawnRuleComponent : Component
     [DataField]
     public RandomSpawnRuleRadioMessage? RadioMessage;
     // Moffstation - End
-}
+
 // Moffstation - Start - Syndicate dead drop
 /// <param name="Channel">The channel to send the message over</param>
 /// <param name="Message">The message to send. Is localized with a <c>location</c> argument.</param>

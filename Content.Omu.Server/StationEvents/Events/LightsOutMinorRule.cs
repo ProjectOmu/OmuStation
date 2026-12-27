@@ -13,6 +13,7 @@ using Content.Shared.Station.Components;
 using Content.Shared.Pinpointer;
 using Robust.Shared.Timing;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.StationEvents.Events;
 

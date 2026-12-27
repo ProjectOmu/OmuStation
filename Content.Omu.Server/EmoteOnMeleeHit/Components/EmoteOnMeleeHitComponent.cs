@@ -1,8 +1,8 @@
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 using Content.Omu.Server.EmoteOnMeleeHit.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.EmoteOnMeleeHit.Components;
 
@@ -22,8 +22,8 @@ public sealed partial class EmoteOnMeleeHitComponent : Component
     /// A set of emotes that will be randomly picked from.
     /// <see cref="EmotePrototype"/>
     /// </summary>
-    [DataField("emotes", customTypeSerializer: typeof(PrototypeIdHashSetSerializer<EmotePrototype>))]
-    public HashSet<string> Emotes = new();
+    [DataField("emotes")]
+    public HashSet<ProtoId<EmotePrototype>> Emotes = new();
 
     /// <summary>
     /// Also send the emote in chat.

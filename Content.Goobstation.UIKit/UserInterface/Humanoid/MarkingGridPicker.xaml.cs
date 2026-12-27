@@ -1,6 +1,7 @@
-using System.Linq;
+
+/* todo marty2
+  using System.Linq;
 using System.Numerics;
-using Content.Goobstation.UIKit.UserInterface.Lobby;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -723,3 +724,4 @@ public sealed partial class MarkingGridPicker : BoxContainer
     }
 
 }
+*/

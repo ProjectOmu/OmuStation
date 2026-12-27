@@ -139,7 +139,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (sm.Timelocked < (_gameTiming.CurTime.TotalMinutes - sm.Timetounlock) && sm.Varlocked == true)        //omu start; sm.Varlocked is called sm.Surge on Goobcode, they are the same variable with two different names
         {
             sm.Varlocked = false;
-            _achat.SendAdminAlert($"SM variables unlocked at time {_gameTiming.CurTime.TotalMinutes}");
+            _chatmanager.SendAdminAlert($"SM variables unlocked at time {_gameTiming.CurTime.TotalMinutes}");
         }                                                                                                        //omu end
         sm.ZapAccumulator++;
         sm.YellAccumulator++;
@@ -175,7 +175,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             {
                 sm.HazardGas = false;
                 sm.TimeSinceHazardGas = 0f;
-                _achat.SendAdminAlert($"Hazardardous gas production turned off at time {_gameTiming.CurTime.TotalMinutes}");
+                _chatmanager.SendAdminAlert($"Hazardardous gas production turned off at time {_gameTiming.CurTime.TotalMinutes}");
             }
         }
         // Omu end
@@ -196,7 +196,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             {
                 var message = Loc.GetString(eventtorun.Announcement);
                 _radioSystem.SendRadioMessage(uid, message, _proto.Index<RadioChannelPrototype>(sm.RadioChannel), uid);
-                _achat.SendAdminAlert($"{eventtorun.ID} run by supermatter {uid}");
+                _chatmanager.SendAdminAlert($"{eventtorun.ID} run by supermatter {uid}");
             }
             if (eventtorun.EventType == "Gas")   //If its a gas event - create the gas
             {
@@ -219,7 +219,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             else if (eventtorun.EventType == "Surge")
             {
                 sm.Varlocked = true; // Omu: sm.Varlocked is called sm.Surge on Goob see SupermatterComponent's comment for more details
-                _achat.SendAdminAlert($"{sm.Varlocked} = supermatter surge begun at time: {_gameTiming.CurTime.TotalMinutes}");
+                _chatmanager.SendAdminAlert($"{sm.Varlocked} = supermatter surge begun at time: {_gameTiming.CurTime.TotalMinutes}");
                 sm.Timelocked = _gameTiming.CurTime.TotalMinutes;
                 sm.GasEfficiencyFactorChanged = true;
                 sm.GasEfficiency = 0.30f;
@@ -703,13 +703,13 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             // Original log entry
             _adminLog.Add(LogType.Supermatter, impact,
                 $"{activator:actor} activated Supermatter {ToPrettyString(uid):subject}");
-            _achat.SendAdminAlert(
+            _chatmanager.SendAdminAlert(
                 $"{activator:actor} activated Supermatter {ToPrettyString(uid):subject}");  //omu added admin alert
 
             // New admin alert
             _adminLog.Add(LogType.AdminMessage, LogImpact.Extreme,
                 $"SUPERMATTER ACTIVATED BY {activator} AT {Transform(uid).Coordinates}");
-            _achat.SendAdminAlert(
+            _chatmanager.SendAdminAlert(
                 $"SUPERMATTER ACTIVATED BY {activator} AT {Transform(uid).Coordinates}");  //omu added admin alert
 
             sm.Activated = true;
@@ -787,7 +787,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         {
             _adminLog.Add(LogType.Supermatter, LogImpact.Medium, $"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");
             if (HasComp<HumanoidAppearanceComponent>(target) || HasComp<ActorComponent>(target) || HasComp<StealTargetComponent>(target))     //omu - alert for humanoids, controld entities, and steal targets
-                _achat.SendAdminAlert($"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");      //omu admin alert
+                _chatmanager.SendAdminAlert($"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");      //omu admin alert
             if (HasComp<ActorComponent>(target))
             {
                 var consumedEv = new SupermatterConsumedEvent(uid);

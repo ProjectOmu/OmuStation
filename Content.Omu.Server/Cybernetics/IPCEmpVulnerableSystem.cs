@@ -6,6 +6,8 @@ using Content._Omu.Shared.Cybernetics;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Emp;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Server.Cybernetics;
 
@@ -32,7 +34,7 @@ internal sealed class CyberneticsSystem : EntitySystem
             if (TryComp(cyberEnt, out DamageableComponent? damageable))
             {
                 var ion = new DamageSpecifier(_prototypes.Index<DamageTypePrototype>(DamageTypeIon), 75); // 75 ion damage, 75 vital damage -> 19 wires to heal
-                _damageable.TryChangeDamage(cyberEnt, ion, ignoreResistances: true, targetPart: TargetBodyPart.Vital, splitDamage: SplitDamageBehavior.SplitEnsureAll, damageable: damageable);
+                _damageable.TryChangeDamage(cyberEnt.Owner, ion, ignoreResistances: true, targetPart: TargetBodyPart.Vital, splitDamage: SplitDamageBehavior.SplitEnsureAll);
                 Dirty(cyberEnt, damageable);
             }
         }
