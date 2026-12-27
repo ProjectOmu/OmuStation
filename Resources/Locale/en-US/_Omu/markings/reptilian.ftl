@@ -15,6 +15,7 @@ marking-LizardHornsDragonCrag-crag = Horn
 
 # Tail
 marking-LizardTailTiny = Lizard tail (tiny)
+marking-LizardTailTiny-tiny_tail = Tail
 
 marking-LizardTailBig = Huge Snake Tail
 marking-LizardTailBig-flat = Scale
