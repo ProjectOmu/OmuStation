@@ -299,7 +299,7 @@
   id: HarpyWingBat
   bodyPart: Wings # Omu - Goat
   markingCategory: Wings # Goob - Wings category
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Harpy, Reptilian] # Omu - These are basically dragon wings already
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi
       state: bat_wings_tone_1
