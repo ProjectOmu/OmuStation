@@ -15,7 +15,7 @@
     children:
     - id: KingRatMigration
     - id: SnailMigration
-
+    - id: MiniDragonMigration #Funky
 # events
 
 - type: entity
@@ -78,6 +78,26 @@
     specialEntries:
     - id: SpawnPointGhostRatKing
       prob: 0.001
+
+# Funky Start
+- type: entity
+  id: MiniDragonMigration
+  parent: BaseStationEventShortDelay # Omu
+  components:
+  - type: StationEvent
+    earliestStart: 15
+    weight: 3
+    duration: 20
+    minimumPlayers: 1
+  - type: VentCrittersRule
+    min: 1
+    max: 2
+    playerRatio: 70
+    table: !type:GroupSelector
+      children:
+      - id: SpawnPointGhostMiniDragon
+# Funky End
+
 
 - type: entity
   id: CockroachMigration
