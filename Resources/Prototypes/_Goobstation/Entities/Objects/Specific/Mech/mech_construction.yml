@@ -366,7 +366,7 @@
     containers:
       mech-assembly-container: !type:Container
       battery-container: !type:Container
-      part-container: !type:Container
+#      part-container: !type:Container # Omu - fixing gygax construction
   - type: MechAssemblyVisuals
     statePrefix: gygax
   - type: Sprite
@@ -380,6 +380,10 @@
       - GygaxRArm
       - GygaxLLeg
       - GygaxRLeg
+    containerId: mech-assembly-container #Omu - fixing gygax construction
+  - type: Construction #Omu - fixing gygax construction
+    graph: Gygax
+    node: start
 
 - type: entity
   parent: BaseGygaxPartItem

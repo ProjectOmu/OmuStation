@@ -38,7 +38,7 @@
     back: ClothingBackpackERTLeader
     shoes: ClothingShoesBootsMagEmergencyResponseTeam # Goobstation
     mask: ClothingMaskGasERT
-    eyes: ClothingEyesHudMedSec
+    eyes: ClothingEyesGlassesMedSec # Omu
     neck: ExecutiveIDCard # Goobstation - Executive Access!
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterHardsuitERTLeader
@@ -87,7 +87,9 @@
     - MedkitCombatFilled # End of first line
     - GrenadeShrapnel
     - EmpGrenade
-    - ERTSecurityUndeterminedWeapon # Goobstation?
+    #- ERTSecurityUndeterminedWeapon # Goobstation? # Omu, Remove this, they spawn with a lecter
+    - MagazineRifle # Omu, give them some more ammo
+    - MagazineRifle # Omu, give them some more ammo
     #belt: # Goobstation
     #- Truncheon
     #- Handcuffs
@@ -156,7 +158,7 @@
     id: ERTChaplainPDA
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltMilitaryWebbingERT
-    pocket1: WeaponPulsePistol # Goobstation Literally described as "Favored sidearm of NT ERT operatives".
+    pocket1: WeaponPistolMk58 # Omu, replace with mk58
     pocket2: CombatKnife
   storage:
     back:
@@ -238,7 +240,7 @@
     id: ERTEngineerPDA
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltMilitaryWebbingERT
-    pocket1: WeaponPulsePistol # Goobstation
+    pocket1: WeaponPistolMk58 # Omu, replace with mk58
     pocket2: CombatKnife
   storage:
     back:
@@ -338,7 +340,7 @@
     id: ERTSecurityPDA
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltMilitaryWebbingFilledERT # Goobstation
-    pocket1: WeaponPulsePistol # Goobstation Death to Crew aligned Ballistics
+    pocket1: WeaponPistolMk58 # Omu, replace with mk58
     pocket2: CombatKnife
   storage:
     back:
@@ -351,7 +353,9 @@
     - TelescopicShield
     - HoloprojectorSecurity
     - PowerCellHigh
-    - ERTSecurityUndeterminedWeapon # Goobstation
+    #- ERTSecurityUndeterminedWeapon # Goobstation? # Omu, Remove this, they spawn with a lecter
+    - MagazineRifle # Omu, give them some more ammo
+    - MagazineRifle # Omu, give them some more ammo
     #belt: # Goobstation custom belt
     #- Stunbaton
     #- Handcuffs
@@ -365,9 +369,9 @@
   id: ERTSecurityGearArmedRifle
   equipment:
     jumpsuit: ClothingUniformJumpsuitERTSecurity
-    shoes: ClothingShoesBootsMagERT
+    shoes: ClothingShoesBootsMagEmergencyResponseTeam # Omu
     mask: ClothingMaskGasERT
-    eyes: ClothingEyesHudSecurity
+    eyes: ClothingEyesGlassesSecurity # Omu
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterHardsuitERTSecurity
     id: ERTSecurityPDA
@@ -375,9 +379,10 @@
     belt: ClothingBeltMilitaryWebbingERT
     pocket2: CombatKnife
     suitstorage: WeaponRifleLecter
+    back: PortableRecharger # Omu, put it on the back instead
   inhand:
     - WeaponLaserCannon
-    - PortableRecharger
+    #- PortableRecharger # Omu, put it on the back instead
   storage:
     belt:
     - CrowbarRed
@@ -530,7 +535,7 @@
     id: ERTMedicPDA
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltSecurityWebbingFilledMedical # Fancier
-    pocket1: WeaponPulsePistol # Goobstation Literally described as "Favored sidearm of NT ERT operatives".
+    pocket1: WeaponPistolMk58 # Omu, replace with mk58
   storage:
     back:
     # Goobstation Start
@@ -647,7 +652,7 @@
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltMilitaryWebbingERT # Goobstation fuck it
     pocket2: CombatKnife
-    pocket1: WeaponPulsePistol # Goobstation Literally described as "Favored sidearm of NT ERT operatives".
+    pocket1: WeaponPistolMk58 # Omu, replace with mk58
     suitstorage: WeaponLauncherHydra # Goobstation
   storage:
     back:

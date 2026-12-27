@@ -108,7 +108,9 @@ public abstract class SharedSlaughterDemonSystem : EntitySystem
         if (evAttempt.Cancelled)
             return;
 
-        _container.Insert(pullingEnt, slaughterDevour.Container);
+        // _container.Insert(pullingEnt, slaughterDevour.Container); // Omu start
+        if (!evAttempt.Handled)
+            _container.Insert(pullingEnt, slaughterDevour.Container); // Omu end
 
         // Stop them from being able to self-revive
         EnsureComp<PreventSelfRevivalComponent>(pullingEnt);

@@ -5,7 +5,7 @@
   - type: StationEvent
     weight: 1.5 # Goobstation - was 7.5
     duration: null
-    minimumPlayers: 100 # Goobstation - was 20
+    minimumPlayers: 9999 # Goobstation - was 20 # Omu, change the sentinel value to 9999 to really get the point across
     earliestStart: 30 # Goobstation
     #reoccurrenceDelay: 50 # Goobstation - no longer needed
     maxOccurrences: 1 # Goobstation

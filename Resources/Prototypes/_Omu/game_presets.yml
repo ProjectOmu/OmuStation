@@ -54,3 +54,36 @@
   description: manual-control-gamerule-description
   rules:
   - BasicRoundstartVariation
+
+- type: gamePreset
+  id: SecretDoublePlusMid
+  alias:
+  - secretdoubleplusmid
+  - secretdoubleplus
+  name: secretdoubleplus-mid-title
+  description: secretdoubleplus-mid-description
+  showInVote: true
+  rules:
+  - SecretDoublePlusMid
+  - MeteorSwarmScheduler
+
+- type: gamePreset
+  id: SecretDoublePlusMidReweighted
+  alias:
+  - secretdoubleplusmid
+  - secretdoubleplus
+  name: secretdoubleplus-mid-title
+  description: secretdoubleplus-mid-description
+  showInVote: true
+  rules:
+  - SecretDoublePlusMidReweighted
+  - MeteorSwarmScheduler
+
+- type: gamePreset
+  id: SilentAdminEventGreenshiftSecretDouble
+  name: secretdoubleplus-mid-title
+  showInVote: false #admin only
+  description: secretdoubleplus-mid-description
+  rules:
+  - SpaceTrafficControlFriendlyEventScheduler
+  - BasicRoundstartVariation

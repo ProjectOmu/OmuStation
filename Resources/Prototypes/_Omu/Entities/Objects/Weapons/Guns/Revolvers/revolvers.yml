@@ -130,6 +130,8 @@
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
     price: 1500
+  - type: StealTarget
+    stealGroup: OfficerHandgun
 
 - type: entity
   name: R2 "Greeting" Revolver

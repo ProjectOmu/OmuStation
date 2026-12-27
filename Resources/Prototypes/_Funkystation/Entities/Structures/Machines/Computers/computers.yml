@@ -2,7 +2,7 @@
   parent: ComputerComms
   id: ScienceComputerComms
   name: science communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -29,12 +29,14 @@
     radius: 1.5
     energy: 1.6
     color: "#b54ed6"
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
 
 - type: entity
   parent: ComputerComms
   id: SecurityComputerComms
   name: security communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -61,12 +63,14 @@
     radius: 1.5
     energy: 1.6
     color: "#de3a3a"
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
 
 - type: entity
   parent: ComputerComms
   id: ServiceComputerComms
   name: service communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -93,12 +97,14 @@
     radius: 1.5
     energy: 1.6
     color: "#88be14"
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
 
 - type: entity
   parent: ComputerComms
   id: CargoComputerComms
   name: cargo communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -125,12 +131,14 @@
     radius: 1.5
     energy: 1.6
     color: "#995a16"
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
 
 - type: entity
   parent: ComputerComms
   id: EngiComputerComms
   name: engineering communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -157,12 +165,14 @@
     radius: 1.5
     energy: 1.6
     color: "#f9a524"
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
 
 - type: entity
   parent: ComputerComms
   id: MedicalComputerComms
   name: medical communications computer
-  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  description: A department console used to make stationwide announcements and authorize requests to Central Command. # Omu
   components:
   - type: Sprite
     layers:
@@ -189,4 +199,5 @@
     radius: 1.5
     energy: 1.6
     color: "#398bdf"
-
+  - type: CommandConsole # Omu
+    access: SignOnly # Omu
