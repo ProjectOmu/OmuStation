@@ -1,0 +1,28 @@
+- type: entity
+  id: HandheldCameraMonitor
+  parent: [ BaseItem, BaseSecurityContraband ]
+  name: handheld surveillance monitor
+  description: A portable terminal issued to the Head of Security that can access the station's surveillance camera network. Always watching.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Devices/handheldcameramonitor.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _Omu/Objects/Devices/handheldcameramonitor.rsi
+  - type: ActivatableUI
+    requireActiveHand: false
+    inHandsOnly: true
+    key: enum.SurveillanceCameraMonitorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SurveillanceCameraMonitorUiKey.Key:
+        type: SurveillanceCameraMonitorBoundUserInterface
+  - type: DeviceNetwork
+    deviceNetId: Wired
+    receiveFrequencyId: SurveillanceCamera
+    transmitFrequencyId: SurveillanceCamera
+  - type: WiredNetworkConnection
+  - type: SurveillanceCameraMonitor
+  - type: StaticPrice
+    price: 2000
