@@ -283,7 +283,7 @@
   skills:
     Command: 2
   departments: [ Command, Crew, CommandAide ]
-  commands: [ Command, CommandAide ] # CommandAide lets them buff the BSO
+  commands: [ Command, CommandAide ] 
 
 - type: jobSkills
   id: Roboticist
