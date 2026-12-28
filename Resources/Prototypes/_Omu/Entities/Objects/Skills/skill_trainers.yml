@@ -181,6 +181,7 @@
   - type: SkillGranting
     skills:
       Combat: 4
+      Endurance: 2
 
 - type: entity
   parent: [ BaseSkillTrainerSyndicate, CombatSkilltrainer ]
@@ -190,6 +191,7 @@
   - type: SkillGranting
     skills:
       Combat: 6
+      Endurance: 6
   - type: ExtendDescription
     descriptionList:
     - description: skill-trainer-syndicate-extended-combat
@@ -222,6 +224,7 @@
     skills:
       Cargo: 10
       Combat: 10
+      Endurance: 10
       Command: 10
       Engineering: 10
       ToolSkill: 10
@@ -236,7 +239,7 @@
   components:
   - type: SkillGranting
     skills:
-      Combat: 6
+      Endurance: 6
       ToolSkill: 4
       Medical: 2
   - type: Sprite

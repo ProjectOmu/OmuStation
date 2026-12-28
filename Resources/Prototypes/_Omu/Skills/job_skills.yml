@@ -25,7 +25,7 @@
   skills:
     Cargo: 4
     Combat: 2
-    Endurance: 1
+    Endurance: 2
   specialties: [ Cargo ]
   ignoredHyperspecialisation: [ Combat, Endurance ]
   departments: [ Cargo, Crew ]
@@ -37,7 +37,7 @@
   skills:
     Combat: 8
     Medical: 4
-    Endurance: 4
+    Endurance: 8
   specialties: [ Combat ]
   ignoredHyperspecialisation: [ Medical, Endurance ]
   departments: [ CentralCommand ]
@@ -53,7 +53,7 @@
     Engineering: 2
     ToolSkill: 2
     Medical: 2
-    Endurance: 5
+    Endurance: 10
   specialties: [ Combat ]
   ignoredHyperspecialisation: [ Cargo, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
@@ -66,7 +66,7 @@
     Combat: 6
     Command: 8
     Medical: 4 
-    Endurance: 3
+    Endurance: 6
   specialties: [ Combat, Command ]
   ignoredHyperspecialisation: [ Medical, Endurance ]
   departments: [ CentralCommand ]
@@ -89,7 +89,7 @@
     Engineering: 8
     ToolSkill: 8
     Medical: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Engineering, ToolSkill ]
   ignoredHyperspecialisation: [ Combat, Medical, Endurance ]
   departments: [ CentralCommand ]
@@ -101,7 +101,7 @@
   skills:
     Combat: 6
     Medical: 8
-    Endurance: 3
+    Endurance: 6
   specialties: [ Medical ]
   ignoredHyperspecialisation: [ Combat, Endurance ]
   departments: [ CentralCommand ]
@@ -116,7 +116,7 @@
     Engineering: 8
     ToolSkill: 8
     Medical: 8
-    Endurance: 4
+    Endurance: 8
     Janitorial: 8
   ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
@@ -132,7 +132,7 @@
     Engineering: 2
     ToolSkill: 2
     Medical: 2
-    Endurance: 2
+    Endurance: 4
   specialties: [ Command ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
@@ -141,7 +141,6 @@
   id: Civilian
   jobs:
   - Passenger
-  - Bartender
   - Botanist
   - Chaplain
   - Chef
@@ -164,6 +163,16 @@
   - Janitor
   skills:
     Janitorial: 4
+  specialties: [ Janitorial ]
+  departments: [ Crew ]
+
+- type: jobSkills
+  id: Bartender
+  jobs:
+  - Bartender
+  skills:
+    Combat: 2
+  ignoredHyperspecialisation: [ Combat ]
   departments: [ Crew ]
 
 - type: jobSkills
@@ -176,7 +185,7 @@
     Engineering: 4
     ToolSkill: 4
     Medical: 4
-    Endurance: 2
+    Endurance: 4
   specialties: [ Command ]
   departments: [ Command, Crew ]
   commands: [ Crew ]
@@ -258,7 +267,7 @@
     Engineering: 7
     ToolSkill: 7
     Medical: 7
-    Endurance: 3
+    Endurance: 6
     Janitorial: 7
   noBackgroundSkillBonus: true
   departments: [ Silicon ]
@@ -288,7 +297,7 @@
   jobs: [ Detective, SecurityCadet, SecurityOfficer ]
   skills:
     Combat: 4
-    Endurance: 2
+    Endurance: 4
   specialties: [ Combat, Endurance ]
   departments: [ Crew, Security ]
   commands: [ Security ]
@@ -299,7 +308,7 @@
   skills:
     Combat: 6
     Command: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Combat, Command, Endurance ]
   departments: [ Command, Crew, Security ]
   commands: [ Security ]
@@ -308,9 +317,9 @@
   id: Warden
   jobs: [ Warden ]
   skills:
-    Combat: 4
+    Combat: 5
     Command: 2
-    Endurance: 2
+    Endurance: 3
   specialties: [ Combat, Command, Endurance ]
   departments: [ Crew, Security ]
   commands: [ Security ]
@@ -341,7 +350,7 @@
     Combat: 6
     Medical: 4
     ToolSkill: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Combat, Endurance ]
   ignoredHyperspecialisation: [ Medical, ToolSkill ]
   departments: [ CentralCommand, Command ]
@@ -356,7 +365,7 @@
     Engineering: 8
     ToolSkill: 8
     Medical: 8
-    Endurance: 4
+    Endurance: 8
   specialties: [ Cargo, Combat, Engineering, Medical, Endurance,ToolSkill ]
   departments: [ CentralCommand ]
   commands: [ CentralCommand ]
@@ -377,7 +386,7 @@
     Combat: 2
     Medical: 4
     ToolSkill: 2
-    Endurance: 2
+    Endurance: 4
   specialties: [ Combat, Endurance ]
   ignoredHyperspecialisation: [ Medical, ToolSkill ]
   departments: [ Crew, Medical, Security ]
@@ -392,7 +401,7 @@
     Engineering: 2
     ToolSkill: 2
     Medical: 2
-    Endurance: 2
+    Endurance: 4
   departments: [ Command, Crew ]
 
 - type: jobSkills
@@ -400,6 +409,7 @@
   jobs: [ SecurityClown ]
   skills:
     Combat: 2
+    Endurance: 4
   specialties: [ Combat ]
   departments: [ Crew, Security ]
 
@@ -434,7 +444,7 @@
     Engineering: 2
     ToolSkill: 2
     Medical: 10
-    Endurance: 5
+    Endurance: 10
   specialties: [ Cargo, Command, Medical ]
   departments: [ CentralCommand, Crew ]
   commands: [ CentralCommand, Crew ]
@@ -446,7 +456,7 @@
     Cargo: 10
     Combat: 10
     Medical: 6
-    Endurance: 5
+    Endurance: 10
   specialties: [ Cargo, Combat, Medical ]
   departments: [ VivianBodyGuard ]
   commands: [ VivianBodyGuard ]
@@ -458,7 +468,7 @@
     Combat: 6
     Command: 6
     Medical: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Combat, Command, Endurance ]
   ignoredHyperspecialisation: [ Medical ]
   departments: [ CentralCommand ]
@@ -470,7 +480,7 @@
   skills:
     Combat: 6
     Medical: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Combat, Endurance ]
   ignoredHyperspecialisation: [ Medical ]
   departments: [ CentralCommand ]
@@ -482,7 +492,7 @@
   skills:
     Combat: 6
     Medical: 6
-    Endurance: 3
+    Endurance: 6
   specialties: [  Medical ]
   ignoredHyperspecialisation: [ Combat, Endurance ]
   departments: [ CentralCommand ]
@@ -497,7 +507,7 @@
     Engineering: 6
     ToolSkill: 6
     Medical: 6
-    Endurance: 3
+    Endurance: 6
     Janitorial: 6
   ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
   departments: [ CentralCommand ]
@@ -511,7 +521,7 @@
     Engineering: 6
     ToolSkill: 6
     Medical: 4
-    Endurance: 3
+    Endurance: 6
   specialties: [ Engineering ]
   ignoredHyperspecialisation: [ Combat, Medical,Endurance, ToolSkill ]
   departments: [ CentralCommand ]
@@ -524,7 +534,7 @@
     Combat: 10
     ToolSkill: 4
     Medical: 4
-    Endurance: 5
+    Endurance: 10
   specialties: [ Combat, ToolSkill, Medical, Endurance ]
   departments: [ InternalAffairs ]
   commands: [ InternalAffairs ]
@@ -557,7 +567,7 @@
   jobs: [ TransitPrisoner ]
   skills:
     Combat: 1
-    Endurance: 1
+    Endurance: 2
   ignoredHyperspecialisation: [ Combat, Endurance ]
 
 - type: jobSkills
@@ -577,7 +587,7 @@
   skills:
     Combat: 4
     Command: 2
-    Endurance: 2
+    Endurance: 4
   specialties: [ Combat, Endurance ]
   ignoredHyperspecialisation: [ Command ]
   departments: [ Crew, Security ]
@@ -589,7 +599,7 @@
   skills:
     Combat: 8
     Medical: 4
-    Endurance: 4
+    Endurance: 8
   specialties: [ Combat, Endurance ]
   ignoredHyperspecialisation: [ Medical ]
   departments: [ SpecialOperation ]
@@ -602,7 +612,7 @@
     Combat: 8
     Medical: 4
     ToolSkill: 4
-    Endurance: 4
+    Endurance: 8
   specialties: [ ToolSkill ]
   ignoredHyperspecialisation: [ Medical, Combat, Endurance ]
   departments: [ SpecialOperation ]
