@@ -453,7 +453,7 @@ public sealed partial class MarkingPicker : Control
                     }
                 }
                 if (prototype.ColorLinks?.Count > 0 && prototype.ColorLinks.ContainsKey(name))
-                // Omu end
+            // Omu end
                 {
                     // dont show it, cus its parented to another marking
                     skipdraw = true;
