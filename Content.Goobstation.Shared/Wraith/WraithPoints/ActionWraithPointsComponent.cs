@@ -17,6 +17,6 @@ public sealed partial class ActionWraithPointsComponent : Component
     [DataField]
     public int CorpsesRequired = 0;
 
-    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
     public LocId CorpsesRequiredPopup = "wraith-action-corpses-required-fail"; // Omu edit end
 }

@@ -9,6 +9,6 @@ namespace Content.Omu.Common.Wraith.Components;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class HarbingerComponent : Component
 {
-    [ViewVariables]
+    [ViewVariables(VVAccess.ReadOnly)]
     public EntProtoId SmokeProto = "WraithInstantEffectBerserkGas";
 }
