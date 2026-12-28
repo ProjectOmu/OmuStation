@@ -409,21 +409,11 @@ public sealed partial class MarkingPicker : Control
         CMarkingColors.RemoveAllChildren();
         List<ColorSelectorSliders> colorSliders = new();
         // Omu - Auto linked layers
-        List<string> MarkSpriteNames = new();
-        for (int i = 0; i < prototype.Sprites.Count; i++)
-        {
-            // Compile a list of all valid RSI names so we can look them up
-            var name = prototype.Sprites[i] switch
-            {
-                SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                _ => null
-            };
-            if (name != null)
-            {
-                MarkSpriteNames.Add(name);
-            }
-        }
+        var MarkSpriteNames = prototype.Sprites.Select(spr => spr switch {
+            SpriteSpecifier.Rsi r => r.RsiState,
+            SpriteSpecifier.Texture t => t.TexturePath.Filename,
+            _ => null
+        }).Where(str => str is not null).Cast<string>();
         // Omu end
         for (int i = 0; i < prototype.Sprites.Count; i++)
         {
