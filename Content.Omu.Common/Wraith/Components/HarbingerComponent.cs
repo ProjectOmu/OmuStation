@@ -9,6 +9,9 @@ namespace Content.Omu.Common.Wraith.Components;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class HarbingerComponent : Component
 {
-    [ViewVariables(VVAccess.ReadOnly)]
+    /// <summary>
+    /// The entity prototype spawned when absorbing a corpse.
+    /// </summary>
+    [ViewVariables]
     public EntProtoId SmokeProto = "WraithInstantEffectBerserkGas";
 }

@@ -9,6 +9,9 @@ namespace Content.Goobstation.Shared.Wraith.Components;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class PlaguebringerComponent : Component // Omu start
 {
+    /// <summary>
+    /// The entity prototype spawned when absorbing a corpse.
+    /// </summary>
     [ViewVariables]
     public EntProtoId SmokeProto = "WraithInstantEffectToxicGas";
     // Omu end
