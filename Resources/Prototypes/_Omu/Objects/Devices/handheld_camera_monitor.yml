@@ -2,7 +2,7 @@
   id: HandheldCameraMonitor
   parent: [ BaseItem, BaseSecurityContraband ]
   name: handheld surveillance monitor
-  description: A portable terminal issued to the Head of Security that can access the station's surveillance camera network. Always watching.
+  description: A portable terminal issued to the Head of Security, allowing easy access to the station's surveillance camera network. Always watching.
   components:
   - type: Sprite
     sprite: _Omu/Objects/Devices/handheldcameramonitor.rsi
