@@ -10,8 +10,15 @@ namespace Content.Omu.Server.Objectives.Components;
 [RegisterComponent, Access(typeof(TeamRandomObjectiveSystem))]
 public sealed partial class TeamRandomObjectiveComponent : Component
 {
+    /// <summary>
+    /// The objective chosen for the team.
+    /// </summary>
     [DataField]
     public EntProtoId<ObjectiveComponent>? Objective = null;
+
+    /// <summary>
+    /// A list of objectives that will be randomly selected from.
+    /// </summary>
 
     [DataField(required: true)]
     public List<EntProtoId<ObjectiveComponent>> Objectives;

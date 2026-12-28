@@ -22,7 +22,7 @@ public sealed class TeamRandomObjectiveSystem : EntitySystem
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
             return;
 
-        if (component.Objective == null) //whatever bro it works
+        if (component.Objective == null) //There might be a better way to do this but I can't think of one right now
         {
             var objectives = component.Objectives;
 
