@@ -72,7 +72,7 @@
     unlockOnClick: false
     lockTime: 5
     unlockTime: 5
-  # <Omu> - Species inherits Patting InteractionPopup from BaseMobSpecies parent
+  # <Omu> - Species inherits Patting InteractionPopup from PlayerSiliconHumanoidBase parent
   # - type: InteractionPopup
   #   successChance: 1
   #   interactSuccessString: hugging-success-generic
