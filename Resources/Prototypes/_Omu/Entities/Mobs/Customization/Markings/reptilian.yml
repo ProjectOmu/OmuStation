@@ -96,14 +96,15 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian]
-  layering:
-    flat: TailBehind
-    underside: TailBehind
-    flat_front: TailOversuit
-    underside_front: TailOversuit
-  colorLinks:
-    flat_front: flat
-    underside_front: underside
+  #layering:
+    #flat: TailBehind
+    #underside: TailBehind
+    #flat_front: TailOversuit
+    #underside_front: TailOversuit
+  #colorLinks:
+    #flat_front: flat
+    #underside_front: underside
+  linkSuffix: _front
   sprites:
   - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_64x32.rsi
     state: flat

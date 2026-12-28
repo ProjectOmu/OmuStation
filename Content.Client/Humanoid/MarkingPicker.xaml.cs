@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -391,6 +392,29 @@ public sealed partial class MarkingPicker : Control
         UpdatePoints();
     }
 
+    // Returns the sprite linked to the given sprite, if any, either via ColorLink or an auto-link suffix.
+    private string GetLinked(MarkingPrototype mark, string? target)
+    {
+        for (int i = 0; i < mark.Sprites.Count; i++)
+        {
+            var name = mark.Sprites[i] switch
+            {
+                SpriteSpecifier.Rsi rsi => rsi.RsiState,
+                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
+                _ => null
+            };
+            if (target + mark.LinkSuffix == name)
+            {
+                return "Me < " + name;
+            }
+            if (name + mark.LinkSuffix == target)
+            {
+                return name + " < Me";
+            }
+        }
+        return "?";
+    }
+
     // TODO: This should be using ColorSelectorSliders once that's merged, so
     private void OnUsedMarkingSelected(ItemList.ItemListSelectedEventArgs item)
     {
@@ -408,21 +432,52 @@ public sealed partial class MarkingPicker : Control
         _currentMarkingColors.Clear();
         CMarkingColors.RemoveAllChildren();
         List<ColorSelectorSliders> colorSliders = new();
+        // Omu - Auto linked layers
+        List<string> MarkSpriteNames = new();
+        for (int i = 0; i < prototype.Sprites.Count; i++)
+        {
+            // Compile a list of all valid RSI names so we can look them up
+            var name = prototype.Sprites[i] switch
+            {
+                SpriteSpecifier.Rsi rsi => rsi.RsiState,
+                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
+                _ => null
+            };
+            if (name != null)
+            {
+                MarkSpriteNames.Add(name);
+            }
+        }
+        // Omu end
         for (int i = 0; i < prototype.Sprites.Count; i++)
         {
             // first, check if the coloration is parented to another marking
             // and if so, just kinda sorta dont display it
             var skipdraw = false;
-            if (prototype.ColorLinks?.Count > 0)
-            {
-                var name = prototype.Sprites[i] switch
-                {
-                    SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                    SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                    _ => null
-                };
 
-                if (name != null && prototype.ColorLinks.ContainsKey(name))
+            // Omu - Auto linked layers
+            bool isAutoLinked = false;
+            var name = prototype.Sprites[i] switch
+            {
+                SpriteSpecifier.Rsi rsi => rsi.RsiState,
+                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
+                _ => null
+            };
+            if (name != null)
+            {
+                if (prototype.LinkSuffix != null)
+                {
+                    // Look to see if this name contains the link suffix and, if it does, if a non-suffixed copy exists
+                    int index = name.Length - Math.Min(name.Length, prototype.LinkSuffix.Length);
+                    if (name.Substring(index) == prototype.LinkSuffix && MarkSpriteNames.IndexOf(name.Substring(0, index)) != -1)
+                    {
+                        // If it does, hide this one and link it to the nonsuffixed copy
+                        skipdraw = true;
+                        isAutoLinked = true;
+                    }
+                }
+                // Omu end
+                if (prototype.ColorLinks?.Count > 0 && prototype.ColorLinks.ContainsKey(name))
                 {
                     // dont show it, cus its parented to another marking
                     skipdraw = true;
