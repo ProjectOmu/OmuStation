@@ -7,8 +7,9 @@ namespace Content.Goobstation.Shared.Wraith.Components;
 /// Marks entity as plaguebringer
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-public sealed partial class PlaguebringerComponent : Component // Omu edit
+public sealed partial class PlaguebringerComponent : Component // Omu start
 {
     [ViewVariables]
     public EntProtoId SmokeProto = "WraithInstantEffectToxicGas";
+    // Omu end
 }
