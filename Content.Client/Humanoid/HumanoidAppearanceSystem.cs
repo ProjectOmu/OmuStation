@@ -431,7 +431,11 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                     if (spriteName.EndsWith(markingPrototype.LinkSuffix))
                     {
                         prefix = spriteName[..^index];
-                    } else { mainMarks.Add(spriteName); }
+                    }
+                    else
+                    {
+                        mainMarks.Add(spriteName);
+                    }
 
                     // Add to the pair dictionary. False = 1 pair, True = 2+ pairs
                     if (autoPairs.ContainsKey(prefix))
