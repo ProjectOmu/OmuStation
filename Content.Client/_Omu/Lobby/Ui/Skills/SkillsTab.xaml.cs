@@ -69,7 +69,7 @@ public sealed partial class SkillsTab : BoxContainer
 
     private void AddRow(SkillPrototype skill)
     {
-        var row = new SkillRow(skill.ID, skill.JobDepartments);
+        var row = new SkillRow(skill.ID, skill.JobDepartments, _maxPointsInSkill);
         row.Minus.OnPressed += _ => Adjust(row, -1);
         row.Plus.OnPressed += _ => Adjust(row, 1);
         row.Warning.ToolTip = Loc.GetString("skill-allocation-department-warning",
@@ -131,12 +131,12 @@ public sealed partial class SkillsTab : BoxContainer
         AlertTabContainer.SetTabAlert(this, !IsComplete);
     }
 
-    private sealed class SkillRow(ProtoId<SkillPrototype> id, List<ProtoId<DepartmentPrototype>> jobDepartments)
+    private sealed class SkillRow(ProtoId<SkillPrototype> id, List<ProtoId<DepartmentPrototype>> jobDepartments, int maxLevel)
     {
         public readonly ProtoId<SkillPrototype> Id = id;
         public readonly List<ProtoId<DepartmentPrototype>> JobDepartments = jobDepartments;
         public int Allocated;
-        public readonly SkillLevelBar Bar = new();
+        public readonly SkillLevelBar Bar = new(maxLevel);
         public readonly Label LevelLabel = new()
         {
             MinWidth = 36,
