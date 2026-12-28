@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Numerics;
 using Content.Client.DisplacementMap;
 using Content.Shared.CCVar;
@@ -454,19 +455,16 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         // Omu - Sprite auto linking
         if (markingPrototype.LinkSuffix != null)
         {
-            foreach(var spriteName in mainMarks)
+            foreach(var spriteName in mainMarks.Where(s => autoPairs.ContainsKey(s) && autoPairs[s]))
             {
-                if (autoPairs.ContainsKey(spriteName) && autoPairs[spriteName])
+                // A linkable pair exists.
+                if (colorDict.TryGetValue(spriteName, out var color))
                 {
-                    // A linkable pair exists.
-                    if (colorDict.TryGetValue(spriteName, out var color))
-                    {
-                        colorDict[spriteName + markingPrototype.LinkSuffix] = color;
-                    }
-                    if (glowyDict.TryGetValue(spriteName, out var glowy))
-                    {
-                        glowyDict[spriteName + markingPrototype.LinkSuffix] = glowy;
-                    }
+                    colorDict[spriteName + markingPrototype.LinkSuffix] = color;
+                }
+                if (glowyDict.TryGetValue(spriteName, out var glowy))
+                {
+                    glowyDict[spriteName + markingPrototype.LinkSuffix] = glowy;
                 }
             }
         }
