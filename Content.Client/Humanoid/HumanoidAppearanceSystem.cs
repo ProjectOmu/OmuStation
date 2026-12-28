@@ -505,7 +505,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             var layerSlot = markingPrototype.BodyPart;
 
             // first, try to see if there are any custom layers for this marking
-            // first-er, try to autofill using suffix
+            // (omu) first-er, try to autofill using suffix
             if (markingPrototype.LinkSuffix != null)
             {
                 var name = rsi.RsiState;
@@ -519,6 +519,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                     layerSlot = HumanoidVisualLayers.TailOversuit;
                 }
             }
+            // Omu end
             if (markingPrototype.Layering != null)
             {
                 var name = rsi.RsiState;

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-using System.ComponentModel;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 

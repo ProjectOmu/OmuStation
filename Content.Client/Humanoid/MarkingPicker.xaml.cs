@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
