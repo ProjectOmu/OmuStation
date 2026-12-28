@@ -424,7 +424,6 @@ public sealed partial class MarkingPicker : Control
             var skipdraw = false;
 
             // Omu - Auto linked layers
-            bool isAutoLinked = false;
             var name = prototype.Sprites[i] switch
             {
                 SpriteSpecifier.Rsi rsi => rsi.RsiState,
@@ -440,7 +439,6 @@ public sealed partial class MarkingPicker : Control
                     {
                         // If it does, hide this one and link it to the nonsuffixed copy
                         skipdraw = true;
-                        isAutoLinked = true;
                     }
                 }
                 if (prototype.ColorLinks?.Count > 0 && prototype.ColorLinks.ContainsKey(name))
