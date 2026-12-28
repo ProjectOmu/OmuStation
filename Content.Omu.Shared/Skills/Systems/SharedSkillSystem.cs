@@ -53,24 +53,27 @@ public abstract class SharedSkillSystem : EntitySystem
     {
         if (!MindSystem.TryGetMind(args.Examiner, out var mind, out _))
             return;
-
+        //Check for hard skill requriments and print out what skill is needed
         if (ent.Comp.RequiredSkill is { } required && PrototypeManager.TryIndex(required, out var skill))
         {
             args.PushMarkup(Loc.GetString("skill-requirement-examine-required",
                 ("skill", Loc.GetString(skill.Name)),
                 ("level", ent.Comp.RequiredLevel)));
         }
+        //Print with what skills this weapon/tool scales
         foreach (var skillid in ent.Comp.Skills)
         {
             if (!PrototypeManager.TryIndex(skillid, out var skill_)) continue;
             args.PushMarkup(Loc.GetString("skill-requirement-scaling-skill",
                 ("skill", Loc.GetString(skill_.Name))));
         }
+        //Print what skill level results in a speed of 1
         if (TryFindReferenceSkillLevel(ent.Comp.Modifiers, out var referenceLevel))
         {
             args.PushMarkup(Loc.GetString("skill-requirement-reference-level",
                 ("level", referenceLevel)));
         }
+        //Hide the effective speed if this is true
         if (!ent.Comp.HideExamine)
         {
             args.PushMarkup(Loc.GetString("skill-requirement-examine-speed",
