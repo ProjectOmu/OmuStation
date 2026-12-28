@@ -444,8 +444,7 @@ public sealed partial class MarkingPicker : Control
                 if (prototype.LinkSuffix != null)
                 {
                     // Look to see if this name contains the link suffix and, if it does, if a non-suffixed copy exists
-                    int index = name.Length - Math.Min(name.Length, prototype.LinkSuffix.Length);
-                    if (name.Substring(index) == prototype.LinkSuffix && MarkSpriteNames.IndexOf(name.Substring(0, index)) != -1)
+                    if (name.EndsWith(prototype.LinkSuffix) && MarkSpriteNames.Contains(name[..^prototype.LinkSuffix.Length]))
                     {
                         // If it does, hide this one and link it to the nonsuffixed copy
                         skipdraw = true;
