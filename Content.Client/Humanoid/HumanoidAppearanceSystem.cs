@@ -511,12 +511,10 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             // (omu) first-er, try to autofill using suffix
             if (markingPrototype.LinkSuffix != null)
             {
-                var name = rsi.RsiState;
-                int index = name.Length - Math.Min(name.Length, markingPrototype.LinkSuffix.Length);
                 // If we're using suffixes, force every layer to TailBehind
                 layerSlot = HumanoidVisualLayers.TailBehind;
                 // If the sprite name ends in our suffix, push it to TailOversuit instead
-                if (name[index..] == markingPrototype.LinkSuffix)
+                if (rsi.RsiState.EndsWith(markingPrototype.LinkSuffix))
                 {
                     layerSlot = HumanoidVisualLayers.TailOversuit;
                 }
