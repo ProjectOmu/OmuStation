@@ -29,6 +29,7 @@ public abstract class SharedSkillSystem : EntitySystem
 
         SubscribeLocalEvent<SkillRequirementComponent, DoAfterUsedDelayEvent>(OnUsedDelay);
         SubscribeLocalEvent<SkillRequirementComponent, ExaminedEvent>(OnRequirementExamined);
+        SubscribeLocalEvent<SkillRequirementComponent, ShotAttemptedEvent>(CheckGunHardRequirments);
         SubscribeLocalEvent<SkillSpreadComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiersSpread, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
         SubscribeLocalEvent<SkillRecoilComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiersRecoil, after: new[] { typeof(SharedWieldableSystem), typeof(GunAccuracyModifierSystem) });
     }
@@ -111,6 +112,18 @@ public abstract class SharedSkillSystem : EntitySystem
             / commandMod;
 
         args.AngleIncrease *= recoil;
+    }
+    private void CheckGunHardRequirments(Entity<SkillRequirementComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (!_hands.IsHolding(args.User, ent.Owner) || !MindSystem.TryGetMind(args.User, out var mind, out _))
+            return;
+
+        if (ent.Comp.RequiredSkill is { } required && GetLevel(mind, [required]) < ent.Comp.RequiredLevel)
+        {
+            args.Cancel();
+            _popup.PopupEntity(Loc.GetString("skill-requirment-unmet"), args.User, args.User, PopupType.SmallCaution);
+            return;
+        }
     }
 
     private float GetSpeed(EntityUid user, EntityUid mind, SkillRequirementComponent requirement)
