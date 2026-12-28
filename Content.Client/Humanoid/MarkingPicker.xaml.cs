@@ -408,6 +408,7 @@ public sealed partial class MarkingPicker : Control
         _currentMarkingColors.Clear();
         CMarkingColors.RemoveAllChildren();
         List<ColorSelectorSliders> colorSliders = new();
+
         // Omu - Auto linked layers
         var MarkSpriteNames = prototype.Sprites.Select(spr => spr switch {
             SpriteSpecifier.Rsi r => r.RsiState,
@@ -415,6 +416,7 @@ public sealed partial class MarkingPicker : Control
             _ => null
         }).Where(str => str is not null).Cast<string>();
         // Omu end
+
         for (int i = 0; i < prototype.Sprites.Count; i++)
         {
             // first, check if the coloration is parented to another marking
