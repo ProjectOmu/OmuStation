@@ -516,7 +516,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                 // If we're using suffixes, force every layer to TailBehind
                 layerSlot = HumanoidVisualLayers.TailBehind;
                 // If the sprite name ends in our suffix, push it to TailOversuit instead
-                if (name.Substring(index) == markingPrototype.LinkSuffix)
+                if (name[index..] == markingPrototype.LinkSuffix)
                 {
                     layerSlot = HumanoidVisualLayers.TailOversuit;
                 }
