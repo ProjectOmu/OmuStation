@@ -391,29 +391,6 @@ public sealed partial class MarkingPicker : Control
         UpdatePoints();
     }
 
-    // Returns the sprite linked to the given sprite, if any, either via ColorLink or an auto-link suffix.
-    private string GetLinked(MarkingPrototype mark, string? target)
-    {
-        for (int i = 0; i < mark.Sprites.Count; i++)
-        {
-            var name = mark.Sprites[i] switch
-            {
-                SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                _ => null
-            };
-            if (target + mark.LinkSuffix == name)
-            {
-                return "Me < " + name;
-            }
-            if (name + mark.LinkSuffix == target)
-            {
-                return name + " < Me";
-            }
-        }
-        return "?";
-    }
-
     // TODO: This should be using ColorSelectorSliders once that's merged, so
     private void OnUsedMarkingSelected(ItemList.ItemListSelectedEventArgs item)
     {
