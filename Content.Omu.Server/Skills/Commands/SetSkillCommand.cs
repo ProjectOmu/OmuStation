@@ -39,6 +39,17 @@ namespace Content.Server.Administration.Commands
             }
             var playerMind = session.GetMind();
             if (playerMind == null) return;
+            if (args.Length > 3)
+            {
+                if (bool.TryParse(args[3], out var result))
+                {
+                    if (result)
+                    {
+                        _skillSystem.EnsureSetSkill((EntityUid) playerMind, args[1], skillLevel, onlyIncrease: false);
+                        return;
+                    }
+                }
+            }
             _skillSystem.TrySetSkill((EntityUid) playerMind, args[1], skillLevel, onlyIncrease: false);
         }
 
