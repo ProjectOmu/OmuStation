@@ -4,7 +4,6 @@ using Content.Server.Mind;
 using Robust.Shared.Random;
 using Content.Shared.Random.Helpers;
 
-
 namespace Content.Omu.Server.Objectives.Systems;
 
 public sealed class TeamRandomObjectiveSystem : EntitySystem
@@ -37,5 +36,4 @@ public sealed class TeamRandomObjectiveSystem : EntitySystem
 
         _mind.TryAddObjective(mindId, mind, component.Objective);
     }
-
 }
