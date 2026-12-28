@@ -423,8 +423,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                 }
                 if (markingPrototype.LinkSuffix != null)
                 {
-                    string link = markingPrototype.LinkSuffix;
-                    int index = spriteName.Length - Math.Min(spriteName.Length, link.Length);
+                    int index = spriteName.Length - Math.Min(spriteName.Length, markingPrototype.LinkSuffix.Length);
 
                     // Check the name of the marking
                     string prefix = spriteName;
@@ -513,12 +512,11 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             if (markingPrototype.LinkSuffix != null)
             {
                 var name = rsi.RsiState;
-                string link = markingPrototype.LinkSuffix;
-                int index = name.Length - Math.Min(name.Length, link.Length);
+                int index = name.Length - Math.Min(name.Length, markingPrototype.LinkSuffix.Length);
                 // If we're using suffixes, force every layer to TailBehind
                 layerSlot = HumanoidVisualLayers.TailBehind;
                 // If the sprite name ends in our suffix, push it to TailOversuit instead
-                if (name.Substring(index) == link)
+                if (name.Substring(index) == markingPrototype.LinkSuffix)
                 {
                     layerSlot = HumanoidVisualLayers.TailOversuit;
                 }
