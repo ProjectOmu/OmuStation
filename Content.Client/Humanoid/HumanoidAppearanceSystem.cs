@@ -428,9 +428,9 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
 
                     // Check the name of the marking
                     string prefix = spriteName;
-                    if (spriteName.Substring(index) == markingPrototype.LinkSuffix)
+                    if (spriteName.EndsWith(markingPrototype.LinkSuffix))
                     {
-                        prefix = spriteName.Substring(0, index);
+                        prefix = spriteName[..^index];
                     } else { mainMarks.Add(spriteName); }
 
                     // Add to the pair dictionary. False = 1 pair, True = 2+ pairs
