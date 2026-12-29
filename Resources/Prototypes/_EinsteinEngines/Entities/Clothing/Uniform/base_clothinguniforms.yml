@@ -123,14 +123,14 @@
 #    whitelist:   OMU change - Allows them to have anything in backslot
 #      tags:
 #      - GasTank
-   # Omu Start
-   - type: DiseaseProtection #same protection as a biosuit
-     incoming:
-      powerModifiers:
-        Blood: -1
-      chanceMultipliers:
-        Blood: 0.5
-   # Omu End
+# Omu Start
+  - type: DiseaseProtection #same protection as a biosuit
+    incoming:
+     powerModifiers:
+       Blood: -1
+     chanceMultipliers:
+       Blood: 0.5
+# Omu End 
 
 - type: entity
   abstract: true

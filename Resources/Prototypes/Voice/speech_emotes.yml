@@ -75,8 +75,8 @@
   whitelist:
     components:
     - Vocal
-  blacklist:
-    tags:
+ # blacklist:
+ #    tags:
  #   - SiliconEmotes # Omu, robots have their own vocal noises, let them use them!
   chatMessages: ["chat-emote-msg-sigh"]
   chatTriggers:
@@ -92,8 +92,8 @@
   whitelist:
     components:
     - Vocal
-  blacklist:
-    tags:
+ # blacklist:
+ #   tags:
  #   - SiliconEmotes # Omu, robots have their own vocal noises, let them use them!
   chatMessages: ["chat-emote-msg-whistle"]
   chatTriggers:
@@ -109,8 +109,8 @@
   whitelist:
     components:
     - Vocal
-  blacklist:
-    tags:
+ # blacklist:
+ #   tags:
  #   - SiliconEmotes # Omu, robots have their own vocal noises, let them use them!
   chatMessages: ["chat-emote-msg-crying"]
   chatTriggers:
@@ -302,8 +302,8 @@
   whitelist:
     components:
     - Hands
-  blacklist:
-    tags:
+ # blacklist:
+ #   tags:
  #   - SiliconEmotes # Omu, let IPCs and other hand robots emote with them
   chatMessages: ["chat-emote-msg-clap"]
   chatTriggers:
@@ -338,8 +338,8 @@
   whitelist:
     components:
     - Hands
-  blacklist:
-    tags:
+ # blacklist:
+ #   tags:
  #   - SiliconEmotes # Omu, let IPCs and other hand robots emote with them
   chatMessages: ["chat-emote-msg-snap"] # snaps <{THEIR($ent)}> fingers?
   chatTriggers:
@@ -362,9 +362,9 @@
   whitelist:
     components:
     - Hands
-  blacklist:
-    tags:
-    - SiliconEmotes
+  #blacklist:
+  #  tags:
+  #  - SiliconEmotes
   chatMessages: ["chat-emote-msg-thump"]
   chatTriggers:
     - thump
@@ -386,8 +386,8 @@
   whitelist:
     components:
     - Hands
-  blacklist:
-    tags:
+ # blacklist:
+ #   tags:
  #   - SiliconEmotes # Omu, let IPCs and other hand robots emote with them
   chatMessages: ["chat-emote-msg-salute"]
   chatTriggers:
@@ -520,8 +520,6 @@
     components:
     - Silicon
     - Explosive
-    tags:
-    - SiliconEmotes
   chatTriggers:
     - beep
     - beeps
@@ -558,8 +556,6 @@
       - SiliconEmotes
     components:
     - Silicon
-    tags:
-    - SiliconEmotes
   chatTriggers:
     - buzztwice
     - buzzstwice
@@ -584,8 +580,6 @@
       - SiliconEmotes
     components:
     - Silicon
-    tags:
-    - SiliconEmotes
   chatTriggers:
     - ping
     - pings

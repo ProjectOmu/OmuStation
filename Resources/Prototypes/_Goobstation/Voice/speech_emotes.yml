@@ -282,7 +282,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [ hoots. ]
+  chatMessages: ["chat-emote-msg-hoot"] # Omu locid
   chatTriggers:
     - hoots
     - hoot
@@ -294,48 +294,83 @@
   name: chat-emote-name-scree
   category: Vocal
   available: false
-  icon: _Goobstation/Interface/Emotes/caw.png
+  icon: { sprite: _Starlight/Actions/resomi.rsi, state: bird_call } # omu but i dont like this icon
+  whitelist: # Omu whitelist
+    components:
+    - Vocal
+    tags:
+    - AllulaloEmotes
   blacklist:
     components:
     - BorgChassis
   chatMessages: ["chat-emote-msg-scree"]
-  chatTriggers:
-    - scree
-    - screes
-    - screeing
-    - screed
+  chatTriggers: # Omu more screes
+  - scree
+  - scree.
+  - scree!
+  - scree?
+  - screeing
+  - screeing.
+  - screeing!
+  - screeing?
+  - screes
+  - screes.
+  - screes!
+  - screes?
 
 - type: emote
   id: Call
   name: chat-emote-name-call
   category: Vocal
   available: false
-  icon: _Goobstation/Interface/Emotes/caw.png
+  icon: { sprite: _Starlight/Actions/resomi.rsi, state: bird_call } # Omu
+  whitelist: # Omu
+    components:
+    - Vocal
   blacklist:
     components:
     - BorgChassis
   chatMessages: ["chat-emote-msg-call"]
-  chatTriggers:
-    - call
-    - calls
-    - calling
-    - called
+  chatTriggers: # Omu extra stuff here
+  - call
+  - call.
+  - call!
+  - call?
+  - calling
+  - calling.
+  - calling!
+  - calling?
+  - calls
+  - calls.
+  - calls!
+  - calls?
 
 - type: emote
   id: Squawk
   name: chat-emote-name-squawk
   category: Vocal
   available: false
-  icon: _Goobstation/Interface/Emotes/caw.png
+  icon:  { sprite: _Starlight/Actions/resomi.rsi, state: bird_call } # omu
+  whitelist: # Omu
+    components:
+    - Vocal
   blacklist:
     components:
     - BorgChassis
   chatMessages: ["chat-emote-msg-squawk"]
   chatTriggers:
-    - squawk
-    - squawks
-    - squawking
-    - squawked
+  - squawk
+  - squawk.
+  - squawk!
+  - squawk?
+  - squawking
+  - squawking.
+  - squawking!
+  - squawking?
+  - squawks
+  - squawks.
+  - squawks!
+  - squawks?
 
 - type: emote
   id: Quack
@@ -359,6 +394,10 @@
   category: Vocal
   available: false
   icon: Interface/Emotes/sigh.png
+  whitelist: # Omu
+    tags:
+    - HarpyEmotes
+    - RodentiaEmotes
   blacklist:
     components:
     - BorgChassis
@@ -375,6 +414,10 @@
   category: Vocal
   available: false
   icon: Interface/Emotes/squeak.png
+  whitelist: # Omu
+    tags:
+    - HarpyEmotes
+    - RodentiaEmotes
   blacklist:
     components:
     - BorgChassis
@@ -405,10 +448,11 @@
   id: Gekker
   name: chat-emote-name-gekker
   category: Vocal
-  icon: Interface/Emotes/laugh.png
+  icon: _Goobstation/Interface/Emotes/bark.png # omu diff icon
   whitelist:
     tags:
     - VulpEmotes
+    - HarpyEmotes # Omu
   blacklist:
     components:
     - BorgChassis
@@ -427,6 +471,7 @@
   whitelist:
     tags:
     - VulpEmotes
+    - HarpyEmotes
   blacklist:
     components:
     - BorgChassis

@@ -990,11 +990,10 @@
   physicalDesc: reagent-physical-desc-salty
   flavor: salty
   color: "#0064C8"
-  metabolisms: # Omu, reclass saline as medcine instead of a drink.
-    Medicine:
   puddleSpriteSet: Water # Goob
   metabolisms:
-    Drink:
+    #Drink:   #	
+    Medicine: # Omu, reclass saline as medcine instead of a drink.
       effects:
         # Starlight start
         - !type:HealthChange

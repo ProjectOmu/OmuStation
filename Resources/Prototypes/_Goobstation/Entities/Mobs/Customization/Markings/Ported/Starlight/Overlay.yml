@@ -123,11 +123,12 @@
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
     state: allseeingface
 
-- type: marking
-  id: VoxThirdEye
-  bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Vox]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
-    state: thirdeye
+# todo marty2 this is a different marking?
+#- type: marking
+#  id: VoxThirdEye
+#  bodyPart: Eyes
+#  markingCategory: Overlay
+#  speciesRestriction: [Vox]
+#  sprites:
+#  - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
+#    state: thirdeye
