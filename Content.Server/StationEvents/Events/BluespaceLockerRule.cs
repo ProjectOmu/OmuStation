@@ -5,9 +5,11 @@ using Content.Server.StationEvents.Components;
 using Content.Server.Storage.Components;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Access.Components;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
+using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
 using Content.Shared.Storage.Components;
-using Content.Shared.GameTicking.Components;
 
 namespace Content.Server.StationEvents.Events;
 
@@ -15,6 +17,7 @@ public sealed class BluespaceLockerRule : StationEventSystem<BluespaceLockerRule
 {
     [Dependency] private readonly BluespaceLockerSystem _bluespaceLocker = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!; // Omu admin logging
 
     protected override void Started(EntityUid uid, BluespaceLockerRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -48,7 +51,7 @@ public sealed class BluespaceLockerRule : StationEventSystem<BluespaceLockerRule
             _bluespaceLocker.BluespaceEffect(potentialLink, comp, comp, true);
 
             Sawmill.Info($"Converted {ToPrettyString(potentialLink)} to bluespace locker");
-
+            _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Creating bluespace locker for {ToPrettyString(uid):rule} at Pos:{Transform(potentialLink).Coordinates:coordinates}.", printCoords: true); // Omu - admin logging
             return;
         }
     }
