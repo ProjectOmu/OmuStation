@@ -15,4 +15,4 @@ ghost-role-information-syndicate-bingle-reinforcement-description = Someone need
 ghost-role-information-syndicate-bingle-reinforcement-name = Syndicate bingle
 
 ghost-role-information-internal-affairs-snail-description = Expertly trained spy with snail powers, night vision, and radios. Good Luck Agent.
-ghost-role-information-internal-affairs-snail-name = Tactical Aquisition's Spy Snail
+ghost-role-information-internal-affairs-snail-name = Tactical Acquisitions's Spy Snail
