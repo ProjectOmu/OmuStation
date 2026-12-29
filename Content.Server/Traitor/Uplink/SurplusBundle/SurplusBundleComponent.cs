@@ -15,9 +15,11 @@ public sealed partial class SurplusBundleComponent : Component
     [DataField]
     public int TotalPrice = 20;
 
+    // omu start
     /// <summary>
     ///     Items to exclude from the bundle.
     /// </summary>
     [DataField]
     public List<EntProtoId>? Blacklist;
+    // omu end
 }

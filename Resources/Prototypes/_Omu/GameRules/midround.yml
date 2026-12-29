@@ -19,7 +19,7 @@
       Death: 200
     eventType: HostilesSpawn
   - type: GameRule
-    chaosScore: 900 # OMU change - raises chaos cost
+    chaosScore: 700 # OMU change - raises chaos cost
   - type: RuleGrids
   - type: LoadMapRule
     gridPath: /Maps/_Omu/Shuttles/InstigatorGrid.yml
