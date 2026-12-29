@@ -43,65 +43,66 @@
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi
     state: tail_fox_inner_waggin_BEHIND
 
-- type: marking
-  id: SynthTailComposite
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Synth]
-  layering:
-    factory_composite_BEHIND: TailBehind
-  colorLinks:
-    factory_composite_BEHIND: factory_composite_FRONT
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi
-    state: factory_composite_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi
-    state: factory_composite_BEHIND
 
-- type: marking
-  id: SynthTailCore
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Synth]
-  layering:
-    core_BEHIND: TailBehind
-  colorLinks:
-    core_BEHIND: core_FRONT
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi
-    state: core_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi
-    state: core_BEHIND
+# - type: marking
+#   id: SynthTailComposite
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Synth]
+#   layering:
+#     factory_composite_BEHIND: TailBehind
+#   colorLinks:
+#     factory_composite_BEHIND: factory_composite_FRONT
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi
+#     state: factory_composite_FRONT
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi
+#     state: factory_composite_BEHIND
 
-- type: marking
-  id: SynthWingsDragon
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Synth]
-  layering:
-    dragon_BEHIND: TailBehind
-  colorLinks:
-    dragon_BEHIND: dragon_FRONT
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
-    state: dragon_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
-    state: dragon_BEHIND
+# - type: marking
+#   id: SynthTailCore
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Synth]
+#   layering:
+#     core_BEHIND: TailBehind
+#   colorLinks:
+#     core_BEHIND: core_FRONT
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi
+#     state: core_FRONT
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi
+#     state: core_BEHIND
 
-- type: marking
-  id: SynthWingsDragonLight
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Synth]
-  layering:
-    dragon_light_BEHIND: TailBehind
-  colorLinks:
-    dragon_light_BEHIND: dragon_light_FRONT
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
-    state: dragon_light_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
-    state: dragon_light_BEHIND
+# - type: marking
+#   id: SynthWingsDragon
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Synth]
+#   layering:
+#     dragon_BEHIND: TailBehind
+#   colorLinks:
+#     dragon_BEHIND: dragon_FRONT
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
+#     state: dragon_FRONT
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
+#     state: dragon_BEHIND
+
+# - type: marking
+#   id: SynthWingsDragonLight
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Synth]
+#   layering:
+#     dragon_light_BEHIND: TailBehind
+#   colorLinks:
+#     dragon_light_BEHIND: dragon_light_FRONT
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
+#     state: dragon_light_FRONT
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/wings.rsi
+#     state: dragon_light_BEHIND
 
 - type: marking
   id: VulpTailVulp
@@ -1356,7 +1357,7 @@
   id: WFMeridianWingsRobotic
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, IPC, Synth]
+  speciesRestriction: [Hydrakin, IPC] # Omu no synth
   coloring:
     default:
       type:

@@ -338,7 +338,7 @@
   id: DragonsynthWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Synth]
+  speciesRestriction: [Hydrakin] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_dragonsynth_behind_primary
@@ -660,7 +660,7 @@
   id: RobowingWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [IPC, Synth]
+  speciesRestriction: [IPC] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_robowing_behind_primary

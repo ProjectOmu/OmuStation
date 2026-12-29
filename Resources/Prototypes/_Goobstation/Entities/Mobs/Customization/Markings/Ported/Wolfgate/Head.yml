@@ -1,31 +1,31 @@
 # Ported from https://github.com/VanguardControl/Wolfgate/tree/f629218f44001244bddf67dc3fd46affd3a56e2f
 
-- type: marking
-  id: SynthHeadCore
-  bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
-    state: core
+# - type: marking
+#   id: SynthHeadCore
+#   bodyPart: Head
+#   markingCategory: Head
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
+#     state: core
 
-- type: marking
-  id: SynthHeadFracture
-  bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
-    state: fracture
+# - type: marking
+#   id: SynthHeadFracture
+#   bodyPart: Head
+#   markingCategory: Head
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
+#     state: fracture
 
-- type: marking
-  id: SynthHeadStreak
-  bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
-    state: streak
+# - type: marking
+#   id: SynthHeadStreak
+#   bodyPart: Head
+#   markingCategory: Head
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
+#     state: streak
 
 - type: marking
   id: VulpHeadBlaze

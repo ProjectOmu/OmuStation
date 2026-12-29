@@ -486,6 +486,12 @@ public sealed partial class InjectorSystem : EntitySystem
 
         target = selfEv.TargetGettingInjected;
 
+	// Omu start my head hurts this is bad and you should kill it.
+	// todo marty2
+	var cev = new CrewletTargetBeforeInjectEvent(user, injector, target);
+	RaiseLocalEvent(target, ref cev);
+	// omu end
+	
         var ev = new TargetBeforeInjectEvent(user, injector, target);
         RaiseLocalEvent(target, ref ev);
 

@@ -9,59 +9,59 @@
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi
     state: vulp_belly-torso
 
-- type: marking
-  id: SynthChestCore
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: core
+# - type: marking
+#   id: SynthChestCore
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: core
 
-- type: marking
-  id: SynthChestCross
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: cross
+# - type: marking
+#   id: SynthChestCross
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: cross
 
-- type: marking
-  id: SynthChestFracture
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: fracture
+# - type: marking
+#   id: SynthChestFracture
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: fracture
 
-- type: marking
-  id: SynthChestScutes
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: scutes
+# - type: marking
+#   id: SynthChestScutes
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: scutes
 
-- type: marking
-  id: SynthChestStar
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: star
+# - type: marking
+#   id: SynthChestStar
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: star
 
-- type: marking
-  id: SynthChestStreak
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
-    state: streak
+# - type: marking
+#   id: SynthChestStreak
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
+#     state: streak
 
 - type: marking
   id: WFMeridianMarkingBackStripeChest
@@ -891,37 +891,37 @@
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: splotches_chest
 
-- type: marking
-  id: WFMeridianMarkingSynthCollarLightsChest
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  coloring:
-    default:
-      type:
-        !type:CategoryColoring
-          category: Hair
-      fallbackTypes:
-        - !type:SkinColoring
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
-    state: synth_collar_lights_chest
+# - type: marking
+#   id: WFMeridianMarkingSynthCollarLightsChest
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   coloring:
+#     default:
+#       type:
+#         !type:CategoryColoring
+#           category: Hair
+#       fallbackTypes:
+#         - !type:SkinColoring
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
+#     state: synth_collar_lights_chest
 
-- type: marking
-  id: WFMeridianMarkingSynthLightsChest
-  bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
-  coloring:
-    default:
-      type:
-        !type:CategoryColoring
-          category: Hair
-      fallbackTypes:
-        - !type:SkinColoring
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
-    state: synth_lights_chest
+# - type: marking
+#   id: WFMeridianMarkingSynthLightsChest
+#   bodyPart: Chest
+#   markingCategory: Chest
+#   speciesRestriction: [Synth]
+#   coloring:
+#     default:
+#       type:
+#         !type:CategoryColoring
+#           category: Hair
+#       fallbackTypes:
+#         - !type:SkinColoring
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
+#     state: synth_lights_chest
 
 - type: marking
   id: WFMeridianMarkingTattooButterflyChest

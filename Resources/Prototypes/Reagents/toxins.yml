@@ -751,7 +751,7 @@
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie, Synth
-          type: [ Yowie, Synth ]
+          type: [ Yowie ] # Omi no synth
           inverted: true
         damage:
           types:

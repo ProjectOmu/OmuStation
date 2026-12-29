@@ -663,7 +663,7 @@
   id: WFMeridianEarsSetaceousAntenna
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Chitinid, IPC, Moth, Synth]
+  speciesRestriction: [Chitinid, IPC, Moth] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi
     state: setaceous_antenna
@@ -672,7 +672,7 @@
   id: WFMeridianEarsStraightAntenna
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Chitinid, IPC, Moth, Synth]
+  speciesRestriction: [Chitinid, IPC, Moth] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi
     state: straight_antenna

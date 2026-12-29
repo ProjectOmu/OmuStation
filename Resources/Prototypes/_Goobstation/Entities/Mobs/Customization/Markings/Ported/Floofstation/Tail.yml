@@ -297,7 +297,7 @@
   id: TailCable
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [IPC, Synth]
+  speciesRestriction: [IPC] # Omu no synth
   layering:
     m_tail_cable_BEHIND_primary: TailBehind
     m_tail_cable_BEHIND_secondary: TailBehind
@@ -715,7 +715,7 @@
   id: TailPlugTail
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid, IPC, Synth]
+  speciesRestriction: [Arachnid, IPC] # omu no synth
   layering:
     m_tail_plugtail_BEHIND_primary: TailBehind
     m_tail_plugtail_BEHIND_secondary: TailBehind

@@ -41,3 +41,9 @@ public sealed class SelfBeforeInjectEvent(EntityUid user, EntityUid usedInjector
 [ByRefEvent]
 public sealed class TargetBeforeInjectEvent(EntityUid user, EntityUid usedInjector, EntityUid target, string? overrideMessage = null)
     : BeforeInjectTargetEvent(user, usedInjector, target, overrideMessage);
+
+
+// todo marty2 kill me or crescent or both.
+[ByRefEvent]
+public sealed class CrewletTargetBeforeInjectEvent(EntityUid user, EntityUid usedInjector, EntityUid target, string? overrideMessage = null)
+    : BeforeInjectTargetEvent(user, usedInjector, target, overrideMessage);

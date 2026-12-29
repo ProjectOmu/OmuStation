@@ -1,40 +1,40 @@
 # Ported from https://github.com/VanguardControl/Wolfgate/tree/f629218f44001244bddf67dc3fd46affd3a56e2f
 
-- type: marking
-  id: SynthLLegCore
-  bodyPart: LLeg
-  markingCategory: Legs
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
-    state: leg_core_l
+# - type: marking
+#   id: SynthLLegCore
+#   bodyPart: LLeg
+#   markingCategory: Legs
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
+#     state: leg_core_l
 
-- type: marking
-  id: SynthLLegStreak
-  bodyPart: LLeg
-  markingCategory: Legs
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
-    state: leg_streak_l
+# - type: marking
+#   id: SynthLLegStreak
+#   bodyPart: LLeg
+#   markingCategory: Legs
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
+#     state: leg_streak_l
 
-- type: marking
-  id: SynthRLegCore
-  bodyPart: RLeg
-  markingCategory: Legs
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
-    state: leg_core_r
+# - type: marking
+#   id: SynthRLegCore
+#   bodyPart: RLeg
+#   markingCategory: Legs
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
+#     state: leg_core_r
 
-- type: marking
-  id: SynthRLegStreak
-  bodyPart: RLeg
-  markingCategory: Legs
-  speciesRestriction: [Synth]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
-    state: leg_streak_r
+# - type: marking
+#   id: SynthRLegStreak
+#   bodyPart: RLeg
+#   markingCategory: Legs
+#   speciesRestriction: [Synth]
+#   sprites:
+#   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
+#     state: leg_streak_r
 
 - type: marking
   id: WFMeridianMarkingCorvidLLeg

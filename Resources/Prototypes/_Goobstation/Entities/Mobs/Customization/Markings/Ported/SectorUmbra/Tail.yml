@@ -27,7 +27,7 @@
   id: LizardTailSynthAnimated
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Reptilian, Synth]
+  speciesRestriction: [Reptilian] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/tails.rsi
     state: tail_synthliz_wagging

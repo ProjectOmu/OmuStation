@@ -61,7 +61,7 @@
   id: SingleAntenna
   bodyPart: HeadTop
   markingCategory: Head
-  speciesRestriction: [Chitinid, IPC, Moth, Synth]
+  speciesRestriction: [Chitinid, IPC, Moth] # Omu no synth
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi
     state: singleantennaprimary

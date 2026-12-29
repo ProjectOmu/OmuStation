@@ -30,32 +30,6 @@
           pipeDirection: South
     - type: SandboxCopyable
 
-- type: entity
-  parent: GasTrinaryBase
-  id: !type:CreateVariants
-    values: [ GasFilter, GasFilterAlt1, GasFilterAlt2 ]
-  name: gas filter
-  description: Very useful for filtering gases.
-  categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
-  placement:
-    mode: AlignAtmosPipeLayers
-  components:
-  - type: NodeContainer
-    nodes:
-      inlet:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: South
-      filter:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: West
-      outlet:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: North
-
 # Goobstation
 # a non-flippable filter
 - type: entity
@@ -70,15 +44,13 @@
     - type: Sprite
       sprite: Structures/Piping/Atmospherics/gasfilter.rsi
       layers:
-        - sprite: !type:CreateVariants
-            values: [ Structures/Piping/Atmospherics/pipe.rsi, Structures/Piping/Atmospherics/pipe_alt1.rsi, Structures/Piping/Atmospherics/pipe_alt2.rsi ]
+        - sprite: Structures/Piping/Atmospherics/pipe.rsi
           state: pipeTrinaryConnectors
           map: [ "enum.PipeVisualLayers.Pipe" ]
         - state: gasFilter
           map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
     - type: AtmosPipeLayers
-      pipeLayer: !type:CreateVariants
-        values: [ 0, 1, 2 ]
+      pipeLayer: 0
     - type: Appearance
     - type: GenericVisualizer
       visuals:
@@ -96,8 +68,7 @@
       transferRate: 1000
       maxTransferRate: 1000
     - type: Construction
-      graph: !type:CreateVariants
-        values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
+      graph: GasTrinary
       node: filter
     - type: AmbientSound
       enabled: false
@@ -121,9 +92,51 @@
     #  containers:
     #    VentCrawlerTube: !type:Container # Omu end
 
-# Goobstation - reparent to new base filter proto
+
 - type: entity
-  parent: GasFilter
+  parent: GasFilterBase #  Omu
+  id: !type:CreateVariants
+    values: [ GasFilter, GasFilterAlt1, GasFilterAlt2 ]
+  name: gas filter
+  description: Very useful for filtering gases.
+  categories: !type:CreateVariants
+    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+  placement:
+    mode: AlignAtmosPipeLayers
+  components:
+  - type: Sprite
+    layers:
+    - sprite: !type:CreateVariants
+        values: [ Structures/Piping/Atmospherics/pipe.rsi, Structures/Piping/Atmospherics/pipe_alt1.rsi, Structures/Piping/Atmospherics/pipe_alt2.rsi ]
+      state: pipeTrinaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - state: gasFilter
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: AtmosPipeLayers
+    pipeLayer: !type:CreateVariants
+      values: [ 0, 1, 2 ]
+  - type: Construction
+    graph: !type:CreateVariants
+      values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
+    node: filter
+  - type: NodeContainer
+    nodes:
+      inlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+      filter:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: West
+      outlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: North
+
+
+- type: entity
+  parent: GasFilter # Omu, fuck it.
   id: !type:CreateVariants
     values: [ GasFilterFlipped, GasFilterFlippedAlt1, GasFilterFlippedAlt2 ]
   name: gas filter
@@ -156,6 +169,8 @@
           True: { state: gasFilterFOn }
           False: { state: gasFilterF }
   - type: Construction
+    graph: !type:CreateVariants
+      values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
     node: filterflipped
   # Goobstation - if you see a merge conflict here, move all new components to GasFilterBase todo marty2
   - type: PipeColorVisuals
