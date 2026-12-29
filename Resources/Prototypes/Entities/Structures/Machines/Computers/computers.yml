@@ -750,7 +750,6 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
-  - type: VoiceBroadcastConsole # Omu, this is a goob component, but without it tests fail.
 
 - type: entity
   parent: ComputerComms

@@ -592,7 +592,7 @@
     - type: NodeCrawlVentAccess # DeltaV
 
 - type: entity
-  parent: [ BaseMachine, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  parent: [ BaseMachine, ConstructibleMachine] # Omu
   id: !type:CreateVariants
     values: [ GasRecycler, GasRecyclerAlt1, GasRecyclerAlt2 ]
   name: gas recycler

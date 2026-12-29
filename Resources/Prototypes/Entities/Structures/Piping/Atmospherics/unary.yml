@@ -504,7 +504,7 @@
     board: HellfireHeaterMachineCircuitBoard
 
 - type: entity
-  parent: [ SolutionTank, SolutionHuge, BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible, BaseAutomatedMachine] # Goob automation
+  parent: [BaseMachinePowered, SmallConstructibleMachine, BaseAutomatedMachine] # Goob automation
   id: !type:CreateVariants
     values: [ BaseGasCondenser, BaseGasCondenserAlt1, BaseGasCondenserAlt2 ]
   name: condenser
