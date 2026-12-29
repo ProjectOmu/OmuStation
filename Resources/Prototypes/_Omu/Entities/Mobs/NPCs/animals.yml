@@ -155,7 +155,7 @@
       settings: default
   - type: RadioMicrophone
     broadcastChannel: InternalAffairs
-    listenRange: 1
+    listenRange: 2
     enabled: true
     toggleOnInteract: false
     unobstructedRequired: true
@@ -163,4 +163,5 @@
   - type: AutoImplant
     implants: [ RadioImplantInternalAffairs, NutrimentPumpImplant, DeathRattleImplantInternalAffairs ]
   - type: NightVision
+  - type: ShowJobIcons
 
