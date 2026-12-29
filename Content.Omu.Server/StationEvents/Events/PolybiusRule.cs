@@ -33,7 +33,7 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!; // Omu admin logging
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
 
     private static readonly Direction[] VendingMachineSides =
         [Direction.North, Direction.East, Direction.South, Direction.West];

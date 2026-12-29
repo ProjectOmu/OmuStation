@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Pinpointer;
-using Content.Server.Radio.EntitySystems;
 using Content.Server.StationEvents.Components;
+using Content.Shared.GameTicking.Components;
+using Content.Server.Radio.EntitySystems;
+using Content.Server.Pinpointer;
+using Robust.Shared.Utility;
 using Content.Shared._Starlight.Lock;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared.GameTicking.Components;
-using Robust.Shared.Utility;
-using System.ComponentModel;
 namespace Content.Server.StationEvents.Events;
 
 public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponent>
