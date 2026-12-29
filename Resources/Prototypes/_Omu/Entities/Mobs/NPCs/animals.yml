@@ -135,3 +135,32 @@
     radius: 1.2
     energy: 2
     color: "#4faffb"
+
+- type: entity
+  id: MobSnailInternalAffairs
+  suffix: Internal Affairs
+  parent: MobSnailSpeed # not being parented from the MobBingle because it breaks a lot of things. maybe change this to a pitless bingle idk
+  components:
+  - type: NpcFactionMember
+    factions:
+    - InternalAffairs
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    name: ghost-role-information-internal-affairs-snail-name
+    description: ghost-role-information-internal-affairs-snail-description
+    rules: ghost-role-information-familiar-rules
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    raffle:
+      settings: default
+  - type: RadioMicrophone
+    broadcastChannel: InternalAffairs
+    listenRange: 1
+    enabled: true
+    toggleOnInteract: false
+    unobstructedRequired: true
+    hidden: true
+  - type: AutoImplant
+    implants: [ RadioImplantInternalAffairs, NutrimentPumpImplant, DeathRattleImplantInternalAffairs ]
+  - type: NightVision
+

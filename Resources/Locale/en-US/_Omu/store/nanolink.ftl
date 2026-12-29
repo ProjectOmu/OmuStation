@@ -3,3 +3,6 @@ nanolink-thesia-plushie-desc = A plushie of the head of Internal Affairs, Lydia 
 
 nanolink-nt-business-card-name = Internal Affairs Business Card
 nanolink-nt-business-card-desc = A business card for Internal Affairs. Internal Affairs will deny all connections to you regardless.
+
+nanolink-spy-snail-name = Tactical Aquisition's Spy Snail
+nanolink-spy-snail-desc = A snail with an internal Internal Affairs radio to spy on those around it.

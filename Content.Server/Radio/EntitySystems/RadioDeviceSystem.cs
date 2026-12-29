@@ -144,7 +144,7 @@ public sealed class RadioDeviceSystem : SharedRadioDeviceSystem
 
     private void OnExamine(EntityUid uid, RadioMicrophoneComponent component, ExaminedEvent args)
     {
-        if (!args.IsInDetailsRange)
+        if (!args.IsInDetailsRange || component.Hidden) // omu -- Check if the text _should_ be shown
             return;
 
         var proto = _protoMan.Index<RadioChannelPrototype>(component.BroadcastChannel);

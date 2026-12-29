@@ -110,6 +110,18 @@
   categories:
   - NanolinkSurveillance
 
+- type: listing
+  id: SpySnailSpeed
+  name: nanolink-spy-snail-name
+  description: nanolink-spy-snail-desc
+  productEntity: MobSnailInternalAffairs
+  icon:
+    entity: MobSnailInternalAffairs
+  cost:
+    NanoCoin: 2
+  categories:
+  - NanolinkSurveillance
+
 #- type: listing # Omu, disable this till we have character record consoles.
 #  id: NanolinkRecordsTablet
 #  name: nanolink-tablet-name
@@ -253,4 +265,5 @@
   #omu end - made stamp free and limitng stock
   categories:
   - NanolinkPointless
+
 
