@@ -17,7 +17,6 @@ using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.Decals;
@@ -28,14 +27,13 @@ public sealed partial class DecalPreviewOverlay : Overlay
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IInputManager _input = default!;
-    [Dependency] private SharedMapSystem _mapManager = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly SharedChargesSystem _charges;
     private readonly SharedHandsSystem _hands;
+    private readonly SharedMapSystem _mapManager;
     private readonly SharedInteractionSystem _interaction;
-    private readonly SharedMapSystem _map;
     private readonly SpriteSystem _sprite;
     private readonly SharedTransformSystem _transform;
     private readonly TurfSystem _turf;
@@ -48,8 +46,8 @@ public sealed partial class DecalPreviewOverlay : Overlay
 
         _charges = _entity.System<SharedChargesSystem>();
         _hands = _entity.System<SharedHandsSystem>();
+	_mapManager = _entity.System<SharedMapSystem>();
         _interaction = _entity.System<SharedInteractionSystem>();
-        _map = _entity.System<SharedMapSystem>();
         _sprite = _entity.System<SpriteSystem>();
         _transform = _entity.System<SharedTransformSystem>();
         _turf = _entity.System<TurfSystem>();
@@ -75,7 +73,7 @@ public sealed partial class DecalPreviewOverlay : Overlay
         var mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
         if (mousePos.MapId != args.MapId
             || !_mapManager.TryFindGridAt(mousePos, out var gridUid, out var grid)
-            || _turf.IsSpace(_map.GetTileRef(gridUid, grid, mousePos))
+            || _turf.IsSpace(_mapManager.GetTileRef(gridUid, grid, mousePos))
             || !_interaction.InRangeUnobstructed(user, mousePos))
             return;
 

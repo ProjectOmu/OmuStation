@@ -14,13 +14,13 @@ namespace Content.Goobstation.Client.Gangwars;
 /// Draws a filled + outlined territory around every GangTerritoryComponent entity.
 /// Only renders when the local player has GangMemberComponent.
 /// </summary>
-public sealed class GangTerritoryOverlay(IEntityManager entManager) : Overlay
+public sealed partial class GangTerritoryOverlay(IEntityManager entManager) : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
-    private readonly IPlayerManager _playerManager = IoCManager.Resolve<IPlayerManager>();
-    private readonly TransformSystem _transform = entManager.System<TransformSystem>();
-    private readonly SharedMapSystem _mapSystem = entManager.System<SharedMapSystem>();
+    private IPlayerManager _playerManager = IoCManager.Resolve<IPlayerManager>();
+    private TransformSystem _transform = entManager.System<TransformSystem>();
+    private SharedMapSystem _mapSystem = entManager.System<SharedMapSystem>();
 
     // Groups tiles by (grid, color) so touching territories with the same color don't have an outline.
     private readonly Dictionary<(EntityUid, Color), (Matrix3x2 WorldMatrix, float TileSize, HashSet<Vector2i> Tiles)> _groups = new();
