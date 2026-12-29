@@ -334,7 +334,7 @@ public abstract class SharedFlashSystem : EntitySystem
     private void OnExamine(Entity<FlashImmunityComponent> ent, ref ExaminedEvent args)
     {
         if (ent.Comp.ShowInExamine
-            && HasComp<MobStateComponent>(args.Examined)) // Goobstation - dont add exmained value to mobs whit flash protection // Omu changed to &&
+            && !HasComp<MobStateComponent>(args.Examined)) // Goobstation - dont add exmained value to mobs whit flash protection // Omu changed to &&
             args.PushMarkup(Loc.GetString("flash-protection"));
     }
 }
