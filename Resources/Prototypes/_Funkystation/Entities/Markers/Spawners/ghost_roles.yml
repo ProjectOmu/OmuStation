@@ -23,3 +23,49 @@
   - type: GuideHelp
     guides:
     - MinorAntagonists
+  - type: GhostRoleAntagSpawner
+
+- type: entity
+  parent: BaseGameRule
+  id: MiniDragonMidRound
+  components:
+  - type: AntagSelection
+    agentName: "Mini Dragon"
+    definitions:
+    - spawnerPrototype: SpawnPointGhostMiniDragon
+      min: 1
+      max: 3
+      pickPlayer: false
+      mindRoles:
+      - MindRoleGhostRoleFreeAgentMiniDragon
+      components:
+      - type: RandomMetadata
+        nameSegments:
+        - NamesMiniDragon
+        nameFormat: random-metadata-name-format-default
+  - type: AntagRandomSpawn
+  - type: AntagSpawner
+    prototype: MobMiniDragon
+  - type: StationEvent
+    weight: 1
+    earliestStart: 10
+    minimumPlayers: 20
+    duration: null
+    maxOccurrences: 2
+    chaos:
+      Hostile: 50
+      Friend: 20
+      Medical: 10
+      Death: 20
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 100
+  - type: Tag
+    tags:
+    - MidroundAntag
+  - type: AntagRandomObjectives
+    sets:
+    - groups: MinidragonObjectives
+      prob: 1000
+      maxPicks: 1
+    maxDifficulty: 2.5

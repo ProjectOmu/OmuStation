@@ -9,7 +9,6 @@
   description: It's a mini dragon, sometimes also known as a poodle dragon. These small and suprisingly hardy space dragons are not actually baby dragons, but are closely related to full sized dragons. While friendlier than your average dragon, they tend to have eccentric personalities and a penchant for greed to match their draconic ancestry.
   abstract: true
   components:
-    - type: WeatherImmune # Omu
     - type: InputMover
     - type: MobMover
     - type: HTN
@@ -31,8 +30,8 @@
         fix1:
           shape:
             !type:PhysShapeCircle
-            radius: 0.3
-          density: 60
+            radius: 0.4 # Omu
+          density: 200 # Omu
           mask:
             - FlyingMobMask
           layer:
@@ -43,7 +42,6 @@
         150: Critical
         200: Dead
     - type: Stamina
-      baseCritThreshold: 200
     - type: DamageStateVisuals
       states:
         Alive:
@@ -67,15 +65,15 @@
         path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
       damage:
         types:
-          Piercing: 8
-          Slash: 8
+          Piercing: 10 # Omu
+          Slash: 10 # Omu
     - type: TypingIndicator
       proto: lizard
     - type: Tag
       tags:
         - DoorBumpOpener
         - CannotSuicide
-    - type: LizardAccent
+        - StunImmune # Omu
     - type: Speech
       speechSounds: Lizard
       speechVerb: Reptilian
@@ -90,7 +88,7 @@
       needsHands: false
     - type: MovementSpeedModifier
       baseWalkSpeed: 3
-      baseSprintSpeed: 4
+      baseSprintSpeed: 5 # Omu, on par with dragons
       weightlessModifier: 1.5
     - type: MobState
     - type: MobStateActions
@@ -104,26 +102,25 @@
         125: 0.7 
     - type: StatusEffects
       allowed:
-      - SlowedDown
       - Electrocution
-      - ForcedSleep
       - TemporaryBlindness
       - Pacified
       - RadiationProtection
-      - Drowsiness
       - Adrenaline
     - type: Metabolizer
-      solutionOnBody: true
+      solutionOnBody: false
       updateInterval: 0.25
       metabolizerTypes: [ Dragon ]
-      stages: [ Digestion, Bloodstream ]
+      groups:
+      - id: Medicine
+      - id: Poison
     - type: Flammable
       damage:
         types: {}
     - type: Temperature
     - type: TemperatureDamage
       heatDamageThreshold: 2400
-    - type: Prying # Open door from xeno.yml.
+    - type: Prying
       pryPowered: true
       force: true
       speedModifier: 3
@@ -139,16 +136,44 @@
           Blunt: -0.8
           Piercing: -0.8
           Slash: -0.8
-  - type: LanguageKnowledge # Omu
-    speaks:
-    - TauCetiBasic
-    - Carptongue
+          Cold: -0.8 # Omu
+          Shock: -0.8 # Omu
+          Poison: -0.8 # Omu
+          Radiation: -0.8 # Omu
+    - type: LanguageKnowledge # Omu
+      speaks:
+      - TauCetiBasic
+      - Carptongue
+      understands:
+      - TauCetiBasic
+      - Carptongue
     - type: Body # Omu
       prototype: Carp
     - type: NightVision
       color: "#808080"
       activateSound: null
       deactivateSound: null
+    - type: CollectiveMind # Omu
+      defaultChannel: Dragonmind
+      channels:
+      - Dragonmind
+    - type: Damageable # Omu
+      damageContainer: Biological
+      damageModifierSet: Dragon
+    - type: CombatPower
+      factor: 2
+    - type: Fauna # Lavaland Change
+    - type: SurgeryTarget # Shitmed
+    - type: UserInterface # Shitmed
+      interfaces:
+        enum.SurgeryUIKey.Key:
+          type: SurgeryBui
+    - type: Bloodstream # Omu
+      bloodReferenceSolution:
+        reagents:
+        - ReagentId: Blood
+          Quantity: 200
+      bleedReductionAmount: 5
 
 - type: entity
   name: mini dragon
@@ -189,14 +214,6 @@
       nameSegments:
       - NamesMiniDragon
       nameFormat: random-metadata-name-format-default
-    - type: GameRule
-      chaosScore: 100
-    - type: Tag
-      tags:
-      - MidroundAntag
-    - type: AntagObjectives
-      objectives:
-      - MinidragonObjectives
 
 - type: entity
   name: domesticated mini dragon
