@@ -1,13 +1,4 @@
 - type: marking
-  id: ReptilianDrawingKhar
-  bodyPart: Chest
-  markingCategory: Overlay
-  speciesRestriction: [Reptilian]
-  sprites:
-  - sprite: _ADT/Mobs/Customization/Reptilian/custom.rsi
-    state: drawing_khar
-
-- type: marking
   id: EarsSylveon
   bodyPart: HeadTop
   markingCategory: HeadTop
@@ -42,44 +33,45 @@
     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
       state: chemlight_inner
 
-- type: marking
-  id: TailAxolotl
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: axolotl
+# todo marty3 nuke dupe textures
+# - type: marking
+#   id: TailAxolotl
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Reptilian]
+#   sprites:
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: axolotl
 
-- type: marking
-  id: TailEasternDragon
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: easternd_primary
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: easternd_secondary
+# - type: marking
+#   id: TailEasternDragon
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Reptilian]
+#   sprites:
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: easternd_primary
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: easternd_secondary
 
-- type: marking
-  id: TailFish
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: fish_primary
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: fish_secondary
+# - type: marking
+#   id: TailFish
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Reptilian]
+#   sprites:
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: fish_primary
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: fish_secondary
 
-- type: marking
-  id: TailShark
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: shark_fin
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
-      state: shark_tail
+# - type: marking
+#   id: TailShark
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Reptilian]
+#   sprites:
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: shark_fin
+#     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
+#       state: shark_tail

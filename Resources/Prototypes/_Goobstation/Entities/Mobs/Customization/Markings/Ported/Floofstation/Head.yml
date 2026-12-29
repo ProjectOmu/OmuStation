@@ -24,7 +24,7 @@
   id: HumanTattooSkull
   bodyPart: Head
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  speciesRestriction: [Human, Oni, SlimePerson, Arachnid, Tajaran, Felinid] # omu
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skull
@@ -33,7 +33,7 @@
   id: HumanTattooSkullFace
   bodyPart: Head
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  speciesRestriction: [Human, Oni, SlimePerson, Arachnid, Tajaran, Felinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skull_face

@@ -1,20 +1,21 @@
-- type: marking
-  id: VulpTailCorgi
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Vulpkanin]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: corgi
+# todo marty3 nuke dupe textures
+# - type: marking
+#   id: VulpTailCorgi
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Vulpkanin]
+#   sprites:
+#   - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
+#     state: corgi
 
-- type: marking
-  id: VulpTailDalmatian
-  bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Vulpkanin]
-  sprites:
-  - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: dalmatian
+# - type: marking
+#   id: VulpTailDalmatian
+#   bodyPart: Tail
+#   markingCategory: Tail
+#   speciesRestriction: [Vulpkanin]
+#   sprites:
+#   - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
+#     state: dalmatian
 
 - type: marking
   id: VulpPointsCrestLegsLeft

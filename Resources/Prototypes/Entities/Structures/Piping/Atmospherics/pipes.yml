@@ -104,7 +104,7 @@
 
 - type: entity
   abstract: true
-  parent: [ GasPipeSansLayers, BaseGasPipeLayers ] # Omu?
+  parent: GasPipeSansLayers
   id: GasPipeBase
   components:
   - type: AtmosPipeLayers
