@@ -29,7 +29,7 @@ public sealed class HiddenRadioSystem : EntitySystem
 
     private void OnShutdown(EntityUid uid, HiddenMicrophoneToggleComponent comp, ComponentShutdown args)
     {
-        _actions.AddAction(uid, ref comp.Target, comp.Action);
+        _actions.RemoveAction(uid, comp.Target);
     }
 
     private void OnToggle(EntityUid uid, HiddenMicrophoneToggleComponent comp, ToggleHiddenMicrophoneEvent args)
