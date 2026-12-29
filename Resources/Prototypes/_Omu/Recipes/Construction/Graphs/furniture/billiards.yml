@@ -31,13 +31,31 @@
       - material: FloorCarpetGreen
         amount: 4
         doAfter: 4
+    - to: syndicate
+      steps:
+      - material: FloorCarpetRed
+        amount: 4
+        doAfter: 4
   - node: table
     entity: BilliardsTable
     edges:
     - to: frame
       completed:
+      - !type:EmptyAllContainers
       - !type:SpawnPrototype
         prototype: FloorCarpetItemGreen
+        amount: 4
+      steps:
+      - tool: Prying
+        doAfter: 6
+  - node: syndicate
+    entity: BilliardsTableSyndicate
+    edges:
+    - to: frame
+      completed:
+      - !type:EmptyAllContainers
+      - !type:SpawnPrototype
+        prototype: FloorCarpetItemRed
         amount: 4
       steps:
       - tool: Prying

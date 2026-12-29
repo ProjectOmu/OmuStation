@@ -10,6 +10,7 @@ using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.Heretic;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -229,6 +230,14 @@ public abstract class SharedShadowlingSystem : EntitySystem
             _popup.PopupPredicted(Loc.GetString("shadowling-enthrall-non-humanoid"), uid, uid, PopupType.SmallCaution);
             return false;
         }
+
+        // Omu Start
+        if (HasComp<HereticComponent>(mind.Mind))
+        {
+            _popup.PopupEntity(Loc.GetString("shadowling-enthrall-Heretic"), uid, uid, PopupType.SmallCaution);
+            return false;
+        }
+        // Omu End
 
         // Target needs to be alive
         if (!TryComp<MobStateComponent>(target, out var mobState)

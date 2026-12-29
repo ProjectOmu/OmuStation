@@ -38,7 +38,6 @@ public sealed partial class CrewletBrainSystem
                 return;
             }
 
-            SetWalking(ent, true);
             SetCourse(ent, refuge, RefugeArrival, ent.Comp.MoveTimeout, now);
             Complain(ent, threat, now);
         }

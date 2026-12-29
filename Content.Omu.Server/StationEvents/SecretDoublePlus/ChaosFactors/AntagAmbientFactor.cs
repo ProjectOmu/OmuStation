@@ -2,6 +2,7 @@
 using Content.Omu.Shared.StationEvents.SecretDoublePlus;
 using Content.Server.Administration.Logs;
 using Content.Shared.Database;
+using Content.Shared.Ghost;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Objectives.Systems;
@@ -70,10 +71,7 @@ public sealed partial class AntagAmbientFactor : ChaosFactor
         var mindQuery = _entityManager.EntityQueryEnumerator<MindComponent>();
         while (mindQuery.MoveNext(out var mindId, out var mind))
         {
-            if (!_roles.MindIsAntagonist(mindId))
-                continue;
-
-            if (mind.OwnedEntity is not { } body || !_mobs.IsAlive(body))
+            if (!IsLivingAntag((mindId, mind)))
                 continue;
 
             chaos += CalculateChaosForRole((mindId, mind), curTime);
@@ -126,6 +124,24 @@ public sealed partial class AntagAmbientFactor : ChaosFactor
         }
 
         return chaos;
+    }
+
+    private bool IsLivingAntag(Entity<MindComponent> mind)
+    {
+        if (!_roles.MindIsAntagonist(mind.Owner))
+            return false;
+
+        if (mind.Comp.OwnedEntity is not { } body)
+            return false;
+
+        // We can't check IsAlive here because antags like blob don't have a MobStateComponent
+        if (_mobs.IsIncapacitated(body) || _mobs.IsInvalidState(body))
+            return false;
+
+        if (_entityManager.HasComponent<GhostComponent>(body))
+            return false;
+
+        return true;
     }
 
     private TimeSpan GetFirstSeen(EntityUid id, TimeSpan curTime)

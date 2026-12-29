@@ -7,6 +7,7 @@
     TraitorObjectiveGroupKill: 1
     TraitorObjectiveGroupState: 1 #As in, something about your character. Alive, dead, arrested, gained an ability...
     TraitorObjectiveGroupSocial: 1 #Involves helping/harming others without killing them or stealing their stuff
+    OmuTraitorObjectiveGroupBigList: 1 # Omu
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSteal
@@ -107,7 +108,6 @@
     ClothingNeckClownmedalStealObjective: 0.5
     DrinkMugAAStealObjective: 1 #command omu
     CyberneticMantleStealObjective: 0.5 # Omu
-    StealLittlePersonObjective : 0.5 # Omu
 
 - type: weightedRandom
   id: ThiefObjectiveGroupStructure

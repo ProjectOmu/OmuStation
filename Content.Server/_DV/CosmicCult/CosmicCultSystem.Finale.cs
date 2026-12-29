@@ -9,6 +9,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.UserInterface;
 using Robust.Shared.Utility;
+using Content.Shared.Ghost;
 
 namespace Content.Server._DV.CosmicCult;
 
@@ -31,6 +32,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     {
         if (!HasComp<HumanoidAppearanceComponent>(args.User))
             return; // humanoids only!
+        if (HasComp<GhostComponent>(args.User))
+            return; // Omu, prevents aghosts who have custom apperances from accidently force ending coscult.
         if (!EntityIsCultist(args.User) && !args.Handled && !ent.Comp.Occupied && ent.Comp.FinaleActive)
         {
             ent.Comp.Occupied = true;

@@ -271,7 +271,7 @@
     weight: 1
     duration: 1
     earliestStart: 50
-    minimumPlayers: 100 #Omu change, bastard blob has been corrected
+    minimumPlayers: 9999 #Omu change, bastard blob has been corrected # Omu, change the sentinel value to 9999 to really get the point across
     maxOccurrences: 2
     chaos:
       Hostile: 200

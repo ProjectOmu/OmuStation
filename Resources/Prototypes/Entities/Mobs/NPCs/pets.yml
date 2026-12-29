@@ -1050,7 +1050,7 @@
       settings: default
     mindRoles:
     - MindRoleGhostRoleNeutral
-    job: Bartender # Goob
+    job: PunPun # Omu, job requirements
   - type: GhostTakeoverAvailable
   - type: Butcherable
     butcheringType: Spike
@@ -1078,6 +1078,7 @@
     - Monkey
     - Kobold
     - TauCetiBasic
+  - type: HasJobIcons # Omu
 
 - type: entity
   name: Tropico

@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
+using System.Reflection;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Access.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Emag.Components;
@@ -12,6 +14,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.VendingMachines;
 using Content.Shared.Verbs;
+using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -21,9 +24,14 @@ namespace Content.Omu.Server.Crewlet;
 
 public sealed partial class CrewletBrainSystem
 {
+    private const CrewletFacts BondFacts = CrewletFacts.Liked | CrewletFacts.Disliked | CrewletFacts.Owner;
+
+    private (EntityUid User, GameTick Tick) _useInHand;
+
     private void OnOwnerInteractHand(Entity<CrewletOwnerComponent> ent, ref UserInteractHandEvent args)
     {
         Witness(ent, CrewletToolAction.Hand, null, args.Target);
+        NoticeRival(ent, args.Target);
     }
 
     private void OnOwnerInteractUsing(Entity<CrewletOwnerComponent> ent, ref UserInteractUsingEvent args)
@@ -35,6 +43,12 @@ public sealed partial class CrewletBrainSystem
     {
         if (_ownerQuery.TryComp(args.User, out var owner))
             Witness((args.User, owner), CrewletToolAction.Activate, null, args.Target);
+    }
+
+    private void OnUseInHand(UseInHandEvent args)
+    {
+        if (_ownerQuery.HasComp(args.User))
+            _useInHand = (args.User, _timing.CurTick);
     }
 
     private void OnOwnerVerb(ExecuteVerbEvent args, EntitySessionEventArgs session)
@@ -66,6 +80,14 @@ public sealed partial class CrewletBrainSystem
         return false;
     }
 
+    private void OnOwnerPress(BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Actor != args.Target
+            && _ownerQuery.TryComp(args.Actor, out var owner)
+            && Watched((args.Actor, owner)))
+            Witness((args.Actor, owner), CrewletToolAction.Press, null, args.Target, press: args.Message);
+    }
+
     private bool Watched(Entity<CrewletOwnerComponent> owner)
     {
         foreach (var uid in owner.Comp.Crewlets)
@@ -80,6 +102,12 @@ public sealed partial class CrewletBrainSystem
     private void OnOwnerContact(Entity<CrewletOwnerComponent> ent, ref ContactInteractionEvent args)
     {
         var tick = _timing.CurTick;
+        if (_useInHand.User == ent.Owner && _useInHand.Tick == tick)
+        {
+            _useInHand = default;
+            Witness(ent, CrewletToolAction.Self, args.Other, args.Other);
+        }
+
         foreach (var uid in ent.Comp.Crewlets)
         {
             if (!TryComp<CrewletBrainComponent>(uid, out var brain))
@@ -93,6 +121,9 @@ public sealed partial class CrewletBrainSystem
                     continue;
 
                 watch.Handled = true;
+                if (Released(watch))
+                    watch.Form = null;
+
                 watches[i] = watch;
             }
         }
@@ -102,13 +133,20 @@ public sealed partial class CrewletBrainSystem
         CrewletToolAction action,
         EntityUid? tool,
         EntityUid target,
-        Verb? verb = null)
+        Verb? verb = null,
+        EntityUid? ability = null,
+        BoundUserInterfaceMessage? press = null)
     {
-        if (_crewletQuery.HasComp(owner) || PrototypeOf(target) is not { } prototype)
+        if (_crewletQuery.HasComp(owner) || PrototypeOf(target) == null)
             return;
 
-        var verbType = verb?.GetType().Name;
-        var verbName = verb == null ? null : VerbName(verb);
+        var verbType = verb?.GetType().Name ?? press?.GetType().Name;
+        var verbName = verb == null ? Payload(press) : VerbName(verb);
+        var form = tool is { } shape ? PrototypeOf(shape) : null;
+        var made = MetaData(target).CreationTick;
+        if (tool is { } source && MetaData(source).CreationTick > made)
+            made = MetaData(source).CreationTick;
+
         var now = _timing.CurTime;
         var tick = _timing.CurTick;
         foreach (var uid in owner.Comp.Crewlets)
@@ -123,21 +161,48 @@ public sealed partial class CrewletBrainSystem
                 continue;
             }
 
-            if (action == CrewletToolAction.Use && tool is { } used)
-                Teach(brain, used, target);
-
-            if (!TryHabit(ent, action, tool, target, verbType, verbName, out var key))
+            var covered = action == CrewletToolAction.Use && tool is { } used && Teach(brain, used, target);
+            if (covered || !TryHabit(ent, action, tool, target, verbType, verbName, ability, out var key))
             {
                 Retract(brain, tick, target);
                 continue;
             }
 
-            var expendable = verb != null || _whitelist.IsWhitelistPass(brain.ExpendableTargets, target);
+            var expendable = verb != null
+                || ability != null
+                || press != null
+                || _whitelist.IsWhitelistPass(brain.ExpendableTargets, target);
             var risky = verb != null && verb.Impact >= brain.RiskyImpact;
             var facts = Facts(ent, target);
-            var state = tool is { } held ? ToolState(brain, held) : default;
-            Note(brain, new CrewletWatch(key, owner, target, prototype, expendable, risky, facts, tick, now, state));
+            var state = tool is { } held && action != CrewletToolAction.Self ? ToolState(brain, held) : default;
+            Note(brain,
+                new CrewletWatch(key, owner, target, expendable, risky, facts, tick, now, state, form, tool, made)
+                {
+                    Press = press,
+                });
         }
+    }
+
+    private static string? Payload(BoundUserInterfaceMessage? press)
+    {
+        if (press == null)
+            return null;
+
+        const BindingFlags declared = BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+        var type = press.GetType();
+        var fields = type.GetFields(declared).Select(field => field.GetValue(press));
+        var properties = type.GetProperties(declared).Select(property => property.GetValue(press));
+        return string.Join(" ", fields.Concat(properties));
+    }
+
+    private static bool Sent(CrewletWatch watch)
+    {
+        return watch.Press is not { } press || press.Actor == watch.Owner;
+    }
+
+    private bool Released(CrewletWatch watch)
+    {
+        return watch.Tool is { } tool && !TerminatingOrDeleted(tool) && !_hands.IsHolding(watch.Owner, tool);
     }
 
     private CrewletToolState ToolState(CrewletBrainComponent brain, EntityUid tool)
@@ -166,36 +231,43 @@ public sealed partial class CrewletBrainSystem
         return new CrewletToolState(active, reagents);
     }
 
-    private static CrewletToolState Fuller(CrewletToolState kept, CrewletToolState seen)
+    private static CrewletToolState Common(CrewletToolState kept, CrewletToolState seen)
     {
-        var reagents = Total(seen.Reagents) > Total(kept.Reagents) ? seen.Reagents : kept.Reagents;
-        return new CrewletToolState(kept.Active || seen.Active, reagents);
-    }
+        var active = kept.Active && seen.Active;
+        if (kept.Reagents == null || seen.Reagents == null)
+            return new CrewletToolState(active, null);
 
-    private static FixedPoint2 Total(List<CrewletToolReagent>? reagents)
-    {
-        var total = FixedPoint2.Zero;
-        if (reagents == null)
-            return total;
-
-        foreach (var reagent in reagents)
+        List<CrewletToolReagent>? reagents = null;
+        foreach (var reagent in kept.Reagents)
         {
-            total += reagent.Quantity;
+            foreach (var other in seen.Reagents)
+            {
+                if (other.Solution != reagent.Solution || other.Reagent != reagent.Reagent)
+                    continue;
+
+                reagents ??= new List<CrewletToolReagent>();
+                reagents.Add(reagent with { Quantity = FixedPoint2.Min(reagent.Quantity, other.Quantity) });
+            }
         }
 
-        return total;
+        return new CrewletToolState(active, reagents);
     }
 
-    private void Teach(CrewletBrainComponent brain, EntityUid tool, EntityUid target)
+    private bool Teach(CrewletBrainComponent brain, EntityUid tool, EntityUid target)
     {
+        var covered = false;
         for (var i = 0; i < brain.ToolUses.Count; i++)
         {
             var use = brain.ToolUses[i];
-            if (use.Taught
-                && _whitelist.IsWhitelistPass(use.Tool, tool)
-                && _whitelist.IsWhitelistPass(use.Target, target))
+            if (!_whitelist.IsWhitelistPass(use.Tool, tool) || !_whitelist.IsWhitelistPass(use.Target, target))
+                continue;
+
+            covered = true;
+            if (use.Taught)
                 brain.TaughtUses.Add(i);
         }
+
+        return covered;
     }
 
     private static void Note(CrewletBrainComponent brain, CrewletWatch watch)
@@ -237,46 +309,78 @@ public sealed partial class CrewletBrainSystem
         EntityUid target,
         string? verbType,
         string? verb,
+        EntityUid? ability,
         out CrewletHabitKey key)
     {
         key = default;
-        EntProtoId? toolPrototype = null;
+        var seen = new CrewletHabitKey(action, null, null, verbType, verb, null, null, null);
+        if (ability is { } learned)
+        {
+            if (PrototypeOf(learned) is not { } proto || !Learnable(ent, learned, proto))
+                return false;
+
+            seen = seen with { Ability = proto };
+        }
+
         if (tool is { } used)
         {
             if (_virtualItemQuery.HasComp(used)
                 || PrototypeOf(used) is not { } usedPrototype
-                || _whitelist.IsWhitelistPass(ent.Comp.HabitToolBlacklist, used)
+                || !HabitTool(ent.Comp, action, used)
                 || (action == CrewletToolAction.Use
                     && _mobStateQuery.HasComp(target)
                     && !_whitelist.IsWhitelistPass(ent.Comp.PersonTools, used)))
                 return false;
 
-            toolPrototype = usedPrototype;
+            seen = GroupOf(ent.Comp.ToolGroups, used) is { } group
+                ? seen with { ToolGroup = group }
+                : seen with { Tool = usedPrototype };
         }
 
-        return TryHabitKey(ent, action, toolPrototype, target, verbType, verb, out key);
+        return TryHabitKey(ent, seen, target, out key);
+    }
+
+    private bool HabitTool(CrewletBrainComponent brain, CrewletToolAction action, EntityUid tool)
+    {
+        if (_whitelist.IsWhitelistPass(brain.HabitToolBlacklist, tool))
+            return false;
+
+        return action != CrewletToolAction.Self
+            || (!_whitelist.IsWhitelistPass(brain.HandUseBlacklist, tool)
+                && !IsHorn(brain, tool)
+                && !(TryComp<ClothingComponent>(tool, out var clothing) && clothing.QuickEquip));
+    }
+
+    private bool InnateTouch(EntityUid target)
+    {
+        return _strapQuery.HasComp(target)
+            || (_popupQuery.HasComp(target) && (_mobStateQuery.HasComp(target) || _wallMountQuery.HasComp(target)));
     }
 
     private bool TryHabitKey(Entity<CrewletBrainComponent> ent,
-        CrewletToolAction action,
-        EntProtoId? tool,
+        CrewletHabitKey seen,
         EntityUid target,
-        string? verbType,
-        string? verb,
         out CrewletHabitKey key)
     {
         key = default;
         var brain = ent.Comp;
+        if (seen.Action is CrewletToolAction.Self or CrewletToolAction.Floor)
+        {
+            key = seen;
+            return Equipped(key);
+        }
+
         if (target == ent.Owner
             || _crewletQuery.HasComp(target)
             || _container.IsEntityInContainer(target)
             || PrototypeOf(target) is not { } prototype
-            || _whitelist.IsWhitelistPass(brain.HabitToolBlacklist, target))
+            || _whitelist.IsWhitelistPass(brain.HabitToolBlacklist, target)
+            || (seen.Action == CrewletToolAction.Hand && InnateTouch(target)))
             return false;
 
-        if (action == CrewletToolAction.Use)
+        if (seen.Action is CrewletToolAction.Use or CrewletToolAction.Cast)
         {
-            if (tool == null)
+            if (!Equipped(seen))
                 return false;
 
             if (_mobStateQuery.HasComp(target))
@@ -284,21 +388,31 @@ public sealed partial class CrewletBrainSystem
                 if (!_humanoidQuery.HasComp(target))
                     return false;
 
-                key = new CrewletHabitKey(action, tool, null, null, null, null);
+                key = seen;
             }
             else
             {
                 if (_whitelist.IsWhitelistPass(brain.TargetBlacklist, target))
                     return false;
 
-                var group = HabitGroup(brain, target);
-                var shape = group == null ? (EntProtoId?) prototype : null;
-                key = new CrewletHabitKey(action, tool, shape, null, null, group);
+                var group = GroupOf(brain.HabitGroups, target);
+                key = seen with { Target = group == null ? (EntProtoId?) prototype : null, Group = group };
             }
         }
-        else if (action == CrewletToolAction.Verb)
+        else if (seen.Action == CrewletToolAction.Press)
         {
-            if (verbType == null || !brain.VerbTypes.Contains(verbType))
+            if (seen.VerbType is not { } message
+                || !brain.UiMessages.Contains(message)
+                || _mobStateQuery.HasComp(target)
+                || _whitelist.IsWhitelistPass(brain.TargetBlacklist, target))
+                return false;
+
+            var group = GroupOf(brain.HabitGroups, target);
+            key = seen with { Target = group == null ? (EntProtoId?) prototype : null, Group = group };
+        }
+        else if (seen.Action == CrewletToolAction.Verb)
+        {
+            if (seen.VerbType is not { } verbType || !brain.VerbTypes.Contains(verbType))
                 return false;
 
             var mob = _mobStateQuery.HasComp(target);
@@ -306,16 +420,23 @@ public sealed partial class CrewletBrainSystem
                 return false;
 
             var person = mob && _humanoidQuery.HasComp(target);
-            key = new CrewletHabitKey(action, tool, person ? null : (EntProtoId?) prototype, verbType, verb, null);
+            key = seen with { Target = person ? null : (EntProtoId?) prototype, Group = null };
+        }
+        else if (_mobStateQuery.HasComp(target))
+        {
+            if (seen.Action != CrewletToolAction.Hand)
+                return false;
+
+            key = seen with { Target = _humanoidQuery.HasComp(target) ? null : (EntProtoId?) prototype };
         }
         else
         {
-            if (_mobStateQuery.HasComp(target) || (action == CrewletToolAction.Hand && _itemQuery.HasComp(target)))
+            if (seen.Action == CrewletToolAction.Hand && _itemQuery.HasComp(target))
                 return false;
 
             if (_vendingQuery.HasComp(target))
             {
-                key = new CrewletHabitKey(CrewletToolAction.Vend, null, null, null, null, null);
+                key = new CrewletHabitKey(CrewletToolAction.Vend, null, null, null, null, null, null, null);
             }
             else if (_whitelist.IsWhitelistPass(brain.InterfaceTargets, target)
                 || _whitelist.IsWhitelistPass(brain.TargetBlacklist, target)
@@ -325,20 +446,20 @@ public sealed partial class CrewletBrainSystem
             }
             else
             {
-                var group = HabitGroup(brain, target);
+                var group = GroupOf(brain.HabitGroups, target);
                 var shape = group == null ? (EntProtoId?) prototype : null;
-                key = new CrewletHabitKey(action, null, shape, null, null, group);
+                key = new CrewletHabitKey(seen.Action, null, shape, null, null, group, null, null);
             }
         }
 
-        return !brain.Unlearnable.Contains(key);
+        return true;
     }
 
-    private string? HabitGroup(CrewletBrainComponent brain, EntityUid target)
+    private string? GroupOf(Dictionary<string, EntityWhitelist> groups, EntityUid uid)
     {
-        foreach (var (group, whitelist) in brain.HabitGroups)
+        foreach (var (group, whitelist) in groups)
         {
-            if (_whitelist.IsWhitelistPass(whitelist, target))
+            if (_whitelist.IsWhitelistPass(whitelist, uid))
                 return group;
         }
 
@@ -351,15 +472,18 @@ public sealed partial class CrewletBrainSystem
         var shaped = key.Action switch
         {
             CrewletToolAction.Vend => _vendingQuery.HasComp(uid),
-            _ when key.Group != null => HabitGroup(ent.Comp, uid) == key.Group,
-            CrewletToolAction.Use or CrewletToolAction.Verb when key.Target == null => _humanoidQuery.HasComp(uid),
+            CrewletToolAction.Floor => false,
+            _ when key.Group != null => GroupOf(ent.Comp.HabitGroups, uid) == key.Group,
+            CrewletToolAction.Use or CrewletToolAction.Verb or CrewletToolAction.Cast or CrewletToolAction.Hand
+                when key.Target == null => _humanoidQuery.HasComp(uid),
             _ => PrototypeOf(uid) == key.Target,
         };
 
         var action = key.Action == CrewletToolAction.Vend ? CrewletToolAction.Activate : key.Action;
+        var ignored = uid == ent.Comp.KnownOwner ? habit.Varied | BondFacts : habit.Varied;
         return shaped
-            && ((Facts(ent, uid) ^ habit.Facts) & ~habit.Varied) == CrewletFacts.None
-            && TryHabitKey(ent, action, key.Tool, uid, key.VerbType, key.Verb, out var found)
+            && ((Facts(ent, uid) ^ habit.Facts) & ~ignored) == CrewletFacts.None
+            && TryHabitKey(ent, key with { Action = action }, uid, out var found)
             && found == key
             && HabitUsable(ent, key, uid);
     }
@@ -369,15 +493,29 @@ public sealed partial class CrewletBrainSystem
         return key.Action switch
         {
             CrewletToolAction.Vend => CanVend(uid) && Authorized(ent, uid),
-            CrewletToolAction.Activate or CrewletToolAction.Hand => Authorized(ent, uid),
-            CrewletToolAction.Verb => key.Tool != null || FindVerb(ent, uid, key, true) != null,
+            CrewletToolAction.Activate or CrewletToolAction.Hand => _mobStateQuery.HasComp(uid) || Authorized(ent, uid),
+            CrewletToolAction.Press => ent.Comp.Presses.ContainsKey(key) && Authorized(ent, uid),
+            CrewletToolAction.Verb => Tooled(key)
+                || (FindVerb(ent, uid, key, true) is { } verb && (!verb.Disabled || _mobStateQuery.HasComp(uid))),
+            CrewletToolAction.Cast => key.Ability is { } ability && CastReady(ent.Comp, ability),
             _ => true,
         };
     }
 
+    private static bool Tooled(CrewletHabitKey key)
+    {
+        return key.Tool != null || key.ToolGroup != null;
+    }
+
+    private static bool Equipped(CrewletHabitKey key)
+    {
+        return Tooled(key) || key.Ability != null;
+    }
+
     private static bool Chore(CrewletHabitKey key)
     {
-        return key.Action is CrewletToolAction.Activate or CrewletToolAction.Hand;
+        return key.Action == CrewletToolAction.Activate
+            || (key.Action == CrewletToolAction.Hand && (key.Target != null || key.Group != null));
     }
 
     private CrewletFacts Facts(Entity<CrewletBrainComponent> ent, EntityUid uid)
@@ -418,7 +556,7 @@ public sealed partial class CrewletBrainSystem
 
     private bool RunVerb(Entity<CrewletBrainComponent> ent, EntityUid target, CrewletHabitKey key)
     {
-        if (FindVerb(ent, target, key, false) is not { } verb)
+        if (FindVerb(ent, target, key, false) is not { Disabled: false } verb)
             return false;
 
         _verbs.ExecuteVerb(verb, ent, target);
@@ -432,7 +570,7 @@ public sealed partial class CrewletBrainSystem
 
         foreach (var verb in _verbs.GetLocalVerbs(target, ent, verbType, force))
         {
-            if (!verb.Disabled && VerbName(verb) == key.Verb)
+            if (VerbName(verb) == key.Verb)
                 return verb;
         }
 
@@ -489,6 +627,23 @@ public sealed partial class CrewletBrainSystem
         return true;
     }
 
+    private bool Press(Entity<CrewletBrainComponent> ent, EntityUid machine, CrewletHabitKey key)
+    {
+        if (!ent.Comp.Presses.TryGetValue(key, out var press))
+            return false;
+
+        if (!_ui.IsUiOpen(machine, press.UiKey, ent.Owner))
+            _interaction.InteractionActivate(ent, machine);
+
+        if (!_ui.IsUiOpen(machine, press.UiKey, ent.Owner))
+            return false;
+
+        press.Actor = ent.Owner;
+        _ui.RaiseUiMessage(machine, press.UiKey, press);
+        _ui.CloseUi(machine, press.UiKey, ent.Owner);
+        return true;
+    }
+
     private void UpdateWatches(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
         var watches = ent.Comp.Watches;
@@ -519,17 +674,19 @@ public sealed partial class CrewletBrainSystem
 
                 watch.State = CrewletWatchState.Settle;
                 watch.CheckAt = watch.Seen + brain.HabitSettleTime;
-                return watch.Handled || watch.Expendable;
+                return Sent(watch) && (watch.Handled || watch.Expendable);
             case CrewletWatchState.DoAfter:
                 if (OwnerDoAfter(watch.Owner, watch.DoAfter) is not { } doAfter
                     || doAfter.Cancelled
-                    || now - watch.Seen > brain.HabitRecheckTime)
+                    || now - watch.Seen > brain.HabitWatchTime)
                     return false;
 
                 if (doAfter.Completed)
                 {
                     watch.State = CrewletWatchState.Settle;
                     watch.CheckAt = now + brain.HabitSettleTime;
+                    if (Released(watch))
+                        watch.Form = null;
                 }
 
                 return true;
@@ -537,22 +694,12 @@ public sealed partial class CrewletBrainSystem
                 if (now < watch.CheckAt)
                     return true;
 
-                if (Survives(watch) || watch.Expendable)
-                {
-                    Tally(brain, watch);
-                    watch.State = CrewletWatchState.Recheck;
-                    watch.CheckAt = now + brain.HabitRecheckTime;
-                    return !watch.Expendable;
-                }
-
-                Forbid(brain, watch.Key);
-                return false;
+                Tally(brain, watch);
+                watch.State = CrewletWatchState.Counted;
+                watch.CheckAt = now + brain.HabitWatchTime;
+                return !watch.Expendable;
             default:
-                if (Survives(watch))
-                    return now < watch.CheckAt;
-
-                Forbid(brain, watch.Key);
-                return false;
+                return now < watch.CheckAt;
         }
     }
 
@@ -587,19 +734,9 @@ public sealed partial class CrewletBrainSystem
         return null;
     }
 
-    private bool Survives(CrewletWatch watch)
-    {
-        return !TerminatingOrDeleted(watch.Target)
-            && !EntityManager.IsQueuedForDeletion(watch.Target)
-            && PrototypeOf(watch.Target) == watch.Prototype;
-    }
-
     private void Tally(CrewletBrainComponent brain, CrewletWatch watch)
     {
         var key = watch.Key;
-        if (brain.Unlearnable.Contains(key))
-            return;
-
         var habits = brain.Habits;
         var index = IndexOf(habits, key);
         if (index >= 0)
@@ -607,16 +744,39 @@ public sealed partial class CrewletBrainSystem
             var habit = habits[index];
             habit.Count++;
             habit.Varied |= habit.Facts ^ watch.Facts;
-            habit.ToolState = Fuller(habit.ToolState, watch.ToolState);
+            habit.ToolState = Common(habit.ToolState, watch.ToolState);
+            habit.Form = habit.Form == null ? null : watch.Form;
             habits[index] = habit;
         }
         else
         {
-            habits.Add(new CrewletHabit(key, 1, false, watch.Risky, watch.Facts, CrewletFacts.None, watch.ToolState));
+            habits.Add(new CrewletHabit(key,
+                1,
+                false,
+                watch.Risky,
+                watch.Facts,
+                CrewletFacts.None,
+                watch.ToolState,
+                watch.Form,
+                null));
             Trim(brain);
         }
 
+        if (watch.Press is { } press)
+            brain.Presses[key] = press;
+
+        if (brain.OwnerLine is { } line && (watch.Seen - brain.OwnerLineAt).Duration() <= brain.PhraseWindow)
+            Bind(brain, key, line);
+
+        Link(brain, watch);
         Rebalance(brain);
+    }
+
+    private static void Bind(CrewletBrainComponent brain, CrewletHabitKey key, string line)
+    {
+        var index = IndexOf(brain.Habits, key);
+        if (index >= 0)
+            brain.Habits[index] = brain.Habits[index] with { Phrase = line };
     }
 
     private void Untrain(Entity<CrewletBrainComponent> ent)
@@ -631,25 +791,10 @@ public sealed partial class CrewletBrainSystem
             return;
 
         brain.Habits.RemoveAt(index);
+        brain.Presses.Remove(key);
+        Forget(brain, key);
         Rebalance(brain);
         _chat.TryEmoteWithChat(ent, brain.UntrainEmote, forceEmote: true);
-    }
-
-    private void Forbid(CrewletBrainComponent brain, CrewletHabitKey key)
-    {
-        var index = IndexOf(brain.Habits, key);
-        if (index >= 0)
-            brain.Habits.RemoveAt(index);
-
-        if (!brain.Unlearnable.Contains(key))
-        {
-            if (brain.Unlearnable.Count >= brain.MaxUnlearnable)
-                brain.Unlearnable.RemoveAt(0);
-
-            brain.Unlearnable.Add(key);
-        }
-
-        Rebalance(brain);
     }
 
     private static int IndexOf(List<CrewletHabit> habits, CrewletHabitKey key)
@@ -678,8 +823,11 @@ public sealed partial class CrewletBrainSystem
                 weakest = i;
         }
 
-        if (candidates >= brain.MaxCandidates && weakest >= 0)
-            habits.RemoveAt(weakest);
+        if (candidates < brain.MaxCandidates || weakest < 0)
+            return;
+
+        brain.Presses.Remove(habits[weakest].Key);
+        habits.RemoveAt(weakest);
     }
 
     private static void Rebalance(CrewletBrainComponent brain)

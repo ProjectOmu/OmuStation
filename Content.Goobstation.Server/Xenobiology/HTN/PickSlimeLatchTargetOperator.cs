@@ -10,6 +10,7 @@ using Content.Server.NPC.Pathfinding;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Repairable;
 using Content.Shared.Whitelist;
 
 namespace Content.Goobstation.Server.Xenobiology.HTN;
@@ -77,6 +78,7 @@ public sealed partial class PickSlimeLatchTargetOperator : HTNOperator
             if (_latchedQuery.HasComp(entity)
             || _dotQuery.HasComp(entity) // it's taken
             || _mobSystem.IsDead(entity)
+            || _ent.HasComponent<RepairableComponent>(entity) // Omu - Let's not allow eating borgs
             || growthComp.IsFirstStage && entity == slimeComp.Tamer) // no killing tamer
                 continue;
 

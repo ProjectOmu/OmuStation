@@ -96,7 +96,7 @@ public sealed class CosmicConversionSystem : EntitySystem
                 args.Cancel();
             }
             // Omu start
-            else if (_mind.TryGetMind(target, out _, out var mind) && HasComp<GhostComponent>(mind.VisitingEntity))
+            else if (HasComp<GhostComponent>(target))
             {
                 args.Cancel();
             }

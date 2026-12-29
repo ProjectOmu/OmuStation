@@ -18,7 +18,6 @@ public sealed class BilliardsPlate : PanelContainer
 
     private const float PlateWidth = 184f;
     private const float PipSize = 10f;
-    private const float GroupBallSize = 15f;
 
     private readonly BilliardsPortrait _portrait;
     private readonly Label _name;
@@ -39,7 +38,7 @@ public sealed class BilliardsPlate : PanelContainer
             SeparationOverride = 3,
             VerticalAlignment = VAlignment.Center,
         };
-        _group = new BilliardsBallRow { SetWidth = GroupBallSize, VerticalAlignment = VAlignment.Center };
+        _group = new BilliardsBallRow { VerticalAlignment = VAlignment.Center };
 
         AddChild(new BoxContainer
         {
@@ -76,6 +75,11 @@ public sealed class BilliardsPlate : PanelContainer
         _group.Visible = groupBall > 0;
         SetLives(player.Score, lifeSlots);
         SetOnlyStyleClass(active ? StyleClassPlateActive : StyleClassPlate);
+    }
+
+    public void SetUnitSize(float unitSize)
+    {
+        _group.SetUnitSize(unitSize);
     }
 
     private void SetLives(int remaining, int slots)

@@ -7,6 +7,7 @@ job-name-centcomm-guard = Custodii Vitellus
 job-name-centcomm-hop = Crew Operations
 job-name-internal-affairs = Internal Affairs
 job-name-judicial-affairs = Judicial Affairs
+job-name-head-of-rd = Head of R&D
 # Mentor Jobs
 job-name-security-sergeant = Sergeant
 job-name-medical-medicus = Medicus
@@ -21,3 +22,4 @@ JobCourier = Courier #Playtime tracker
 job-name-courier = Courier
 job-name-logistics-assistant = Logistics Assistant
 job-name-mail-goblin = Mail Goblin
+job-name-punpun = Pun Pun

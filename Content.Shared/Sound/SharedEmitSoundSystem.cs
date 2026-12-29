@@ -7,9 +7,11 @@ using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
+using Content.Shared.Objectives.Components;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Sound.Components;
+using Content.Shared.Strip.Components;
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
@@ -132,8 +134,17 @@ public abstract class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnPickup(EntityUid uid, EmitSoundOnPickupComponent component, GotEquippedHandEvent args)
     {
-        if (!HasComp<BorgChassisComponent>(args.User)) /// Omu edit: Cyborgs no longer make a ton of noise when switching modules.
-            TryEmitSound(uid, component, args.User);
+        // Omu Start --------------
+        if (HasComp<BorgChassisComponent>(args.User)) /// Omu edit: Cyborgs no longer make a ton of noise when switching modules.
+            return;
+
+        if (HasComp<ThievingComponent>(args.User) // Omu edit: If the target is a thief,
+            && Comp<ThievingComponent>(args.User).Stealthy // has stealthy on,
+            && HasComp<StealTargetComponent>(uid)) // and the thing they are stealing is a steal target, no noise
+            return;
+
+        TryEmitSound(uid, component, args.User);
+        // Omu End --------------
     }
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)

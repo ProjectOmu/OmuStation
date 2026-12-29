@@ -3,6 +3,7 @@ using Content.Server.RoundEnd;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Robust.Shared.Audio;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -158,6 +159,8 @@ public sealed partial class CosmicCultRuleComponent : Component
     [DataField] public SoundSpecifier WarpSFX = new SoundPathSpecifier("/Audio/_DV/CosmicCult/ability_blank.ogg");
 
     [DataField] public EntProtoId WarpVFX = "CosmicBlankAbilityVFX";
+
+    [DataField] public MapId? CultMap; // Omu
 }
 
 public enum WinType : byte

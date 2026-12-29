@@ -124,6 +124,11 @@
         reagents:
         - ReagentId: Parthenol
           Quantity: 10
+  - type: CrewletSeed
+    whitelist:
+      components:
+      - BorgChassis
+      - Silicon
   # Omu end
 
 - type: entity
@@ -363,6 +368,11 @@
         reagents:
         - ReagentId: Parthenol
           Quantity: 10
+  - type: CrewletSeed
+    whitelist:
+      components:
+      - BorgChassis
+      - Silicon
   # Omu end
 
 - type: entity
