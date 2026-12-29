@@ -169,8 +169,6 @@ marking-VulpTailCoyote = Vulpkanin Coyote (Animated)
 marking-VulpTailCoyoteWag-coyote_wag = Coyote tail
 marking-VulpTailCoyoteWag = Vulpkanin Coyote (wag)
 
-marking-VulpTailCorgi-corgi = Corgi tail
-marking-VulpTailCorgi = Vulpkanin Corgi
 marking-VulpTailCorgiWag-corgi_wag = Crogi tail
 marking-VulpTailCorgiWag = Vulpkanin Corgi (wag)
 
@@ -220,9 +218,6 @@ marking-VulpTailFluffyTip = Vulpkanin Fluffy (tip)
 marking-VulpTailFluffyWag-fluffy-wagging = Fluffy tail (base)
 marking-VulpTailFluffyWag-fluffy-wagging-tip = Fluffy tail (tip)
 marking-VulpTailFluffyWag = Vulpkanin Fluffy (wag)
-
-marking-VulpTailDalmatian-dalmatian = Dalmatian tail
-marking-VulpTailDalmatian = Vulpkanin Dalmatian
 
 marking-VulpTailDalmatianWag-dalmatian_wag = Dalmatian tail
 marking-VulpTailDalmatianWag = Vulpkanin Dalmatian (wag)
