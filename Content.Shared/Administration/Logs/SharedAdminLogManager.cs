@@ -14,7 +14,7 @@ public class SharedAdminLogManager : ISharedAdminLogManager
 
     public virtual string ConvertName(string name) => name;
 
-    public virtual void Add(LogType type, LogImpact impact, ref LogStringHandler handler)
+    public virtual void Add(LogType type, LogImpact impact, ref LogStringHandler handler, bool printCoords = false) // Omu - add tp coords
     {
         // noop
     }

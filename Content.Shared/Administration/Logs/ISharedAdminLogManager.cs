@@ -15,7 +15,7 @@ public interface ISharedAdminLogManager
     // Required for the log string interpolation handler to access ToPrettyString()
     public IEntityManager EntityManager { get; }
 
-    void Add(LogType type, LogImpact impact, [InterpolatedStringHandlerArgument("")] ref LogStringHandler handler);
+    void Add(LogType type, LogImpact impact, [InterpolatedStringHandlerArgument("")] ref LogStringHandler handler, bool printCoords = false); // Omu - add tp coords
 
     void Add(LogType type, [InterpolatedStringHandlerArgument("")] ref LogStringHandler handler);
 }
