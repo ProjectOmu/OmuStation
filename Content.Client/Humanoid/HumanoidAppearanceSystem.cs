@@ -455,16 +455,17 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         // Omu - Sprite auto linking
         if (markingPrototype.LinkSuffix != null)
         {
-            foreach(var spriteName in mainMarks.Where(s => autoPairs.ContainsKey(s) && autoPairs[s]))
+            // Filter the sprite list to anything with a suffix that also has a suffix-less counterpart
+            foreach(var spriteName in mainMarks.Where(s => s.EndsWith(markingPrototype.linkSuffix) && mainMarks.Contains(s[..^markingPrototype.linkSuffix.Length])))
             {
-                // A linkable pair exists.
-                if (colorDict.TryGetValue(spriteName, out var color))
+                // Copy the suffix-less data
+                if (colorDict.TryGetValue(spriteName[..^markingPrototype.linkSuffix.Length], out var color))
                 {
-                    colorDict[spriteName + markingPrototype.LinkSuffix] = color;
+                    colorDict[spriteName] = color;
                 }
-                if (glowyDict.TryGetValue(spriteName, out var glowy))
+                if (glowyDict.TryGetValue(spriteName[..^markingPrototype.linkSuffix.Length], out var glowy))
                 {
-                    glowyDict[spriteName + markingPrototype.LinkSuffix] = glowy;
+                    glowyDict[spriteName] = glowy;
                 }
             }
         }
