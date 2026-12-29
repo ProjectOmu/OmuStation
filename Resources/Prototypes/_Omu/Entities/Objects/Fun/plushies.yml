@@ -1145,3 +1145,41 @@
       collection: ResomiSquawk
   - type: TileFrictionModifier
     modifier: 0.005
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieCayOmuStaff
+  name: cay plushie
+  description: A medical shork in plushie form. Chirps!
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Fun/Plushies/cay.rsi
+    state: icon
+  - type: Item
+    sprite: _Omu/Objects/Fun/Plushies/cay.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _Omu/Objects/Fun/Plushies/cay.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnPickup
+    sound:
+      collection: FeroxiChirps
+  - type: EmitSoundOnUse
+    sound:
+      collection: FeroxiChirps
+  - type: EmitSoundOnActivate
+    sound:
+      collection: FeroxiChirps
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: FeroxiChirps
+  - type: EmitSoundOnCollide
+    sound:
+      collection: FeroxiScream
+  - type: EmitSoundOnThrow
+    sound:
+      collection: FeroxiSqueak
+  - type: MeleeWeapon
+    soundHit:
+      collection: FeroxiGnashes
