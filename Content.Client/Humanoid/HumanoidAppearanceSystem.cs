@@ -456,14 +456,14 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         if (markingPrototype.LinkSuffix != null)
         {
             // Filter the sprite list to anything with a suffix that also has a suffix-less counterpart
-            foreach(var spriteName in mainMarks.Where(s => s.EndsWith(markingPrototype.linkSuffix) && mainMarks.Contains(s[..^markingPrototype.linkSuffix.Length])))
+            foreach(var spriteName in mainMarks.Where(s => s.EndsWith(markingPrototype.LinkSuffix) && mainMarks.Contains(s[..^markingPrototype.LinkSuffix.Length])))
             {
                 // Copy the suffix-less data
-                if (colorDict.TryGetValue(spriteName[..^markingPrototype.linkSuffix.Length], out var color))
+                if (colorDict.TryGetValue(spriteName[..^markingPrototype.LinkSuffix.Length], out var color))
                 {
                     colorDict[spriteName] = color;
                 }
-                if (glowyDict.TryGetValue(spriteName[..^markingPrototype.linkSuffix.Length], out var glowy))
+                if (glowyDict.TryGetValue(spriteName[..^markingPrototype.LinkSuffix.Length], out var glowy))
                 {
                     glowyDict[spriteName] = glowy;
                 }
