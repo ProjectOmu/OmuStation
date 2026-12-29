@@ -41,5 +41,8 @@ public sealed partial class RadioMicrophoneComponent : Component
     // Omu Start
     [DataField]
     public bool Hidden = false;
+
+    [DataField]
+    public bool DeathToggle = false;
     // Omu End
 }

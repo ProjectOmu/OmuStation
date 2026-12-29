@@ -137,8 +137,8 @@
     color: "#4faffb"
 
 - type: entity
-  id: MobSnailInternalAffairs
-  suffix: Internal Affairs
+  id: MobSnailInternalAffairsSpy
+  suffix: Spy, Internal Affairs
   parent: MobSnailSpeed
   components:
   - type: GhostTakeoverAvailable
@@ -157,9 +157,11 @@
     toggleOnInteract: false
     unobstructedRequired: true
     hidden: true
+    deathToggle: true
   - type: AutoImplant
     implants: [ RadioImplantInternalAffairs, NutrimentPumpImplant, DeathRattleImplantInternalAffairs ]
   - type: NightVision
   - type: ShowJobIcons
   - type: FlashImmunity
     showInExamine: false
+  - type: HiddenMicrophoneToggle

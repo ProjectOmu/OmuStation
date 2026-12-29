@@ -16,6 +16,7 @@ using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.Chat;
+using Content.Shared.Mobs;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Radio.Components;
 using Robust.Shared.Prototypes;
@@ -48,6 +49,7 @@ public sealed class RadioDeviceSystem : SharedRadioDeviceSystem
         SubscribeLocalEvent<RadioMicrophoneComponent, ListenEvent>(OnListen);
         SubscribeLocalEvent<RadioMicrophoneComponent, ListenAttemptEvent>(OnAttemptListen);
         SubscribeLocalEvent<RadioMicrophoneComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<RadioMicrophoneComponent, MobStateChangedEvent>(OnMobStateChange);
 
         SubscribeLocalEvent<RadioSpeakerComponent, ComponentInit>(OnSpeakerInit);
         SubscribeLocalEvent<RadioSpeakerComponent, ActivateInWorldEvent>(OnActivateSpeaker);
@@ -261,5 +263,14 @@ public sealed class RadioDeviceSystem : SharedRadioDeviceSystem
         if (TryComp<RadioSpeakerComponent>(ent, out var speaker))
             speaker.Channels = new() { channel.Value };
         Dirty(ent);
+    }
+
+    private void OnMobStateChange(EntityUid uid, RadioMicrophoneComponent component, ref MobStateChangedEvent args)
+    {
+        if (!component.DeathToggle)
+            return;
+
+        var enable = args.NewMobState is MobState.Alive or MobState.Critical;
+        SetMicrophoneEnabled(uid,null,enable,true,component);
     }
 }

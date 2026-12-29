@@ -14,5 +14,5 @@ ghost-role-information-syndicate-cyborg-service-description = The Syndicate need
 ghost-role-information-syndicate-bingle-reinforcement-description = Someone needs reinforcements. You, a captured Bingle, will help them.
 ghost-role-information-syndicate-bingle-reinforcement-name = Syndicate bingle
 
-ghost-role-information-internal-affairs-snail-description = Expertly trained spy with snail powers, night vision, and radios. Good Luck Agent.
-ghost-role-information-internal-affairs-snail-name = Tactical Acquisitions's Spy Snail
+ghost-role-information-internal-affairs-snail-description = Expertly trained spy with snail powers, night vision, enhanced eyes, a listening device, and access to Internal Affairs radio. Good Luck Agent.
+ghost-role-information-internal-affairs-snail-name = Tactical Acquisitions Spy Snail

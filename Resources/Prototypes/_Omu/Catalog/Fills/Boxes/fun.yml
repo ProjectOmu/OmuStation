@@ -19,7 +19,7 @@
     - id: PlushieNnifOmuStaff
     - id: PlushieMednogOmuStaff
     - id: PlushieYuriOmuStaff
-    # - id: PlushieXiOmuStaff 
+    # - id: PlushieXiOmuStaff
     - id: PlushieSammyOmuStaff
     - id: PlushieJessieFletcherOmuStaff
     - id: PlushieSeptOctOmuStaff
@@ -43,3 +43,19 @@
         tableId: OmuPlushiesTable
         rolls: !type:ConstantNumberSelector
           value: 10
+
+- type: entity
+  name: foam dart grenade box
+  parent: BoxCardboard
+  id: GrenadeFoamDartDespawnBox
+  description: A box full of biodegradable foam dart grenades! Fun!
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: GrenadeFoamDartDespawn
+        amount: 4
+  - type: Sprite
+    layers:
+    - state: box_security
+    - state: flashbang

@@ -25,13 +25,85 @@
     stock: 3
 
 - type: listing
-  id: SpySnailSpeed
+  id: NanolinkSpySnailSpeed
   name: nanolink-spy-snail-name
   description: nanolink-spy-snail-desc
-  productEntity: MobSnailInternalAffairs
+  productEntity: MobSnailInternalAffairsSpy
   icon:
-    entity: MobSnailInternalAffairs
+    entity: MobSnailInternalAffairsSpy
   cost:
     NanoCoin: 1
   categories:
   - NanolinkSurveillance
+
+- type: listing
+  id: NanolinkFerrochromicAcidJug
+  name: nanolink-ferrochromic-acid-name
+  description: nanolink-ferrochromic-acid-desc
+  productEntity: ChemFerrochromicAcid
+  icon:
+    entity: ChemFerrochromicAcid
+  cost:
+    NanoCoin: 1
+  categories:
+  - NanolinkFraming
+
+- type: listing
+  id: NanolinkHereticalRuneFlatpack
+  name: nanolink-magic-rune-name
+  description: nanolink-magic-rune-desc
+  productEntity: ClawMachineFlatPackRune
+  icon:
+    entity: ClawMachineFlatPackRune
+  cost:
+    NanoCoin: 1
+  categories:
+  - NanolinkFraming
+
+- type: listing
+  id: NanolinkFramingKit
+  name: nanolink-framing-kit-name
+  description: nanolink-framing-kit-desc
+  productEntity: ClothingBackpackSatchelFraming
+  icon:
+    entity: ClothingBackpackSatchelFraming
+  cost:
+    NanoCoin: 3
+  categories:
+  - NanolinkFraming
+
+- type: listing
+  id: NanolinkDistractionKit
+  name: nanolink-distraction-bundle-name
+  description: nanolink-distraction-bundle-desc
+  productEntity: CrateFunDistraction
+  icon:
+    entity: BilliardsCue
+  cost:
+    NanoCoin: 2
+  categories:
+  - NanolinkDeception
+
+- type: listing
+  id: NanolinkChameleonJackGaloshes
+  name: nanolink-chameleon-jack-galoshes-name
+  description: nanolink-chameleon-jack-galoshes-desc
+  productEntity: ClothingShoesBootsJackGaloshesChameleonHidden
+  icon:
+    entity: ClothingShoesBootsJackGaloshesChameleonHidden
+  cost:
+    NanoCoin: 1
+  categories:
+  - NanolinkDeception
+
+- type: listing
+  id: Nanolinkquickhack
+  name: nanolink-quickhack-name
+  description: nanolink-quickhack-desc
+  productEntity: QuickhackIA
+  icon:
+    entity: QuickhackIA
+  cost:
+    NanoCoin: 2
+  categories:
+  - NanolinkDeception
