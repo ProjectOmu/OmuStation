@@ -62,7 +62,7 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
             spawnResult = TryDeliver(station.Value, comp);
 
         if (!spawnResult)
-            _adminLogger.Add(LogType.EventRan, LogImpact.Extreme, $"{ToPrettyString(uid):rule} failed to find a valid Polybius spawn location.", printCoords: true);
+            _adminLogger.Add(LogType.EventRan, LogImpact.High, $"{ToPrettyString(uid):rule} failed to find a valid Polybius spawn location.", printCoords: true);
     }
 
     private bool TryDeliver(EntityUid station, PolybiusRuleComponent comp)
