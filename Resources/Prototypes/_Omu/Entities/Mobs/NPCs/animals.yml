@@ -141,9 +141,6 @@
   suffix: Internal Affairs
   parent: MobSnailSpeed # not being parented from the MobBingle because it breaks a lot of things. maybe change this to a pitless bingle idk
   components:
-  - type: NpcFactionMember
-    factions:
-    - NanoTrasen
   - type: GhostTakeoverAvailable
   - type: GhostRole
     name: ghost-role-information-internal-affairs-snail-name
