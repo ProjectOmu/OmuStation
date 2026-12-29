@@ -17,6 +17,13 @@
   - type: NoSlip
   - type: BloodCrawl
     isCrawling: true
+    # OMU START
+    exitJauntSound:
+      path: /Audio/_Goobstation/Misc/exit_blood.ogg
+      params:
+        volume: 2
+        maxDistance: 20
+    # OMU END
     blood:
     - Blood
     - AmmoniaBlood
@@ -50,3 +57,7 @@
   - type: Muted # 古布空间站 - ARMOK 1984
   - type: IsDeadIC
     dead: false
+  - type: NightVision # Omu start
+    color: "#AA4A44"
+    activateSound: null
+    deactivateSound: null # Omu end
