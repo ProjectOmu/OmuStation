@@ -125,7 +125,7 @@
 #      - GasTank
    # Omu Start
    - type: DiseaseProtection #same protection as a biosuit
-    incoming:
+     incoming:
       powerModifiers:
         Blood: -1
       chanceMultipliers:
