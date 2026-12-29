@@ -23,3 +23,15 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 3
+
+- type: listing
+  id: SpySnailSpeed
+  name: nanolink-spy-snail-name
+  description: nanolink-spy-snail-desc
+  productEntity: MobSnailInternalAffairs
+  icon:
+    entity: MobSnailInternalAffairs
+  cost:
+    NanoCoin: 1
+  categories:
+  - NanolinkSurveillance
