@@ -43,9 +43,9 @@
       collection: Wurble
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-        Belch: # Frontier
-      collection: Belch # Frontier
-# Goobstation start
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
+    # Goobstation start
     Mars:
       collection: Mars
     Yawn:
@@ -56,8 +56,6 @@
       path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
     Gnash:
       collection: FeroxiGnashes
-    Hoot:
-      path: /Audio/_Goobstation/Voice/Harpy/owl_hoot.ogg
     Chime:
       path: /Audio/Machines/chime.ogg
     Buzz:
@@ -78,22 +76,20 @@
       collection: Pops
     Hew:
       collection: Hew
-    Squawk: 
+    Squawk:
       collection: HarpySquawks
-    Quack: 
+    Quack:
       collection: HarpyQuacks
-    Snore: 
+    Snore:
       collection: Snores
-# Goobstation end
-# Omu start
+    # Goobstation end
+    # Omu start
     Awebo:
       collection: AllulaloAwebo
     Scree:
       collection: CombinedScrees
     Call:
       collection: ResomiCalls
-    Squawk:
-      collection: ResomiSquawk
     Yap:
       collection: VulpYaps
     Squee:
@@ -102,7 +98,7 @@
       collection: RodentiaSnorts
     Gekker:
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
-# Omu end
+    # Omu end
 
 - type: emoteSounds
   id: SoundsHarpyMale
@@ -147,9 +143,9 @@
       collection: Wurble
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-        Belch: # Frontier
-      collection: Belch # Frontier
-# Goobstation start
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
+    # Goobstation start
     Yawn:
       collection: HarpyYawn
     Bagawk:
@@ -158,8 +154,6 @@
       path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
     Gnash:
       collection: FeroxiGnashes
-    Hoot:
-      path: /Audio/_Goobstation/Voice/Harpy/owl_hoot.ogg
     Chime:
       path: /Audio/Machines/chime.ogg
     Buzz:
@@ -184,8 +178,8 @@
       collection: HarpyQuacks
     Snore: # Goob
       collection: Snores
-# Goobstation end
-# Omu start
+    # Goobstation end
+    # Omu start
     Scree:
       collection: CombinedScrees
     Call:
@@ -202,7 +196,7 @@
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
     Awebo:
       collection: AllulaloAwebo
-# Omu end
+    # Omu end
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -263,10 +257,8 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
-#    Belch: # Frontier # Omu don't haave this
-#      collection: Belch # Frontier
-    Hew: # Goob
-      collection: Hew
+    # Belch: # Frontier # Omu don't haave this
+    #   collection: Belch # Frontier
     Squeak: # Goob
       path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
@@ -329,10 +321,8 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
-#    Belch: # Frontier # Omu dont got it
-#      collection: Belch # Frontier
-    Hew: # Goob
-      collection: Hew
+    # Belch: # Frontier # Omu dont got it
+    #   collection: Belch # Frontier
     Squeak: # Goob
       path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
@@ -403,10 +393,8 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
-    Belch: # Frontier
-      collection: Belch # Frontier
-    Hew: # Goob
-      collection: Hew
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
 
 - type: emoteSounds
   id: FemaleRodentia
@@ -457,10 +445,8 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
-    Belch: # Frontier
-      collection: Belch # Frontier
-    Hew: # Goob
-      collection: Hew
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
 
 - type: emoteSounds
   id: UnisexChitinid
@@ -561,7 +547,6 @@
     ClapSingle:
       collection: ClapSingle
     # Omu End
-
 
 - type: emoteSounds
   id: MaleFeroxi
