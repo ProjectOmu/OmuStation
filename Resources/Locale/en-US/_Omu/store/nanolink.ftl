@@ -5,4 +5,4 @@ nanolink-nt-business-card-name = Internal Affairs Business Card
 nanolink-nt-business-card-desc = A business card for Internal Affairs. Internal Affairs will deny all connections to you regardless.
 
 nanolink-spy-snail-name = Tactical Acquisitions's Spy Snail
-nanolink-spy-snail-desc = A snail with an internal Internal Affairs radio to spy on those around it.
+nanolink-spy-snail-desc = A snail with an implanted Internal Affairs radio to spy on those around it.
