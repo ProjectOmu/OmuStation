@@ -77,7 +77,7 @@ public sealed class SlaughterDevourSystem : EntitySystem
 
         var pullingEnt = puller.Pulling.Value;
 
-        if (_mobState.IsAlive(pullingEnt))
+        if (!_mobState.IsDead(pullingEnt)) // Omu
             return;
 
         var doAfterArgs = new DoAfterArgs(
