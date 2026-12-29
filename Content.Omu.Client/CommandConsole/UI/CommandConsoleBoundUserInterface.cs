@@ -11,9 +11,9 @@ using Robust.Shared.Configuration;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class CommandConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class CommandConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private CommandConsoleWindow? _window;
 

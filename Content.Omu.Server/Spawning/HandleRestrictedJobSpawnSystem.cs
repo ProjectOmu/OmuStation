@@ -19,18 +19,18 @@ namespace Content.Omu.Server.Spawning;
 
 // todo this is all boilerplate copypaste code and is bad but i really don't want to touch upstream shit atm.
 // probably PR some changes to wizden and some helpers to make use of ContainerSpawnPointSystem.
-public sealed class HandleRestrictedJobSpawnSystem : EntitySystem
+public sealed partial class HandleRestrictedJobSpawnSystem : EntitySystem
 {
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly CryostorageSystem _cryoStorage = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private StationSpawningSystem _stationSpawning = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private TransformSystem _xform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private CryostorageSystem _cryoStorage = default!;
 
     public override void Initialize()
     {

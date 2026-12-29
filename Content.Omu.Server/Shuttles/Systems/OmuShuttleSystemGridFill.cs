@@ -7,10 +7,10 @@ using Robust.Shared.Random;
 
 namespace Content.Omu.Server.Shuttles.Systems;
 
-public sealed class OmuShuttleSystemGridFill : CommonOmuShuttleSystemGridFill
+public sealed partial class OmuShuttleSystemGridFill : CommonOmuShuttleSystemGridFill
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<TransformComponent> _xformQuery;

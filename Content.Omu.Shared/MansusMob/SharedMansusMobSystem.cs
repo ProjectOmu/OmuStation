@@ -12,15 +12,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.MansusMob;
 
-public sealed class SharedMansusMobSystem : EntitySystem
+public sealed partial class SharedMansusMobSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedAudioSystem _aud = default!;
-    [Dependency] private readonly SharedPoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming GameTiming = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedAudioSystem _aud = default!;
+    [Dependency] private SharedPoweredLightSystem _poweredLight = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IGameTiming GameTiming = default!;
 
     public override void Initialize()
     {

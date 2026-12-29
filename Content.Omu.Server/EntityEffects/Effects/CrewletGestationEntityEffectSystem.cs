@@ -10,7 +10,7 @@ namespace Content.Omu.Server.EntityEffects.Effects;
 public sealed partial class CrewletGestationEntityEffectSystem
     : EntityEffectSystem<HumanoidAppearanceComponent, CrewletGestationEntityEffect>
 {
-    [Dependency] private readonly CrewletGestationSystem _gestation = default!;
+    [Dependency] private CrewletGestationSystem _gestation = default!;
 
     protected override void Effect(Entity<HumanoidAppearanceComponent> entity,
         ref EntityEffectEvent<CrewletGestationEntityEffect> args)

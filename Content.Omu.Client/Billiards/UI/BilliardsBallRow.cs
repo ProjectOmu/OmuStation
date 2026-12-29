@@ -8,14 +8,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.Billiards.UI;
 
-public sealed class BilliardsBallRow : Control
+public sealed partial class BilliardsBallRow : Control
 {
     private const float Radius = BilliardsSimulation.BallRadius;
 
     private static readonly ProtoId<ShaderPrototype> Shader = "BilliardsBalls";
     private static readonly Vector2 Hidden = new(-10f, -10f);
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly ShaderInstance _shader;
     private readonly Vector2[] _balls = new Vector2[BilliardsSimulation.BallCount];

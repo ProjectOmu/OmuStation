@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Arcade;
 
-public sealed class PolybiusFalseLawsSystem : EntitySystem
+public sealed partial class PolybiusFalseLawsSystem : EntitySystem
 {
-    [Dependency] private readonly PolybiusAttackEffectsSystem _attackEffects = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SiliconLawSystem _siliconLaw = default!;
-    [Dependency] private readonly ThavenMoodsSystem _thavenMoods = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private PolybiusAttackEffectsSystem _attackEffects = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SiliconLawSystem _siliconLaw = default!;
+    [Dependency] private ThavenMoodsSystem _thavenMoods = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

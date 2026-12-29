@@ -12,11 +12,11 @@ using Content.Server.Chat.Managers;
 
 namespace Content.Omu.Server.SmiteOnMeleeHit.Systems;
 
-public sealed class SmiteOnMeleeHit : EntitySystem
+public sealed partial class SmiteOnMeleeHit : EntitySystem
 {
-    [Dependency] private readonly ThunderstrikeSystem _thunderstrikeSystem = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IChatManager _achat = default!;
+    [Dependency] private ThunderstrikeSystem _thunderstrikeSystem = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IChatManager _achat = default!;
 
     private const string JSTARE = "/Textures/_Omu/ScreenEffects/JohnStare.png";
 
@@ -43,7 +43,7 @@ public sealed class SmiteOnMeleeHit : EntitySystem
                     _thunderstrikeSystem.Smite(hit, true, null, JSTARE); // funny :3
                 else
                 {
-                    EntityManager.SpawnEntity("Ash", Transform(hit).Coordinates);
+                    SpawnAttachedTo("Ash", Transform(hit).Coordinates);
                 }
             }
             QueueDel(hit);

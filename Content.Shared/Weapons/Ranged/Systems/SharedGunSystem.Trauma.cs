@@ -33,7 +33,6 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private CommonPredictedRandomSystem _predictedRandom = default!; // Omu
 
     /// <summary>

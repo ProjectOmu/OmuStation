@@ -11,10 +11,10 @@ using Content.Shared._Omu.Heretic.Components;
 
 namespace Content.Omu.Server.Entities.Heretic;
 
-public sealed class FascinationSystem : EntitySystem
+public sealed partial class FascinationSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
     public override void Initialize()
     {
         base.Initialize();

@@ -14,13 +14,13 @@ using Robust.Shared.Random;
 
 namespace Content.Omu.Server.StationEvents.Events;
 
-public sealed class CrewletOmenRule : StationEventSystem<CrewletOmenRuleComponent>
+public sealed partial class CrewletOmenRule : StationEventSystem<CrewletOmenRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly CrewletGestationSystem _gestation = default!;
-    [Dependency] private readonly CrewletSystem _crewlet = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly RoleSystem _role = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private CrewletGestationSystem _gestation = default!;
+    [Dependency] private CrewletSystem _crewlet = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private RoleSystem _role = default!;
 
     private readonly List<EntityUid> _candidates = new();
 

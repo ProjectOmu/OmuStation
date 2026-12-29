@@ -12,13 +12,13 @@ using Robust.Shared.Network;
 
 namespace Content.Omu.Shared.Traits;
 
-public abstract class SharedDamagedThroatSystem : EntitySystem
+public abstract partial class SharedDamagedThroatSystem : EntitySystem
 {
     private const string StethoscopeDamageType = "Asphyxiation";
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

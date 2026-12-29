@@ -32,10 +32,10 @@ public sealed partial class CommandConsoleWindow : ConsoleWindow
 
     private static readonly ProtoId<LocalizedDatasetPrototype> Garnishes = "CommandRequestGarnish";
 
-    [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly CommandRequestBoard _board = new();
     private readonly string _placeholder = Loc.GetString("comms-console-menu-announcement-placeholder");

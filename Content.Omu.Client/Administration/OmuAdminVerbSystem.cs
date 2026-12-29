@@ -7,10 +7,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.Administration;
 
-public sealed class OmuAdminVerbSystem : EntitySystem
+public sealed partial class OmuAdminVerbSystem : EntitySystem
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {

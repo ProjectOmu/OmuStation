@@ -30,23 +30,23 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Crewlet;
 
-public sealed class CrewletMergeSystem : EntitySystem
+public sealed partial class CrewletMergeSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AnomalySystem _anomaly = default!;
-    [Dependency] private readonly CrewletSpawnWatchSystem _spawnWatch = default!;
-    [Dependency] private readonly CrewletSystem _crewlet = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly NameModifierSystem _nameModifier = default!;
-    [Dependency] private readonly PowerReceiverSystem _power = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AnomalySystem _anomaly = default!;
+    [Dependency] private CrewletSpawnWatchSystem _spawnWatch = default!;
+    [Dependency] private CrewletSystem _crewlet = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private NameModifierSystem _nameModifier = default!;
+    [Dependency] private PowerReceiverSystem _power = default!;
+    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const float SpawnRangeMargin = 1f;
 
@@ -178,7 +178,7 @@ public sealed class CrewletMergeSystem : EntitySystem
             || _anomaly.GetSpawningPoints(anomaly, 1f, 1f, pick.Settings) is not { Count: > 0 } tiles)
             return;
 
-        var mob = Spawn(pick.Mob, _map.ToCenterCoordinates(_random.Pick(tiles), grid));
+        var mob = SpawnAttachedTo(pick.Mob, _map.ToCenterCoordinates(_random.Pick(tiles), grid));
         Disguise(mob, anomaly.Comp1, anomaly.Comp2, husk, huskComp);
     }
 
@@ -189,7 +189,7 @@ public sealed class CrewletMergeSystem : EntitySystem
         {
             foreach (var spawn in entry.Spawns)
             {
-                if (_proto.Index(spawn).TryGetComponent<MobStateComponent>(out _, Factory))
+                if (_proto.Index(spawn).TryComp<MobStateComponent>(out _, Factory))
                     _mobSpawns.Add((entry.Settings, spawn));
             }
         }

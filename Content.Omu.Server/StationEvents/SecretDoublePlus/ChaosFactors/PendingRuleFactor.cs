@@ -9,8 +9,8 @@ namespace Content.Omu.Server.StationEvents.SecretDoublePlus.ChaosFactors;
 [UsedImplicitly]
 public sealed partial class PendingRuleFactor : ChaosFactor
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     /// <summary>
     ///   Time in seconds it takes for a pending rule to contribute its full chaos value.

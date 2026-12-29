@@ -91,7 +91,7 @@ public sealed partial class CrewletBrainSystem
 
     private EntityCoordinates ToGridCoordinates(MapCoordinates spot)
     {
-        return _mapManager.TryFindGridAt(spot, out var grid, out _)
+        return _map.TryFindGridAt(spot, out var grid, out _)
             ? _transform.ToCoordinates(grid, spot)
             : _transform.ToCoordinates(spot);
     }

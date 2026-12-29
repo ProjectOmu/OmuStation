@@ -10,13 +10,13 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Shared.RadiusBuff.Systems;
 
-public sealed class ShredderStatusEffectSystem : EntitySystem
+public sealed partial class ShredderStatusEffectSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private DamageableSystem _dmg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Update(float frameTime)
     {
@@ -41,7 +41,7 @@ public sealed class ShredderStatusEffectSystem : EntitySystem
 
             if (!_net.IsClient && comp.Visual != null)
             {
-                var effect = Spawn(comp.Visual, Transform(target).Coordinates);
+                var effect = SpawnAttachedTo(comp.Visual, Transform(target).Coordinates);
                 _transform.SetParent(effect, Transform(effect), target);
             }
 

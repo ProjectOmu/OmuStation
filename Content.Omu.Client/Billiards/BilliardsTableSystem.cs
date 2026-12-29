@@ -18,7 +18,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.Billiards;
 
-public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
+public sealed partial class BilliardsTableSystem : SharedBilliardsTableSystem
 {
     public const float Apron = 0.175f;
 
@@ -44,13 +44,13 @@ public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
     private static readonly Vector2 BallLayerScale = SpriteExtent / SpriteSize;
     private static readonly AudioParams ContactAudio = AudioParams.Default.WithVolume(-6f).WithVariation(0.15f);
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
 
     private readonly Dictionary<EntityUid, Display> _displays = [];
     private readonly HashSet<EntityUid> _rolling = [];

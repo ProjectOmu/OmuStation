@@ -10,11 +10,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Server.Administration.Systems;
 
-public sealed class ShowObjectivesWindowSystem : EntitySystem
+public sealed partial class ShowObjectivesWindowSystem : EntitySystem
 {
-    [Dependency] private readonly ObjectivesSystem _objectives = default!;
-    [Dependency] private readonly ListSacrificeTargetsSystem _listSacrificeTargets = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private ObjectivesSystem _objectives = default!;
+    [Dependency] private ListSacrificeTargetsSystem _listSacrificeTargets = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     public Dictionary<string, List<ObjectiveInfo>> GetObjectives(Entity<MindComponent> mind)
     {

@@ -7,9 +7,9 @@ using Robust.Shared.Player;
 
 namespace Content.Omu.Server.MartialArts;
 
-public sealed class WrestlingCatchphraseSystem : EntitySystem
+public sealed partial class WrestlingCatchphraseSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     public override void Initialize()
     {

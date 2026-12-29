@@ -7,9 +7,9 @@ using Content.Shared.SprayPainter.Components;
 
 namespace Content.Omu.Shared.Decals;
 
-public sealed class DecalRotationSystem : EntitySystem
+public sealed partial class DecalRotationSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

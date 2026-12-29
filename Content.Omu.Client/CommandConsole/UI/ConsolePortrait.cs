@@ -10,14 +10,14 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class ConsolePortrait : Control
+public sealed partial class ConsolePortrait : Control
 {
     private const float FrameSize = 88f;
     private const float Zoom = 5f;
     private const float HeadLift = 8f;
     private const float HologramFill = 0.9f;
 
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;

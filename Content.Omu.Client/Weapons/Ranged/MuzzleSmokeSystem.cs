@@ -8,10 +8,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.Weapons.Ranged;
 
-public sealed class MuzzleSmokeSystem : EntitySystem
+public sealed partial class MuzzleSmokeSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

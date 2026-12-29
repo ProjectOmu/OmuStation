@@ -34,9 +34,9 @@ public sealed partial class HandheldConsoleWindow : BaseWindow
     private static readonly TimeSpan DenyTime = TimeSpan.FromSeconds(0.4);
     private static readonly TimeSpan NoticeTime = TimeSpan.FromSeconds(1.4);
 
-    [Dependency] private readonly ILocalizationManager _loc = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly CommandRequestBoard _board = new();
     private readonly char[] _levelFlaps = new string(' ', LevelLetters).ToCharArray();

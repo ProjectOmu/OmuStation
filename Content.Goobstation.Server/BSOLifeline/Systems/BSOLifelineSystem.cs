@@ -15,13 +15,13 @@ using Content.Goobstation.Common.CCVar;
 using Robust.Shared.Configuration;
 using Content.Server.Chat.Managers; // omu
 
-public sealed class GoobLifelineSystem : EntitySystem
+public sealed partial class GoobLifelineSystem : EntitySystem
 {
-    [Dependency] private readonly PullingSystem _pullingSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly IChatManager _chat = default!; // omu
+    [Dependency] private PullingSystem _pullingSystem = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private MindSystem _mindSystem = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private IChatManager _chat = default!; // omu
 
     public override void Initialize()
     {

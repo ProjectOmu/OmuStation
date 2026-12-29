@@ -11,10 +11,10 @@ namespace Content.Omu.Shared.Wraith.Systems;
 
 public sealed partial class SummonPlagueRatSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedAdminLogManager _admin = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedAdminLogManager _admin = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -38,7 +38,7 @@ public sealed partial class SummonPlagueRatSystem : EntitySystem
             if (_net.IsServer && !TerminatingOrDeleted(comp.Target))
             {
                 RemComp<JitteringComponent>(comp.Target);
-                Spawn(comp.RatProto, Transform(comp.Target).Coordinates);
+                SpawnAttachedTo(comp.RatProto, Transform(comp.Target).Coordinates);
                 _admin.Add(LogType.EntitySpawn, LogImpact.Medium, $"{uid} has summoned a plague rat");
             }
 

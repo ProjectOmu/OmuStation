@@ -7,10 +7,10 @@ using Content.Shared.Singularity.Components;
 
 namespace Content.Omu.Shared.Emitters;
 
-public sealed class DiodeDiscSystem : EntitySystem
+public sealed partial class DiodeDiscSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

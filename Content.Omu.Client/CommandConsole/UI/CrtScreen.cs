@@ -9,13 +9,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class CrtScreen : Control
+public sealed partial class CrtScreen : Control
 {
     private static readonly ProtoId<ShaderPrototype> TubeShader = "CrtScreen";
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private readonly ShaderInstance _shader;
     private IRenderTexture? _picture;

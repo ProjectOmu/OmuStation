@@ -6,9 +6,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.StationReportSystem;
 
-public sealed class StationReportSystem : EntitySystem
+public sealed partial class StationReportSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // Omu
+    [Dependency] private IPrototypeManager _prototypeManager = default!; // Omu
     private int _roundId; // Omu: round number in Discord reports
 
     public override void Initialize()

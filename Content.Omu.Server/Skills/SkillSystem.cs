@@ -26,12 +26,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Skills;
 
-public sealed class SkillSystem : SharedSkillSystem
+public sealed partial class SkillSystem : SharedSkillSystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private FixtureSystem _fixtures = default!;
 
     private bool _skill_system_effect_toggle = true;
     private static readonly ProtoId<SkillPrototype> AntagSkill = "Combat";

@@ -13,12 +13,12 @@ using Content.Shared.Silicons.Borgs.Components;
 
 namespace Content.Omu.Server.Objectives.Systems;
 
-public sealed class TargetBodyConditionSystem : EntitySystem
+public sealed partial class TargetBodyConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly TargetObjectiveSystem _target = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private TargetObjectiveSystem _target = default!;
 
     public override void Initialize()
     {

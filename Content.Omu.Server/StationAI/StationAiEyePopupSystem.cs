@@ -5,10 +5,10 @@ using Content.Shared.Silicons.StationAi;
 
 namespace Content.Omu.Server.StationAI;
 
-public sealed class StationAiEyePopupSystem : EntitySystem
+public sealed partial class StationAiEyePopupSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStationAiSystem _stationAi = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStationAiSystem _stationAi = default!;
 
     public EntityUid? GetEye(EntityUid uid)
     {

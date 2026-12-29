@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Objectives.Systems;
 
-public sealed class DestroyAllConditionSystem : EntitySystem
+public sealed partial class DestroyAllConditionSystem : EntitySystem
 {
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

@@ -19,13 +19,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Server.Speech.EntitySystems;
 
-public sealed class SpeechReplacementSystem : EntitySystem
+public sealed partial class SpeechReplacementSystem : EntitySystem
 {
     private static readonly Regex WordRegex = new(@"[\w']+");
 
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     private int _maxMessageLength;
 

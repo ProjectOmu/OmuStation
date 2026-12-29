@@ -19,7 +19,7 @@ public sealed partial class SocialAnxietySystem : EntitySystem
     [Dependency] private SharedStunSystem _stunSystem = default!;
 
     // Omu Station
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private INetManager _net = default!;
     public ProtoId<InteractionVerbPrototype>[] PrototypeHug { get; } =
     [
         "Hug",

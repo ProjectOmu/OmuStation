@@ -188,7 +188,7 @@ public sealed partial class CrewletBrainSystem
     private void FormTool(Entity<CrewletBrainComponent> ent, EntProtoId shape, CrewletToolState state, TimeSpan now)
     {
         var brain = ent.Comp;
-        var tool = Spawn(shape, Transform(ent).Coordinates);
+        var tool = SpawnAtPosition(shape, Transform(ent).Coordinates);
         AddComp<UnremoveableComponent>(tool);
         if (!_hands.TryPickup(ent, tool, checkActionBlocker: false))
         {

@@ -9,10 +9,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Client.Crewlet;
 
-public sealed class CrewletDisguiseSystem : EntitySystem
+public sealed partial class CrewletDisguiseSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private const string AuraShader = "unshaded";
 
@@ -110,7 +110,7 @@ public sealed class CrewletDisguiseSystem : EntitySystem
         if (TerminatingOrDeleted(ent)
             || !_spriteQuery.TryComp(ent, out var sprite)
             || Prototype(ent) is not { } prototype
-            || !prototype.TryGetComponent(out SpriteComponent? original, Factory))
+            || !prototype.TryComp(out SpriteComponent? original, Factory))
             return;
 
         _sprite.CopySprite((EntityUid.Invalid, original), (ent, sprite));

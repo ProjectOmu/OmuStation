@@ -8,10 +8,10 @@ using Content.Shared.Trigger.Systems;
 
 namespace Content.Omu.Server.Billiards;
 
-public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
+public sealed partial class BilliardsTableSystem : SharedBilliardsTableSystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TriggerSystem _trigger = default!;
 
     private const int EightBall = 8;
     private const int Solids = 0b0000_0000_1111_1110;

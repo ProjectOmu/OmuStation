@@ -11,10 +11,10 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Server.Cybernetics;
 
-internal sealed class CyberneticsSystem : EntitySystem
+internal sealed partial class CyberneticsSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<IPCEmpVulnerableComponent, EmpPulseEvent>(OnEmpPulse);

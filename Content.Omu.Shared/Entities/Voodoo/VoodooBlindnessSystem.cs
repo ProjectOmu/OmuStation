@@ -6,10 +6,10 @@ using Content.Shared.StatusEffectNew;
 
 namespace Content.Omu.Shared.Entities.Voodoo;
 
-public sealed class VoodooBlindnessSystem : EntitySystem
+public sealed partial class VoodooBlindnessSystem : EntitySystem
 {
-    [Dependency] private readonly BlindableSystem _blindable = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private BlindableSystem _blindable = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
 
     public override void Initialize()
     {

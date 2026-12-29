@@ -15,7 +15,7 @@ namespace Content.Omu.Client.Paper.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SignatureFontMenu : FancyWindow
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystems = default!;
+    [Dependency] private IEntitySystemManager _entitySystems = default!;
 
     public event Action<string?>? OnFontSelected;
 
@@ -27,7 +27,7 @@ public sealed partial class SignatureFontMenu : FancyWindow
 
     public void UpdateState(SignatureFontBoundUserInterfaceState state)
     {
-        Fonts.DisposeAllChildren();
+        Fonts.RemoveAllChildren();
 
         AddOption(state.Name, state.OwnFont, Loc.GetString("signature-font-selector-own"), null, state.Font == null);
 

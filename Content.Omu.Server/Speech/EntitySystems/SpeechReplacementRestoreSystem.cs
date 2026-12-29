@@ -6,9 +6,9 @@ using Content.Shared.Chat;
 
 namespace Content.Omu.Server.Speech.EntitySystems;
 
-public sealed class SpeechReplacementRestoreSystem : EntitySystem
+public sealed partial class SpeechReplacementRestoreSystem : EntitySystem
 {
-    [Dependency] private readonly SpeechReplacementSystem _speechReplacement = default!;
+    [Dependency] private SpeechReplacementSystem _speechReplacement = default!;
 
     public override void Initialize()
     {

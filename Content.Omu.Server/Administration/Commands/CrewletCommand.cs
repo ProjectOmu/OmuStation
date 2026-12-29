@@ -10,11 +10,11 @@ using Robust.Shared.Console;
 namespace Content.Omu.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class CrewletCommand : LocalizedEntityCommands
+public sealed partial class CrewletCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly CrewletSystem _crewlet = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private CrewletSystem _crewlet = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override string Command => "crewlet";
 

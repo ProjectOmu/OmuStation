@@ -66,7 +66,7 @@ public abstract partial class SharedDamageOtherOnHitSystem
             _adminLogger.Add(LogType.ThrowHit, $"{ToPrettyString(args.Target):target} received {dmg.GetTotal():damage} damage from collision");
 
         // Omu - not predicted so you know if it flashes its 100% a hit, same as projectiles
-        if (!dmg.Empty && _net.IsServer)
+        if (dmg != null && !dmg.Empty && _net.IsServer)
         {
             _target.Clear();
             _target.Add(args.Target);

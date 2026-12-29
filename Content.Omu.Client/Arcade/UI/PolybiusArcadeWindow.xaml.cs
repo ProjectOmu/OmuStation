@@ -26,9 +26,9 @@ public sealed partial class PolybiusArcadeWindow : FancyWindow
 
     private static readonly ProtoId<LocalizedDatasetPrototype> Subliminals = "PolybiusSubliminals";
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
 
     public event Action? OnScreenDied;
 

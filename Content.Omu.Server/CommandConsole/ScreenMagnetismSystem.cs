@@ -16,7 +16,7 @@ using Robust.Shared.Timing;
 namespace Content.Omu.Server.CommandConsole;
 
 // i love CRTs and everything that they entail, including needing to degauss them occasionally. here's how that works.
-public sealed class ScreenMagnetismSystem : EntitySystem
+public sealed partial class ScreenMagnetismSystem : EntitySystem
 {
     private static readonly SoundSpecifier DegaussSound =
         new SoundPathSpecifier("/Audio/_Omu/Effects/CommandConsole/monitor_degauss.ogg");
@@ -36,10 +36,10 @@ public sealed class ScreenMagnetismSystem : EntitySystem
     private const float RadiationRange = 6f;
     private const float RadiationRate = 0.002f;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private readonly List<(MapCoordinates Where, float Range, float Rate)> _sources = new();
     private TimeSpan _nextUpdate;

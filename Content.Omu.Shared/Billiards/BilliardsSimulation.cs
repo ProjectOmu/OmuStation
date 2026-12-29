@@ -71,23 +71,26 @@ public sealed class BilliardsSimulation
 
     public float Elapsed => _steps * StepSeconds;
 
-    public static List<BilliardsBall> Rack(System.Random random)
+    public static List<BilliardsBall> Rack(IRobustRandom random)
     {
-        var balls = new BilliardsBall[BallCount];
-        balls[CueBall] = new BilliardsBall(HeadSpot, false);
+	const float scale = 4.6566128752458E-10f;
 
-        var slot = 0;
-        for (var row = 0; row < RackRows; row++)
-        {
-            for (var column = 0; column <= row; column++)
-            {
-                var offset = new Vector2(row * RackRowSpacing, (column - row / 2f) * RackSpacing);
-                var nudge = random.NextPolarVector2(0f, RackJitter);
-                balls[RackOrder[slot++]] = new BilliardsBall(FootSpot + offset + nudge, false);
-            }
-        }
+	var balls = new BilliardsBall[BallCount];
+	balls[CueBall] = new BilliardsBall(HeadSpot, false);
 
-        return [.. balls];
+	var slot = 0;
+	for (var row = 0; row < RackRows; row++)
+	{
+	    for (var column = 0; column <= row; column++)
+	    {
+		var offset = new Vector2(row * RackRowSpacing, (column - row / 2f) * RackSpacing);
+		Angle angle = random.Next() * scale * MathF.Tau;
+		var nudge = angle.RotateVec(new Vector2(random.Next() * scale * RackJitter, 0));
+		balls[RackOrder[slot++]] = new BilliardsBall(FootSpot + offset + nudge, false);
+	    }
+	}
+
+	return [.. balls];
     }
 
     public static bool CanPlace(IReadOnlyList<BilliardsBall> balls, Vector2 spot)

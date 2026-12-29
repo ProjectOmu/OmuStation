@@ -15,16 +15,16 @@ using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Omu.Server.Entities.Heretic;
 
-public sealed class HereticTomeSystem : EntitySystem
+public sealed partial class HereticTomeSystem : EntitySystem
 {
 
-    [Dependency] private readonly HereticSystem _heretic = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private HereticSystem _heretic = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private IPlayerManager _playerMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IChatManager _chatMan = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     public override void Initialize()
     {
         base.Initialize();

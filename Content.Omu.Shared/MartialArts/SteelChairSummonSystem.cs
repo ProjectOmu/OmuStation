@@ -10,13 +10,13 @@ using Robust.Shared.Network;
 
 namespace Content.Omu.Shared.MartialArts;
 
-public sealed class SteelChairSummonSystem : EntitySystem
+public sealed partial class SteelChairSummonSystem : EntitySystem
 {
-    [Dependency] private readonly FoldableSystem _foldable = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private FoldableSystem _foldable = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -65,7 +65,7 @@ public sealed class SteelChairSummonSystem : EntitySystem
 
         if (ent.Comp.Chair is not { } chair || TerminatingOrDeleted(chair))
         {
-            chair = Spawn(ent.Comp.ChairPrototype, Transform(user).Coordinates);
+            chair = SpawnAttachedTo(ent.Comp.ChairPrototype, Transform(user).Coordinates);
             ent.Comp.Chair = chair;
             Dirty(ent);
             RaiseLocalEvent(user, new WrestlingCatchphraseEvent(Loc.GetString(ent.Comp.SummonShout)));

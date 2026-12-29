@@ -18,13 +18,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Shared.SlaughterDemon;
 
-public sealed class SlaughterDevourBodySystem : EntitySystem
+public sealed partial class SlaughterDevourBodySystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private WoundSystem _wound = default!;
 
     public override void Initialize()
     {

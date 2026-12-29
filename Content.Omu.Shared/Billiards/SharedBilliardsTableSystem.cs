@@ -22,18 +22,18 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.Billiards;
 
-public abstract class SharedBilliardsTableSystem : EntitySystem
+public abstract partial class SharedBilliardsTableSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedUserInterfaceSystem UserInterface = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] protected readonly ItemSlotsSystem ItemSlots = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedUserInterfaceSystem UserInterface = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] protected ItemSlotsSystem ItemSlots = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     public const float MinShotPower = 0.03f;
 
@@ -220,12 +220,14 @@ public abstract class SharedBilliardsTableSystem : EntitySystem
         return BilliardsSimulation.MaxSeconds;
     }
 
-    protected System.Random TableRandom(EntityUid table, EntityUid? user = null)
+    protected IRobustRandom TableRandom(EntityUid table, EntityUid? user = null)
     {
-        var seed = SharedRandomExtensions.HashCodeCombine((int) Timing.CurTick.Value,
-            GetNetEntity(table).Id,
-            GetNetEntity(user)?.Id ?? 0);
-        return new System.Random(seed);
+	var seed = SharedRandomExtensions.HashCodeCombine((int) Timing.CurTick.Value,
+							  GetNetEntity(table).Id,
+							  GetNetEntity(user)?.Id ?? 0);
+	var random = new RobustRandom();
+	random.SetSeed(seed);
+	return random;
     }
 
     protected bool TryGetCueTip(BilliardsTableComponent table, EntityUid item, out Angle tip)

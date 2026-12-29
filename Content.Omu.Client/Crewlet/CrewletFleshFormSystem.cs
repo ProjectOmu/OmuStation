@@ -5,9 +5,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Omu.Client.Crewlet;
 
-public sealed class CrewletFleshFormSystem : EntitySystem
+public sealed partial class CrewletFleshFormSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

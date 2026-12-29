@@ -7,9 +7,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Crewlet;
 
-public sealed class CrewletSpawnWatchSystem : EntitySystem
+public sealed partial class CrewletSpawnWatchSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly List<EntityUid> _spawned = new();
     private int _watching;

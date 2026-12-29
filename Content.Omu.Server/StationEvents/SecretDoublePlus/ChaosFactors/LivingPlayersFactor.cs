@@ -9,8 +9,8 @@ namespace Content.Omu.Server.StationEvents.SecretDoublePlus.ChaosFactors;
 [UsedImplicitly]
 public sealed partial class LivingPlayersFactor : ChaosFactor
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
     /// <summary>
     ///   How much to change chaos per second per player in control of a humanoid.

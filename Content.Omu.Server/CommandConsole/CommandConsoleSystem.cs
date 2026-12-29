@@ -41,7 +41,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Server.CommandConsole;
 
-public sealed class CommandConsoleSystem : EntitySystem
+public sealed partial class CommandConsoleSystem : EntitySystem
 {
     private const int LogLimit = 60;
     private static readonly TimeSpan ReviewWait = TimeSpan.FromMinutes(2);
@@ -52,28 +52,28 @@ public sealed class CommandConsoleSystem : EntitySystem
     private static readonly SoundSpecifier ApproveSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
     private static readonly SoundSpecifier DenySound = new SoundPathSpecifier("/Audio/Machines/custom_deny.ogg");
 
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IAdminManager _admins = default!;
-    [Dependency] private readonly SharedAirlockSystem _airlock = default!;
-    [Dependency] private readonly AlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AlertArmorySystem _armory = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly AutoDiscordLogSystem _autoLog = default!;
-    [Dependency] private readonly SharedCargoSystem _cargo = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
-    [Dependency] private readonly NukeCodePaperSystem _nukeCodes = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private SharedAirlockSystem _airlock = default!;
+    [Dependency] private AlertLevelSystem _alertLevel = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private AlertArmorySystem _armory = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private AutoDiscordLogSystem _autoLog = default!;
+    [Dependency] private SharedCargoSystem _cargo = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private NukeCodePaperSystem _nukeCodes = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private readonly List<Entity<CommandRequestStationComponent>> _stations = new();
 

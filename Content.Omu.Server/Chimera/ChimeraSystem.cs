@@ -6,10 +6,10 @@ using Content.Server.Mind;
 
 namespace Content.Omu.Server.Chimera;
 
-public sealed class ChimeraSystem : EntitySystem
+public sealed partial class ChimeraSystem : EntitySystem
 {
-    [Dependency] private readonly RoleSystem _role = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private RoleSystem _role = default!;
+    [Dependency] private MindSystem _mind = default!;
 
     private static EntProtoId _chimeraMindRole = "MindRoleChimera";
 

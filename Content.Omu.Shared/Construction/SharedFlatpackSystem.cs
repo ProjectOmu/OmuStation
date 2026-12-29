@@ -4,9 +4,9 @@ using Content.Shared.Verbs;
 
 namespace Content.Omu.Shared.Construction;
 
-public sealed class OmuSharedFlatpackSystem : EntitySystem
+public sealed partial class OmuSharedFlatpackSystem : EntitySystem
 {
-    [Dependency] private readonly SharedFlatpackSystem _sharedFlatSys = default!;
+    [Dependency] private SharedFlatpackSystem _sharedFlatSys = default!;
     public override void Initialize()
     {
         base.Initialize();

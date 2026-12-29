@@ -11,12 +11,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Omu.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Logs)]
-public sealed class LsTraits : LocalizedCommands
+public sealed partial class LsTraits : LocalizedCommands
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IServerPreferencesManager _prefsManager = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IServerPreferencesManager _prefsManager = default!;
 
     public override string Command => "lstraits";
     public override string Description => Loc.GetString("lstraits-desc");

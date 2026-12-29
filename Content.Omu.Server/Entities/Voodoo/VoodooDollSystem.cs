@@ -63,47 +63,44 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.Entities.Voodoo;
 
-public sealed class VoodooDollSystem : EntitySystem
+public sealed partial class VoodooDollSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly GrabThrownSystem _grabThrown = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedFlashSystem _flash = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-#pragma warning disable CS0618
-    [Dependency] private readonly Content.Shared.StatusEffect.StatusEffectsSystem _oldStatusEffects = default!;
-#pragma warning restore CS0618
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
+    [Dependency] private  ChatSystem _chat = default!;
+    [Dependency] private  DamageableSystem _damageable = default!;
+    [Dependency] private  ElectrocutionSystem _electrocution = default!;
+    [Dependency] private  EntityLookupSystem _lookup = default!;
+    [Dependency] private  ExamineSystemShared _examine = default!;
+    [Dependency] private  FlammableSystem _flammable = default!;
+    [Dependency] private  GrabThrownSystem _grabThrown = default!;
+    [Dependency] private  IChatManager _chatManager = default!;
+    [Dependency] private  IGameTiming _timing = default!;
+    [Dependency] private  IRobustRandom _random = default!;
+    [Dependency] private  ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private  MobStateSystem _mobState = default!;
+    [Dependency] private  MovementModStatusSystem _movementMod = default!;
+    [Dependency] private  NavMapSystem _navMap = default!;
+    [Dependency] private  SharedAudioSystem _audio = default!;
+    [Dependency] private  SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private  SharedChargesSystem _charges = default!;
+    [Dependency] private  SharedCombatModeSystem _combat = default!;
+    [Dependency] private  SharedContainerSystem _container = default!;
+    [Dependency] private  SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private  SharedEyeSystem _eye = default!;
+    [Dependency] private  SharedFlashSystem _flash = default!;
+    [Dependency] private  SharedGunSystem _gun = default!;
+    [Dependency] private  SharedHandsSystem _hands = default!;
+    [Dependency] private  SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private  SharedPopupSystem _popup = default!;
+    [Dependency] private  SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private  SharedStunSystem _stun = default!;
+    [Dependency] private  SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
     private readonly List<EntityUid> _victims = [];
@@ -532,8 +529,8 @@ public sealed class VoodooDollSystem : EntitySystem
     private void Mute(Entity<VoodooDollComponent> ent, EntityUid target, EntityUid user)
     {
 #pragma warning disable CS0618
-        _oldStatusEffects.TryAddStatusEffect<MutedComponent>(target, ent.Comp.MuteStatusEffect,
-            ent.Comp.MuteTime, true);
+        _statusEffects.TryUpdateStatusEffectDuration(target, ent.Comp.MuteStatusEffect,
+            ent.Comp.MuteTime);
 #pragma warning restore CS0618
         Afflict(ent, target, user, "voodoo-user-poke", "voodoo-victim-mute", "mute");
     }

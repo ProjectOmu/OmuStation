@@ -14,13 +14,13 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Shared.Silicons.Bots;
 
-public sealed class WeldbotInteractSystem : EntitySystem
+public sealed partial class WeldbotInteractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly RepairableSystem _repairable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private RepairableSystem _repairable = default!;
 
     public override void Initialize()
     {

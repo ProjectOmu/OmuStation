@@ -13,7 +13,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.Billiards.UI;
 
-public sealed class BilliardsTableControl : Control
+public sealed partial class BilliardsTableControl : Control
 {
     public const float PixelsPerUnit = 240f;
 
@@ -28,9 +28,9 @@ public sealed class BilliardsTableControl : Control
     private static readonly Vector2 Extent =
         new Vector2(BilliardsSimulation.Length, BilliardsSimulation.Width) + new Vector2(Gutter * 2f);
 
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private readonly BilliardsTableSystem _billiards;
     private readonly ProgressColorSystem _progressColor;

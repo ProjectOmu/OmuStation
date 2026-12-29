@@ -13,7 +13,7 @@ using Robust.Shared.Player;
 
 namespace Content.Omu.Client.MartialArts;
 
-public sealed class WrestlingAnimationSystem : EntitySystem
+public sealed partial class WrestlingAnimationSystem : EntitySystem
 {
     private const string FatigueAnimationKey = "stamina";
     private const float BeltCheerFadeTime = 1.5f;
@@ -30,9 +30,9 @@ public sealed class WrestlingAnimationSystem : EntitySystem
     private const float SuplexFlightTime = 0.45f;
     private const float MaxFlipStep = 80f;
 
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ContentAudioSystem _contentAudio = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ContentAudioSystem _contentAudio = default!;
 
     public override void Initialize()
     {

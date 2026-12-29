@@ -14,19 +14,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Arcade;
 
-public sealed class PolybiusSystem : EntitySystem
+public sealed partial class PolybiusSystem : EntitySystem
 {
     private static readonly Regex GameName =
         new(@"(polybius)('s)?(\.*)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly PolybiusAttackEffectsSystem _attackEffects = default!;
-    [Dependency] private readonly StationAiEyePopupSystem _eyePopup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private PolybiusAttackEffectsSystem _attackEffects = default!;
+    [Dependency] private StationAiEyePopupSystem _eyePopup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

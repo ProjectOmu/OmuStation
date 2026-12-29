@@ -6,7 +6,7 @@ namespace Content.Goobstation.Server.Changeling;
 
 public sealed partial class ChangelingSystem
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     private ISawmill _sawmill = default!;
 
     // Keep a list of all components changeling abilities we want to copy

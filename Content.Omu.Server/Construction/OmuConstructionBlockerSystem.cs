@@ -8,9 +8,9 @@ namespace Content.Omu.Server.Construction
 {
     public sealed partial class OmuConstructionBlockerSystem : EntitySystem
     {
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly EntityLookupSystem _lookupSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
+        [Dependency] private SharedMapSystem _map = default!;
+        [Dependency] private EntityLookupSystem _lookupSystem = default!;
+        [Dependency] private SharedPopupSystem _popup = default!;
 
         public override void Initialize()
         {

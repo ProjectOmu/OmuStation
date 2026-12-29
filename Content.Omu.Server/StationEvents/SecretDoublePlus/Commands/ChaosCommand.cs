@@ -7,11 +7,11 @@ using Robust.Shared.Player;
 
 namespace Content.Omu.Server.StationEvents.SecretDoublePlus.Commands;
 
-public abstract class ChaosCommand
+public abstract partial class ChaosCommand
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     protected bool TryParseChaos(IConsoleShell shell, string[] args, [NotNullWhen(true)] out float? result)
     {
