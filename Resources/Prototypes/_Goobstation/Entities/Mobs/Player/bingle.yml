@@ -65,8 +65,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 2 # same as slime
     baseSprintSpeed : 4
-  - type: Sprinter
-    staminaDrainRate: 27 #fat legs
+  #- type: Sprinter #omu
+  #  staminaDrainRate: 27 #fat legs
   - type: Stamina
     baseCritThreshold: 120
   - type: StaminaDamageOnHit # Should consistently stamcrit in 3 hits, 4-5 against sec

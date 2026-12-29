@@ -1,0 +1,20 @@
+- type: entity
+  id: CartridgeBatteryPulse
+  name: cartridge (pulse)
+  parent: BaseCartridgeBattery
+  components:
+  - type: CartridgeAmmo
+    proto: BulletBatteryPulse
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Ammunition/Casings/pulse_casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+
+- type: entity
+  id: CartridgeBatteryHeavyLaser
+  name: cartridge (heavy laser)
+  parent: BaseCartridgeBattery
+  components:
+  - type: CartridgeAmmo
+    proto: BulletBatteryHeavyLaser

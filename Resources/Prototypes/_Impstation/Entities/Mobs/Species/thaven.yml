@@ -117,8 +117,8 @@
           32:
             sprite: _Impstation/Mobs/Species/Thaven/displacement.rsi
             state: hands
-  - type: Sprinter # thaven can run good but get out of breath quicker since theyre built for swimming really
-    staminaDrainRate: 9
+  #- type: Sprinter # thaven can run good but get out of breath quicker since theyre built for swimming really #omu
+  #  staminaDrainRate: 9
   - type: UserInterface
     interfaces:
       enum.ThavenMoodsUiKey.Key: # impstation edit
