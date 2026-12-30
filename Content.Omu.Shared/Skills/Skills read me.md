@@ -9,7 +9,7 @@ Skills are added removed and maipulated on the server side always using the func
 - trySetSkillLevel
 - ensureSetSkillLevel
 - ensureAjustSkillLevel
-these functions have a override for a batch setting of skills, this is generally not recomended less one understands how the skill system works in its entierty.
+These functions have an override for the batch setting of skills, this is generally not recommended unless one understands how the skill system works in its entirety.
 
 # Command Skill
 
