@@ -10,49 +10,103 @@ namespace Content.Omu.Server.Crewlet;
 
 public sealed partial class CrewletBrainSystem
 {
+    private enum CrewletWear : byte
+    {
+        None,
+        Any,
+        Matching,
+        Castoff,
+    }
+
     private void OnOwnerUnequipped(Entity<CrewletOwnerComponent> ent, ref DidUnequipEvent args)
     {
         foreach (var uid in ent.Comp.Crewlets)
         {
-            if (TryComp<CrewletBrainComponent>(uid, out var brain) && args.Slot == brain.HatSlot)
-                brain.OwnerHat = args.Equipment;
+            if (TryComp<CrewletBrainComponent>(uid, out var brain) && brain.WearSlots.Contains(args.Slot))
+                brain.OwnerCastoffs[args.Slot] = args.Equipment;
         }
     }
 
-    private void RunHat(Entity<CrewletBrainComponent> ent, TimeSpan now)
+    private void RunDress(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
         var brain = ent.Comp;
         if (brain.Step == CrewletStep.Start)
         {
-            if (HeldItem(ent) != null || !FreeSlot(ent, brain.HatSlot))
+            if (HeldItem(ent) != null)
             {
                 End(ent);
                 return;
             }
 
-            if (!Begin(ent, PickHat(ent, now), brain.MeleeRange, now))
+            if (!Begin(ent, PickWear(ent, now), brain.MeleeRange, now))
                 return;
         }
 
-        if (!Reach(ent, now, out var hat))
+        if (!Reach(ent, now, out var clothing))
             return;
 
-        Interact(ent, hat);
-        if (_hands.IsHolding(ent.Owner, hat))
-            _inventory.TryEquip(ent, hat, brain.HatSlot, silent: true);
+        Interact(ent, clothing);
+        if (_hands.IsHolding(ent.Owner, clothing) && brain.WearSlot is { } slot)
+            _inventory.TryEquip(ent, clothing, slot, silent: true);
 
         End(ent);
     }
 
-    private EntityUid? PickHat(Entity<CrewletBrainComponent> ent, TimeSpan now)
+    private EntityUid? PickWear(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
-        if (ent.Comp.OwnerHat is { } owned
-            && IsCandidate(ent, owned, CrewletPick.Hat, now)
-            && DistanceTo(ent, owned) <= ent.Comp.VisionRadius
-            && InSight(ent, owned))
-            return owned;
+        var brain = ent.Comp;
+        EntityUid? best = null;
+        string? bestSlot = null;
+        var bestWear = CrewletWear.None;
+        var bestDistance = brain.VisionRadius;
+        foreach (var item in brain.Items)
+        {
+            if (!IsCandidate(ent, item, CrewletPick.Loot, now))
+                continue;
 
-        return PickNearest(ent, ent.Comp.Items, CrewletPick.Hat, now);
+            var wear = Wear(ent, item, out var slot);
+            var distance = DistanceTo(ent, item);
+            if (wear == CrewletWear.None
+                || wear < bestWear
+                || distance > brain.VisionRadius
+                || (wear == bestWear && distance >= bestDistance))
+                continue;
+
+            best = item;
+            bestSlot = slot;
+            bestWear = wear;
+            bestDistance = distance;
+        }
+
+        if (best is not { } chosen || !InSight(ent, chosen))
+            return null;
+
+        brain.WearSlot = bestSlot;
+        return chosen;
+    }
+
+    private CrewletWear Wear(Entity<CrewletBrainComponent> ent, EntityUid item, out string? slot)
+    {
+        var brain = ent.Comp;
+        foreach (var wearSlot in brain.WearSlots)
+        {
+            if (!FreeSlot(ent, wearSlot) || !Fits(ent, item, wearSlot))
+                continue;
+
+            slot = wearSlot;
+            if (brain.OwnerCastoffs.TryGetValue(wearSlot, out var castoff) && castoff == item)
+                return CrewletWear.Castoff;
+
+            if (brain.KnownOwner is { } owner
+                && _inventory.TryGetSlotEntity(owner, wearSlot, out var worn)
+                && PrototypeOf(worn.Value) == PrototypeOf(item))
+                return CrewletWear.Matching;
+
+            return wearSlot == brain.HatSlot ? CrewletWear.Any : CrewletWear.None;
+        }
+
+        slot = null;
+        return CrewletWear.None;
     }
 
     private bool FreeSlot(EntityUid uid, string slot)
@@ -129,13 +183,13 @@ public sealed partial class CrewletBrainSystem
         if (best is not { } mark || !InSight(ent, mark))
             return null;
 
-        brain.PickpocketSlot = bestSlot;
+        brain.WearSlot = bestSlot;
         return mark;
     }
 
     private string? Stealable(Entity<CrewletBrainComponent> ent, EntityUid person)
     {
-        foreach (var slot in ent.Comp.PickpocketSlots)
+        foreach (var slot in ent.Comp.WearSlots)
         {
             if (FreeSlot(ent, slot)
                 && _inventory.TryGetSlotEntity(person, slot, out var item)
@@ -149,7 +203,7 @@ public sealed partial class CrewletBrainSystem
 
     private bool StartPickpocket(Entity<CrewletBrainComponent> ent, EntityUid victim)
     {
-        if (ent.Comp.PickpocketSlot is not { } slot || !_inventory.TryGetSlotEntity(victim, slot, out var item))
+        if (ent.Comp.WearSlot is not { } slot || !_inventory.TryGetSlotEntity(victim, slot, out var item))
             return false;
 
         var args = new DoAfterArgs(EntityManager,
@@ -183,7 +237,7 @@ public sealed partial class CrewletBrainSystem
             || args.Cancelled
             || args.Target is not { } victim
             || args.Used is not { } item
-            || ent.Comp.PickpocketSlot is not { } slot
+            || ent.Comp.WearSlot is not { } slot
             || !_inventory.TryGetSlotEntity(victim, slot, out var worn)
             || worn != item)
             return;

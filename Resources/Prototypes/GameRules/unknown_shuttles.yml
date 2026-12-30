@@ -47,7 +47,7 @@
     startAnnouncement: station-event-unknown-shuttle-incoming
     startAudio:
       path: /Audio/Announcements/attention.ogg
-    weight: 2 # Omu - Reduce weight
+    weight: 0.5 # Omu - Reduce weight
     reoccurrenceDelay: 30
     earliestStart: 20 # Goobstation
     duration: 1
@@ -58,7 +58,7 @@
     eventType: FriendlySpawn # Goobstation
   # Goobstation
   - type: GameRule
-    chaosScore: -140
+    chaosScore: -30 # Omu - nothing burger shuttles can't take significant chaos
   - type: RuleGrids
   - type: LoadMapRule
 
@@ -67,7 +67,10 @@
   id: UnknownShuttleCargoLost
   components:
   - type: StationEvent
-    maxOccurrences: 2
+    # maxOccurrences: 2 # Omu - limit random shuttles
+    weight: 1 # Omu - higher since value
+  - type: GameRule # Omu
+    chaosScore: -80 # Omu - slightly higher chaos since it adds a little value
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/lost_cargo.yml
 
@@ -77,7 +80,7 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming
-    maxOccurrences: 2
+    # maxOccurrences: 2 # Omu - limit random shuttles
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/traveling_china_cuisine.yml
 
@@ -87,7 +90,7 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming
-    maxOccurrences: 3
+    # maxOccurrences: 3 # Omu - limit random shuttles
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/disaster_evacpod.yml
 
@@ -98,7 +101,9 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
-    weight: 2
+    # weight: 2 # Omu - limit random shuttles
+  - type: GameRule # Omu
+    chaosScore: -80 # Omu - slightly higher chaos since clowns get gear
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/honki.yml
 
@@ -108,7 +113,7 @@
   components:
   - type: StationEvent
     startAnnouncement: null # It should be silent.
-    weight: 5 # lower because weird freelance roles
+    weight: 0.5 # Omu weight down to be consistent with default
     maxOccurrences: 2
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml
@@ -132,6 +137,8 @@
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
     weight: 2 # Its just a big ship, so it needs to be rarer to be interesting.
+  - type: GameRule # Omu
+    chaosScore: -250 # Omu - higher since high value
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/cruiser.yml
 
@@ -159,6 +166,11 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
+  # Omu start
+    weight: 2 # higher since high value
+  - type: GameRule
+    chaosScore: -200 # higher since high value
+  # Omu end
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/flatline.yml
 
@@ -168,7 +180,7 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
-    weight: 5 # Its just a big ship, so it needs to be rarer to be interesting.
+    # weight: 5 # Its just a big ship, so it needs to be rarer to be interesting. # Omu - limit random shuttles
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/gym.yml
 
@@ -180,6 +192,8 @@
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
     weight: 2 # Its just a big ship, so it needs to be rarer to be interesting.
     earliestStart: 45 # late to hopefully have enough ghosts to fill all roles quickly. (5-6)
+  - type: GameRule # Omu
+    chaosScore: -250 # Omu - higher since high value
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/incorporation.yml
 
@@ -247,7 +261,7 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
-    weight: 11 # this is higher because its just a little generic personal shuttle
+    # weight: 11 # this is higher because its just a little generic personal shuttle # Omu - limit random shuttles
     maxOccurrences: 4
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/microshuttle.yml
@@ -258,6 +272,12 @@
   components:
   - type: StationEvent
     startAnnouncement: station-event-unknown-shuttle-incoming #!!
+    # Omu start
+    earliestStart: 75 # Later in the round so people should be dead to take advantage
+    reoccurrenceDelay: 20 # Try not to spam these
+  - type: GameRule
+    chaosScore: -80 # higher since its a lot of potential players
+    # Omu end
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/spacebus.yml
 

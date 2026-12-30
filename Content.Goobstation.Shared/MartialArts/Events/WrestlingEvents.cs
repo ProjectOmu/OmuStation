@@ -64,6 +64,9 @@ public sealed partial class WrestlingDropkickPerformedEvent : BaseWrestlingEvent
     public float SelfDamage = 5f;
 
     [DataField]
+    public TimeSpan ChargeCooldown = TimeSpan.FromSeconds(3);
+
+    [DataField]
     public List<EntProtoId> BreakableWindows = new();
 
     [DataField]

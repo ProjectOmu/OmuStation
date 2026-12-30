@@ -16,6 +16,9 @@ guide-entry-sop-corpsman = Corpsman
 guide-entry-sop-security-sergeant = Sergeant
 guide-entry-sop-offduty = Off Duty
 
+# - Command
+guide-entry-command-console = Communications Console
+
 # - Training Manuals
 guide-entry-training-manuals = Training Manuals
 guide-entry-training-manual-crew = Crew Training Manual
@@ -47,3 +50,6 @@ guide-entry-medicine-otherspecialty-intoxication = Intoxication
 guide-entry-medicine-otherspecialty-narcolepsy = Narcolepsy
 guide-entry-medicine-otherspecialty-sedation = Sedation
 guide-entry-medicine-otherspecialty-temperatureregulation = Temperature Regulation
+
+# - Skills
+guide-entry-omu-skills = Skills

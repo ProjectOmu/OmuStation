@@ -47,6 +47,9 @@ uplink-sniper-penman-desc = A prized long range product of Waffle Co. able to do
 uplink-ammo-longrifle-name = Box of .30 Long Rifle Magnum
 uplink-ammo-longrifle-desc = A box of ammunition used as ammo by the Kardashev-Mosin and LRR-30 "Penman" DMR.
 
+uplink-syndicate-autocannon-name = Syndicate Autocannon
+uplink-syndicate-autocannon-desc = A convenient box containing an unassembled mounted machine gun. It fires in rapid bursts of seven, and feeds from L6 box magazines. Perfect for suppressing hallways, arming shuttles, and building maints death traps.
+
 uplink-xeno-compatibility-implanter-name = Xeno Compatibility Implanter
 uplink-xeno-compatibility-implanter-desc = An implant that allows the user to make use of xenomorph organs.
 
@@ -65,3 +68,21 @@ uplink-fake-taiwan-pond-bundle-desc = A China lake painted to look like a Taiwan
 
 uplink-intercontinental-belt-name = Intercontinental Champion Belt
 uplink-intercontinental-belt-desc = You feel this world-class wrestling title belt emanating the sweat, blood and tears of the Heartcrush Kid himself. Putting this on reminds you of an era once filled with Attitude, allowing you to terrorize the station with the knowledge that wrestling was never fake.
+
+uplink-CargoSkilltrainer-name = Cargo Skill Trainer
+uplink-CargoSkilltrainer-desc = A device inserted into the eye that rapidly restructures the user's mind to teach them cargo operations. Brings you up to cargo skill level 2.
+
+uplink-EngineeringSkilltrainer-name = Engineering Skill Trainer
+uplink-EngineeringSkilltrainer-desc = A device inserted into the eye that rapidly restructures the user's mind to teach them engineering. Brings you up to engineering skill level 2.
+
+uplink-MedicalSkilltrainer-name = Medical Skill Trainer
+uplink-MedicalSkilltrainer-desc = A device inserted into the eye that rapidly restructures the user's mind to teach them medicine. Brings you up to medical skill level 2.
+
+uplink-CombatSkilltrainer-name = Operative Combat Skill Trainer
+uplink-CombatSkilltrainer-desc = A device inserted into the eye that rapidly restructures the user's mind with the techniques of our most skilled operatives. Brings you up to combat skill level 3.
+
+uplink-WehHewChair-name = Weh & Hew Chairs Bundle
+uplink-WehHewChair-desc = Hold the ultimate power of both Weh and Hew in your hands, each chair packing a punch and injecting with regeants, hit someone with both of them to cause an explosion!
+
+uplink-WehHewChairMulti-name = Advanced Weh & Hew Chairs Bundle
+uplink-WehHewChairMulti-desc = An advanced version of the Weh and Hew chairs, having the capability to dual wield and attack at the same time.

@@ -85,7 +85,7 @@
         shape:
           !type:PhysShapeCircle
           radius: 0.35
-        density: 300 #weighs more than humans because wood
+        density: 165 #weighs more than humans because wood # Omu - fun fact, wood is less dense than people. Changed due to diona size.
         restitution: 0.0
         mask:
           - MobMask

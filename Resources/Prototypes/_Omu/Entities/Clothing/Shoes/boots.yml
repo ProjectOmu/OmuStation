@@ -52,3 +52,22 @@
           collection: BikeHorn
           params:
             variation: 0.125
+
+- type: entity
+  parent: [ClothingShoesBootsJackGaloshes, BaseChameleon]
+  id: ClothingShoesBootsJackGaloshesChameleonHidden
+  suffix: Chameleon
+  components:
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+  - type: ChameleonClothing
+    slot: [ FEET ]
+    default: ClothingShoesBootsJackGaloshes
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
+    hideOnExamine: true
+  - type: ModifyStandingUpTime
+    multiplier: 0.5
+    hideOnExamine: true

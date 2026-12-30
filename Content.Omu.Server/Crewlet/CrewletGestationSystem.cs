@@ -2,6 +2,7 @@
 
 using System.Numerics;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Omu.Shared.Crewlet;
 using Content.Omu.Shared.EntityEffects.Effects;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
@@ -12,8 +13,13 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Events;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Database;
+using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Whitelist;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -28,6 +34,9 @@ public sealed class CrewletGestationSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly CrewletSystem _crewlet = default!;
+    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -47,6 +56,8 @@ public sealed class CrewletGestationSystem : EntitySystem
         SubscribeLocalEvent<BloodstreamComponent, TargetBeforeInjectEvent>(OnBeforeInject);
         SubscribeLocalEvent<BloodstreamComponent, SolutionContainerChangedEvent>(OnBloodChanged);
         SubscribeLocalEvent<CrewletGestationComponent, EntityUnpausedEvent>(OnUnpaused);
+        SubscribeLocalEvent<CrewletSeedComponent, AfterInteractEvent>(OnSeedInteract);
+        SubscribeLocalEvent<CrewletSeedComponent, CrewletSeedDoAfterEvent>(OnSeedDoAfter);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         CacheReagents();
@@ -153,6 +164,65 @@ public sealed class CrewletGestationSystem : EntitySystem
             LogImpact.Medium,
             $"{ToPrettyString(host):target} grew {ToPrettyString(crewlet.Value):entity}"
             + $" following {ToPrettyString(owner):user}");
+    }
+
+    private void OnSeedInteract(Entity<CrewletSeedComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled
+            || !args.CanReach
+            || args.Target is not { } target
+            || !_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target)
+            || !_crewlet.CanCreate(target))
+            return;
+
+        var doAfter = new DoAfterArgs(EntityManager,
+            args.User,
+            ent.Comp.Delay,
+            new CrewletSeedDoAfterEvent(),
+            ent,
+            target: target,
+            used: ent)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        };
+
+        if (!_doAfter.TryStartDoAfter(doAfter))
+            return;
+
+        args.Handled = true;
+        _popup.PopupEntity(Loc.GetString(ent.Comp.StartUserText, ("core", ent.Owner), ("target", target)),
+            target,
+            args.User);
+
+        if (args.User == target)
+            return;
+
+        var user = Identity.Entity(args.User, EntityManager);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.StartTargetText, ("user", user), ("core", ent.Owner)),
+            args.User,
+            target,
+            PopupType.MediumCaution);
+    }
+
+    private void OnSeedDoAfter(Entity<CrewletSeedComponent> ent, ref CrewletSeedDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || args.Target is not { } target || !_crewlet.CanCreate(target))
+            return;
+
+        args.Handled = true;
+        _popup.PopupEntity(Loc.GetString(ent.Comp.SeedText, ("core", ent.Owner), ("target", target)),
+            target,
+            PopupType.MediumCaution);
+        _audio.PlayPvs(ent.Comp.SeedSound, target);
+        _adminLog.Add(LogType.Action,
+            LogImpact.Medium,
+            $"{ToPrettyString(args.User):user} seeded a crewlet in {ToPrettyString(target):target}"
+            + $" with {ToPrettyString(ent):entity}");
+
+        Seed(target, args.User);
+        QueueDel(ent);
     }
 
     private void OnBeforeInject(Entity<BloodstreamComponent> ent, ref TargetBeforeInjectEvent args)

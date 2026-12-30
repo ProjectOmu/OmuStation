@@ -1,0 +1,71 @@
+- type: construction
+  id: ChairLizard
+  graph: folding
+  startNode: start
+  targetNode: chairLizard
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ChairStepLadder
+  graph: folding
+  startNode: start
+  targetNode: chairStepLadder
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ChairCrate
+  graph: folding
+  startNode: start
+  targetNode: chairCrate
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ChairBlueBean
+  graph: folding
+  startNode: start
+  targetNode: chairBlueBean
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ChairYellowBean
+  graph: folding
+  startNode: start
+  targetNode: chairYellowBean
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ChairSlimeBean
+  graph: folding
+  startNode: start
+  targetNode: chairSlimeBean
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

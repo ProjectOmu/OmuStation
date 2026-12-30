@@ -1,0 +1,21 @@
+- type: entity
+  parent: [ClothingHeadHelmetSwatBase, BaseSecurityContraband]
+  id: ClothingHeadHelmetSwatSpecops
+  name: SWAT helmet
+  description: An extremely robust helmet, commonly used by paramilitary forces. You see a scratched off logo on the front.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Helmets/swat.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Helmets/swat.rsi
+
+- type: entity
+  parent: [ClothingHeadHelmetSwatBase, BaseSecurityContraband]
+  id: ClothingHeadHelmetSwatSpecopsBreacher
+  name: SWAT helmet
+  description: An extremely robust helmet, commonly used by paramilitary forces. You see a scratched off logo on the front.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
