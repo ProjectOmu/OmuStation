@@ -1,17 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Omu note: Replaced the original camera bug with a base proto parent and made the camera bug a child of that
 - type: entity
-  id: CameraBug
-  parent: [ BaseItem, BaseSyndicateContraband ]
-  name: camera bug
-  description: An illegal syndicate device that allows you to hack into the station's camera network.
+  id: BaseHandheldCameraMonitor
+  parent: BaseItem
+  abstract: true
   components:
-  - type: Sprite
-    sprite: Objects/Devices/camera_bug.rsi
-    layers:
-    - state: camera_bug
-  - type: Item
-    sprite: Objects/Devices/camera_bug.rsi
   - type: ActivatableUI
     requireActiveHand: false
     inHandsOnly: true
@@ -26,5 +20,18 @@
     transmitFrequencyId: SurveillanceCamera
   - type: WiredNetworkConnection
   - type: SurveillanceCameraMonitor
+
+- type: entity
+  id: CameraBug
+  parent: [ BaseHandheldCameraMonitor, BaseSyndicateContraband ]
+  name: camera bug
+  description: An illegal syndicate device that allows you to hack into the station's camera network.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/camera_bug.rsi
+    layers:
+    - state: camera_bug
+  - type: Item
+    sprite: Objects/Devices/camera_bug.rsi
   - type: StaticPrice
     price: 2000
