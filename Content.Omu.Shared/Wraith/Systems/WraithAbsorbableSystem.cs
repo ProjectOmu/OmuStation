@@ -18,6 +18,8 @@ public sealed partial class WraithAbsorbableSystem : EntitySystem
 
     private void OnExamined(Entity<WraithAbsorbableComponent> ent, ref ExaminedEvent args)
     {
+        if (!ent.Comp.Absorbed)
+            return;
         if (!args.IsInDetailsRange)
             return;
         if (!_mobState.IsDead(args.Examined))
