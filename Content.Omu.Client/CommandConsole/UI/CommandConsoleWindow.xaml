@@ -1,0 +1,354 @@
+<!--
+SPDX-FileCopyrightText: 2026 nazulinnn <249047870+nazulinnn@users.noreply.github.com>
+SPDX-License-Identifier: MIT
+-->
+
+<ui:ConsoleWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      xmlns:ui="clr-namespace:Content.Omu.Client.CommandConsole.UI"
+                      x:Class="Content.Omu.Client.CommandConsole.UI.CommandConsoleWindow"
+                      Title="{Loc 'comms-console-menu-title'}"
+                      MinSize="1072 650"
+                      SetSize="1144 640">
+    <BoxContainer Orientation="Horizontal" Margin="8" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" SetWidth="132" SeparationOverride="8">
+            <PanelContainer StyleClasses="CommandConsolePlate">
+                <BoxContainer Orientation="Vertical" SeparationOverride="7">
+                    <ui:EngravedLabel Text="{Loc 'command-console-page'}"
+                           HorizontalAlignment="Center" Gold="True" />
+                    <ui:ConsoleKey Name="CommsTab" Text="{Loc 'command-console-page-comms'}" />
+                    <ui:ConsoleKey Name="RequestsTab" Text="{Loc 'command-console-page-requests'}" />
+                    <ui:ConsoleKey Name="LogTab" Text="{Loc 'command-console-page-log'}" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer StyleClasses="CommandConsolePlate">
+                <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                    <ui:EngravedLabel Text="{Loc 'command-console-operator'}"
+                           HorizontalAlignment="Center" />
+                    <PanelContainer StyleClasses="CommandConsoleBezel" HorizontalAlignment="Center">
+                        <PanelContainer StyleClasses="CommandConsoleScreen">
+                            <ui:CrtScreen>
+                                <ui:ConsolePortrait Name="Portrait" />
+                            </ui:CrtScreen>
+                        </PanelContainer>
+                    </PanelContainer>
+                    <ui:TrimmedLabel Name="IdName"
+                           StyleClasses="CommandConsoleKeyLabel"
+                           Align="Center" />
+                    <ui:EngravedLabel Name="IdJob"
+                           HorizontalAlignment="Center" />
+                    <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="6">
+                        <ui:ConsoleLamp Name="AccessLamp" />
+                        <ui:EngravedLabel Name="AccessText" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <Control VerticalExpand="True" />
+            <ui:EngravedLabel Text="{Loc 'command-console-maker'}"
+                              FontColor="#4C4C55"
+                              Tracking="0.18"
+                              HorizontalAlignment="Center"
+                              Margin="0 0 0 4" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+            <PanelContainer StyleClasses="CommandConsolePlate">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="16">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <ui:EngravedLabel Text="{Loc 'command-console-status-alert'}"
+                               VerticalAlignment="Center" />
+                        <ui:ConsoleLamp Name="AlertLamp" />
+                        <ui:SegmentDisplay Name="AlertText" MinDigits="6" Alphanumeric="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <ui:EngravedLabel Text="{Loc 'command-console-status-shuttle'}"
+                               VerticalAlignment="Center" />
+                        <ui:SegmentDisplay Name="ShuttleStatus" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <ui:EngravedLabel Text="{Loc 'command-console-status-duress'}"
+                               VerticalAlignment="Center" />
+                        <ui:ConsoleLamp Name="DuressLamp" />
+                        <ui:SegmentDisplay Name="DuressText" MinDigits="3" Alphanumeric="True" />
+                    </BoxContainer>
+                    <BoxContainer Name="VoteStatus" Orientation="Horizontal" SeparationOverride="6">
+                        <ui:EngravedLabel Text="{Loc 'command-console-status-vote'}"
+                               VerticalAlignment="Center" />
+                        <ui:ConsoleLamp Name="VoteLamp" />
+                        <ui:SegmentDisplay Name="VoteText" MinDigits="10" Alphanumeric="True" />
+                    </BoxContainer>
+                    <Control HorizontalExpand="True" />
+                    <BoxContainer Name="FundsStatus" Orientation="Horizontal" SeparationOverride="6" Visible="False">
+                        <ui:EngravedLabel Text="{Loc 'command-console-status-funds'}"
+                               VerticalAlignment="Center" />
+                        <ui:SegmentDisplay Name="FundsDisplay" MinDigits="6" />
+                        <ui:EngravedLabel Text="{Loc 'command-console-currency'}"
+                               VerticalAlignment="Center" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <Control VerticalExpand="True">
+                <BoxContainer Name="CommsPage" Orientation="Horizontal" SeparationOverride="8">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+                        <PanelContainer StyleClasses="CommandConsoleBezel" VerticalExpand="True">
+                          <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                            <PanelContainer StyleClasses="CommandConsoleScreen" VerticalExpand="True">
+                                <ui:CrtScreen>
+                                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="12 9 12 9">
+                                        <BoxContainer Orientation="Horizontal">
+                                            <Label Text="{Loc 'command-console-screen-announcement'}"
+                                                   StyleClasses="CommandConsoleScreenText"
+                                                   HorizontalExpand="True" />
+                                            <Label Name="CharCount" StyleClasses="CommandConsoleScreenText" />
+                                        </BoxContainer>
+                                        <BoxContainer Orientation="Horizontal"
+                                                      SeparationOverride="7"
+                                                      VerticalExpand="True">
+                                            <Label Text="&gt;"
+                                                   StyleClasses="CommandConsoleScreenText"
+                                                   VerticalAlignment="Top" />
+                                            <Control HorizontalExpand="True" VerticalExpand="True">
+                                                <TextEdit Name="MessageInput"
+                                                          StyleClasses="CommandConsoleScreenText"
+                                                          Modulate="#FFFFFF00" />
+                                                <ui:ScreenText Name="MessageScreen" MouseFilter="Ignore" />
+                                            </Control>
+                                        </BoxContainer>
+                                        <Label Name="CommsFoot"
+                                               StyleClasses="CommandConsoleScreenText"
+                                               Modulate="#FFFFFF88" />
+                                    </BoxContainer>
+                                </ui:CrtScreen>
+                            </PanelContainer>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="16">
+                                <ui:ConsoleLamp Diameter="11" LitColor="#5EE07A" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-power'}" />
+                                <Control HorizontalExpand="True" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-degauss'}" />
+                                <ui:SquareKey Name="DegaussCommsKey" SetSize="18 18" />
+                            </BoxContainer>
+                          </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsoleWell">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="7">
+                                <ui:ConsoleKey Name="AnnounceKey"
+                                               Big="True"
+                                               Text="{Loc 'comms-console-menu-announcement-button'}" />
+                                <ui:ConsoleKey Name="BroadcastKey"
+                                               Big="True"
+                                               Text="{Loc 'comms-console-menu-broadcast-button'}" />
+                                <Control HorizontalExpand="True" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-wall-screens'}" />
+                                <ui:ConsoleKey Name="PreviewKey"
+                                               Big="True"
+                                               Text="{Loc 'command-console-wall-preview'}" />
+                                <ui:DotStrip Name="WallScreens" />
+                            </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsolePlate">
+                            <Control>
+                                <ui:EngravedLabel Text="{Loc 'command-console-alert-level'}"
+                                                  Gold="True"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Top" />
+                                <BoxContainer Orientation="Horizontal"
+                                              SeparationOverride="10"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center">
+                                    <PanelContainer Name="LevelStripLeft"
+                                                    SetWidth="4"
+                                                    SetHeight="46"
+                                                    VerticalAlignment="Bottom" />
+                                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                                        <ui:EngravedLabel Text="{Loc 'command-console-flap-level'}" />
+                                        <ui:SplitFlapDisplay Name="LevelFlaps" Centered="True" Length="10" />
+                                    </BoxContainer>
+                                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                                        <ui:EngravedLabel Text="{Loc 'command-console-flap-since'}" />
+                                        <ui:SplitFlapDisplay Name="SinceFlaps" Length="5" />
+                                    </BoxContainer>
+                                    <PanelContainer Name="LevelStripRight"
+                                                    SetWidth="4"
+                                                    SetHeight="46"
+                                                    VerticalAlignment="Bottom" />
+                                </BoxContainer>
+                            </Control>
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <BoxContainer Orientation="Vertical" SetWidth="252" SeparationOverride="8">
+                        <PanelContainer StyleClasses="CommandConsolePlate">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                                <ui:EngravedLabel Text="{Loc 'command-console-shift-time'}" Gold="True" />
+                                <Control HorizontalExpand="True" />
+                                <ui:SegmentDisplay Name="ShiftClock" DigitScale="1.3" />
+                            </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsolePlate">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                                <ui:EngravedLabel Text="{Loc 'command-console-emergency-shuttle'}" Gold="True" />
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                                    <ui:GuardSwitch Name="ShuttleSwitch" CoverText="{Loc 'command-console-call'}" />
+                                    <ui:SegmentDisplay Name="ShuttleTimer"
+                                                       DigitScale="1.3"
+                                                       HorizontalExpand="True"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                    <BoxContainer Orientation="Vertical"
+                                                  SeparationOverride="4"
+                                                  VerticalAlignment="Center">
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <ui:ConsoleLamp Name="DockedLamp" />
+                                            <ui:EngravedLabel Text="{Loc 'command-console-shuttle-docked'}"
+                                                              VerticalAlignment="Center" />
+                                        </BoxContainer>
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <ui:ConsoleLamp Name="InboundLamp" />
+                                            <ui:EngravedLabel Text="{Loc 'command-console-shuttle-inbound'}"
+                                                              VerticalAlignment="Center" />
+                                        </BoxContainer>
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <ui:ConsoleLamp Name="ArrivedLamp" />
+                                            <ui:EngravedLabel Text="{Loc 'command-console-shuttle-arrived'}"
+                                                              VerticalAlignment="Center" />
+                                        </BoxContainer>
+                                    </BoxContainer>
+                                </BoxContainer>
+                            </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsolePlacard">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                                <ui:EngravedLabel Text="{Loc 'command-console-procedure-alert-title'}"
+                                                  FontSize="12" Tracking="0.02" FontColor="#E9E4D6"
+                                                  HorizontalAlignment="Center" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-procedure-alert'}"
+                                                  Tracking="0.06" FontColor="#C9C4B5"
+                                                  HorizontalAlignment="Center" />
+                                <Control MinHeight="7" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-procedure-shuttle-title'}"
+                                                  FontSize="12" Tracking="0.02" FontColor="#E9E4D6"
+                                                  HorizontalAlignment="Center" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-procedure-shuttle'}"
+                                                  Tracking="0.06" FontColor="#C9C4B5"
+                                                  HorizontalAlignment="Center" />
+                            </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsolePlate" VerticalExpand="True">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalAlignment="Center">
+                                <ui:EngravedLabel Text="{Loc 'command-console-alert-select'}" Gold="True" />
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                                    <ui:Thumbwheel Name="Wheel" />
+                                    <BoxContainer Orientation="Vertical"
+                                                  SeparationOverride="10"
+                                                  VerticalAlignment="Center">
+                                        <ui:ConsoleKey Name="SetAlertKey"
+                                                       Big="True"
+                                                       Text="{Loc 'command-console-set-alert'}" />
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <ui:ConsoleLamp Name="LockoutLamp" />
+                                            <ui:EngravedLabel Text="{Loc 'command-console-lockout'}"
+                                                              VerticalAlignment="Center" />
+                                            <ui:SegmentDisplay Name="LockoutTimer" />
+                                        </BoxContainer>
+                                    </BoxContainer>
+                                </BoxContainer>
+                                <BoxContainer Name="VotedCodesArea" Orientation="Vertical" SeparationOverride="8">
+                                    <ui:EngravedLabel Text="{Loc 'command-console-voted-codes'}" />
+                                    <BoxContainer Name="VotedCodes" Orientation="Horizontal" SeparationOverride="4" />
+                                </BoxContainer>
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                </BoxContainer>
+
+                <BoxContainer Name="RequestsPage" Orientation="Horizontal" SeparationOverride="8" Visible="False">
+                    <PanelContainer StyleClasses="CommandConsoleWell" SetWidth="300">
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                            <BoxContainer Name="RequestList" Orientation="Vertical" SeparationOverride="2" />
+                        </ScrollContainer>
+                    </PanelContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+                        <PanelContainer StyleClasses="CommandConsoleBezel" VerticalExpand="True">
+                          <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                            <PanelContainer Name="RequestFrame"
+                                            StyleClasses="CommandConsoleScreen"
+                                            VerticalExpand="True">
+                                <ui:CrtScreen>
+                                    <ScrollContainer HScrollEnabled="False"
+                                                     Margin="12 9 12 9"
+                                                     StyleClasses="CommandConsoleScreenScroll">
+                                        <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                                            <ui:ScreenText Name="RequestScreen" />
+                                            <BoxContainer Name="ReasonRow"
+                                                          Orientation="Horizontal"
+                                                          Modulate="#FFFFFF00"
+                                                          SeparationOverride="6"
+                                                          Visible="False">
+                                                <Label Text="{Loc 'command-console-reason-prompt'}"
+                                                       StyleClasses="CommandConsoleScreenText" />
+                                                <LineEdit Name="ReasonInput"
+                                                          StyleClasses="CommandConsoleScreenText"
+                                                          HorizontalExpand="True" />
+                                            </BoxContainer>
+                                        </BoxContainer>
+                                    </ScrollContainer>
+                                </ui:CrtScreen>
+                            </PanelContainer>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="16">
+                                <ui:ConsoleLamp Diameter="11" LitColor="#5EE07A" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-power'}" />
+                                <Control HorizontalExpand="True" />
+                                <ui:EngravedLabel Text="{Loc 'command-console-degauss'}" />
+                                <ui:SquareKey Name="DegaussRequestsKey" SetSize="18 18" />
+                            </BoxContainer>
+                          </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="CommandConsoleWell">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                                <ui:GuardSwitch Name="SendSwitch"
+                                                IsButton="True"
+                                                CoverText="{Loc 'command-console-send'}" />
+                                <BoxContainer Orientation="Vertical"
+                                              VerticalAlignment="Center"
+                                              HorizontalExpand="True"
+                                              SeparationOverride="3">
+                                    <ui:EngravedLabel Text="{Loc 'command-console-transmit'}" Gold="True" />
+                                </BoxContainer>
+                                <ui:EngravedLabel Text="{Loc 'command-console-cost'}"
+                                       VerticalAlignment="Center" />
+                                <ui:SegmentDisplay Name="CostDisplay" MinDigits="5" />
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                    <PanelContainer StyleClasses="CommandConsolePlate" SetWidth="230">
+                        <ui:CommandVotePanel Name="VotePanel" />
+                    </PanelContainer>
+                </BoxContainer>
+
+                <PanelContainer Name="LogPage" StyleClasses="CommandConsoleBezel" Visible="False">
+                  <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                    <PanelContainer Name="LogFrame" StyleClasses="CommandConsoleScreen" VerticalExpand="True">
+                        <ui:CrtScreen>
+                            <ScrollContainer Name="LogScroll"
+                                             HScrollEnabled="False"
+                                             Margin="12 9 12 9"
+                                             StyleClasses="CommandConsoleScreenScroll">
+                                <ui:ScreenText Name="LogScreen" />
+                            </ScrollContainer>
+                        </ui:CrtScreen>
+                    </PanelContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="16">
+                        <ui:ConsoleLamp Diameter="11" LitColor="#5EE07A" />
+                        <ui:EngravedLabel Text="{Loc 'command-console-power'}" />
+                        <Control HorizontalExpand="True" />
+                        <ui:EngravedLabel Text="{Loc 'command-console-degauss'}" />
+                        <ui:SquareKey Name="DegaussLogKey" SetSize="18 18" />
+                    </BoxContainer>
+                  </BoxContainer>
+                </PanelContainer>
+            </Control>
+        </BoxContainer>
+    </BoxContainer>
+</ui:ConsoleWindow>

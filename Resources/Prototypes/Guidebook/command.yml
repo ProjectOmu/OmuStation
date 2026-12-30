@@ -9,5 +9,5 @@
 
 - type: guideEntry # Starlight
   id: secure-terminal-guide
-  name: guide-entry-sl-secure-terminal-guide
-  text: "/ServerInfo/Guidebook/Command/SecureTerminal.xml"
+  name: guide-entry-command-console # Omu
+  text: "/ServerInfo/_Omu/Guidebook/Command/CommandConsole.xml" # Omu

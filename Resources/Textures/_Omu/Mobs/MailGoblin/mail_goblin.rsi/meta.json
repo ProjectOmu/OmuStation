@@ -9,8 +9,14 @@
   },
   "states": [
     {
-      "name": "mail_goblin",
-      "directions": 4
+        "name": "alive",
+        "directions": 4
+    },
+    {
+        "name": "icon"
+    },
+    {
+        "name": "dead"
     }
   ]
 }

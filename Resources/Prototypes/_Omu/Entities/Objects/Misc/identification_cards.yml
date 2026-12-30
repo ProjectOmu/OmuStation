@@ -276,3 +276,25 @@
     jobTitle: job-name-science-professor
     jobIcon: JobIconScienceProfessor
 
+- type: entity
+  parent: IDCardStandard
+  id: SpecOpsIDCard
+  name: unknown ID card
+  description: You've never seen a card like this before.
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: _Goobstation/Objects/Devices/makeshift_id.rsi
+      state: icon
+  - type: IdCard
+    jobTitle: job-name-specops
+    jobIcon: JobIconNoId
+  - type: Access
+    groups:
+    - AllAccess
+    tags:
+    - SyndicateAgent
+    - CentralCommand
+  - type: NanoChatCard
+    listNumber: false # we dont want the crew nanochatting us do we
