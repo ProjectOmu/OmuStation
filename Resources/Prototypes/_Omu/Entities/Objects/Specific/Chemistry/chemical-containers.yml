@@ -1,0 +1,13 @@
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: ChemFerrochromicAcid
+  name: jug
+  suffix: Ferrochromic Acid, Full
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: FerrochromicAcid
+          Quantity: 300
