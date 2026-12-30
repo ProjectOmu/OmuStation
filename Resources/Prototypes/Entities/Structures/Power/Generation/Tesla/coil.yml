@@ -2,7 +2,7 @@
 
 - type: entity
   id: TeslaCoil
-  parent: ConstructibleMachine # Goobstation
+  parent: [ConstructibleMachine, BaseCargoSkill] # Goobstation for ConstructibleMachine Omu for BaseCargoSkill
   name: tesla coil
   description: A machine that converts lightning strikes into an electric current.
   placement:
@@ -130,6 +130,7 @@
 
 - type: entity
   id: TeslaGroundingRod
+  parent: BaseCargoSkill
   name: grounding rod
   description: A machine that keeps lightning from striking too far away.
   placement:

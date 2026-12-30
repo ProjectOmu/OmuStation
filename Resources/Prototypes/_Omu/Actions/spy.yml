@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseMentalAction
+  id:  ActionHiddenMicrophoneToggle
+  name: Radio Toggle
+  description: Toggle your hidden microphone
+  components:
+  - type: Action
+    icon:
+      sprite: Clothing/Ears/Headsets/base.rsi
+      state: icon
+    iconOn: Interface/Actions/ghostHearingToggled.png
+  - type: InstantAction
+    event: !type:ToggleHiddenMicrophoneEvent
