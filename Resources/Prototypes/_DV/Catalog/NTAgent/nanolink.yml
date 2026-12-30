@@ -17,7 +17,7 @@
   description: uplink-chameleon-projector-desc
   productEntity: ChameleonProjector
   cost:
-    NanoCoin: 3
+    NanoCoin: 2 # Omu 3 -> 2
   categories:
   - NanolinkDeception
 
@@ -28,7 +28,7 @@
   productEntity: ClothingBackpackChameleonFillNT
   icon: { sprite: /Textures/Clothing/Uniforms/Jumpsuit/rainbow.rsi, state: icon }
   cost:
-    NanoCoin: 3
+    NanoCoin: 2 # Omu 3 -> 2
   categories:
   - NanolinkDeception
 
@@ -38,7 +38,7 @@
   description: nanolink-agentid-desc
   productEntity: AgentIDCard
   cost:
-    NanoCoin: 3
+    NanoCoin: 2 # Omu 3 -> 2
   categories:
   - NanolinkDeception
 
@@ -48,7 +48,7 @@
   description: uplink-voice-mask-desc
   productEntity: ClothingMaskGasVoiceChameleon
   cost:
-    NanoCoin: 3
+    NanoCoin: 2 # Omu 3 -> 2
   categories:
   - NanolinkDeception
 
@@ -69,7 +69,7 @@
   icon: { sprite: Interface/Actions/actions_fakemindshield.rsi, state: icon-on }
   productEntity: FakeMindShieldImplantNT
   cost:
-    NanoCoin: 2
+    NanoCoin: 1 # Omu 2 -> 1
   categories:
   - NanolinkDeception
 
@@ -82,7 +82,7 @@
   icon:
     entity: SpyCrewMonitor
   cost:
-    NanoCoin: 3
+    NanoCoin: 2 # Omu 3 -> 2
   categories:
   - NanolinkSurveillance
 
@@ -94,7 +94,7 @@
   icon:
     entity: ClothingEyesGlassesHiddenSecurity
   cost:
-    NanoCoin: 2
+    NanoCoin: 1 # Omu 2 -> 1
   categories:
   - NanolinkSurveillance
 
@@ -106,7 +106,7 @@
   icon:
     entity: EncryptionKeyStationMaster
   cost:
-    NanoCoin: 5
+    NanoCoin: 3 # Omu 5 -> 3
   categories:
   - NanolinkSurveillance
 
@@ -132,7 +132,7 @@
   icon:
     entity: WeaponPistolCobra
   cost:
-    NanoCoin: 8
+    NanoCoin:  6 # Omu 8 -> 6
   categories:
   - NanolinkFraming
 
@@ -144,7 +144,7 @@
   icon:
     entity: WeaponEnergyGunPistol
   cost:
-    NanoCoin: 6
+    NanoCoin: 4 # Omu 6 -> 4
   categories:
   - NanolinkFraming
 
@@ -168,7 +168,7 @@
   icon:
     entity: SyndicateBombFake
   cost:
-    NanoCoin: 4
+    NanoCoin: 2 # Omu 4 -> 2
   categories:
   - NanolinkFraming
 
@@ -180,7 +180,7 @@
   icon:
     { sprite: /Textures/Objects/Tools/Decoys/operative_decoy.rsi, state: folded }
   cost:
-    NanoCoin: 3
+    NanoCoin: 1 # Omu 3 -> 1
   categories:
   - NanolinkFraming
 
@@ -192,7 +192,7 @@
   icon:
     entity: BriefcaseThiefBribingBundleFilled
   cost:
-    NanoCoin: 3
+    NanoCoin: 1 # Omu 3 -> 1
   categories:
   - NanolinkFraming
 
