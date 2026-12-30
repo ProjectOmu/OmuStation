@@ -25,6 +25,9 @@ public sealed class MultiplyStandingUpTimeSystem : EntitySystem
         if (!HasComp<ClothingComponent>(ent))
             return;
 
+        if(ent.Comp.HideOnExamine)
+            return;
+
         var msg = Loc.GetString("clothing-modify-stand-up-time-examine",
             ("mod", MathF.Round((1f - ent.Comp.Multiplier) * 100)));
         args.PushMarkup(msg);
