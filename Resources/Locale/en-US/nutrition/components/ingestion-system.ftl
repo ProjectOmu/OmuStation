@@ -17,6 +17,7 @@ ingestion-other-cannot-ingest-any-more = {CAPITALIZE(SUBJECT($target))} can't {$
 
 ingestion-cant-digest = You can't digest {THE($entity)}!
 ingestion-cant-digest-other = {CAPITALIZE(SUBJECT($target))} can't digest {THE($entity)}!
+ingestion-critter-squirms = The critter squirms as you eat it.
 
 ## Action Verbs, not to be confused with Verbs
 

@@ -283,6 +283,10 @@ public sealed partial class IngestionSystem : EntitySystem
         args.Handled = true;
         var foodSolution = solution.Value.Comp.Solution;
 
+        // OMU | Play pop up when eating live critters.
+        if (HasComp<EdibleComponent>(food) && _mobState.IsAlive(food))
+            _popup.PopupClient(Loc.GetString("ingestion-critter-squirms"), food, entity);
+
         if (forceFed)
         {
             var userName = Identity.Entity(args.User, EntityManager);
