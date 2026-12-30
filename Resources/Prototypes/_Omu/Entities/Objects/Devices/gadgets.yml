@@ -1,0 +1,9 @@
+- type: entity
+  parent: Quickhack
+  id: QuickhackIA
+  suffix: Internal Affairs
+  components:
+  - type: AutoRecharge
+  - type: Tag
+    tags:
+    - Sidearm
