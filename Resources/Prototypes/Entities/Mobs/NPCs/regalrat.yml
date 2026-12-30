@@ -355,6 +355,8 @@
     normalState: Mouse_burning
   - type: FelinidFood # Nyanotrasen - Felinid, ability to eat rat, see Content.Server/Nyanotrasen/Abilities/Felinid/FelinidSystem.cs
   - type: Edible
+    requireDead: false #OMU
+    delay: 3 #OMU
   - type: Item
     size: Tiny # Delta V - Make them edible and pickable.
   - type: NightVision # Goobstation - Nigthvision
