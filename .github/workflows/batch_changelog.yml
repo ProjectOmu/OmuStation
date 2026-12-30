@@ -8,7 +8,8 @@ env:
 
 jobs:
   changelog:
-    runs-on: self-hosted
+    # runs-on: self-hosted # Omu
+    runs-on: ubuntu-latest # Omu
     permissions:
       contents: write
     steps:

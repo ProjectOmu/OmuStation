@@ -60,3 +60,15 @@
       amount: 5
     - id: MagazinePistolCaselessRifle
       amount: 3
+
+- type: entity
+  parent: ClothingBeltMilitaryWebbingAsakim
+  id: ClothingBeltMilitaryWebbingSpecOpsBreacher
+  suffix: Filled, SpecOps
+  components:
+  - type: StorageFill
+    contents:
+    - id: SpeedLoaderMagnumBasic
+      amount: 5
+    - id: MagazinePistolCaselessRifle
+      amount: 3

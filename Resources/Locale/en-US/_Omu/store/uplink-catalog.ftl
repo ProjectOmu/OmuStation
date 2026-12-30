@@ -47,6 +47,9 @@ uplink-sniper-penman-desc = A prized long range product of Waffle Co. able to do
 uplink-ammo-longrifle-name = Box of .30 Long Rifle Magnum
 uplink-ammo-longrifle-desc = A box of ammunition used as ammo by the Kardashev-Mosin and LRR-30 "Penman" DMR.
 
+uplink-syndicate-autocannon-name = Syndicate Autocannon
+uplink-syndicate-autocannon-desc = A convenient box containing an unassembled mounted machine gun. It fires in rapid bursts of seven, and feeds from L6 box magazines. Perfect for suppressing hallways, arming shuttles, and building maints death traps.
+
 uplink-xeno-compatibility-implanter-name = Xeno Compatibility Implanter
 uplink-xeno-compatibility-implanter-desc = An implant that allows the user to make use of xenomorph organs.
 
@@ -83,3 +86,6 @@ uplink-CombatSkilltrainer-desc = A device inserted into the eye that rapidly res
 
 uplink-WehHewChair-name = Weh & Hew Chairs Bundle
 uplink-WehHewChair-desc = Hold the ultimate power of both Weh and Hew in your hands, each chair packing a punch and injecting with regeants, hit someone with both of them to cause an explosion!
+
+uplink-WehHewChairMulti-name = Advanced Weh & Hew Chairs Bundle
+uplink-WehHewChairMulti-desc = An advanced version of the Weh and Hew chairs, having the capability to dual wield and attack at the same time.

@@ -16,4 +16,9 @@ public sealed partial class ClothingSlowOnDamageModifierComponent : Component
     /// </summary>
     [DataField]
     public float Modifier = 1;
+
+    // Omu Start
+    [DataField]
+    public bool HideOnExamine = false;
+    // Omu End
 }
