@@ -9,4 +9,9 @@ public sealed partial class ModifyStandingUpTimeComponent : Component
 {
     [DataField]
     public float Multiplier = 1f;
+
+    // Omu Start
+    [DataField]
+    public bool HideOnExamine = false;
+    // Omu End
 }
