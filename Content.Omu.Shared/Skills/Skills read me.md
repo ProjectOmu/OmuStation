@@ -1,6 +1,6 @@
 ## Skill System Read me
 
-# Summery
+# Summary
 
 The Skill system operates unlike msot systems where it stores most of its variables in the mind of the user and not the body, this is done to ensure that skill are not lost while character integrity is maintaned.
 
