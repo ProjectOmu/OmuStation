@@ -50,3 +50,6 @@ guide-entry-medicine-otherspecialty-intoxication = Intoxication
 guide-entry-medicine-otherspecialty-narcolepsy = Narcolepsy
 guide-entry-medicine-otherspecialty-sedation = Sedation
 guide-entry-medicine-otherspecialty-temperatureregulation = Temperature Regulation
+
+# - Skills
+guide-entry-omu-skills = Skills

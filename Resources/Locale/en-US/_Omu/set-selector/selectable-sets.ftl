@@ -123,11 +123,22 @@ selectable-set-warden-rapier-description =
     An elegant weapon for the cultured warden,
     or the warden who prefers to get their hands dirty.
 
+selectable-set-warden-rapier-blue-name = Blue Cloak and Rapier
+selectable-set-warden-rapier-blue-description =
+    An elegant weapon for the cultured warden,
+    now with a blue tint for those who know real style.
+
 selectable-set-hosoniblade-name = The Wind of the Steppes
 selectable-set-hosoniblade-description =
     A titanic relic, wieldable only by oni.
     This blade's immense size makes it a force to be reckoned with,
     able to cut down any foe in seconds.
+
+selectable-set-hosyowiedusters-name = Engraved HoS dusters
+selectable-set-hosyowiedusters-description = 
+    I put on my right glove.
+    I put on my left glove.
+    Time to break some bones.
 
 selectable-set-MobSpiderShiva-name = Shiva, The First Defender
 selectable-set-MobSpiderShiva-description =

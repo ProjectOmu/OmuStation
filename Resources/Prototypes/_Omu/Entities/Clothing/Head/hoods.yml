@@ -8,3 +8,117 @@
     sprite: _Omu/Clothing/Head/Hoods/Coat/hoodcommand.rsi
   - type: Clothing
     sprite: _Omu/Clothing/Head/Hoods/Coat/hoodcommand.rsi
+
+- type: entity
+  abstract: true
+  id: ClothingHeadHatHoodLeopardBase
+  name: base leopard coat hood
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: icon
+  - type: Clickable
+  - type: Clothing
+    equipSound: /Audio/Effects/rustle1.ogg
+    unequipSound: /Audio/Effects/rustle2.ogg
+    quickEquip: false
+    slots: [ HEAD ]
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.7
+  - type: ZombificationResistance
+    zombificationResistanceCoefficient: 0.90
+  - type: Armor # so zombification resistance shows up
+    modifiers:
+      coefficients: { }
+  - type: GroupExamine
+  - type: HideLayerClothing
+  slots:
+  # - Hair
+  - HeadTop
+  - HeadSide
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardPink
+  categories: [ HideSpawnMenu ]
+  name: pink leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/pinkleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/pinkleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardPurple
+  categories: [ HideSpawnMenu ]
+  name: purple leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/purpleleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/purpleleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardBlue
+  categories: [ HideSpawnMenu ]
+  name: blue leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blueleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blueleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardGreen
+  categories: [ HideSpawnMenu ]
+  name: green leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/greenleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/greenleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardWhite
+  categories: [ HideSpawnMenu ]
+  name: white leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/whiteleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/whiteleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+
+- type: entity
+  parent: ClothingHeadHatHoodLeopardBase
+  id: ClothingHeadHatHoodLeopardBlack
+  categories: [ HideSpawnMenu ]
+  name: black leopard coat hood
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blackleopardhood.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Head/Hoods/LeopardCoats/blackleopardhood.rsi
+    clothingVisuals:
+      head-allulalo:
+      - state: equipped-HELMET-allulalo
+    

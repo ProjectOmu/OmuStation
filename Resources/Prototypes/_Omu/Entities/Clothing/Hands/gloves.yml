@@ -103,4 +103,14 @@
   - type: Construction
     graph: ClothingHandsGlovesArachnid
     node: end
-  
+
+- type: entity
+  parent: [ClothingHandsGlovesColorYellow, BaseEngineeringCommandContraband]
+  id: ClothingHandsGlovesChiefEngineerInsulated
+  name: advanced insulated gloves
+  description: These gloves provide excellent insulation from electric shocks. They are so thin you can barely feel them.
+  components:
+  - type: Sprite
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_ce.rsi
+  - type: Clothing
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_ce.rsi

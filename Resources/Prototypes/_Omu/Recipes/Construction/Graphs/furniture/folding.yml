@@ -1,0 +1,120 @@
+- type: constructionGraph
+  id: folding
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: chairLizard
+          steps:
+            - material: Plastic
+              amount: 1
+              doAfter: 1
+            - material: MetalRod
+              amount: 2
+        - to: chairStepLadder
+          steps:
+            - material: Plastic
+              amount: 1
+              doAfter: 1
+            - material: MetalRod
+              amount: 2
+        - to: chairCrate
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: chairBlueBean
+          steps:
+            - material: Cloth
+              amount: 2
+              doAfter: 1
+        - to: chairYellowBean
+          steps:
+            - material: Cloth
+              amount: 2
+              doAfter: 1
+        - to: chairSlimeBean
+          steps:
+            - material: Cloth
+              amount: 2
+              doAfter: 1
+
+    - node: chairLizard
+      entity: ChairLizard
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlastic1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+    - node: chairStepLadder
+      entity: ChairStepLadder
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlastic1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+    - node: chairBlueBean
+      entity: ChairBlueBean
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 2
+          steps:
+            - tool: Cutting
+              doAfter: 1
+
+    - node: chairYellowBean
+      entity: ChairYellowBean
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 2
+          steps:
+            - tool: Cutting
+              doAfter: 1
+
+    - node: chairSlimeBean
+      entity: ChairSlimeBean
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 2
+          steps:
+            - tool: Cutting
+              doAfter: 1
+
+    - node: chairCrate
+      entity: ChairCrate
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 1

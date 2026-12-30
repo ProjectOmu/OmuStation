@@ -1186,20 +1186,29 @@
         maxAmount: 5
         maxRange: 5
       spawns:
-      - PresentRandomUnsafe
-      - PresentRandom
-      - PresentRandomCoal
-      - PresentRandomCash
+      #- PresentRandomUnsafe #Omu start
+      - PresentRandomDelivery
+      - PresentRandomCoalDelivery
+      - PresentRandomCashDelivery
+      - PresentRandomFun
+      - PresentRandomEvil
+      - PresentRandomToys # Omu end
       - ClothingHeadHatSantahat
       - FoodCakeChristmasSlice
     - settings:
         spawnOnSuperCritical: true
-        minAmount: 10
-        maxAmount: 20
+        minAmount: 5 #Omu edit
+        maxAmount: 8 # Omu edit
         maxRange: 6
       spawns:
-      - PresentRandomInsane
+      #- PresentRandomInsane #Omu etart
+      - PresentRandomCoalDelivery
+      - PresentRandomCrazy
+      - PresentRandomEvil
+      - PresentRandomEvil
+      - PresentRandomEvil
+      - PresentRandomEvil # Omu end
   - type: ProjectileAnomaly
     projectilePrototype: DrinkLemonLimeCranberryCan
     minProjectiles: 1
-    maxProjectiles: 3
+    maxProjectiles: 1 # Omu - was 3

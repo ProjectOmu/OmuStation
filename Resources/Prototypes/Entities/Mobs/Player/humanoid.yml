@@ -33,12 +33,14 @@
 - type: randomHumanoidSettings
   id: EventHuman
   parent: EventHumanoid
-  speciesWhitelist: Human
+  speciesWhitelist: # Omu we are a hashset upstream me please
+  - Human
 
 - type: randomHumanoidSettings
   id: EventHumanMindShielded
   parent: EventHumanoidMindShielded
-  speciesWhitelist: Human
+  speciesWhitelist: # Omu we are a hashset upstream me please
+  - Human
 
 - type: randomHumanoidSettings
   id: EventHumanoidLibrarian
