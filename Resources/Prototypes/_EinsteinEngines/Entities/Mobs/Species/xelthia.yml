@@ -33,6 +33,7 @@
   - type: Speech
     speechSounds: XelthiaSpeech
     speechVerb: XelthiaSpeechVerb
+    allowedEmotes: ['Squish'] # OMU
   - type: TypingIndicator
     proto: xelthia
   - type: Vocal
