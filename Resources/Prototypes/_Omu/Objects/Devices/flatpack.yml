@@ -1,0 +1,16 @@
+- type: entity
+  parent: ClawMachineFlatPack
+  id: ClawMachineFlatPackRune
+  suffix: Trick
+  components:
+  - type: Flatpack
+    entity: HereticRuneRitual
+
+- type: entity
+  parent: BaseFlatpack
+  id: BilliardsTableFlatPack
+  name: billiards table flat pack
+  description: A flatpack used for constructing a billiards table
+  components:
+  - type: Flatpack
+    entity: BilliardsTable
