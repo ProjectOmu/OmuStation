@@ -75,15 +75,15 @@ public sealed class SharedMansusMobSystem : EntitySystem
         }
 
         _popup.PopupEntity(Loc.GetString("mansus-mob-seek-player"), seek.TrackedId, seek.TrackedId, PopupType.SmallCaution);
-            RaiseLocalEvent(new EventHereticLivingHeartActivate
-            {
-                Target = GetNetEntity(seek.TrackedId),
-                Actor = args.Performer,
-            });
+        RaiseLocalEvent(new EventHereticLivingHeartActivate
+        {
+            Target = GetNetEntity(seek.TrackedId),
+            Actor = args.Performer,
+        });
 
-            seek.Tracking = true;
-            if (_net.IsServer)
-                Dirty(args.Performer, seek);
+        seek.Tracking = true;
+        if (_net.IsServer)
+            Dirty(args.Performer, seek);
 
         args.Handled = true;
     }
@@ -102,13 +102,7 @@ public sealed class SharedMansusMobSystem : EntitySystem
         {
             if (TryComp<PoweredLightComponent>(lookupUid, out var light))
             {
-                _poweredLight.ToggleBlinkingLight(lookupUid, light, true);
-#pragma warning disable CS0618
-                lookupUid.Owner.SpawnTimer(light.GhostBlinkingTime, () =>
-                {
-                    _poweredLight.ToggleBlinkingLight(lookupUid, light, false);
-                });
-#pragma warning restore CS0618
+                _poweredLight.SetBlinking(lookupUid, true);
             }
         }
         args.Handled = true;

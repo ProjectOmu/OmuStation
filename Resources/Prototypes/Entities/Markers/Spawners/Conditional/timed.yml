@@ -11,7 +11,7 @@
         - sprite: Mobs/Species/Human/parts.rsi
           state: full
         - state: ai
-    - type: Timer
+    # - type: Timer # Omu - RT 276.0.6
     - type: TimedSpawner
       prototypes:
         - MobSpirate
@@ -32,7 +32,7 @@
         - sprite: Mobs/Animals/mouse.rsi
           state: icon-2
         - state: timed
-    - type: Timer
+    #- type: Timer # Omu - RT 276.0.6
     - type: TimedSpawner
       prototypes:
         - SpawnMobMouse # Goobstation

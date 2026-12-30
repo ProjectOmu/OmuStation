@@ -10,18 +10,18 @@ namespace Content.Server.NodeContainer.Nodes;
 public partial class DockablePipeNode : PipeNode
 {
 
-    public override IEnumerable<Node> GetReachableNodes(TransformComponent xform,
+    public override IEnumerable<Node> GetReachableNodes(Entity<TransformComponent> xform, // Omu - Wizden compatibility
         EntityQuery<NodeContainerComponent> nodeQuery,
         EntityQuery<TransformComponent> xformQuery,
-        MapGridComponent? grid,
+        Entity<MapGridComponent>? grid, // Omu - Wizden compatibility
         IEntityManager entMan)
     {
-        foreach (var pipe in base.GetReachableNodes(xform, nodeQuery, xformQuery, grid, entMan))
+        foreach (var pipe in base.GetReachableNodes((xform.Owner, xform), nodeQuery, xformQuery, grid, entMan)) // Omu - Wizden compatibility
         {
             yield return pipe;
         }
 
-        if (!xform.Anchored || grid == null)
+        if (!xform.Comp.Anchored || grid == null) // Omu - Wizden compatibility
             yield break;
 
         if (entMan.TryGetComponent(Owner, out DockingComponent? docking)

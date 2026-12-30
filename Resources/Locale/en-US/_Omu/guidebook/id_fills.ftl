@@ -1,0 +1,11 @@
+ntagent_name = Internal Affairs Agent
+slaughterdemon_name = Slaughter Demon
+gangwars_name = Gang Wars
+xenobiology_name = Xenobiology
+slasher_name = Slasher
+corporateagents_name = Corporate Agents
+devil_name = Devil
+devilclauses_name = Devil Clauses
+changelings_name = Changelings
+changelingabilities_name = Changeling Abilities
+bingle_name = Bingle

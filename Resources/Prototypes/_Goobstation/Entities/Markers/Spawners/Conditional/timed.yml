@@ -9,7 +9,7 @@
       - sprite: _Goobstation/Mobs/Xenos/drone.rsi
         state: drone
       - state: ai
-    - type: Timer
+    #- type: Timer # Omu - RT 276.0.6
     - type: TimedSpawner
       prototypes:
       - CMMobXenoDrone

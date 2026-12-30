@@ -356,7 +356,7 @@
   parent: FoodEgg
   suffix: Fertilized, Chicken
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobChicken
@@ -820,7 +820,7 @@
   parent: FoodEgg
   suffix: Fertilized, Duck
   components:
-    - type: Timer
+    #- type: Timer # Omu - RT 276.0.6
     - type: TimedSpawner
       prototypes:
       - MobDuckMallard

@@ -10,6 +10,7 @@ namespace Content.Server.Radiation.Systems;
 // create and update map of radiation blockers
 public partial class RadiationSystem
 {
+    [Dependency] private readonly SharedMapSystem _mapSystem = default!; // Omu RT276.0.6
     private void InitRadBlocking()
     {
         SubscribeLocalEvent<RadiationBlockerComponent, ComponentInit>(OnInit);
@@ -110,7 +111,7 @@ public partial class RadiationSystem
 
         // save resistance into rad protection grid
         var gridId = trs.GridUid.Value;
-        var tilePos = grid.TileIndicesFor(trs.Coordinates);
+        var tilePos = _mapSystem.TileIndicesFor(gridId, grid, trs.Coordinates); // Omu RT276.0.6
         AddToTile(gridId, tilePos, component.RadResistance);
 
         // and remember it as last valid position

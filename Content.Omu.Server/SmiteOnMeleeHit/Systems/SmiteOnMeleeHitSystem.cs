@@ -43,7 +43,7 @@ public sealed class SmiteOnMeleeHit : EntitySystem
                     _thunderstrikeSystem.Smite(hit, true, null, JSTARE); // funny :3
                 else
                 {
-                    EntityManager.SpawnEntity("Ash", Transform(hit).Coordinates);
+                    SpawnAtPosition("Ash", Transform(hit).Coordinates);
                 }
             }
             QueueDel(hit);

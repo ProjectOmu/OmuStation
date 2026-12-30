@@ -187,13 +187,15 @@ public sealed class FootprintSystem : EntitySystem
         if (!_solution.EnsureSolutionEntity(footprint.Value.Owner, FootprintSolution, out _, out var footprintSolution, MaxFootprintVolumeOnTile))
             return;
 
-        var color = solution.Value.Comp.Solution.GetColor(_prototype).WithAlpha((float)volume / (float)(standing ? entity.Comp.MaxFootprintVolume : entity.Comp.MaxBodyprintVolume) / 2f);
+        var soln = solution.Value.Comp.Solution; // Omu - Wizden compatibility
+        var color = soln.GetColor(_prototype).WithAlpha((float)volume / (float)(standing ? entity.Comp.MaxFootprintVolume : entity.Comp.MaxBodyprintVolume) / 2f); // Omu - Wizden compatibility
 
         _solution.TryTransferSolution(footprintSolution.Value, solution.Value.Comp.Solution, volume);
 
         if (footprintSolution.Value.Comp.Solution.Volume >= MaxFootprintVolumeOnTile)
         {
-            var footprintSolutionClone = footprintSolution.Value.Comp.Solution.Clone();
+            var footSoln = footprintSolution.Value.Comp.Solution; // Omu - Wizden compatibility
+            var footprintSolutionClone = footSoln.Clone(); // Omu - Wizden compatibility
 
             Del(footprint);
 

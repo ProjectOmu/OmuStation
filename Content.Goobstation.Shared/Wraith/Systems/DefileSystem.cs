@@ -80,7 +80,8 @@ public sealed class DefileSystem : EntitySystem
         var needed = solComp.Solution.Volume + solution.Volume;
         if (needed > solComp.Solution.MaxVolume)
         {
-            solComp.Solution.MaxVolume = needed;
+            var soln = solComp.Solution; // Omu - Wizden compatibility
+            soln.MaxVolume = needed; // Omu - Wizden compatibility
             Dirty(targetSolution.Value, solComp);
         }
 

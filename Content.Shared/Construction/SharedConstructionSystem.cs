@@ -13,6 +13,7 @@ namespace Content.Shared.Construction
         [Dependency] private readonly IMapManager _mapManager = default!;
         [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
         [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
+        [Dependency] private readonly SharedMapSystem _sharedMap = default!; // Omu RT276.0.6
 
         /// <summary>
         ///     Get predicate for construction obstruction checks.
@@ -22,10 +23,10 @@ namespace Content.Shared.Construction
             if (!canBuildInImpassable)
                 return null;
 
-            if (!_mapManager.TryFindGridAt(coords, out _, out var grid))
+            if (!_mapManager.TryFindGridAt(coords, out var gridUid, out var grid)) // Omu RT276.0.6
                 return null;
 
-            var ignored = grid.GetAnchoredEntities(coords).ToHashSet();
+            var ignored = _sharedMap.GetAnchoredEntities(gridUid, grid, coords).ToHashSet(); // Omu RT276.0.6
             return e => ignored.Contains(e);
         }
 

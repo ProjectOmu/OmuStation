@@ -49,7 +49,8 @@ public sealed class PuddleMetricSystem : ChaosMetricSystem<PuddleMetricComponent
                 continue;
 
             double currentPuddleChaos = 0.0f;
-            var currentPuddleVolume = puddleSolution.Value.Comp.Solution.Volume.Double();
+            var soln = puddleSolution.Value.Comp.Solution; // Omu - Wizden compatibility
+            var currentPuddleVolume = soln.Volume.Double(); // Omu - Wizden compatibility
             totalPuddleVolume += currentPuddleVolume;
 
             foreach (var substance in puddleSolution.Value.Comp.Solution.Contents)

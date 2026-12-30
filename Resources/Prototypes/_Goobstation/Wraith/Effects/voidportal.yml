@@ -57,7 +57,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobSkeletonGoonWraith
@@ -70,7 +70,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobCrunchedWraith
@@ -83,7 +83,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobShadeWraith
@@ -96,7 +96,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobMonstrosityHeadWraith
@@ -109,7 +109,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobMonstrosityBodyWraith
@@ -122,7 +122,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobLionWraith
@@ -135,7 +135,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientRepairBotWraith
@@ -148,7 +148,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientGuardBotWraith
@@ -161,7 +161,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientRobot1Wraith
@@ -174,7 +174,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientRobot2Wraith
@@ -187,7 +187,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientRobot3Wraith
@@ -200,7 +200,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobAncientLegsWraith
@@ -213,7 +213,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobBearGoonWraith
@@ -226,7 +226,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobBrullbarWraith
@@ -239,7 +239,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobBGunbotWraith
@@ -252,7 +252,7 @@
   parent: VoidPortalBase
   name: Harbinger portal
   components:
-  - type: Timer
+  #- type: Timer # Omu - RT 276.0.6
   - type: TimedSpawner
     prototypes:
     - MobNukebotWraith

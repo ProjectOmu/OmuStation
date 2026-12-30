@@ -36,6 +36,7 @@ public sealed partial class NearbyTilesPercentRule : RulesRule
         var transform = entManager.System<SharedTransformSystem>();
         var mapSys = entManager.System<SharedMapSystem>();
         var tileDef = IoCManager.Resolve<ITileDefinitionManager>();
+        var _sharedMap = entManager.System<SharedMapSystem>(); // Omu RT276.0.6
 
         var physicsQuery = entManager.GetEntityQuery<PhysicsComponent>();
         var tileCount = 0;
@@ -47,7 +48,7 @@ public sealed partial class NearbyTilesPercentRule : RulesRule
             // Only consider collidable anchored (for reasons some subfloor stuff has physics but non-collidable)
             if (IgnoreAnchored)
             {
-                var gridEnum = grid.GetAnchoredEntitiesEnumerator(tile.GridIndices);
+                var gridEnum = _sharedMap.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, tile.GridIndices); // Omu RT276.0.6
                 var found = false;
 
                 while (gridEnum.MoveNext(out var ancUid))
