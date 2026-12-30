@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 277.0.0
+  engineVersion: 270.1.13
   forkId: ""
   forkVersion: ""
-  time: 05/22/2026 05:23:12
-  entityCount: 854
+  time: 12/26/2026 23:11:06
+  entityCount: 839
 maps: []
 grids:
 - 1
@@ -67,6 +67,11 @@ entities:
     - type: OccluderTree
     - type: SpreaderGrid
     - type: Shuttle
+      dampingModifiers:
+        Cruise: 0.0075
+        Dampen: 0.25
+        Anchor: 2
+        None: 0.25
       dampingModifier: 0.25
     - type: GridPathfinding
     - type: Gravity
@@ -709,6 +714,9 @@ entities:
     - type: ImplicitRoof
     - type: NavMap
     - type: ExplosionAirtightGrid
+    - type: TileHistory
+      chunkHistory: {}
+    - type: FTLDrive
 - proto: AdvMopItem
   entities:
   - uid: 2
@@ -3958,14 +3966,6 @@ entities:
     - type: Transform
       pos: 8.5,-8.5
       parent: 1
-- proto: GnomePlushie
-  entities:
-  - uid: 495
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -6.5,-8.5
-      parent: 1
 - proto: GoldenBeaker
   entities:
   - uid: 65
@@ -4135,52 +4135,24 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 2.5,-7.5
       parent: 1
-- proto: GunSafe
+- proto: GunSafePistolMk58
   entities:
   - uid: 25
     components:
-    - type: MetaData
-      name: Pistols Safe
     - type: Transform
       pos: -6.5,-4.5
       parent: 1
     - type: AccessReader
-      accessListsOriginal: []
+      accessListsOriginal:
+      - - Armory
       access:
+      - - Armory
+      - - CentCommOffical
       - - CentralCommand
-    - type: EntityStorage
-      air:
-        volume: 200
-        immutable: False
-        temperature: 293.14673
-        moles:
-          Oxygen: 1.734816
-          Nitrogen: 6.5262127
-    - type: ContainerContainer
-      containers:
-        entity_storage: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - 26
-          - 27
-          - 28
-          - 29
-          - 30
-          - 31
-          - 32
-          - 33
-          - 34
-          - 35
-          - 36
-          - 37
-          - 38
-          - 39
-          - 40
-        paper_label: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
+      - - Command
+      - - Deathsquad
+      - - EmergencyResponseTeam
+      - - NanotrasenSpectre
 - proto: Gyroscope
   entities:
   - uid: 529
@@ -4301,90 +4273,6 @@ entities:
     - type: Transform
       pos: -8.629572,-4.2725434
       parent: 1
-- proto: MagazinePistolHighCapacityRubber
-  entities:
-  - uid: 31
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 32
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 33
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 34
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 35
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-- proto: MagazinePistolHighCapacity
-  entities:
-  - uid: 26
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 27
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 28
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 29
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 30
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
 - proto: MagazineRifle
   entities:
   - uid: 300
@@ -4612,6 +4500,14 @@ entities:
     components:
     - type: Transform
       pos: 10.5,-0.5
+      parent: 1
+- proto: PlushieLizardJobHeadofsecurity
+  entities:
+  - uid: 495
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -6.5,-8.5
       parent: 1
 - proto: PowerCellHyper
   entities:
@@ -5631,6 +5527,8 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 11.5,-3.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: WallShuttle
   entities:
   - uid: 664
@@ -6448,48 +6346,6 @@ entities:
       - 787
       - 790
       - 791
-- proto: WeaponPistolMk58
-  entities:
-  - uid: 36
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 37
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 38
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 39
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
-  - uid: 40
-    components:
-    - type: Transform
-      parent: 25
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 25
 - proto: WeaponTurretPointDefense
   entities:
   - uid: 793
