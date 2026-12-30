@@ -34,6 +34,8 @@ public sealed partial class CrewletBrainSystem
         SubscribeLocalEvent<CrewletOwnerComponent, UserInteractUsingEvent>(OnOwnerInteractUsing);
         SubscribeLocalEvent<CrewletOwnerComponent, ContactInteractionEvent>(OnOwnerContact);
         SubscribeLocalEvent<ActivateInWorldEvent>(OnActivateInWorld);
+        SubscribeLocalEvent<UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<BoundUserInterfaceMessageAttempt>(OnOwnerPress);
         SubscribeLocalEvent<CrewletOwnerComponent, DamageChangedEvent>(OnOwnerDamaged);
         SubscribeLocalEvent<CrewletOwnerComponent, DidUnequipEvent>(OnOwnerUnequipped);
         SubscribeLocalEvent<CrewletBrainComponent, CrewletPickpocketDoAfterEvent>(OnPickpocketDoAfter);
@@ -135,6 +137,7 @@ public sealed partial class CrewletBrainSystem
             NoticeCome(ent, args.Message, now);
             NoticeFetch(ent, args.Message, now);
             NoticeStay(ent, args.Message, now);
+            Overhear(ent, args.Message, now);
         }
 
         if (now < ent.Comp.NextNameResponse

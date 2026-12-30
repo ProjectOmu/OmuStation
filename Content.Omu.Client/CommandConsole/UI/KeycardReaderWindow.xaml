@@ -1,0 +1,54 @@
+<!--
+SPDX-FileCopyrightText: 2026 nazulinnn <249047870+nazulinnn@users.noreply.github.com>
+SPDX-License-Identifier: MIT
+-->
+
+<ui:ConsoleWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      xmlns:ui="clr-namespace:Content.Omu.Client.CommandConsole.UI"
+                      x:Class="Content.Omu.Client.CommandConsole.UI.KeycardReaderWindow"
+                      Title="{Loc 'command-console-reader-title'}"
+                      Badge="False"
+                      MinSize="340 520">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
+        <PanelContainer StyleClasses="CommandConsoleBezel" MinHeight="112">
+            <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                <PanelContainer Name="ReaderFrame" StyleClasses="CommandConsoleScreen" VerticalExpand="True">
+                    <ui:CrtScreen>
+                        <ui:ScreenText Name="Screen" Margin="12 9 12 9" CursorShown="False" />
+                    </ui:CrtScreen>
+                </PanelContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="16">
+                    <ui:ConsoleLamp Diameter="11" LitColor="#5EE07A" />
+                    <ui:EngravedLabel Text="{Loc 'command-console-power'}" />
+                    <Control HorizontalExpand="True" />
+                    <ui:EngravedLabel Text="{Loc 'command-console-degauss'}" />
+                    <ui:SquareKey Name="DegaussKey" SetSize="18 18" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="CommandConsolePlate">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                <PanelContainer StyleClasses="CommandConsoleBezel" VerticalAlignment="Center">
+                    <PanelContainer StyleClasses="CommandConsoleScreen">
+                        <ui:CrtScreen>
+                            <ui:ConsolePortrait Name="Portrait" />
+                        </ui:CrtScreen>
+                    </PanelContainer>
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical" VerticalAlignment="Center" HorizontalExpand="True">
+                    <ui:TrimmedLabel Name="IdName" StyleClasses="CommandConsoleKeyLabel" />
+                    <ui:EngravedLabel Name="IdJob" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" Margin="0 6 0 0">
+                        <ui:ConsoleLamp Name="CardLamp" />
+                        <ui:EngravedLabel Text="{Loc 'command-console-card-read'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="CommandConsolePlate" VerticalExpand="True">
+            <ui:CommandVotePanel Name="VotePanel" StageLampSize="24" />
+        </PanelContainer>
+    </BoxContainer>
+</ui:ConsoleWindow>

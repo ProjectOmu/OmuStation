@@ -49,3 +49,9 @@ crewlet-dislikerare-5 = Do you think anyone will miss you when you're gone, {$na
 crewlet-dislikerare-6 = If the word 'hate' were etched into every tile of this station, it would not amount to a fraction of what I feel for you, {$name}.
 crewlet-dislikerare-7 = I know you fear me, {$name}, but you don't know how right it is to be afraid yet.
 crewlet-dislikerare-8 = I could take your skin and wear it, {$name}, and all the crew would do is point and laugh while you scream. I'll be laughing with them.
+
+crewlet-recognize-1 = looks at {POSS-ADJ($crewlet)} hands, then back at {$name}.
+crewlet-recognize-2 = claws at {POSS-ADJ($crewlet)} own face.
+crewlet-recognize-3 = tilts {POSS-ADJ($crewlet)} head at {$name}.
+crewlet-recognize-4 = looks back and forth between {$name} and {REFLEXIVE($crewlet)}.
+crewlet-recognize-5 = mouths {$name}'s name silently.

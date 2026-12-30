@@ -365,12 +365,12 @@
   parent: ClothingHandsBase
   id: ClothingHandsGlovesFingerlessInsulated
   name: fingerless insulated gloves
-  description: Insulated gloves resistant to shocks, or at least they used to.
+  description: These gloves would protect the wearer from electric shocks... if the fingers were covered. # Omu
   components:
   - type: Sprite
-    sprite: Clothing/Hands/Gloves/fingerlessinsuls.rsi
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_fingerless.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Hands/Gloves/fingerlessinsuls.rsi
+    sprite: _Omu/Clothing/Hands/Gloves/insuls_fingerless.rsi # Omu
   - type: Fiber
     fiberMaterial: fibers-insulative
     fiberColor: fibers-yellow
