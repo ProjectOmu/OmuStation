@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using System.Linq;
 using System.Numerics;
 using Content.Client.Administration.Managers;
@@ -37,7 +35,7 @@ using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 
 namespace Content.Client.Mapping;
 
-public sealed class MappingState : GameplayStateBase
+public sealed partial class MappingState : GameplayStateBase
 {
     #if !FULL_RELEASE
     [Dependency] private IClientAdminManager _admin = default!;
@@ -210,8 +208,8 @@ public sealed class MappingState : GameplayStateBase
         _entityMenuController = UserInterfaceManager.GetUIController<EntityMenuUIController>();
 
         _decal = _entityManager.System<DecalPlacementSystem>();
-        _sprite = _entityManager.System<SpriteSystem>();
         _maps = _entityManager.System<MapSystem>();
+        _sprite = _entityManager.System<SpriteSystem>();
         _transform = _entityManager.System<TransformSystem>();
         _verbs = _entityManager.System<VerbSystem>();
         ReloadPrototypes();
@@ -281,12 +279,11 @@ public sealed class MappingState : GameplayStateBase
     private MappingPrototype? Register<T>(T? prototype, string id, MappingPrototype topLevel) where T : class, IPrototype, IInheritingPrototype
     {
         {
-            if (prototype == null &&
-                _prototypeManager.TryIndex(id, out prototype) &&
+            if (_prototypeManager.TryIndex(id, out prototype) &&
                 prototype is EntityPrototype entity)
             {
                 if (entity.HideSpawnMenu || entity.Abstract)
-                    prototype = null;
+                    return null;
             }
         }
 
@@ -426,10 +423,20 @@ public sealed class MappingState : GameplayStateBase
         var matches = new List<MappingPrototype>();
         foreach (var prototype in _allPrototypes)
         {
+            if (prototype.Prototype == null)
+                continue;
+
             if (prototype.Name.Contains(args.Text, OrdinalIgnoreCase))
+            {
                 matches.Add(prototype);
+            }
+            else if (prototype.Prototype.ID.Contains(args.Text, OrdinalIgnoreCase))
+            {
+                matches.Add(prototype);
+            }
         }
 
+        matches = matches.Distinct().ToList();
         matches.Sort(static (a, b) => string.Compare(a.Name, b.Name, OrdinalIgnoreCase));
 
         Screen.Prototypes.PrototypeList.Visible = false;
@@ -753,12 +760,13 @@ public sealed class MappingState : GameplayStateBase
     {
 #if FULL_RELEASE
         return false;
-#endif
+#else
         if (!_admin.IsAdmin(true) || !_admin.HasFlag(AdminFlags.Host))
             return false;
 
         SaveMap();
         return true;
+#endif
     }
 
     private bool HandleEnablePick(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
