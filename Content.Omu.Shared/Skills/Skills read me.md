@@ -1,6 +1,6 @@
 ## Skill System Read me
 
-# Summery
+# Summary
 
 The Skill system operates unlike msot systems where it stores most of its variables in the mind of the user and not the body, this is done to ensure that skill are not lost while character integrity is maintaned.
 
@@ -13,4 +13,4 @@ these functions have a override for a batch setting of skills, this is generally
 
 # Command Skill
 
-The command skill applies a AOE effect, this is slated for a rework as currently changing the values is tied to the mobbase body and not the mind and the body is the source of the AOE, while skills re stored else where. This will be refactored in the future.
+The command skill applies an AOE effect, this is slated for a rework as currently changing the values is tied to the mobbase body and not the mind and the body is the source of the AOE, while skills are stored else where. This will be refactored in the future.
