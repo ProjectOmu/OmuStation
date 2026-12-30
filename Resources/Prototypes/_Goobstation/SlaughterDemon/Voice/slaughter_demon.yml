@@ -10,5 +10,10 @@
   sounds:
     Laugh:
       collection: demonLaugh
+    # OMU START
     Scream:
-      path: /Audio/_Goobstation/SlaughterDemon/demon_scream.ogg
+      collection: XenoEchoRoar
+      params:
+        maxDistance: 30
+        pitch: 0.75
+    # OMU END
