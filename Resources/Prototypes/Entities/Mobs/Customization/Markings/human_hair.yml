@@ -1299,9 +1299,16 @@
   id: HumanHairUnkept
   bodyPart: Hair
   markingCategory: Hair
+  layering: # Omu - split hair into front and back layers to prevent clipping
+    unkept_back: Chest
+    unkept_front: Hair
+  colorLinks:
+    unkept_back: unkept_front
   sprites:
-    - sprite: Mobs/Customization/human_hair.rsi
-      state: unkept
+    - sprite: _Omu/Mobs/Customization/human_hair.rsi
+      state: unkept_front
+    - sprite: _Omu/Mobs/Customization/human_hair.rsi
+      state: unkept_back # Omu end
 - type: marking
   id: HumanHairUpdo
   bodyPart: Hair

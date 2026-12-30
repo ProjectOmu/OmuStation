@@ -348,3 +348,28 @@
     Telecrystal: 15
   categories:
   - UplinkSkills
+
+- type: listing
+  id: UplinkWehHewChair
+  name: uplink-WehHewChair-name
+  description: uplink-WehHewChair-desc
+  productEntity: CrateWehHewChairBundle
+  cost:
+    Telecrystal: 30
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWehHewChairMulti
+  name: uplink-WehHewChairMulti-name
+  description: uplink-WehHewChairMulti-desc
+  productEntity: CrateWehHewChairMultiBundle
+  cost:
+    Telecrystal: 40
+  categories:
+  - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink

@@ -16,6 +16,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Movement.Pulling.Events;
+using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Configuration;
@@ -29,6 +30,7 @@ public sealed class SkillSystem : SharedSkillSystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly SharedJobSystem _jobs = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly FixtureSystem _fixtures = default!;
 
     private bool _skill_system_effect_toggle = true;
@@ -132,10 +134,16 @@ public sealed class SkillSystem : SharedSkillSystem
         }
 
         if (!learned)
+        {
+            _popup.PopupEntity(Loc.GetString("skill-trainer-failure"), args.User, args.User, PopupType.SmallCaution);
             return;
+        }
+
+        _popup.PopupEntity(Loc.GetString("skill-trainer-success"), args.User, args.User, PopupType.Small);
 
         args.Handled = true;
         UpdateSkills((mind, holder));
+
         if (ent.Comp.DestroyAfterUse)
             QueueDel(ent);
     }
