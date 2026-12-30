@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseGameRule
+  id: SlaughterDemonSummonRedChapel
+  components:
+  - type: AntagSpawner
+    prototype: BaseMobSlaughterDemon
+  - type: AntagSelection
+    agentName: slaughter-round-end-agent-name
+    definitions:
+    - spawnerPrototype: SpawnPointGhostSlaughterDemon
+      min: 1
+      max: 1
+      pickPlayer: false
+      mindRoles:
+      - MindRoleSlaughterDemon
+      briefing:
+        text: slaughter-red-chapel-role-greeting
+        color: Red
+      components:
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSlaughterTitle
+        - NamesSlaughter
+        nameFormat: name-format-slaughter
+  - type: AntagRandomSpawn
+  - type: AntagObjectives
+    objectives:
+      - SlaughterKillEveryoneObjective
+      - RedChapelPactObjective

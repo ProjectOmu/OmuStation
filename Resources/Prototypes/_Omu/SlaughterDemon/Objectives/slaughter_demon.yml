@@ -1,0 +1,11 @@
+- type: entity
+  parent: SlaughterFluffBaseObjective
+  id: RedChapelPactObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: Fluids/tomato_splat.rsi
+      state: puddle-2
+  - type: SlaughterBaseObjective
+    title: objective-red-chapel-pact-title
+    description: objective-red-chapel-pact-description

@@ -403,6 +403,9 @@ uplink-necronomicon-desc = An unholy book capable of summoning a demonic familia
 uplink-holy-hand-grenade-name = Holy Hand Grenade
 uplink-holy-hand-grenade-desc = O Lord, bless this thy hand grenade, that with it thou mayst blow thine enemies to tiny bits, in thy mercy.
 
+uplink-unholy-ritual-bundle-name = Rite of the Red Chapel
+uplink-unholy-ritual-bundle-desc = A Syndicate duffel packed with four Unholy Hand Grenades, three spillable 200u blood jugs, and a vial that summons a Slaughter Demon when broken. The demon is not bound to your will and may attack you if it deems you no longer useful.
+
 uplink-revolver-cap-gun-fake-name = Fake Cap Gun
 uplink-revolver-cap-gun-fake-desc = Fool your enemy! It can use both cap and magnum bullets. Comes loaded with magnum bullets.
 

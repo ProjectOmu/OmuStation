@@ -2256,6 +2256,21 @@
 
 
 - type: listing
+  id: uplinkUnholyRitualBundle
+  name: uplink-unholy-ritual-bundle-name
+  description: uplink-unholy-ritual-bundle-desc
+  productEntity: ClothingBackpackDuffelSyndicateUnholyRitual
+  cost:
+    Telecrystal: 80
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Chaplain
+
+
+- type: listing
   id: uplinkRevolverCapGunFake
   name: uplink-revolver-cap-gun-fake-name
   description: uplink-revolver-cap-gun-fake-desc
