@@ -351,8 +351,8 @@
     Medical: 6
     ToolSkill: 4
     Endurance: 6
-  specialties: [ Combat, Endurance ]
-  ignoredHyperspecialisation: [ Medical, ToolSkill ]
+  specialties: [ Medical, Endurance ]
+  ignoredHyperspecialisation: [ Combat, ToolSkill ]
   departments: [ CentralCommand, Command ]
   commands: [ CentralCommand ]
 
