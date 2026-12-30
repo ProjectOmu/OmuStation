@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelFraming
+  suffix: Framing
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClawMachineFlatPackRune
+      amount: 2
+    - id: ChemFerrochromicAcid
+      amount: 4
