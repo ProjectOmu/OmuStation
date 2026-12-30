@@ -1,0 +1,125 @@
+- type: entity
+  id: BloodGlob
+  hideSpawnMenu: true
+  parent: BaseItem
+  name: blood glob
+  description: A flying glob of blood.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Goobstation/Wizard/Effects/blood.rsi
+    state: blood
+    scale: 2, 2
+  - type: SolutionContainerManager
+    solutions:
+      blood:
+        maxVol: 100
+        reagents:
+        - ReagentId: Blood
+          Quantity: 100
+  - type: Spillable
+    solution: blood
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+  - type: Damageable
+    damageContainer: Biological
+  - type: Destructible #The blood globs spread out and burst, releasing a more randomized blood pool
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:SpillBehavior { }
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: UnholyGrenadeMist
+  categories: [ HideSpawnMenu ]
+  parent: BaseFoam
+  name: red mist
+  components:
+  - type: Sprite
+    sprite: Effects/atmospherics.rsi
+    state: water_vapor
+    color: "#FFB6C140"
+
+- type: entity
+  name: unholy hand grenade
+  description: A profane artifact that bursts open dispersing a red mist of blood, organs, and limbs to entice a demon.
+  parent: [GrenadeBase, BaseSyndicateContraband]
+  id: UnholyHandGrenade
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Grenades/unholyhandgrenade.rsi
+  - type: SpawnOnTrigger
+    keysIn:
+    - timer
+    proto: PuddleBloodOcean
+    useMapCoords: true
+  - type: SmokeOnTrigger
+    keysIn:
+    - timer
+    duration: 6
+    spreadAmount: 80
+    smokePrototype: UnholyGrenadeMist
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound:
+      path: /Audio/_Goobstation/Heretic/blood3.ogg
+      params:
+        volume: 6
+    positional: true
+  - type: ContainerContainer
+    containers:
+      cluster-payload: !type:Container
+  - type: ScatteringGrenade
+    randomAngle: true
+    randomDistance: true
+    randomThrowDistanceMin: 1
+    randomThrowDistanceMax: 5
+    velocity: 8
+  - type: EntityTableContainerFill
+    containers:
+      cluster-payload: !type:AllSelector
+        children:
+        - !type:GroupSelector
+          rolls: 10
+          children:
+          - id: OrganHumanTongue
+          - id: OrganHumanAppendix
+          - id: OrganHumanEars
+          - id: OrganHumanLungs
+          - id: OrganHumanHeart
+          - id: OrganHumanStomach
+          - id: OrganHumanLiver
+          - id: OrganHumanKidneys
+          - id: LeftArmHuman
+          - id: RightArmHuman
+          - id: LeftLegHuman
+          - id: RightLegHuman
+          - id: LeftHandHuman
+          - id: RightHandHuman
+          - id: LeftFootHuman
+          - id: RightFootHuman
+        - id: BloodGlob
+          amount: 8
+  - type: TimerTrigger
+    delay: 3
+  - type: AddComponentsOnTrigger
+    keysIn:
+    - trigger
+    triggerOnce: true
+    components:
+    - type: PointLight
+      color: "#8B0000"
+      radius: 7
+      energy: 3
+      netsync: false
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/_Omu/Effects/hellelujah.ogg #Reversed and slowed version of hallelujah
