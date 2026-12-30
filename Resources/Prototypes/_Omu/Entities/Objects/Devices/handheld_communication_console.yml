@@ -5,10 +5,10 @@
   parent: [BaseItem, BaseGrandTheftContraband]
   components:
     - type: Sprite
-      sprite: _Omu/Objects/Devices/tablets.rsi
+      sprite: _Omu/Objects/Devices/commandtablets.rsi
       layers:
-        - state: tablet
-        - state: capcoms
+        - state: commandtablet-base
+        - state: commandtablet-overlay
           shader: unshaded
     - type: ActivatableUI
       inHandsOnly: true
@@ -43,10 +43,10 @@
   parent: [BaseItem, BaseCentcommContraband]
   components:
     - type: Sprite
-      sprite: _Omu/Objects/Devices/tablets.rsi
+      sprite: _Omu/Objects/Devices/commandtablets.rsi
       layers:
-        - state: tablet
-        - state: centcomsconsole
+        - state: centcommtablet-base
+        - state: commandtablet-overlay
           shader: unshaded
     - type: ActivatableUI
       inHandsOnly: true

@@ -44,7 +44,7 @@
   description: This chair makes you go weh!
   components:
   - type: Sprite
-    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    sprite: _Omu/Structures/Furniture/weh_chair.rsi
     layers:
     - state: lizard_chair
       map: ["unfoldedLayer"]
@@ -53,7 +53,7 @@
       visible: false
   - type: Item
     storedSprite:
-      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      sprite: _Omu/Structures/Furniture/weh_chair.rsi
       state: lizard_chair_storage
   - type: Construction
     graph: folding
@@ -76,7 +76,7 @@
   description: convenient and compact ladder, popular among short people in order to reach higher places.
   components:
   - type: Sprite
-    sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+    sprite: _Omu/Structures/Furniture/step_ladder.rsi
     layers:
     - state: step_ladder
       map: ["unfoldedLayer"]
@@ -87,7 +87,7 @@
     shape:
     - 0,0,2,0 #it's a smaller folding chair.
     storedSprite:
-      sprite: _Omu/Structures/Furniture/folding_chairs.rsi
+      sprite: _Omu/Structures/Furniture/step_ladder.rsi
       state: step_ladder_storage
   - type: Construction
     graph: folding

@@ -87,9 +87,9 @@
   description: Can hold various things.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/utility.rsi
+    sprite: _Omu/Clothing/Belt/utility.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Belt/utility.rsi
+    sprite: _Omu/Clothing/Belt/utility.rsi # Omu
   - type: Tag
     tags:
     - UtilityBelt
@@ -102,9 +102,9 @@
   description: Holds tools, looks snazzy.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/ce.rsi
+    sprite: _Omu/Clothing/Belt/ce.rsi # Omu
   - type: Clothing
-    sprite: Clothing/Belt/ce.rsi
+    sprite: _Omu/Clothing/Belt/ce.rsi # Omu
   - type: Storage
     grid:
     - 0,0,9,1

@@ -73,6 +73,9 @@ public abstract class SharedSkillSystem : EntitySystem
         if (args.Gun.Comp.Holder is not { } holder || !MindSystem.TryGetMind(holder, out var mind, out _))
             return;
 
+        if (!HasComp<SkillHolderComponent>(mind))
+            return; // If they don't have skill holder, don't take it into account; Awebo
+
         var spread = GetModifier(ent.Comp.Modifiers, GetLevel(mind, ent.Comp.Skills))
             / GetCommandBonus(holder, mind);
         args.MinAngle *= spread;

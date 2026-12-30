@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Server.Humanoid.Components;
 using Content.Server.RandomMetadata;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Humanoid.Systems;
@@ -41,7 +43,7 @@ public sealed class RandomHumanoidSystem : EntitySystem
             throw new ArgumentException("Could not get random humanoid settings");
 
         var profile = prototype.SpeciesWhitelist != null
-            ? HumanoidCharacterProfile.RandomWithSpecies(prototype.SpeciesWhitelist)
+            ? HumanoidCharacterProfile.RandomWithSpecies(IoCManager.Resolve<IRobustRandom>().Pick(prototype.SpeciesWhitelist.ToArray())) // Omu whitelist as hashset
             : HumanoidCharacterProfile.Random(prototype.SpeciesBlacklist); // Goob edit
         var speciesProto = _prototypeManager.Index<SpeciesPrototype>(profile.Species);
         var humanoid = EntityManager.CreateEntityUninitialized(speciesProto.Prototype, coordinates);

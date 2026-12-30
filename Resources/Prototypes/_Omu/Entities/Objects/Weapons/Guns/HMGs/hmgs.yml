@@ -10,4 +10,24 @@
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
-        ents: []  
+        ents: []
+
+- type: entity
+  name: foam minigun
+  id: WeaponFoamMinigunDespawn
+  suffix: Despawn
+  parent: [ WeaponFoamMinigun ]
+  components:
+  - type: BallisticAmmoProvider
+    proto: BulletFoamDespawn
+    capacity: 1000
+
+- type: entity
+  name: foam minigun
+  id: WeaponFoamMinigunDespawnFast
+  suffix: Despawn, Fast
+  parent: [ WeaponFoamMinigun ]
+  components:
+  - type: BallisticAmmoProvider
+    proto: BulletFoamDespawnFast
+    capacity: 1000
