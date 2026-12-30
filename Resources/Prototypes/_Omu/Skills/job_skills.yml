@@ -17,7 +17,7 @@
     Command: 2
   specialties: [ Command, Cargo ]
   departments: [ Cargo, Command, Crew ]
-  commands: [ Cargo ]
+  commands: [ Cargo, CommandAide ]
 
 - type: jobSkills
   id: SalvageSpecialist
@@ -152,7 +152,7 @@
     Medical: 2
   specialties: [ Command ]
   departments: [ Command, Crew ]
-  commands: [ Crew ]
+  commands: [ Crew, CommandAide ]
 
 - type: jobSkills
   id: HeadOfPersonnel
@@ -165,7 +165,7 @@
     Medical: 1
   specialties: [ Command ]
   departments: [ Command, Crew ]
-  commands: [ Crew ]
+  commands: [ Crew, CommandAide ]
 
 - type: jobSkills
   id: EngineeringStaff
@@ -209,7 +209,7 @@
     Medical: 3
   specialties: [ Command, Medical ]
   departments: [ Command, Crew, Medical ]
-  commands: [ Medical ]
+  commands: [ Medical, CommandAide ]
 
 - type: jobSkills
   id: StationAi
@@ -246,7 +246,7 @@
     Command: 2
   specialties: [ Engineering, Command ]
   departments: [ Command, Crew, Science ]
-  commands: [ Science, Silicon ]
+  commands: [ Science, Silicon, CommandAide ]
 
 - type: jobSkills
   id: SecurityStaff
@@ -265,7 +265,7 @@
     Command: 2
   specialties: [ Combat, Command ]
   departments: [ Command, Crew, Security ]
-  commands: [ Security ]
+  commands: [ Security, CommandAide ]
 
 - type: jobSkills
   id: Warden
@@ -282,8 +282,8 @@
   jobs: [ AdministrativeAssistant ]
   skills:
     Command: 2
-  departments: [ Command, Crew ]
-  commands: [ Command ]
+  departments: [ Command, Crew, CommandAide ]
+  commands: [ Command, CommandAide ] 
 
 - type: jobSkills
   id: Roboticist
