@@ -382,11 +382,71 @@
   name: atmos fire helmet
   description: An atmos fire helmet, able to keep the user cool in any situation.
   components:
+  # Omu start - New textures and emissives
   - type: Sprite
-    sprite: Clothing/Head/Helmets/atmos_firehelmet.rsi
+    sprite: _Omu/Clothing/Head/Helmets/atmos_firehelmet.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+    - state: icon-flash
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: HandheldLight
+    addPrefix: false
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET-light
+        shader: unshaded
+      head-vulpkanin:
+      - state: equipped-HELMET-light # same position
+        shader: unshaded
+      head-reptilian:
+      - state: equipped-HELMET-light # same position
+        shader: unshaded
+      head-vox:
+      - state: equipped-HELMET-light-vox
+        shader: unshaded
+      head-hydrakin:
+      - state: equipped-HELMET-light-hydrakin # identical to vox but emissives break if i dont do this
+        shader: unshaded
   - type: Clothing
-    sprite: Clothing/Head/Helmets/atmos_firehelmet.rsi
     quickEquip: true
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshaded
+        shader: unshaded
+      - state: equipped-HELMET-unshaded
+        shader: shaded
+      head-vulpkanin:
+      - state: equipped-HELMET-vulpkanin
+      - state: equipped-HELMET-unshaded # same position
+        shader: unshaded
+      - state: equipped-HELMET-unshaded
+        shader: shaded
+      head-reptilian:
+      - state: equipped-HELMET-reptilian
+      - state: equipped-HELMET-unshaded # same position
+        shader: unshaded
+      - state: equipped-HELMET-unshaded
+        shader: shaded
+      head-vox:
+      - state: equipped-HELMET-vox
+      - state: equipped-HELMET-unshaded-vox
+        shader: unshaded
+      - state: equipped-HELMET-unshaded-vox
+        shader: shaded
+      head-hydrakin:
+      - state: equipped-HELMET-hydrakin
+      - state: equipped-HELMET-unshaded-hydrakin # identical to vox but emissives break if i dont do this
+        shader: unshaded
+      - state: equipped-HELMET-unshaded-hydrakin
+        shader: shaded
+  # Omu end
   - type: IngestionBlocker
   - type: TemperatureProtection
     heatingCoefficient: 0.3
@@ -403,7 +463,7 @@
     tags:
     - WhitelistChameleon
     - FireHelmet
-    - CorgiWearable
+    #- CorgiWearable # Omu
   - type: HideLayerClothing # Goobstation Start
     layers:
       Hair: HEAD
