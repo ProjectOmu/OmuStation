@@ -137,7 +137,7 @@
 #Omu start
 - type: entity
   name: welding tool
-  parent: [ WelderBase, BaseToolSkill ]
+  parent: [ WelderBase, BaseToolSkill ] #omu
   id: Welder
   description: "Melts anything as long as it's fueled, don't forget your eye protection!"
 #Omu end
