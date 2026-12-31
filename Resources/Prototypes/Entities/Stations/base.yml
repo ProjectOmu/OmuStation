@@ -48,6 +48,7 @@
   abstract: true
   components:
     - type: StationArrivals
+      shuttlePath: /Maps/_Omu/Shuttles/arrivals.yml # Omu - Arrivals Winterdrobe
 
 - type: entity
   id: BaseStationGateway

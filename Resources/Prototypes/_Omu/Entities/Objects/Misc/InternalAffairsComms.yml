@@ -45,9 +45,12 @@
   parent: DeathRattleImplant
   id: DeathRattleImplantInternalAffairs
   name: internal affairs death rattle implant
-  description: This implant will inform the Internal Affairs radio channel should the user fall into critical condition or die.
+  description: This implant will inform the Internal Affairs radio channel should the user die.
   categories: [ HideSpawnMenu ]
   components:
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
   - type: RattleOnTrigger
     radioChannel: InternalAffairs
 
@@ -58,3 +61,11 @@
   components:
   - type: Implanter
     implant: DeathRattleImplantInternalAffairs
+
+- type: entity
+  parent: NutrimentPumpImplant
+  id: NutrimentPumpImplantInternalAffairs
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    permanent: true
