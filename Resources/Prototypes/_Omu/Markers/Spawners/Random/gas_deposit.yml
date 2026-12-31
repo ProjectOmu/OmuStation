@@ -32,6 +32,12 @@
     - id: GasDepositAirVerySmall
     - id: GasDepositMuddleEvenVerySmall
     - id: GasDepositMuddlePlasmaVerySmall
+    - id: GasDepositBZVerySmall
+    - id: GasDepositTritiumVerySmall
+    - id: GasDepositPluoxiumVerySmall
+    - id: GasDepositFrezonVerySmall
+    - id: GasDepositNitriumVerySmall
+    - id: GasDepositHealiumVerySmall
       weight: 0.5 # rare
 
 - type: entityTable
@@ -48,6 +54,12 @@
     - id: GasDepositAirSmall
     - id: GasDepositMuddleEvenSmall
     - id: GasDepositMuddlePlasmaSmall
+    - id: GasDepositBZSmall
+    - id: GasDepositTritiumSmall
+    - id: GasDepositPluoxiumSmall
+    - id: GasDepositFrezonSmall
+    - id: GasDepositNitriumSmall
+    - id: GasDepositHealiumSmall
       weight: 0.5 # rare
 
 - type: entityTable
@@ -64,6 +76,12 @@
     - id: GasDepositAir
     - id: GasDepositMuddleEven
     - id: GasDepositMuddlePlasma
+    - id: GasDepositBZ
+    - id: GasDepositTritium
+    - id: GasDepositPluoxium
+    - id: GasDepositFrezon
+    - id: GasDepositNitrium
+    - id: GasDepositHealium
       weight: 0.5 # rare
 
 - type: entityTable
@@ -80,6 +98,12 @@
     - id: GasDepositAirLarge
     - id: GasDepositMuddleEvenLarge
     - id: GasDepositMuddlePlasmaLarge
+    - id: GasDepositBZLarge
+    - id: GasDepositTritiumLarge
+    - id: GasDepositPluoxiumLarge
+    - id: GasDepositFrezonLarge
+    - id: GasDepositNitriumLarge
+    - id: GasDepositHealiumLarge
       weight: 0.5 # rare
 
 - type: entityTable
@@ -96,4 +120,10 @@
     - id: GasDepositAirVeryLarge
     - id: GasDepositMuddleEvenVeryLarge
     - id: GasDepositMuddlePlasmaVeryLarge
+    - id: GasDepositBZVeryLarge
+    - id: GasDepositTritiumVeryLarge
+    - id: GasDepositPluoxiumVeryLarge
+    - id: GasDepositFrezonVeryLarge
+    - id: GasDepositNitriumVeryLarge
+    - id: GasDepositHealiumVeryLarge
       weight: 0.5 # rare
