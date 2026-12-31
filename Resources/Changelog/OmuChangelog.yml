@@ -11542,3 +11542,54 @@ Entries:
         "disruption". Try making maints deathtraps!
   id: 1470
   time: '2026-12-30T18:03:18.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Tweak
+      message: The combat skill no longer influences minimum recoil angle
+    - type: Tweak
+      message: The combat skill has been split into marksmanship and endurance
+    - type: Tweak
+      message: The engineering skill has been replaced with tool skill
+    - type: Add
+      message: >-
+        RCD and RPDs now have their own unique skill which is only afforded to
+        the engineering department, this will be updated later to include the
+        construction of walls, pipes and similar
+    - type: Tweak
+      message: >-
+        RCDs and RPD construction / deconstruction speeds now scale with their
+        skill
+    - type: Tweak
+      message: >-
+        all tools that have a property (e.g "Can be used for Welding") now scale
+        with the tool skill
+    - type: Add
+      message: weapon recoil now is influenced by the skills system
+    - type: Tweak
+      message: >-
+        Skills rewarded for jobs are now doubled, skill speed has been adjusted
+        for this
+    - type: Fix
+      message: The command skill no longer applies to yourself
+    - type: Add
+      message: Added the janitorial skill
+    - type: Tweak
+      message: 'Reduced the price of the skill trainers in the traitor uplink '
+    - type: Tweak
+      message: >-
+        Cawtism has been replaced with Hyperfixation, is no longer harpy
+        exclusive and is a 0 cost trait
+    - type: Fix
+      message: >-
+        hard requirements to use specific guns now work (currently unused
+        feature)
+    - type: Add
+      message: Added the setskill command, for admins
+    - type: Tweak
+      message: Warden now has marksmanship 5 and endurance 3
+    - type: Tweak
+      message: BSO now has marksmanship 5, endurance 6, medical 6, tools 4
+    - type: Tweak
+      message: defibrilators now scale with medical skill
+  id: 1471
+  time: '2026-12-31T01:55:32.0000000+00:00'
