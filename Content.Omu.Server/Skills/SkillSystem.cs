@@ -35,7 +35,8 @@ public sealed class SkillSystem : SharedSkillSystem
 
     private bool _skill_system_effect_toggle = true;
     private static readonly ProtoId<SkillPrototype> AntagSkill = "Combat";
-    private const int AntagSkillBonus = 2;
+    private static readonly ProtoId<SkillPrototype> AntagEnduranceSkill = "Endurance";
+    private const int AntagSkillBonus = 4;
     private const string HaulingFixture = "skill-hauling";
 
     public override void Initialize()
@@ -114,6 +115,7 @@ public sealed class SkillSystem : SharedSkillSystem
 
         var holder = EnsureComp<SkillHolderComponent>(mind);
         holder.Skills[AntagSkill] = holder.Skills.GetValueOrDefault(AntagSkill) + AntagSkillBonus;
+        holder.Skills[AntagEnduranceSkill] = holder.Skills.GetValueOrDefault(AntagEnduranceSkill) + AntagSkillBonus;
         UpdateSkills((mind, holder));
     }
     private void OnHyperSpecialisationStartup(Entity<SkillHyperspecialisationTraitComponent> ent, ref ComponentStartup args)
