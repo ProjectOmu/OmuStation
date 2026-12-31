@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: ThermobaricGasRelease
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TriggerOnSpawn
+  - type: ReleaseGasOnTrigger
+    air:
+      volume: 1000
+      moles:
+        Oxygen: 2520
+        Nitrogen: 9480
+      temperature: 1400
+  - type: TimedDespawn
+    lifetime: 2
