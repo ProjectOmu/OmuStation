@@ -22,7 +22,7 @@ public sealed partial class SkillBodyComponent : Component
     public float StaminaMultiplier = 1f;
 
     [DataField]
-    public HashSet<ProtoId<SkillPrototype>> CommandSkills = new();
+    public HashSet<ProtoId<SkillPrototype>> CommandSkills = new();//TODO refactor this for refried this will break
 
     [DataField]
     public SortedDictionary<int, float> CommandModifiers = new();

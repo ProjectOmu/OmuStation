@@ -20,10 +20,20 @@ public sealed partial class JobSkillsPrototype : IPrototype
 
     [DataField]
     public HashSet<ProtoId<SkillPrototype>> Specialties = new();
+    /// <summary>
+    /// These skills get ignored for hyper specilisation
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<SkillPrototype>> IgnoredHyperspecialisation = new();
 
     [DataField]
     public HashSet<ProtoId<SkillDepartmentPrototype>> Departments = new();
 
     [DataField]
     public HashSet<ProtoId<SkillDepartmentPrototype>> Commands = new();
+    /// <summary>
+    /// Disables background skill
+    /// </summary>
+    [DataField]
+    public bool NoBackgroundSkillBonus = false;
 }
