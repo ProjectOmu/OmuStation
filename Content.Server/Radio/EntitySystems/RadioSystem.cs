@@ -117,7 +117,8 @@ public sealed partial class RadioSystem : EntitySystem
         RadioChannelPrototype channel,
         EntityUid radioSource,
         LanguagePrototype? language = null,
-        bool escapeMarkup = true)
+        bool escapeMarkup = true,
+        string? senderName = null) // omu - For the Snails
     {
         // Einstein Engines - Language begin
         if (language == null)
@@ -144,7 +145,16 @@ public sealed partial class RadioSystem : EntitySystem
             jobName = iconEvent.JobName;
         }
 
-        var name = evt.VoiceName;
+        //omu start
+        var name = senderName ?? evt.VoiceName; // omu - Snails
+
+        if (senderName != null) // Omu -- If a custom Name override is set dont show the job icon
+        {
+            jobIcon = null;
+            jobName = null;
+        }
+        // omu end
+
         name = FormattedMessage.EscapeText(name);
 
         SpeechVerbPrototype speech;

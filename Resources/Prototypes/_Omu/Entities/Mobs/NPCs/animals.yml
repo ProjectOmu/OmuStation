@@ -135,3 +135,38 @@
     radius: 1.2
     energy: 2
     color: "#4faffb"
+
+- type: entity
+  id: MobSnailInternalAffairsSpy
+  suffix: Spy, Internal Affairs
+  parent: MobSnailSpeed
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    name: ghost-role-information-internal-affairs-snail-name
+    description: ghost-role-information-internal-affairs-snail-description
+    rules: ghost-role-information-familiar-rules
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    raffle:
+      settings: default
+  - type: RadioMicrophone
+    broadcastChannel: InternalAffairs
+    listenRange: 2
+    enabled: true
+    toggleOnInteract: false
+    unobstructedRequired: true
+    hidden: true
+    deathToggle: true
+  - type: AutoImplant
+    implants: [ RadioImplantInternalAffairs, NutrimentPumpImplantInternalAffairs, DeathRattleImplantInternalAffairs, StypticStimulatorImplant ]
+  - type: NightVision
+  - type: ShowJobIcons
+  - type: FlashImmunity
+    showInExamine: false
+  - type: HiddenMicrophoneToggle
+  - type: RadioPing
+  - type: ProtectedFromStepTriggers # Freya taught them to sneak really well
