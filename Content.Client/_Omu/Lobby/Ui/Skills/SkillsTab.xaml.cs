@@ -24,6 +24,7 @@ public sealed partial class SkillsTab : BoxContainer
     private readonly IPrototypeManager _prototypeManager;
     private readonly List<SkillRow> _rows = new();
     private readonly int _points;
+    private readonly int _maxPointsInSkill;
     private List<ProtoId<JobPrototype>> _topJobs = new();
 
     private bool IsComplete => Remaining <= 0;
@@ -36,6 +37,7 @@ public sealed partial class SkillsTab : BoxContainer
 
         _prototypeManager = prototypeManager;
         _points = configManager.GetCVar(OmuCVars.SkillAllocationPoints);
+        _maxPointsInSkill = configManager.GetCVar(OmuCVars.SkillAllocationMaxPoints);
         foreach (var skill in prototypeManager.EnumeratePrototypes<SkillPrototype>().OrderBy(skill => skill.ID))
         {
             AddRow(skill);
@@ -67,7 +69,7 @@ public sealed partial class SkillsTab : BoxContainer
 
     private void AddRow(SkillPrototype skill)
     {
-        var row = new SkillRow(skill.ID, skill.JobDepartments);
+        var row = new SkillRow(skill.ID, skill.JobDepartments, _maxPointsInSkill);
         row.Minus.OnPressed += _ => Adjust(row, -1);
         row.Plus.OnPressed += _ => Adjust(row, 1);
         row.Warning.ToolTip = Loc.GetString("skill-allocation-department-warning",
@@ -102,6 +104,7 @@ public sealed partial class SkillsTab : BoxContainer
 
     private void Adjust(SkillRow row, int delta)
     {
+        if (row.Allocated + delta > _maxPointsInSkill) return;
         row.Allocated += delta;
         Refresh();
         OnAllocationChanged?.Invoke(_rows.Where(r => r.Allocated > 0).ToDictionary(r => r.Id, r => r.Allocated));
@@ -117,7 +120,7 @@ public sealed partial class SkillsTab : BoxContainer
             row.Bar.ToolTip = Loc.GetString("skill-allocation-level", ("level", row.Allocated));
             row.LevelLabel.Text = row.Allocated.ToString();
             row.Minus.Disabled = row.Allocated == 0;
-            row.Plus.Disabled = remaining <= 0;
+            row.Plus.Disabled = remaining <= 0 || row.Allocated + 1 > _maxPointsInSkill;
             row.Warning.Visible = !AppliesToTopJobs(row);
         }
 
@@ -128,12 +131,12 @@ public sealed partial class SkillsTab : BoxContainer
         AlertTabContainer.SetTabAlert(this, !IsComplete);
     }
 
-    private sealed class SkillRow(ProtoId<SkillPrototype> id, List<ProtoId<DepartmentPrototype>> jobDepartments)
+    private sealed class SkillRow(ProtoId<SkillPrototype> id, List<ProtoId<DepartmentPrototype>> jobDepartments, int maxLevel)
     {
         public readonly ProtoId<SkillPrototype> Id = id;
         public readonly List<ProtoId<DepartmentPrototype>> JobDepartments = jobDepartments;
         public int Allocated;
-        public readonly SkillLevelBar Bar = new();
+        public readonly SkillLevelBar Bar = new(maxLevel);
         public readonly Label LevelLabel = new()
         {
             MinWidth = 36,
