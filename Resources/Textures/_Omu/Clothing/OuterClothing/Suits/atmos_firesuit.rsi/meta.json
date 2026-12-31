@@ -1,0 +1,73 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f62c491ca22a8e1b53e62c2ab5abe1696ee5c6a3, SS14 Modifications, Inhands, Emissives, and Vox/Reptilian/Harpy/Hydrakin/Resomi variants by DuskTheSnep",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "equipped-OUTERCLOTHING",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-vox",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-resomi",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-harpy",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-reptilian",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-hydrakin",
+            "directions": 4
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "icon-unshaded"
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded-vox",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded-resomi",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded-harpy",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded-reptilian",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-unshaded-hydrakin",
+            "directions": 4
+        }
+    ]
+}

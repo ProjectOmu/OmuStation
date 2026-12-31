@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BaseCargoSkill
+  abstract: true
+  components:
+  - type: SkillHauling
+    skills: [ Cargo ]
+    modifiers:
+      -1: 10000
+      0: 1000
+      1: 100
+      2: 10
+      3: 7.5
+      4: 5
+      5: 2.5
+      6: 1
+      7: 0.75
+      8: 0.5
+      9: 0.33
+      10: 0.25

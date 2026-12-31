@@ -97,7 +97,8 @@ public sealed partial class CrewletBrainSystem
 
     private bool WantsDeliver(Entity<CrewletBrainComponent> ent, TimeSpan now)
     {
-        return ent.Comp.Activity is not (CrewletActivity.Honk or CrewletActivity.Tinker or CrewletActivity.Habit)
+        return ent.Comp.Activity != CrewletActivity.Honk
+            && !Tinkering(ent.Comp.Activity)
             && HeldItem(ent) != null
             && IsReady(ent.Comp, CrewletActivity.Deliver, now);
     }

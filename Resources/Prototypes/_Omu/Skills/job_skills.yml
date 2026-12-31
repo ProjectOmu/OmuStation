@@ -1,0 +1,621 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: jobSkills
+  id: CargoWorker
+  jobs: [ CargoTechnician, Courier, LogisticsAssistant ]
+  skills:
+    Cargo: 4
+  specialties: [ Cargo ]
+  departments: [ Cargo, Crew ]
+  commands: [ Cargo ]
+
+- type: jobSkills
+  id: Quartermaster
+  jobs: [ Quartermaster ]
+  skills:
+    Cargo: 6
+    Command: 4
+  specialties: [ Command, Cargo ]
+  departments: [ Cargo, Command, Crew ]
+  commands: [ Cargo ]
+
+- type: jobSkills
+  id: SalvageSpecialist
+  jobs: [ SalvageSpecialist ]
+  skills:
+    Cargo: 4
+    Combat: 2
+    Endurance: 2
+  specialties: [ Cargo ]
+  ignoredHyperspecialisation: [ Combat, Endurance ]
+  departments: [ Cargo, Crew ]
+  commands: [ Cargo ]
+
+- type: jobSkills
+  id: ResponseSecurity
+  jobs: [ CBURN, ERTSecurity ]
+  skills:
+    Combat: 8
+    Medical: 4
+    Endurance: 8
+  specialties: [ Combat ]
+  ignoredHyperspecialisation: [ Medical, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: DeathSquad
+  jobs: [ DeathSquad ]
+  skills:
+    Cargo: 10
+    Combat: 10
+    Command: 6
+    Engineering: 2
+    ToolSkill: 2
+    Medical: 2
+    Endurance: 10
+  specialties: [ Combat ]
+  ignoredHyperspecialisation: [ Cargo, Command, Engineering, Medical, Endurance, ToolSkill ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTLeader
+  jobs: [ ERTLeader ]
+  skills:
+    Combat: 6
+    Command: 8
+    Medical: 4 
+    Endurance: 6
+  specialties: [ Combat, Command ]
+  ignoredHyperspecialisation: [ Medical, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTChaplain
+  jobs: [ ERTChaplain ]
+  skills:
+    Combat: 6
+    Endurance: 6
+  specialties: [ Combat, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTEngineer
+  jobs: [ ERTEngineer ]
+  skills:
+    Combat: 6
+    Engineering: 8
+    ToolSkill: 8
+    Medical: 4
+    Endurance: 6
+  specialties: [ Engineering, ToolSkill ]
+  ignoredHyperspecialisation: [ Combat, Medical, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTMedical
+  jobs: [ ERTMedical ]
+  skills:
+    Combat: 6
+    Medical: 8
+    Endurance: 6
+  specialties: [ Medical ]
+  ignoredHyperspecialisation: [ Combat, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTJanitor
+  jobs: [ ERTJanitor ]
+  skills:
+    Cargo: 8
+    Combat: 8
+    Engineering: 8
+    ToolSkill: 8
+    Medical: 8
+    Endurance: 8
+    Janitorial: 8
+  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: CentralCommandOfficial
+  jobs: [ CentralCommandOfficial ]
+  skills:
+    Cargo: 2
+    Combat: 2
+    Command: 10
+    Engineering: 2
+    ToolSkill: 2
+    Medical: 2
+    Endurance: 4
+  specialties: [ Command ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: Civilian
+  jobs:
+  - Passenger
+  - Botanist
+  - Chaplain
+  - Chef
+  - Clown
+  - Lawyer
+  - Librarian
+  - Mime
+  - Musician
+  - ServiceWorker
+  - Visitor
+  - Reporter
+  - TramDriver
+  - RadioHost
+  - PartyMaker
+  departments: [ Crew ]
+
+- type: jobSkills
+  id: Janitorial
+  jobs:
+  - Janitor
+  skills:
+    Janitorial: 4
+  specialties: [ Janitorial ]
+  departments: [ Crew ]
+
+- type: jobSkills
+  id: Bartender
+  jobs:
+  - Bartender
+  skills:
+    Combat: 2
+  ignoredHyperspecialisation: [ Combat ]
+  departments: [ Crew ]
+
+- type: jobSkills
+  id: Captain
+  jobs: [ Captain ]
+  skills:
+    Cargo: 4
+    Combat: 4
+    Command: 6
+    Engineering: 4
+    ToolSkill: 4
+    Medical: 4
+    Endurance: 4
+  specialties: [ Command ]
+  departments: [ Command, Crew ]
+  commands: [ Crew ]
+
+- type: jobSkills
+  id: HeadOfPersonnel
+  jobs: [ HeadOfPersonnel ]
+  skills:
+    Cargo: 2
+    Combat: 2
+    Command: 4
+    Engineering: 2
+    ToolSkill: 2
+    Medical: 2
+    Endurance: 2
+  specialties: [ Command ]
+  departments: [ Command, Crew ]
+  commands: [ Crew ]
+
+- type: jobSkills
+  id: EngineeringStaff
+  jobs: [ AtmosphericTechnician, StationEngineer, TechnicalAssistant ]
+  skills:
+    Engineering: 4
+    ToolSkill: 4
+  specialties: [ Engineering, ToolSkill ]
+  departments: [ Crew, Engineering ]
+  commands: [ Engineering ]
+
+- type: jobSkills
+  id: ChiefEngineer
+  jobs: [ ChiefEngineer ]
+  skills:
+    Command: 4
+    Engineering: 6
+    ToolSkill: 6
+  specialties: [ Command, Engineering, ToolSkill ]
+  departments: [ Command, Crew, Engineering ]
+  commands: [ Engineering ]
+
+- type: jobSkills
+  id: MedicalStaff
+  jobs:
+  - Chemist
+  - MedicalDoctor
+  - MedicalIntern
+  - Paramedic
+  - Psychologist
+  - Virologist
+  skills:
+    Medical: 4
+  specialties: [ Medical ]
+  departments: [ Crew, Medical ]
+  commands: [ Medical ]
+
+- type: jobSkills
+  id: ChiefMedicalOfficer
+  jobs: [ ChiefMedicalOfficer ]
+  skills:
+    Command: 4
+    Medical: 6
+  specialties: [ Command, Medical ]
+  departments: [ Command, Crew, Medical ]
+  commands: [ Medical ]
+
+- type: jobSkills
+  id: StationAi
+  jobs: [ StationAi ]
+  skills:
+    Command: 10
+  commands: [ Silicon ]
+
+- type: jobSkills
+  id: Borg
+  jobs: [ Borg ]
+  skills:
+    Cargo: 7
+    Combat: 6
+    Engineering: 7
+    ToolSkill: 7
+    Medical: 7
+    Endurance: 6
+    Janitorial: 7
+  noBackgroundSkillBonus: true
+  departments: [ Silicon ]
+  commands: [ Silicon ]
+
+- type: jobSkills
+  id: ScienceStaff
+  jobs: [ ResearchAssistant, Scientist ]
+  skills:
+    ToolSkill: 4
+  specialties: [ ToolSkill ]
+  departments: [ Crew, Science ]
+  commands: [ Science ]
+
+- type: jobSkills
+  id: ResearchDirector
+  jobs: [ ResearchDirector ]
+  skills:
+    ToolSkill: 6
+    Command: 4
+  specialties: [ ToolSkill, Command ]
+  departments: [ Command, Crew, Science ]
+  commands: [ Science, Silicon ]
+
+- type: jobSkills
+  id: SecurityStaff
+  jobs: [ Detective, SecurityCadet, SecurityOfficer ]
+  skills:
+    Combat: 4
+    Endurance: 4
+  specialties: [ Combat, Endurance ]
+  departments: [ Crew, Security ]
+  commands: [ Security ]
+
+- type: jobSkills
+  id: HeadOfSecurity
+  jobs: [ HeadOfSecurity ]
+  skills:
+    Combat: 6
+    Command: 4
+    Endurance: 6
+  specialties: [ Combat, Command, Endurance ]
+  departments: [ Command, Crew, Security ]
+  commands: [ Security ]
+
+- type: jobSkills
+  id: Warden
+  jobs: [ Warden ]
+  skills:
+    Combat: 5
+    Command: 2
+    Endurance: 3
+  specialties: [ Combat, Command, Endurance ]
+  departments: [ Crew, Security ]
+  commands: [ Security ]
+
+- type: jobSkills
+  id: AdministrativeAssistant
+  jobs: [ AdministrativeAssistant ]
+  skills:
+    Command: 4
+  specialties: [ Command ]
+  departments: [ Command, Crew ]
+  commands: [ Command ]
+
+- type: jobSkills
+  id: Roboticist
+  jobs: [ Roboticist ]
+  skills:
+    ToolSkill: 4
+    Medical: 2
+  specialties: [ ToolSkill ]
+  ignoredHyperspecialisation: [ Medical ]
+  departments: [ Crew, Science ]
+  commands: [ Science ]
+
+- type: jobSkills
+  id: BlueshieldOfficer
+  jobs: [ BlueshieldOfficer ]
+  skills:
+    Combat: 5
+    Medical: 6
+    ToolSkill: 4
+    Endurance: 6
+  specialties: [ Medical, Endurance ]
+  ignoredHyperspecialisation: [ Combat, ToolSkill ]
+  departments: [ CentralCommand, Command ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: NanotrasenCareerTrainer
+  jobs: [ NanotrasenCareerTrainer ]
+  skills:
+    Cargo: 8
+    Combat: 8
+    Engineering: 8
+    ToolSkill: 8
+    Medical: 8
+    Endurance: 8
+  specialties: [ Cargo, Combat, Engineering, Medical, Endurance,ToolSkill ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: NanotrasenRepresentative
+  jobs: [ NanotrasenRepresentative ]
+  skills:
+    Command: 6
+  specialties: [ Command ]
+  departments: [ CentralCommand, Command ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: Brigmedic
+  jobs: [ Brigmedic ]
+  skills:
+    Combat: 2
+    Medical: 4
+    ToolSkill: 2
+    Endurance: 4
+  specialties: [ Combat, Endurance ]
+  ignoredHyperspecialisation: [ Medical, ToolSkill ]
+  departments: [ Crew, Medical, Security ]
+  commands: [ Security ]
+
+- type: jobSkills
+  id: CommandMaid
+  jobs: [ CommandMaid ]
+  skills:
+    Cargo: 2
+    Combat: 2
+    Engineering: 2
+    ToolSkill: 2
+    Medical: 2
+    Endurance: 4
+  departments: [ Command, Crew ]
+
+- type: jobSkills
+  id: SecurityClown
+  jobs: [ SecurityClown ]
+  skills:
+    Combat: 2
+    Endurance: 4
+  specialties: [ Combat ]
+  departments: [ Crew, Security ]
+
+- type: jobSkills
+  id: CargoBosun
+  jobs: [ CargoBosun ]
+  skills:
+    Cargo: 4
+    Command: 2
+  specialties: [ Cargo, Command ]
+  departments: [ Cargo, Crew ]
+  commands: [ Cargo ]
+
+- type: jobSkills
+  id: CentCommIntern
+  jobs: [ CentCommIntern ]
+  skills:
+    Cargo: 4
+    Command: 4
+    Medical: 4
+  specialties: [ Cargo, Medical ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: CentralCommandDireggtor
+  jobs: [ CentralCommandDireggtor ]
+  skills:
+    Cargo: 10
+    Combat: -5
+    Command: 8
+    Engineering: 2
+    ToolSkill: 2
+    Medical: 10
+    Endurance: 10
+  specialties: [ Cargo, Command, Medical ]
+  departments: [ CentralCommand, Crew ]
+  commands: [ CentralCommand, Crew ]
+
+- type: jobSkills
+  id: CustodiiVitellus
+  jobs: [ CustodiiVitellus ]
+  skills:
+    Cargo: 10
+    Combat: 10
+    Medical: 6
+    Endurance: 10
+  specialties: [ Cargo, Combat, Medical ]
+  departments: [ VivianBodyGuard ]
+  commands: [ VivianBodyGuard ]
+
+- type: jobSkills
+  id: ERTLeaderBlue
+  jobs: [ ERTLeaderBlue ]
+  skills:
+    Combat: 6
+    Command: 6
+    Medical: 4
+    Endurance: 6
+  specialties: [ Combat, Command, Endurance ]
+  ignoredHyperspecialisation: [ Medical ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ResponseSecurityBlue
+  jobs: [ ERTSecurityBlue, ERTChaplainBlue ]
+  skills:
+    Combat: 6
+    Medical: 4
+    Endurance: 6
+  specialties: [ Combat, Endurance ]
+  ignoredHyperspecialisation: [ Medical ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTMedicBlue
+  jobs: [ ERTMedicBlue ]
+  skills:
+    Combat: 6
+    Medical: 6
+    Endurance: 6
+  specialties: [  Medical ]
+  ignoredHyperspecialisation: [ Combat, Endurance ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTJanitorBlue
+  jobs: [ ERTJanitorBlue ]
+  skills:
+    Cargo: 6
+    Combat: 6
+    Engineering: 6
+    ToolSkill: 6
+    Medical: 6
+    Endurance: 6
+    Janitorial: 6
+  ignoredHyperspecialisation: [ Cargo, Combat, Command, Engineering, Medical, Endurance, ToolSkill ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: ERTEngineerBlue
+  jobs: [ ERTEngineerBlue ]
+  skills:
+    Combat: 6
+    Engineering: 6
+    ToolSkill: 6
+    Medical: 4
+    Endurance: 6
+  specialties: [ Engineering ]
+  ignoredHyperspecialisation: [ Combat, Medical,Endurance, ToolSkill ]
+  departments: [ CentralCommand ]
+  commands: [ CentralCommand ]
+
+- type: jobSkills
+  id: NanoTrasenSpectre
+  jobs: [ NanoTrasenSpectre ]
+  skills:
+    Combat: 10
+    ToolSkill: 4
+    Medical: 4
+    Endurance: 10
+  specialties: [ Combat, ToolSkill, Medical, Endurance ]
+  departments: [ InternalAffairs ]
+  commands: [ InternalAffairs ]
+
+- type: jobSkills
+  id: EngineeringForeman
+  jobs: [ EngineeringForeman ]
+  skills:
+    Command: 2
+    Engineering: 4
+    ToolSkill: 4
+  specialties: [ Command, Engineering, ToolSkill ]
+  ignoredHyperspecialisation: [ Command ]
+  departments: [ Crew, Engineering ]
+  commands: [ Engineering ]
+
+- type: jobSkills
+  id: MedicalMedicus
+  jobs: [ MedicalMedicus ]
+  skills:
+    Command: 2
+    Medical: 4
+  specialties: [ Medical ]
+  ignoredHyperspecialisation: [ Command ]
+  departments: [ Crew, Medical ]
+  commands: [ Medical ]
+
+- type: jobSkills
+  id: TransitPrisoner
+  jobs: [ TransitPrisoner ]
+  skills:
+    Combat: 1
+    Endurance: 2
+  ignoredHyperspecialisation: [ Combat, Endurance ]
+
+- type: jobSkills
+  id: ScienceProfessor
+  jobs: [ ScienceProfessor ]
+  skills:
+    Command: 2
+    ToolSkill: 4
+  specialties: [ ToolSkill ]
+  ignoredHyperspecialisation: [ Command ]
+  departments: [ Crew, Science ]
+  commands: [ Science ]
+
+- type: jobSkills
+  id: SecuritySergeant
+  jobs: [ SecuritySergeant ]
+  skills:
+    Combat: 4
+    Command: 2
+    Endurance: 4
+  specialties: [ Combat, Endurance ]
+  ignoredHyperspecialisation: [ Command ]
+  departments: [ Crew, Security ]
+  commands: [ Security ]
+
+- type: jobSkills
+  id: SpecialOperative
+  jobs: [ SpecialOperative ]
+  skills:
+    Combat: 8
+    Medical: 4
+    Endurance: 8
+  specialties: [ Combat, Endurance ]
+  ignoredHyperspecialisation: [ Medical ]
+  departments: [ SpecialOperation ]
+  commands: [ SpecialOperation ]
+
+- type: jobSkills
+  id: SpecialOperativeBreacher
+  jobs: [ SpecialOperativeBreacher ]
+  skills:
+    Combat: 8
+    Medical: 4
+    ToolSkill: 4
+    Endurance: 8
+  specialties: [ ToolSkill ]
+  ignoredHyperspecialisation: [ Medical, Combat, Endurance ]
+  departments: [ SpecialOperation ]
+  commands: [ SpecialOperation ]

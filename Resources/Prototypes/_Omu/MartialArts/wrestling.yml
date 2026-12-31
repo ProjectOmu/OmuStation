@@ -86,6 +86,7 @@
   event: !type:WrestlingDropkickPerformedEvent
     knockbackDistance: 1
     selfKnockdownTime: 3
+    chargeCooldown: 3
     breakableWindows:
     - Window
     - TintedWindow
