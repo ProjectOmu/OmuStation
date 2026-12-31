@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.13
   forkId: ""
   forkVersion: ""
-  time: 12/26/2026 21:34:34
-  entityCount: 12500
+  time: 12/31/2026 16:36:55
+  entityCount: 12503
 maps:
 - 1
 grids:
@@ -4635,16 +4635,28 @@ entities:
     - type: Transform
       pos: 27.5,2.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
+    - type: Door
+      secondsUntilStateChange: -237.0243
+      state: Opening
+    - type: DeviceLinkSource
+      lastSignals:
+        DoorStatus: True
   - uid: 72
     components:
     - type: Transform
       pos: 9.5,6.5
       parent: 2
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 73
     components:
     - type: Transform
       pos: 7.5,6.5
       parent: 2
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockDetectiveLocked
   entities:
   - uid: 74
@@ -4861,6 +4873,8 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 32.5,19.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
     - type: DeviceLinkSource
       linkedPorts:
         8452:
@@ -4871,6 +4885,8 @@ entities:
     - type: Transform
       pos: 31.5,18.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
     - type: DeviceLinkSource
       linkedPorts:
         8453:
@@ -5060,6 +5076,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: 31.5,24.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
 - proto: AirlockExternalGlassShuttleArrivals
   entities:
   - uid: 130
@@ -5406,6 +5424,8 @@ entities:
     - type: Transform
       pos: 33.5,-5.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
   - uid: 190
     components:
     - type: Transform
@@ -5495,6 +5515,12 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 8.5,-31.5
       parent: 2
+    - type: Door
+      secondsUntilStateChange: -585.1906
+      state: Opening
+    - type: DeviceLinkSource
+      lastSignals:
+        DoorStatus: True
   - uid: 205
     components:
     - type: Transform
@@ -5562,12 +5588,12 @@ entities:
     - type: Transform
       pos: 43.5,-5.5
       parent: 2
-  - uid: 218
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 7.5,-35.5
-      parent: 2
+    - type: Door
+      secondsUntilStateChange: -134.15775
+      state: Opening
+    - type: DeviceLinkSource
+      lastSignals:
+        DoorStatus: True
 - proto: AirlockMaintMedLocked
   entities:
   - uid: 219
@@ -5583,6 +5609,13 @@ entities:
       parent: 2
 - proto: AirlockMaintRnDLocked
   entities:
+  - uid: 218
+    components:
+    - type: Transform
+      pos: 7.5,-35.5
+      parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
   - uid: 221
     components:
     - type: Transform
@@ -5594,8 +5627,10 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -9.5,-35.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
     - type: Door
-      secondsUntilStateChange: -5777.56
+      secondsUntilStateChange: -6415.673
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -5689,7 +5724,7 @@ entities:
       pos: 25.5,16.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -541.8999
+      secondsUntilStateChange: -1180.0123
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -5753,6 +5788,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: -8.5,-34.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal: []
   - uid: 244
     components:
     - type: Transform
@@ -7840,6 +7877,12 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 44.5,10.5
+      parent: 2
+  - uid: 2588
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 0.5,6.5
       parent: 2
 - proto: ButtonFrameExit
   entities:
@@ -16720,6 +16763,11 @@ entities:
     - type: Transform
       pos: -2.5,-46.5
       parent: 2
+  - uid: 2589
+    components:
+    - type: Transform
+      pos: 31.5,18.5
+      parent: 2
   - uid: 8401
     components:
     - type: Transform
@@ -23791,6 +23839,9 @@ entities:
     - type: Transform
       pos: 28.5,17.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Quartermaster
 - proto: CargoMailTeleporter
   entities:
   - uid: 8469
@@ -29297,6 +29348,9 @@ entities:
     - type: Transform
       pos: 27.5,17.5
       parent: 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Cargo
   - uid: 4771
     components:
     - type: Transform
@@ -35759,7 +35813,7 @@ entities:
       pos: 40.5,-12.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -15210.295
+      secondsUntilStateChange: -15848.407
       state: Closing
   - uid: 5823
     components:
@@ -53575,6 +53629,39 @@ entities:
           - Toggle
     - type: Fixtures
       fixtures: {}
+- proto: LockableButtonSecurity
+  entities:
+  - uid: 2587
+    components:
+    - type: MetaData
+      name: Brig Shutters
+    - type: Transform
+      anchored: True
+      rot: 3.141592653589793 rad
+      pos: 0.5,6.5
+      parent: 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Security
+    - type: DeviceLinkSource
+      linkedPorts:
+        9710:
+        - - Pressed
+          - Toggle
+        9708:
+        - - Pressed
+          - Toggle
+        9707:
+        - - Pressed
+          - Toggle
+        9706:
+        - - Pressed
+          - Toggle
+        9705:
+        - - Pressed
+          - Toggle
+    - type: Fixtures
+      fixtures: {}
 - proto: LockerAdministrativeAssistantFilled
   entities:
   - uid: 8407
@@ -55399,6 +55486,14 @@ entities:
     - type: Transform
       pos: 5.5,-34.5
       parent: 2
+    - type: DeviceLinkSource
+      lastSignals:
+        DoorStatus: True
+    - type: Door
+      secondsUntilStateChange: -618.1572
+      state: Opening
+    - type: Airlock
+      autoClose: False
   - uid: 8669
     components:
     - type: Transform
