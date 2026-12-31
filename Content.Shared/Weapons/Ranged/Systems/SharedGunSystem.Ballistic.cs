@@ -145,7 +145,7 @@ public abstract partial class SharedGunSystem
             else
             {
                 // play sound to be cool
-                Audio.PlayPredicted(component.SoundInsert, uid, args.User);
+                // Audio.PlayPredicted(component.SoundInsert, uid, args.User); // Omu
                 SimulateInsertAmmo(ent.Value, args.Target.Value, Transform(args.Target.Value).Coordinates);
             }
 
