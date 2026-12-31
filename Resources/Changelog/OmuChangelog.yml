@@ -11653,3 +11653,21 @@ Entries:
       message: Dagd should appear less often
   id: 1479
   time: '2026-12-31T13:46:07.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Implants on the spy snail are unremovable
+    - type: Tweak
+      message: The spy snails no longer can change radio status while dead
+    - type: Add
+      message: Spy Snails now have a ping button to say hi
+    - type: Tweak
+      message: >-
+        Spy snails have a few new implants and are trained to hide from other
+        aggressive NT pets
+    - type: Tweak
+      message: >-
+        Smite snails no longer spawn from vents; They are now replaced with spy
+        snails
+  id: 1480
+  time: '2026-12-31T14:39:02.0000000+00:00'
