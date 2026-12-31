@@ -251,7 +251,7 @@
     color: orange
 
 - type: entity
-  parent: [ Welder, BaseXenoborgContraband ]
+  parent: [ WelderBase, BaseXenoborgContraband ] #omu change to WelderBase as we generalised welders :3
   id: RefuelingWelder
   name: refueling welding tool
   description: "A slow welder that can refuel itself over time."
