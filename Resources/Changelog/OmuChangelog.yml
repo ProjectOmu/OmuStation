@@ -11639,3 +11639,11 @@ Entries:
       message: CBURN now spawn with some anti poison and anti cellular autoinjectors.
   id: 1477
   time: '2026-12-31T12:21:40.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        Loading weapons from an ammo box no longer drowns out their own loading
+        sound.
+  id: 1478
+  time: '2026-12-31T13:24:32.0000000+00:00'
