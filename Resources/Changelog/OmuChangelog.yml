@@ -11621,3 +11621,11 @@ Entries:
         Professor, and Logistics assistant to Glacier station
   id: 1475
   time: '2026-12-31T12:17:50.0000000+00:00'
+- author: BramvanZijp
+  changes:
+    - type: Fix
+      message: >-
+        Fixed the speed debuff from Hauling skills -1, 0, and 1, being far too
+        extreme.
+  id: 1476
+  time: '2026-12-31T12:19:06.0000000+00:00'
