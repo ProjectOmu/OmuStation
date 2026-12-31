@@ -1742,6 +1742,8 @@
     whitelist:
       tags:
       - NukeOpsUplink
+  - !type:ListingLimitedStockCondition #OMU | BUFF SHMEL
+    stock: 2
 
 # Misc
 - type: listing
