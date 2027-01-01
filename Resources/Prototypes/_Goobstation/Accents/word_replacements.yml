@@ -415,8 +415,9 @@
     accent-scottish-words-148: accent-scottish-words-replace-148
 
 
+# OMU | Disabled in favor of the omu variant
 - type: accent
-  id: medieval
+  id: medieval-goob-disabled
   wordReplacements:
     accent-medieval-words-1: accent-medieval-words-replace-1
     accent-medieval-words-2: accent-medieval-words-replace-2
