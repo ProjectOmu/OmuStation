@@ -8,6 +8,10 @@ job-name-centcomm-hop = Crew Operations
 job-name-internal-affairs = Internal Affairs
 job-name-judicial-affairs = Judicial Affairs
 job-name-head-of-rd = Head of R&D
+# ERT
+job-name-ert-hecu-commander = HECU Commander
+job-name-ert-hecu-corpsman = HECU Corpsman
+job-name-ert-hecu = HECU Operative
 # Mentor Jobs
 job-name-security-sergeant = Sergeant
 job-name-medical-medicus = Medicus

@@ -478,7 +478,7 @@
 
 - type: jobSkills
   id: ResponseSecurityBlue
-  jobs: [ ERTSecurityBlue, ERTChaplainBlue ]
+  jobs: [ ERTSecurityBlue, ERTChaplainBlue, ERTHecuCommander, ERTHecuCorpsman, ERTHecuOperative ]
   skills:
     Combat: 6
     Medical: 4
