@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Omu.Server.Arcade;
 using Content.Omu.Server.StationEvents.Components;
 using Content.Server.Arcade.BlockGame;
@@ -10,8 +9,10 @@ using Content.Server.Cargo.Systems;
 using Content.Server.Construction;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.StationEvents.Events;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Database;
 using Content.Shared.Doors.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Maps;
@@ -22,6 +23,7 @@ using Content.Shared.VendingMachines;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using System.Linq;
 
 namespace Content.Omu.Server.StationEvents.Events;
 
@@ -31,6 +33,7 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
 
     private static readonly Direction[] VendingMachineSides =
         [Direction.North, Direction.East, Direction.South, Direction.West];
@@ -54,8 +57,12 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
         if (deliverFirst && TryDeliver(station.Value, comp))
             return;
 
-        if (!TrySwapArcade(station.Value, comp.Prototype) && !deliverFirst)
-            TryDeliver(station.Value, comp);
+        bool spawnResult = TrySwapArcade(station.Value, comp.Prototype);
+        if (!spawnResult && !deliverFirst)
+            spawnResult = TryDeliver(station.Value, comp);
+
+        if (!spawnResult)
+            _adminLogger.Add(LogType.EventRan, LogImpact.High, $"{ToPrettyString(uid):rule} failed to find a valid Polybius spawn location.", printCoords: true);
     }
 
     private bool TryDeliver(EntityUid station, PolybiusRuleComponent comp)
@@ -185,6 +192,8 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
 
         var (spot, rotation) = RobustRandom.Pick(spots);
         SpawnAttachedTo(prototype, spot, rotation: rotation);
+
+        _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Spawned beside vending machine for PolybiusRule at Pos:{spot:coordinates}.", printCoords: true);
         return true;
     }
 
@@ -204,6 +213,8 @@ public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
 
         Del(arcade);
         SpawnAttachedTo(prototype, coordinates, rotation: rotation);
+
+        _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Swapped arcade machine for PolybiusRule at Pos:{coordinates:coordinates}.", printCoords: true);
         return true;
     }
 

@@ -75,7 +75,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
         var notice = $"Spawning {count} critters for {ToPrettyString(uid):rule}";
         Log.Info(notice); // server console
         _achat.SendAdminAlert(notice); // achat
-        _adminLogger.Add(LogType.EntitySpawn, LogImpact.Medium, $"Spawning {count} critters for {ToPrettyString(uid):rule}"); // admin logs
+        _adminLogger.Add(LogType.EntitySpawn, LogImpact.Medium, $"Spawning {count} critters for {ToPrettyString(uid):rule} at Pos:{coords:coordinates}", printCoords: true); // admin logs
         // Omu edit end
         for (int i = 0; i < count; i++)
         {

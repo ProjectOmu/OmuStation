@@ -6,6 +6,8 @@ using Content.Server.Radio.EntitySystems;
 using Content.Server.Pinpointer;
 using Robust.Shared.Utility;
 using Content.Shared._Starlight.Lock;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
 namespace Content.Server.StationEvents.Events;
 
 public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponent>
@@ -14,6 +16,7 @@ public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponen
     [Dependency] private readonly NavMapSystem _navMap = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     // Moffstation - End
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!; // Omu admin logging
 
     protected override void Started(EntityUid uid, RandomSpawnRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -43,6 +46,7 @@ public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponen
                     }
                 }
                 _radio.SendRadioMessage(ent, message, radioMessage.Channel, ent);
+                _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Spawning {comp.Prototype} for {ToPrettyString(uid):rule} at Pos:{coords:coordinates}.", printCoords: true); // Omu - admin logging
             }
             // Moffstation - End
         }

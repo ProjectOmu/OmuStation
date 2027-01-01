@@ -306,7 +306,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
         Add(type, LogImpact.Medium, ref handler);
     }
 
-    public override void Add(LogType type, LogImpact impact, [System.Runtime.CompilerServices.InterpolatedStringHandlerArgument("")] ref LogStringHandler handler)
+    public override void Add(LogType type, LogImpact impact, [System.Runtime.CompilerServices.InterpolatedStringHandlerArgument("")] ref LogStringHandler handler, bool printCoords = false) // Omu - add tp coords
     {
         var message = handler.ToStringAndClear();
         if (!Enabled)
@@ -343,7 +343,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
             Players = players,
         };
 
-        DoAdminAlerts(players, message, impact, handler);
+        DoAdminAlerts(players, message, impact, handler, printCoords); // Omu - add tp coords
 
         if (preRound)
         {
@@ -430,7 +430,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
         });
     }
 
-    private void DoAdminAlerts(List<AdminLogPlayer> players, string message, LogImpact impact, LogStringHandler handler)
+    private void DoAdminAlerts(List<AdminLogPlayer> players, string message, LogImpact impact, LogStringHandler handler, bool printCoords = false) // Omu - add tp coords
     {
         var adminLog = false;
         var logMessage = message;
@@ -477,7 +477,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
             }
         }
 
-        if (adminLog)
+        if (adminLog || printCoords) // Omu - add tp coords
         {
             _chat.SendAdminAlert(logMessage);
 

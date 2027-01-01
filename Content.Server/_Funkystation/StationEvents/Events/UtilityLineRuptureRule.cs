@@ -1,4 +1,4 @@
-﻿using Content.Server.Chat.Systems;
+using Content.Server.Chat.Systems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Pinpointer;
 using Content.Server.StationEvents.Events;
@@ -9,6 +9,8 @@ using Content.Shared.GameTicking.Components;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Random;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
 
 namespace Content.Server._Funkystation.StationEvents.Events;
 
@@ -20,6 +22,7 @@ public sealed partial class UtilityLineRuptureRule : StationEventSystem<UtilityL
     [Dependency] private IGameTiming _timing = null!;
     [Dependency] private PuddleSystem _puddle = null!;
     [Dependency] private IRobustRandom _random = null!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!; // Omu admin logging
 
     protected override void Started(EntityUid uid, UtilityLineRuptureRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -68,6 +71,8 @@ public sealed partial class UtilityLineRuptureRule : StationEventSystem<UtilityL
             // Ignite yum yum yum
             var fireEv = new TileFireEvent(1000f, 100f);
             RaiseLocalEvent(puddleUid, ref fireEv);
+
+            _adminLogger.Add(LogType.EntitySpawn, LogImpact.Medium, $"Spilling {component.Reagent} for {ToPrettyString(uid):rule} at Pos:{coords:coordinates}", printCoords: true); // admin logs
         }
     }
 }

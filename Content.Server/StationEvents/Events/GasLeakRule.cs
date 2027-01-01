@@ -42,7 +42,7 @@ namespace Content.Server.StationEvents.Events
                     stationEvent.EndTime = _timing.CurTime +
                                            TimeSpan.FromSeconds(totalGas / component.MolesPerSecond +
                                                                 startAfter.Next(RobustRandom));
-                    _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Gasleak placing {totalGas} moles of {component.LeakGas} at {component.TargetTile} in grid {component.TargetGrid}.");
+                    _adminLogger.Add(LogType.EventRan, LogImpact.High, $"Gasleak placing {totalGas} moles of {component.LeakGas} at at Pos:{component.TargetCoords:coordinates}.", printCoords: true); // Omu - admin logging
                     _chat.SendAdminAnnouncement($"Gasleak placing {totalGas} moles of {component.LeakGas} at {component.TargetTile} in grid {component.TargetGrid}.");
                 }
                 // Goobstation end
