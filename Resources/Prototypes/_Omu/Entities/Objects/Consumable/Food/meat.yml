@@ -1,0 +1,18 @@
+- type: entity
+  id: FoodMeatChickenButt
+  parent: FoodMeatChickenCutlet
+  name: chicken butt
+  description: "Hey Vivian. Guess what?\nIt looks suspiciously like a normal chicken cutlet..."
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Consumable/Food/meat.rsi
+    state: chickenbutt
+  - type: Item # no inhand visuals so we shadow the parent's Item component
+    size: Tiny
+    shape:
+    - 0,0,0,0
+    inhandVisuals:
+      left:
+      - visible: false
+      right:
+      - visible: false
