@@ -12,7 +12,7 @@
     - state: station-report-paper
   - type: StationReport
   - type: Paper
-    content: station-report-text
+    content: station-report-text-omu # Omu
   - type: PaperLabelType
   - type: ActivatableUI
     key: enum.PaperUiKey.Key
