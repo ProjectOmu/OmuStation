@@ -1,4 +1,5 @@
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Goobstation.Shared.Wraith.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
 using Content.Shared.Mobs.Systems;
@@ -78,6 +79,16 @@ public sealed class WraithPointsSystem : EntitySystem
 
     private void OnActionAttempt(Entity<ActionWraithPointsComponent> ent, ref ActionAttemptEvent args)
     {
+        var absorbComp = CompOrNull<AbsorbCorpseComponent>(args.User); // Omu edit start
+        if (absorbComp != null)
+        {
+            if (absorbComp.CorpsesAbsorbed < ent.Comp.CorpsesRequired)
+            {
+                _popupSystem.PopupClient(Loc.GetString(ent.Comp.CorpsesRequiredPopup), args.User, args.User);
+                args.Cancelled = true;
+                return;
+            }
+        } // Omu edit end
         if (GetCurrentWp(args.User) >= ent.Comp.WpConsume)
             return;
 
@@ -94,7 +105,7 @@ public sealed class WraithPointsSystem : EntitySystem
 
         _meta.SetEntityDescription(
             ent.Owner,
-            meta.EntityDescription + ' ' + Loc.GetString("wraith-wp-action-needs", ("wp", ent.Comp.WpConsume)),
+            meta.EntityDescription + ' ' + Loc.GetString("wraith-wp-action-needs", ("wp", ent.Comp.WpConsume), ("ac", ent.Comp.CorpsesRequired)), //Omu edit
             MetaData(ent.Owner));
     }
     #endregion

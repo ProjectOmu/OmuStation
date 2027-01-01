@@ -1,4 +1,3 @@
-using Content.Goobstation.Shared.Changeling.Components;
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.WraithPoints;
@@ -14,6 +13,12 @@ using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Content.Omu.Common.Wraith.Components;
+using Content.Shared.Physics;
+using Content.Shared.StatusEffect;
+using Robust.Shared.Physics.Systems;
+using Content.Shared.Revenant.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 
@@ -30,6 +35,9 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
     [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly ISharedAdminLogManager _admin = default!;
+    [Dependency] private readonly StatusEffectsSystem _statusEffectsOld = default!; // Omu edit
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Omu edit
+    private static readonly ProtoId<StatusEffectPrototype> CorporealEffect = "Corporeal"; // Omu edit
 
     public override void Initialize()
     {
@@ -37,6 +45,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
 
         SubscribeLocalEvent<AbsorbCorpseComponent, AbsorbCorpseEvent>(OnAbsorb);
         SubscribeLocalEvent<PlaguebringerComponent, AbsorbCorpseAttemptEvent>(OnPlaguebringerAttempt);
+        SubscribeLocalEvent<HarbingerComponent, AbsorbCorpseAttemptEvent>(OnHarbingerAttempt); // Omu edit
     }
 
     private void OnAbsorb(Entity<AbsorbCorpseComponent> ent, ref AbsorbCorpseEvent args)
@@ -71,7 +80,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
             Dirty(args.Target, absorbable);
 
             _admin.Add(LogType.Action, LogImpact.Medium,
-                $"{ToPrettyString(ent.Owner)} absorbed the corpse of {ToPrettyString(args.Target)} as a Plaguebringer Wraith");
+                $"{ToPrettyString(ent.Owner)} absorbed the corpse of {ToPrettyString(args.Target)} as a Wraith"); // Omu edit
             args.Handled = true;
             return;
         }
@@ -133,10 +142,25 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         {
             _popup.PopupClient(Loc.GetString("wraith-absorb-fresh"), ent.Owner, ent.Owner, PopupType.MediumCaution);
             args.Cancelled = true;
+            return; // Omu edit
         }
-
+        PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates); // Omu edit
         args.Handled = true;
     }
+
+    private void OnHarbingerAttempt(Entity<HarbingerComponent> ent, ref AbsorbCorpseAttemptEvent args) // Omu edit start: Harbinger gets revealed after absorbing.
+    {
+
+        if (_physics.GetEntitiesIntersectingBody(ent.Owner, (int) CollisionGroup.Impassable).Count > 0)
+        {
+            _popup.PopupClient(Loc.GetString("revenant-in-solid"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+            args.Cancelled = true;
+            return;
+        }
+        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, CorporealEffect,
+            TimeSpan.FromSeconds(10), true);
+        PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(args.Target).Coordinates);
+    }  // Omu edit end
 
     #endregion
 
