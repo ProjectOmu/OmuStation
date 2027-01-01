@@ -56,6 +56,11 @@
     intensitySlope: 1.5
     totalIntensity: 70
     maxTileBreak: 0
+  - type: SpawnOnTrigger #OMU
+    keysIn:
+    - trigger
+    proto: ThermobaricGasRelease
+    useMapCoords: true
   - type: PointLight
     radius: 3.5
     color: orange
