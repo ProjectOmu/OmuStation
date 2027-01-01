@@ -7,6 +7,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
+    priority: -100 # OMU
     icon:
       sprite: _Goobstation/SlaughterDemon/abilities.rsi
       state: crawl
@@ -22,6 +23,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
+    priority: -50 # OMU
     icon:
       sprite: _Goobstation/SlaughterDemon/abilities.rsi
       state: whisper
