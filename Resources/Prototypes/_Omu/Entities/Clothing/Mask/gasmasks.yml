@@ -26,6 +26,7 @@
     - type: Prying
       pryPowered: true
       speedModifier: 2.5
+      doAfterIsHiddenForOthers: true
   - type: ThermalVision
     thermalShader: null
     color: "#BF40BF"

@@ -52,6 +52,14 @@ public sealed partial class PryingComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool CanPryPoweredFirelocks = true;
+
+    // Omu start
+    /// <summary>
+    /// If this is true, the do after only shows up for the doer of the do after, and no-one else
+    /// </summary>
+    [DataField]
+    public bool DoAfterIsHiddenForOthers = false;
+    // Omu end
 }
 
 /// <summary>
