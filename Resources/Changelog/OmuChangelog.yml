@@ -11691,3 +11691,13 @@ Entries:
         Passive
   id: 1483
   time: '2027-01-01T00:06:47.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Tweak
+      message: The Skills entry in the guidebook has been updated.
+    - type: Tweak
+      message: >-
+        Eligible antagonists now receive 4 points in Marksman and Endurance (was
+        previously Combat 2).
+  id: 1484
+  time: '2027-01-01T03:09:27.0000000+00:00'
