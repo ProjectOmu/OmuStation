@@ -179,7 +179,7 @@
 
 - type: entity
   id: BartenderWeaponCase
-  name: Bartender's weapon case
+  name: bartender's weapon case
   description: A case, used to securely store your weapon of choice.
   parent: [ BaseItem, BaseSetSelector, BaseSecurityBartenderContraband]
   components:
