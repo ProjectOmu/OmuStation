@@ -56,15 +56,23 @@
       enum.RadialSelectorUiKey.Key:
         type: TrackedRadialSelectorMenuBUI
   - type: FlipLights
+    flipLightRadius: 7 # Omu edit
+    flipLightMaxTargets: 20 # Omu edit
   - type: BurnLights
+    searchRadius: 5 # Omu edit
+    range: 1 # Omu edit
   - type: CreateEctoplasm
+    searchRange: 5 # Omu edit
   - type: CreateSpookSmoke
     smokeSolution:
       reagents:
       - ReagentId: ThickSmoke
         Quantity: 50
+    duration: 10 # Omu edit
+    searchRange: 7 # Omu edit
   - type: OpenDoorsSpook
   - type: SapAPC
+    searchRange: 4 # Omu edit
   - type: RandomSpook
 
 - type: entity

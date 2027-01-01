@@ -51,6 +51,7 @@
     allowed:
     - Stun
     - Corporeal
+    - Jitter # Omu edit
   - type: Damageable
     damageContainer: ManifestedSpirit
     damageModifierSet: Wraith # Omu
@@ -101,6 +102,20 @@
         damage:
           types: # while it does not seem like a lot of damage for something with 150 HP. Do remember that wraith doesn't heal holy damage on its own
             Holy: 0.5 # fire extinushers, water guns, and backpack sprayers do 5, normal spray bottle does 10, big spray bottle does 30
+        conditions:
+        - !type:HasComponentCondition
+          components:
+          - type: Corporeal
+      - !type:Jitter
+        conditions:
+        - !type:HasComponentCondition
+          components:
+          - type: Corporeal
+      - !type:PopupMessage
+        messages: [ "clf3-it-burns", "clf3-get-away" ]
+        visualType: MediumCaution
+        probability: 0.5
+        type: Local
         conditions:
         - !type:HasComponentCondition
           components:
