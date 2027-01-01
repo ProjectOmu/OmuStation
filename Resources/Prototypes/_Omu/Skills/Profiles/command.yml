@@ -1,0 +1,16 @@
+﻿- type: CommandSkillBonus
+  id: BaseCommandSkillBonus
+  name: commandSkillBonusBaseLine
+  commandSkills: [ Command ]
+  Modifiers:
+    0: 1
+    1: 1.25
+    2: 1.5
+    3: 1.6
+    4: 1.75
+    5: 1.85
+    6: 2
+    7: 2.25
+    8: 2.5
+    9: 2.75
+    10: 3

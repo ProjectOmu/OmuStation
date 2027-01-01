@@ -147,7 +147,6 @@ public sealed class SkillSystem : SharedSkillSystem
 
     private void OnMindRemoved(Entity<SkillBodyComponent> ent, ref MindRemovedMessage args)
     {
-        RemComp<SkillCommandComponent>(ent);
         SetStaminaMultiplier(ent, 1f);
     }
 
@@ -226,7 +225,7 @@ public sealed class SkillSystem : SharedSkillSystem
     public void EnsureAdjustSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs)
     {
         if (!_skill_system_effect_toggle) return;
-        var holder = AddComp<SkillHolderComponent>(mindId);
+        var holder = EnsureComp<SkillHolderComponent>(mindId);
         foreach (var iterator in valuePairs)
         {
             TryAdjustSkill(mindId, iterator.Key, iterator.Value, batchOverride: true);
@@ -268,7 +267,7 @@ public sealed class SkillSystem : SharedSkillSystem
     }
     public void EnsureSetSkillBatch(EntityUid mindId, Dictionary<ProtoId<SkillPrototype>, int> valuePairs, bool onlyIncrease = false)
     {
-        var holder = AddComp<SkillHolderComponent>(mindId);
+        var holder = EnsureComp<SkillHolderComponent>(mindId);
         foreach (var iterator in valuePairs)
         {
             TrySetSkill(mindId, iterator.Key, iterator.Value, onlyIncrease: onlyIncrease, batchOverride: true);
@@ -290,7 +289,7 @@ public sealed class SkillSystem : SharedSkillSystem
     public void EnsureSetSkill(EntityUid mindId, ProtoId<SkillPrototype> skill, int value, bool onlyIncrease = false)
     {
         if (!_skill_system_effect_toggle) return;
-        var holder = AddComp<SkillHolderComponent>(mindId);
+        var holder = EnsureComp<SkillHolderComponent>(mindId);
         TrySetSkill(mindId, skill, value, onlyIncrease: onlyIncrease);
     }
     /// <summary>
@@ -320,19 +319,7 @@ public sealed class SkillSystem : SharedSkillSystem
     private void RefreshBody(Entity<SkillBodyComponent> body, EntityUid mind)
     {
         SetStaminaMultiplier(body, GetModifier(body.Comp.StaminaModifiers, GetLevel(mind, body.Comp.StaminaSkills)));
-
-        var command = GetModifier(body.Comp.CommandModifiers, GetLevel(mind, body.Comp.CommandSkills));
-        if (command <= 1f || CompOrNull<SkillHolderComponent>(mind)?.Commands is not { Count: > 0 } commands)
-        {
-            RemComp<SkillCommandComponent>(body);
-            return;
-        }
-
-        var aura = EnsureComp<SkillCommandComponent>(body);
-        aura.Departments = new(commands);
-        aura.Multiplier = command;
-        aura.Range = body.Comp.CommandRange;
-        Dirty(body, aura);
+        Dirty(body);
     }
 
     private void SetStaminaMultiplier(Entity<SkillBodyComponent> body, float multiplier)

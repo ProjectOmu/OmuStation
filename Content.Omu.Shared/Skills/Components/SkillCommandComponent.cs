@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Shared.Skills.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+/* [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SkillCommandComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -17,4 +17,4 @@ public sealed partial class SkillCommandComponent : Component
 
     [DataField, AutoNetworkedField]
     public float Range = 8f;
-}
+} */
