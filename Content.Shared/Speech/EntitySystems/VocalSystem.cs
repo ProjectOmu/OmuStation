@@ -110,11 +110,13 @@ public sealed partial class VocalSystem : EntitySystem
     /// </summary>
     private void LoadSounds(Entity<VocalComponent> ent, ProtoId<EmoteSoundsPrototype>? protoId = null)
     {
-        if (!TryComp<HumanoidProfileComponent>(ent.Owner, out var humanoid))
+        if (!TryComp<HumanoidAppearanceComponent>(ent.Owner, out var humanoid)) // Omu Humanoidappearance
             return;
 
-        protoId ??= humanoid.Voice;
-
+	// Omu: Okay this is kind of dumb but we don't actually store voice here
+        //protoId ??= humanoid.Voice;
+	protoId ??= ent.Comp.EmoteSounds; // Omu
+	
         if (!ProtoMan.HasIndex(protoId))
             return;
 

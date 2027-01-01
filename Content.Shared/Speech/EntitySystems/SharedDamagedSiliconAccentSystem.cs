@@ -52,7 +52,7 @@ public abstract partial class SharedDamagedSiliconAccentSystem : RelayAccentSyst
             }
             else if (TryComp<DamageableComponent>(uid, out var damageable))
             {
-                damage = _damageable.GetTotalDamage((uid, damageable));
+                damage = damageable.TotalDamage;
             }
             // Corrupt due to damage (drop, repeat, replace with symbols)
             message = CorruptDamage(message, damage, ent.Value);

@@ -253,7 +253,8 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
             _tags.RemoveTag(uid, FootstepSoundTag);
 
         // Mute and block vocal emotes.
-        EnsureTrackedComp<MutedComponent>(uid, ent);
+	// todo marty2
+	// EnsureTrackedComp<MutedComponent>(uid, ent);
 
         // Disable FOV for full vision while incorporeal.
         _eye.SetDrawFov(uid, false);

@@ -16,7 +16,8 @@ public sealed class FeastOfOwlsSystem : EntitySystem
 {
     [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly StutteringSystem _stutter = default!;
+    // todo marty2
+    //[Dependency] private readonly StutteringSystem _stutter = default!;
     [Dependency] private readonly StunSystem _stun = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;

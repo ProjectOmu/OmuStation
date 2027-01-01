@@ -1,6 +1,7 @@
 using Content.Shared.Speech.Components;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Speech.EntitySystems;
 
@@ -8,6 +9,7 @@ public sealed partial class MumbleAccentSystem : RelayAccentSystem<MumbleAccentC
 {
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private ReplacementAccentSystem _replacement = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; // Omu
 
     public override void Initialize()
     {

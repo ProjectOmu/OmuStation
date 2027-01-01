@@ -1,10 +1,13 @@
 ﻿using Content.Shared.Chat;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Speech.EntitySystems;
 
 public sealed partial class EmotesMenuSystem : EntitySystem
 {
     [Dependency] private SharedChatSystem _chat = default!;
+    
+    [Dependency] private IPrototypeManager _prototypeManager = default!; // Omu
 
     public override void Initialize()
     {

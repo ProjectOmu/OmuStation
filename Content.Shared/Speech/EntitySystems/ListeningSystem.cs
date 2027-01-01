@@ -6,21 +6,24 @@ namespace Content.Shared.Speech.EntitySystems;
 /// <summary>
 /// This system redirects local chat messages to listening entities (e.g., radio microphones).
 /// </summary>
-public sealed class ListeningSystem : EntitySystem
+public sealed partial class ListeningSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly SharedChatSystem _chat = default!;
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
 
     [SubscribeLocalEvent]
     private void OnSpeak(EntitySpokeEvent ev)
     {
-        PingListeners(ev.Source, ev.Message, ev.IsWhisper); // Einstein Engines - Languages
+        PingListeners(ev.Source, ev.Message,
+		      ev.IsWhisper); // Einstein Engines - Languages
     }
 
     /// <summary>
     /// Sends a speech message to entities listening within range.
     /// </summary>
-    public void PingListeners(EntityUid source, string message, string? obfuscatedMessage)
+    public void PingListeners(EntityUid source, string message,
+			      // string? obfuscatedMessage, // Omu
+			      bool isWhisper) // Omu
     {
         // TODO whispering / audio volume? Microphone sensitivity?
         // for now, whispering just arbitrarily reduces the listener's max range.
@@ -31,7 +34,8 @@ public sealed class ListeningSystem : EntitySystem
 
         var attemptEv = new ListenAttemptEvent(source);
         var ev = new ListenEvent(message, source);
-        var obfuscatedEv = !isWhisper ? null : new ListenEvent(_chat.ObfuscateMessageReadability(message), source); // Einstein Engines - Language
+	// todo marty2
+	// var obfuscatedEv = !isWhisper ? null : new ListenEvent(_chat.ObfuscateMessageReadability(message), source); // Einstein Engines - Language
         var query = EntityQueryEnumerator<ActiveListenerComponent, TransformComponent>();
 
         while(query.MoveNext(out var listenerUid, out var listener, out var xform))
@@ -51,9 +55,9 @@ public sealed class ListeningSystem : EntitySystem
                 attemptEv.Uncancel();
                 continue;
             }
-
-            if (obfuscatedEv != null && distance > SharedChatSystem.WhisperClearRange)
-                RaiseLocalEvent(listenerUid, obfuscatedEv);
+	    // todo marty2
+	    // if (obfuscatedEv != null && distance > SharedChatSystem.WhisperClearRange)
+            //    RaiseLocalEvent(listenerUid, obfuscatedEv);
             else
                 RaiseLocalEvent(listenerUid, ev);
         }
