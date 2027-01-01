@@ -1,0 +1,42 @@
+﻿- type: entity
+  name: experimental xenoborg welding tool
+  # parent: Welder # Omu
+  parent: [ Welder, BaseXenoborgContraband ] # Omu
+  id: WelderExperimentalXrog
+  suffix: Xorg, NoSkillReq
+  description: A experimental welder that is able to self refule all be it extreamly harmfull to organics
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/welder_experimental.rsi
+  - type: Item
+    sprite: Objects/Tools/welder_experimental.rsi
+  - type: SolutionContainerManager
+    solutions:
+      Welder:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 1000
+        maxVol: 1000
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    color: lightblue
+  - type: SolutionRegeneration
+    solution: Welder
+    generated:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 1
+  - type: RequiresEyeProtection
+    statusEffectTime: 5 # less harmful; sunglasses can block it
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Steel: 200
+      Plasma: 50
+  - type: StaticPrice #Goobstation - Recycle update
+    price: 50
+  - type: WeldingSparks # Goobstation
+    effect: EffectWeldingSparksExp
+  - type: Tag
+    tags:
+    - WelderExperimental # Goobstation

@@ -37,7 +37,7 @@
       - MMIFilled
       borg_module:
       - XenoborgModuleBasic
-      - BorgModuleAdvancedTool
+      - XenoborgModuleAdvancedTools #omu
       - BorgModuleConstruction
       - BorgModuleRCD
       - BorgModuleCable
@@ -269,7 +269,7 @@
       - MMI
       borg_module:
       - XenoborgModuleBasic
-      - BorgModuleAdvancedTool
+      - XenoborgModuleAdvancedTools #omu
       - BorgModuleConstruction
       - BorgModuleRCD
       - BorgModuleCable

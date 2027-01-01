@@ -187,7 +187,7 @@
     containers:
       borg_module:
       - MothershipModule
-      - BorgModuleAdvancedTool
+      - XenoborgModuleAdvancedTools #omu
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot { }
