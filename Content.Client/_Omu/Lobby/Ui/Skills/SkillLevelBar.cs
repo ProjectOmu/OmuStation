@@ -14,7 +14,7 @@ public sealed class SkillLevelBar : Control
     public const string StylePropertyTrack = "skill-bar-track";
     public const string StylePropertyBorder = "skill-bar-border";
 
-    private const int MaxLevel = 6;
+    private int _maxLevel = 2;
     private const float PendingAlpha = 0.5f;
     private const float GradientStep = 4f;
     private const float GreenHue = 1f / 3f;
@@ -26,8 +26,9 @@ public sealed class SkillLevelBar : Control
     private int _trained;
     private int _pending;
 
-    public SkillLevelBar()
+    public SkillLevelBar(int maxLevel)
     {
+        _maxLevel = maxLevel;
         _cfg = IoCManager.Resolve<IConfigurationManager>();
         _progressColor = IoCManager.Resolve<IEntityManager>().System<ProgressColorSystem>();
         MinSize = new Vector2(120, 14);
@@ -50,9 +51,9 @@ public sealed class SkillLevelBar : Control
         TryGetStyleProperty<Color>(StylePropertyBorder, out var border);
         handle.DrawRect(box, track);
 
-        var effective = Math.Clamp(_trained + _pending, 0, MaxLevel);
-        var trainedWidth = box.Width * Math.Clamp(_trained, 0, MaxLevel) / MaxLevel;
-        var effectiveWidth = box.Width * effective / MaxLevel;
+        var effective = Math.Clamp(_trained + _pending, 0, _maxLevel);
+        var trainedWidth = box.Width * Math.Clamp(_trained, 0, _maxLevel) / _maxLevel;
+        var effectiveWidth = box.Width * effective / _maxLevel;
         DrawGradient(handle, 0, trainedWidth, box, 1f);
         DrawGradient(handle, trainedWidth, effectiveWidth, box, PendingAlpha);
 

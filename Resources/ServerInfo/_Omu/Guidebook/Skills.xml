@@ -3,43 +3,48 @@
 
 Skills represent a character's knowledge, training, and ability to perform certain types of work and tasks. When your character possesses skill points in a particular category, they will be more effective at performing that category's tasks.
 
-Most jobs provide a few skill points that are relevant to that job; for example, Medical Doctors receive points in the Medical skill. You can have up to six skill points per skill category; skills stop improving at level six and above.
+Most jobs provide a few skill points that are relevant to that job; for example, Medical Doctors receive points in the Medical skill. Skill benefits are capped at ten skill points per category; beyond that, additional points provide no further benefits.
 
 During a round, you can examine yourself to see your current skill points.
 
 ## How To Obtain Skills
 
-- Starting job points: Most jobs provide at least two skill points relevant to that job. Command roles may receive more, and some jobs provide multiple types of skills.
-- Bonus points in character creation: In the Skills tab of the character creation menu, you can add two extra skill points of your choosing to your character, of any category. This is saved to the character and is separate from whatever job you play as! 
-- Species adjustments: Harpies gain one skill point in their job's relevant skills, and lose a skill point in all others.
-- Skill trainers: In the lockers of the Quartermaster, Chief Engineer, Chief Medical Officer, Research Director, and Head of Security, three skill trainers can be found. These increase a skill level to level 2 if your skill level is lower than this. These are meant for new hires, and stealing them as a non-antagonist is considered self-antag!
-- Antagonists: Antagonist characters receive two Combat skill points when they become an antagonist. Traitors can also buy skill trainers through the [textlink="Syndicate uplink" link="Traitors"].
+- Starting job points: Most jobs provide at least four skill points relevant to that job. Command roles may receive more, and some jobs provide skill points of multiple types.
+- Bonus points in character creation: In the Skills tab of the character creation menu, you can add three extra skill points of any type to your character (with a maximum of two points per skill). This is saved to the character and is separate from whatever job you play as. 
+- Hyperfixation: With this trait, you gain one skill point in your job's relevant skills, and lose a skill point in all others. Certain jobs have exceptions to this. Harpies naturally have these attributes and cannot select this trait.
+- Skill trainers: These increase a skill level to level 4 (usually) if the trained skill level is lower than this. More on this later.
+- Antagonists: Antagonist characters receive four skill points in Marksman and Endurance when they become an antagonist.
+
+Take note that Cyborgs do not benefit from skill points added in character creation.
 
 ## Item Difficulty
 
-Some items have an easy, standard, or hard level of difficulty to use. An item's difficulty determines how much your skill level affects the item and how many skill points you need to use it at its normal speed or accuracy. For example, at Medical 1 you can apply gauze at its normal speed, while a surgical tool may take longer to use.
+Some items have an easy, standard, or hard level of difficulty to use. An item's difficulty determines how much your skill level affects the item and how many skill points you need to use it at its normal speed or accuracy. Easy, standard, and hard items typically require two, four, and six skill points respectively to be used at their normal speed or effectiveness. For example, at Medical 2 you can apply gauze at its normal speed, while a surgical tool may take longer to use.
 
 ## Skills and Their Effects
 
-### Cargo
+- [bold]Cargo:[/bold] Reduces the difficulty of pulling heavy objects, including crates, lockers and gas canisters.
+- [bold]Marksman:[/bold] Reduces the maximum spread of ranged weapons, and improves overall recoil control.
+- [bold]Command:[/bold] If you have at least one Command point and your job can lead a department, you improve certain actions for nearby characters (but not yourself!) within eight tiles whose departments match one you lead. If you are the Captain, your command aura affects every crewmember. The strongest applicable command aura takes precedence, and multiple auras do not stack.
+- [bold]Endurance:[/bold] Increases the rate at which stamina regenerates.
+- [bold]RCD:[/bold] Hastens operation speed when using rapid construction devices and rapid piping devices.
+- [bold]Janitorial:[/bold] Improves the speed of using cleaning equipment such as mops, trash bags, and wire brushes.
+- [bold]Medical:[/bold] Improves the speed of applying topical treatments, performing surgery, and using defibrillators.
+- [bold]Tools:[/bold] Improves the speed of using conventional tools such as crowbars, wrenches, screwdrivers, welders, etc.
 
-- What it affects: Your ability to pull certain objects, such as crates, lockers, and gas canisters. A higher Cargo skill lets you drag these kinds of large items faster.
+## Skill Trainers
 
-### Combat
+In the lockers of the Quartermaster, Chief Engineer, Chief Medical Officer, Research Director, and Head of Security, three skill trainers can be found. These increase a skill level to a predetermined level if the trainee's skill level is lower than the trainer's provided level. These are meant for new hires, and stealing them as a non-antagonist is considered self-antag!
 
-- Gun spread: A higher Combat skill narrows the minimum and maximum spread of ranged weapons. Note that for multi-pellet ammo like buckshot, it instead changes how far the pellet pattern drifts from where you aim!
-- Stamina recovery: With a higher Combat skill, you will regenerate stamina faster.
+Traitors can also buy skill trainers through the [textlink="Syndicate uplink" link="Traitors"].
 
-### Command
+The following skill trainers provide the following skills:
 
-- Command aura: Your mere presence is enough to make people nearby work harder. If you have at least one Command point and your job can lead a department, you improve certain actions for nearby characters within eight tiles whose departments match one you lead. If you are the Captain, your command aura affects every crewmember.
+- [bold]Cargo:[/bold] Cargo (4)
+- [bold]Engineering:[/bold] RCD (4) and Tools (4)
+- [bold]Medical:[/bold] Medical (4)
+- [bold]Science:[/bold] Tools (4)
+- [bold]Combat:[/bold] Marksman (4) and Endurance (4)
+- [bold]Operative:[/bold] Marksman (6) and Endurance (6); uplink-exclusive!
 
-### Engineering
-
-- What it affects: A higher Engineering skill affects how quickly you can perform actions that use engineering tools.
-
-### Medical
-
-- Topical treatments: With a higher Medical skill, you will be able to apply topical treatments faster.
-- Surgery: Some surgical instruments will be used faster with a higher Medical skill as well.
 </Document>

@@ -11534,3 +11534,204 @@ Entries:
         locker.
   id: 1469
   time: '2026-12-30T12:57:15.0000000+00:00'
+- author: PickelSilly
+  changes:
+    - type: Add
+      message: >-
+        Added a new shuttlegun-style syndicate autocannon to the uplink under
+        "disruption". Try making maints deathtraps!
+  id: 1470
+  time: '2026-12-30T18:03:18.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Tweak
+      message: The combat skill no longer influences minimum recoil angle
+    - type: Tweak
+      message: The combat skill has been split into marksmanship and endurance
+    - type: Tweak
+      message: The engineering skill has been replaced with tool skill
+    - type: Add
+      message: >-
+        RCD and RPDs now have their own unique skill which is only afforded to
+        the engineering department, this will be updated later to include the
+        construction of walls, pipes and similar
+    - type: Tweak
+      message: >-
+        RCDs and RPD construction / deconstruction speeds now scale with their
+        skill
+    - type: Tweak
+      message: >-
+        all tools that have a property (e.g "Can be used for Welding") now scale
+        with the tool skill
+    - type: Add
+      message: weapon recoil now is influenced by the skills system
+    - type: Tweak
+      message: >-
+        Skills rewarded for jobs are now doubled, skill speed has been adjusted
+        for this
+    - type: Fix
+      message: The command skill no longer applies to yourself
+    - type: Add
+      message: Added the janitorial skill
+    - type: Tweak
+      message: 'Reduced the price of the skill trainers in the traitor uplink '
+    - type: Tweak
+      message: >-
+        Cawtism has been replaced with Hyperfixation, is no longer harpy
+        exclusive and is a 0 cost trait
+    - type: Fix
+      message: >-
+        hard requirements to use specific guns now work (currently unused
+        feature)
+    - type: Add
+      message: Added the setskill command, for admins
+    - type: Tweak
+      message: Warden now has marksmanship 5 and endurance 3
+    - type: Tweak
+      message: BSO now has marksmanship 5, endurance 6, medical 6, tools 4
+    - type: Tweak
+      message: defibrilators now scale with medical skill
+  id: 1471
+  time: '2026-12-31T01:55:32.0000000+00:00'
+- author: DuskTheSnep
+  changes:
+    - type: Add
+      message: The Arrivals shuttle now contains a Winterdrobe.
+  id: 1472
+  time: '2026-12-31T03:06:33.0000000+00:00'
+- author: mariojs97
+  changes:
+    - type: Tweak
+      message: >-
+        Changed Bananamen blood to be Banana Juice instead of Potassium. No more
+        explosive blood puddles for Jannies!
+  id: 1473
+  time: '2026-12-31T09:10:11.0000000+00:00'
+- author: pinktanuki
+  changes:
+    - type: Remove
+      message: Lavaland gateway from requisitions
+  id: 1474
+  time: '2026-12-31T09:40:15.0000000+00:00'
+- author: LunaTheFox
+  changes:
+    - type: Add
+      message: >-
+        Added spawn points and role slots for Foreman, Bosun, Medicus,
+        Professor, and Logistics assistant to Glacier station
+  id: 1475
+  time: '2026-12-31T12:17:50.0000000+00:00'
+- author: BramvanZijp
+  changes:
+    - type: Fix
+      message: >-
+        Fixed the speed debuff from Hauling skills -1, 0, and 1, being far too
+        extreme.
+  id: 1476
+  time: '2026-12-31T12:19:06.0000000+00:00'
+- author: bookassecond
+  changes:
+    - type: Tweak
+      message: >-
+        The CBURN drop ship called in by the communications console now has
+        better weaponry in the armory, anti-chimera medications.
+    - type: Tweak
+      message: CBURN now spawn with some anti poison and anti cellular autoinjectors.
+  id: 1477
+  time: '2026-12-31T12:21:40.0000000+00:00'
+- author: nazulinnn
+  changes:
+    - type: Fix
+      message: >-
+        Loading weapons from an ammo box no longer drowns out their own loading
+        sound.
+  id: 1478
+  time: '2026-12-31T13:24:32.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Dagd should appear less often
+  id: 1479
+  time: '2026-12-31T13:46:07.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Tweak
+      message: Implants on the spy snail are unremovable
+    - type: Tweak
+      message: The spy snails no longer can change radio status while dead
+    - type: Add
+      message: Spy Snails now have a ping button to say hi
+    - type: Tweak
+      message: >-
+        Spy snails have a few new implants and are trained to hide from other
+        aggressive NT pets
+    - type: Tweak
+      message: >-
+        Smite snails no longer spawn from vents; They are now replaced with spy
+        snails
+  id: 1480
+  time: '2026-12-31T14:39:02.0000000+00:00'
+- author: Thesia000
+  changes:
+    - type: Fix
+      message: Xenoborg welders no longer are effected by the skill system
+  id: 1481
+  time: '2026-12-31T16:27:09.0000000+00:00'
+- author: TheGoatSinofIust
+  changes:
+    - type: Add
+      message: Added new lobby art "Awebo Secured" by HotPotFam!
+  id: 1482
+  time: '2026-12-31T19:02:24.0000000+00:00'
+- author: Aureu
+  changes:
+    - type: Fix
+      message: >-
+        Spy snails are less rabid for sentry turrets; Faction changed from NT to
+        Passive
+  id: 1483
+  time: '2027-01-01T00:06:47.0000000+00:00'
+- author: izzwu
+  changes:
+    - type: Tweak
+      message: The Skills entry in the guidebook has been updated.
+    - type: Tweak
+      message: >-
+        Eligible antagonists now receive 4 points in Marksman and Endurance (was
+        previously Combat 2).
+  id: 1484
+  time: '2027-01-01T03:09:27.0000000+00:00'
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Vox can now have up to eight head markings and chest markings.
+        (Previously, they could only have one of each.)
+  id: 1485
+  time: '2027-01-01T07:37:52.0000000+00:00'
+- author: ggrab41
+  changes:
+    - type: Tweak
+      message: Secret ++ Medium Reweighed is now the default gamerule.
+  id: 1486
+  time: '2027-01-01T18:19:49.0000000+00:00'
+- author: EctoplasmIsGood
+  changes:
+    - type: Remove
+      message: Ninjas can no longer spawn xenomorphs.
+  id: 1487
+  time: '2027-01-01T18:26:05.0000000+00:00'
+- author: marchhaschwalth-boop
+  changes:
+    - type: Tweak
+      message: >-
+        Tweaked poly oligomers buffing the brute healing and added blood
+        restoration
+  id: 1488
+  time: '2027-01-01T19:09:44.0000000+00:00'
+- author: marchhaschwalth-boop
+  changes:
+    - type: Tweak
+      message: Buffed bicaridine healing
+  id: 1489
+  time: '2027-01-01T19:10:50.0000000+00:00'
