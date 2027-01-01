@@ -106,7 +106,7 @@
   id: WaistBeltSergeantBelt
   parent: [BaseSecurityContraband, DisciplinaryBeltBase]
   name: disciplinary belt
-  description: A very heavy belt. "Look what you've done! Cadet, give me five NOW!"
+  description: A very heavy belt, perfect for "motivating" lazy cadets.
   components:
   # sprites
   - type: Sprite
@@ -121,25 +121,22 @@
     angle: 0
     damage:
       types:
-        Blunt: 12
-    attackRate: 0.7
+        Blunt: 5
+    attackRate: 0.5
     soundHit:
       path: /Audio/_Goobstation/Weapons/Baton/woodhit.ogg
       params:
         variation: 0.25
-  - type: TelescopicBaton
-  - type: KnockdownOnHit
-    duration: .1
-    dropItems: false
+  - type: InjectOnHit
+    reagents:
+    - ReagentId: Ephedrine
+      Quantity: 1.5
   - type: StaminaDamageOnHit
-    damage: 12
+    damage: 6
   - type: UseDelay
     delays:
       default:
         length: 1
-  - type: UseDelayBlockMelee
-    delays:
-    - default
 
 - type: entity
   id: EggCentCommBeltNoDamage
