@@ -5,6 +5,7 @@
   name: airlock assembly
   description: It opens, it closes, and maybe crushes you.
   components:
+  - type: VoidConduitTarget # Omu
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

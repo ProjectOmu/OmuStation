@@ -42,6 +42,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Content.Server.Atmos.Components;
+using Content.Shared._Omu.Heretic.Components;
 
 namespace Content.Server.Heretic.EntitySystems.PathSpecific;
 
@@ -298,7 +299,7 @@ public sealed class AristocratSystem : EntitySystem
 
         _accumulator = 0f;
 
-        var airlockQuery = GetEntityQuery<AirlockComponent>();
+        var airlockQuery = GetEntityQuery<VoidConduitTargetComponent>(); // Omu, change this from AirlockComponent to VoidConduitTargetComponent
         var xformQuery = GetEntityQuery<TransformComponent>();
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();

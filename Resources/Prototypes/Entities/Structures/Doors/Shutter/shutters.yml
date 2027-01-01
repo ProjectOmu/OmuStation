@@ -125,6 +125,7 @@
   - type: WeldingSparksAnimation # Goobstation
     startingOffset: -0.5, -0.5
     endingOffset: 0.5, -0.5
+  - type: VoidConduitTarget # Omu
 
 - type: entity
   id: ShuttersNormal
@@ -229,6 +230,7 @@
   name: shutter frame
   description: A frame for constructing a shutter.
   components:
+  - type: VoidConduitTarget # Omu
   - type: Sprite
     sprite: Structures/Doors/Shutters/shutters.rsi
     state: frame

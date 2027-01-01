@@ -81,6 +81,7 @@
     fuel: 10
     time: 10
   - type: Airlock
+  - type: VoidConduitTarget # Omu
   - type: NavMapDoor
   - type: DoorBolt
   - type: AccessReader
