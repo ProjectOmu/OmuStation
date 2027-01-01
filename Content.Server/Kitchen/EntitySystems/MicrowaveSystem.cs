@@ -706,7 +706,7 @@ namespace Content.Server.Kitchen.EntitySystems
                     for (var i = 0; i < active.PortionedRecipe.Item2; i++)
                     {
                         SubtractContents(microwave, active.PortionedRecipe.Item1);
-                        Spawn(active.PortionedRecipe.Item1.Result, coords);
+                        SpawnAtPosition(active.PortionedRecipe.Item1.Result, coords); // Omu
                     }
                 }
 
