@@ -172,7 +172,7 @@
       head: ClothingHeadHatHoodChaplainHood
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: ClothingOuterStorageFoldableBase # Omu - Openable coat
   id: ClothingOuterCoatTrench
   name: trench coat
   description: A comfy trench coat.
@@ -203,6 +203,13 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 20
+
+# Omu start - Openable coat
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatTrench]
+  id: ClothingOuterCoatTrenchOpened
+  name: trench coat
+# Omu end
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
@@ -502,7 +509,7 @@
     damageCoefficient: 0.7
 
 - type: entity
-  parent: ClothingOuterStorageFoldableBase # Omu, added the ability to open it.
+  parent: ClothingOuterStorageFoldableBase # Omu - Openable coat
   id: ClothingOuterCoatParamedicWB
   name: paramedic windbreaker
   description: A paramedic's trusty windbreaker, for all the space wind.
@@ -529,10 +536,12 @@
     zombificationResistanceCoefficient: 0.55
   # Omustation changes end
 
-- type: entity # Omu, the sprites for this existed despite not being implemented.
+# Omu start - Openable coat
+- type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatParamedicWB]
   id: ClothingOuterCoatParamedicWBOpened
   name: paramedic windbreaker
+# Omu end
 
 - type: entity
   parent: [ClothingOuterStorageBase, BaseSyndicateContraband]
