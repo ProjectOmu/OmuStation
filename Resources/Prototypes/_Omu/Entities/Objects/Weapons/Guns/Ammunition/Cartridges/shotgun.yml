@@ -12,3 +12,21 @@
     proto: PelletShotgunAPDS
   - type: SpentAmmoVisuals
     state: "APDS"
+
+- type: entity
+  parent: BaseShellShotgun
+  id: ShellShotgunLumen
+  name: shell (12 Gauge lumenblast)
+  components:
+  - type: Tag
+    tags:
+    - ShellShotgun
+  - type: Sprite
+    layers:
+      - sprite: _Omu/Objects/Weapons/Guns/Ammunition/Casings/shotgun_shell.rsi
+        state: lumen
+        map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: CartridgeAmmo
+    proto: PelletShotgunLumen
+  - type: SpentAmmoVisuals
+    state: "lumen"

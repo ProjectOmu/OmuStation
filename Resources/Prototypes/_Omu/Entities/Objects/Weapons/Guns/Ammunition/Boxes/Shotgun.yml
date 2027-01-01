@@ -13,3 +13,20 @@
       - state: mag-1
         map: ["enum.GunVisualLayers.Mag"]
       - state: APDS
+
+- type: entity
+  parent: AmmoProviderShotgunShell
+  id: BoxShotgunLumen
+  name: ammunition box (12 Gauge lumenblast)
+  description: A cardboard box of 12 Gauge shotgun shells loaded with blinding flash rounds.
+  components:
+    - type: BallisticAmmoProvider
+      proto: ShellShotgunLumen
+    - type: Sprite
+      layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-1
+        map: ["enum.GunVisualLayers.Mag"]
+      - sprite: _Omu/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi
+        state: lumen
