@@ -13,6 +13,8 @@
 - type: entity
   parent: StatusEffectDrowsiness
   id: StatusEffectDrowsinessChloralHydrate
+  name: strong drowsiness
   components:
   - type: DrowsinessStatusEffect
-    timeBetweenIncidents: 15, 30 # Minimum 5.5u dose, max 13u dose
+    timeBetweenIncidents: 10, 15 # Minimum 10u dose, max 15u dose; this is minimum 3, maximum 4 tranq shells
+    durationOfIncident: 5, 7 # This is long enough to cuff someone: 3s to start cuffing minimum

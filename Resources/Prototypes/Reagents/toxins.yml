@@ -92,12 +92,36 @@
         sprintSpeedModifier: 0.65
       - !type:ModifyStatusEffect
         conditions:
+        - !type:ReagentCondition # Omu start, add a threshold for drowsiness to kick in
+          reagent: ChloralHydrate
+          min: 10 # Omu end
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
         effectProto: StatusEffectDrowsinessChloralHydrate # StatusEffectDrowsiness # Omu, special handling for Chloral Hydrate so it doesn't suck ass
-        time: 4
+        time: 10 # Omu, buffing Chloral Hydrate to be more reliable at taking down targets
         type: Update
+      # Omu start
+      - !type:PopupMessage # Show a warning of being near the knockout threshold
+        type: Local
+        visualType: Medium
+        messages: ["curse-weakness-drowsy-1", "curse-weakness-drowsy-2"] # awesome drowsiness lines
+        probability: 0.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: ChloralHydrate
+          min: 8
+        - !type:MetabolizerTypeCondition
+          type: [ Yowie ]
+          inverted: true
+      - !type:AdjustReagent # Metabolize quicker past the drowsiness threshold to require higher doses to guarantee sleeping
+        conditions:
+        - !type:ReagentCondition
+          reagent: ChloralHydrate
+          min: 10
+        reagent: ChloralHydrate
+        amount: -0.5 # Totals to 1u/s when including metabolism rate
+        # Omu end
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
@@ -108,7 +132,8 @@
           inverted: true
         damage:
           types:
-            Poison: 1.5
+            Poison: 2.5 # Omu, this metabolizes quicker past 10u, so make it a little bit more lethal to compensate
+            Asphyxiation: 1.5 # Omu, see above
 
 - type: reagent
   id: GastroToxin
