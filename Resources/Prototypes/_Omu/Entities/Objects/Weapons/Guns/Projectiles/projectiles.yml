@@ -72,3 +72,33 @@
       types:
         Heat: 8 # regular base damage
         Shock: 1 # the X-8 rifle deals 2 Shock per hit, so why shouldn't this deal a bit too?
+
+- type: entity
+  name: laser slug projectile
+  id: BulletLaserSlug
+  categories: [ HideSpawnMenu ]
+  parent: BulletLaserHeavy
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_magnum.rsi
+    scale: 1.5, 1.5
+    layers:
+    - state: magnum
+      shader: unshaded
+  - type: Projectile
+    impactEffect: BulletImpactEffectOrangeDisabler
+    damage:
+      types:
+        Heat: 4
+        Blunt: 4
+
+- type: entity
+  name: laser slug
+  id: BulletLaserSpreadSlug
+  categories: [ HideSpawnMenu ]
+  parent: BulletLaserSlug
+  components:
+  - type: ProjectileSpread
+    proto: BulletLaserSlug
+    count: 4
+    spread: 0

@@ -1,0 +1,8 @@
+- type: selectableAmmo
+  id: BulletLaserSpreadSlug
+  desc: Fires four large laser slugs.
+  icon:
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_magnum.rsi
+    state: magnum
+  protoId: BulletLaserSpreadSlug
+  fireCost: 150
