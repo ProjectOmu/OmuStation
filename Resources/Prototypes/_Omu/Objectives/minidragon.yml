@@ -1,0 +1,72 @@
+- type: entity
+  parent: BaseObjective
+  id: MinidragonBaseObjective
+  components:
+  - type: Objective
+    issuer: objective-issuer-dragon
+    difficulty: 1
+    unique: true
+    icon:
+      sprite: Objects/Weapons/Melee/claymore.rsi
+      state: icon
+  - type: RoleplayObjective
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonSecurityObjective
+  name: Defend Security
+  description: The station's Security department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonScienceObjective
+  name: Defend Science
+  description: The station's Science department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonCargoObjective
+  name: Defend Cargo
+  description: The station's Cargo department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonEngiObjective
+  name: Defend Engineering
+  description: The station's Engineering department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonMedicalObjective
+  name: Defend Medical
+  description: The station's Medical department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonServiceObjective
+  name: Defend Service
+  description: The station's Service department is your hoard. Defend them and make sure no harm comes to them, even if you must risk your life.
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonHoardObjective
+  name: Make A Hoard
+  description: Every dragon worth their claws has a hoard, and you to need one. Create a hoard out of anything you want, defend it and protect your treasure!
+
+- type: entity
+  parent: MinidragonBaseObjective
+  id: MinidragonFriendObjective
+  name: Make a Friend
+  description: Space can be lonely sometimes. Find a crew member to be your hoard and defend them with all you have. Make sure no harm comes to them.
+
+- type: weightedRandom
+  id: MinidragonObjectives
+  weights:
+    MinidragonSecurityObjective: 0.1
+    MinidragonScienceObjective: 0.2
+    MinidragonCargoObjective: 0.2
+    MinidragonEngiObjective: 0.2
+    MinidragonMedicalObjective: 0.2
+    MinidragonServiceObjective: 0.2
+    MinidragonHoardObjective: 0.8
+    MinidragonFriendObjective: 0.3
