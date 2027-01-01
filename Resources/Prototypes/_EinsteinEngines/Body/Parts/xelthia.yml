@@ -21,6 +21,8 @@
   - type: Damageable
     damageContainer: Xelthia
     damageModifierSet: Xelthia # Omu edit end
+  - type: Boneless # Omu
+    bonePenalty: 0.7
 
 - type: entity
   id: ChestXelthia
