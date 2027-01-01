@@ -156,7 +156,8 @@ namespace Content.IntegrationTests.Tests
             "TestTeg",        // Dev map
             "Train",           // Not in pool
             // Goob end
-            "Tram2" // Omu, not in pool
+            "Tram2", // Omu, not in pool
+            "Sushi" // Omu, not in pool
         };
         // Goobstation edit start, yeah i know, but this is easier and less load than loading protoman or something.
         private static readonly string[] GameMapsInCurrentPool =
