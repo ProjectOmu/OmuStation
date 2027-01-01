@@ -23,3 +23,24 @@
         - berserkchemical-rage
         - berserkchemical-anger
         - berserkchemical-hate
+
+- type: reagent
+  id: StaggeringAgent
+  name: reagent-name-staggering-agent
+  group: Narcotics
+  desc: reagent-desc-staggering-agent
+  physicalDesc: reagent-physical-desc-milky
+  flavor: sharp
+  color: "#8799aa"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 0.1
+      effects:
+      - !type:GenericStatusEffect
+        key: TemporaryBlindness
+        component: TemporaryBlindness
+        type: Add
+        time: 1.5
+      - !type:TakeStaminaDamage
+        amount: 20
+        immediate: true

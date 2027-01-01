@@ -29,3 +29,11 @@
   components:
   - type: Implanter
     implant: XenoCompatibilityImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanterSyndi
+  id: PoisonGlandImplanter
+  name: poison gland implanter
+  components:
+  - type: Implanter
+    implant: PoisonGlandImplant
