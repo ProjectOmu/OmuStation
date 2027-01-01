@@ -3,6 +3,7 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Server.Forensics;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry;
@@ -153,6 +154,7 @@ namespace Content.Server.Nutrition.EntitySystems
                 // TODO: Please, someone refactor containers and free me from this bullshit.
                 if (!_container.TryGetContainingContainer((uid, null, null), out var containerManager) ||
                     !(_inventorySystem.TryGetSlotEntity(containerManager.Owner, "mask", out var inMaskSlotUid) && inMaskSlotUid == uid) ||
+                    HasComp<SiliconComponent>(containerManager.Owner) || // Omu - Silicons cannot absorb smoke reagents.
                     !TryComp(containerManager.Owner, out BloodstreamComponent? bloodstream))
                 {
                     continue;

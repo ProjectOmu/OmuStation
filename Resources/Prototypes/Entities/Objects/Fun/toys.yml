@@ -168,7 +168,8 @@
   - type: Input
     context: "human"
   - type: DoAfter
-  - type: VentriloquistPuppet
+  # Omu | This whole thing is broken and leaves a ghostrole when there shouldn't be one.
+  # - type: VentriloquistPuppet
   - type: Item
     size: Normal
   - type: Muted
