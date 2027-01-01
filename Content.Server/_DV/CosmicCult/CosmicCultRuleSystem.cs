@@ -482,7 +482,7 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
             ConfirmWinState((uid, cultRule)); //If so, let's consult our Winconditions and set an appropriate WinType.
     }
 
-    private bool CultistsAlive()
+    public bool CultistsAlive() // Omu public, required for command console
     {
         var query = EntityQueryEnumerator<CosmicCultComponent, MobStateComponent>();
         while (query.MoveNext(out var ent, out _, out var mobComp))

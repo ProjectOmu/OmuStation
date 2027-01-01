@@ -1,0 +1,25 @@
+- type: entity
+  parent: BaseWallmountMachine
+  id: EscapePodConsole
+  name: escape pod console
+  description: A console that controls the escape pod. It stays locked until Command authorizes the use of escape pods.
+  components:
+  - type: EscapePodConsole
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: telescreen_frame
+    - sprite: _Omu/Structures/Wallmounts/escape_pod_console.rsi
+      state: screen
+      shader: unshaded
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak

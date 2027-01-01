@@ -26,6 +26,7 @@ public sealed class CommandRequestBoard
         CommandRequestEffect.Armory,
         CommandRequestEffect.GameRule,
         CommandRequestEffect.EmergencyAccess,
+        CommandRequestEffect.Evacuation,
         CommandRequestEffect.NukeCodes,
     ];
 
@@ -176,6 +177,7 @@ public sealed class CommandRequestBoard
             CommandRequestStatus.Cooldown =>
                 (Clock(entry.Until - _timing.CurTime ?? TimeSpan.Zero), CommandConsoleColors.Engraved),
             CommandRequestStatus.Locked => (Need(proto, true), CommandConsoleColors.Red),
+            CommandRequestStatus.Blocked => (Loc.GetString("command-console-tag-blocked"), CommandConsoleColors.Red),
             _ => (string.Empty, CommandConsoleColors.Engraved),
         };
     }
@@ -189,6 +191,9 @@ public sealed class CommandRequestBoard
                 ? Loc.GetString("command-console-tag-need", ("need", level)).ToUpperInvariant()
                 : Loc.GetString("command-console-need-alert", ("level", level));
         }
+
+        if (proto.EscapePods)
+            return AlertName(CurrentAlert).ToUpperInvariant();
 
         var required = proto.Duress == CommandRequestDuress.Required;
         if (tag)

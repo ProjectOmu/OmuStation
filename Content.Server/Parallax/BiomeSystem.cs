@@ -488,8 +488,14 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
             Parallel.ForEach(chunks, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk =>
             {
-                if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
-                    return;
+                // Omu start
+                // other threads add to this below, checking it without the lock can throw
+                lock (loadedMarkers)
+                {
+                    if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
+                        return;
+                }
+                // Omu end
 
                 var forced = component.ForcedMarkerLayers.Contains(layer);
 

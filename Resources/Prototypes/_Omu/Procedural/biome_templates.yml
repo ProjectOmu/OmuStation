@@ -1,0 +1,13 @@
+# escape island ocean. only fills basalt so it leaves the mapped tiles alone
+- type: biomeTemplate
+  id: Ocean
+  layers:
+    - !type:BiomeEntityLayer
+      threshold: -1
+      allowedTiles:
+        - FloorBasalt
+      entities:
+        - FloorWaterEntity
+    - !type:BiomeTileLayer
+      threshold: -1
+      tile: FloorBasalt

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
+using Content.Omu.Server.EscapePods;
 using Content.Omu.Shared.CommandConsole;
 using Content.Server._Starlight.Administration.Systems;
 using Content.Server._Starlight.AlertArmory;
@@ -65,6 +66,7 @@ public sealed class CommandConsoleSystem : EntitySystem
     [Dependency] private readonly SharedCargoSystem _cargo = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] private readonly EscapePodSystem _escapePods = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly SharedIdCardSystem _idCard = default!;
     [Dependency] private readonly NukeCodePaperSystem _nukeCodes = default!;
@@ -78,6 +80,7 @@ public sealed class CommandConsoleSystem : EntitySystem
     private readonly List<Entity<CommandRequestStationComponent>> _stations = new();
 
     private TimeSpan? _shuttleArrival;
+    private bool _evacBlocked;
 
     public override void Initialize()
     {
@@ -108,6 +111,17 @@ public sealed class CommandConsoleSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        // nothing is raised when a blob dies or a cult gets announced, without this the open consoles would show the old status
+        if (_escapePods.EvacBlocked() != _evacBlocked)
+        {
+            _evacBlocked = !_evacBlocked;
+            var consoles = EntityQueryEnumerator<CommandConsoleComponent>();
+            while (consoles.MoveNext(out var console, out var comp))
+            {
+                SendState((console, comp));
+            }
+        }
 
         var now = _timing.CurTime;
         _stations.Clear();
@@ -521,19 +535,24 @@ public sealed class CommandConsoleSystem : EntitySystem
         }
 
         if (proto.Effect != CommandRequestEffect.AlertLevel)
-            Announce(proto, vote);
+            Announce(station, proto, vote);
     }
 
-    private void Announce(CommandRequestPrototype proto, CommandRequestVoteData vote)
+    private void Announce(EntityUid station, CommandRequestPrototype proto, CommandRequestVoteData vote)
     {
         if ((vote.Ending ? proto.EndAnnouncement : proto.Announcement) is not { } text)
             return;
 
         var delay = proto.DelayFor(vote.Ending);
         var arrival = (int) Math.Ceiling((vote.Ending ? delay : delay + proto.Transit).TotalMinutes);
+        // seconds are for abandon station, its 30s delay would show up as "1 minute"
         _chat.DispatchGlobalAnnouncement(Loc.GetString("command-console-announcement",
-                ("text", Loc.GetString(text, ("minutes", arrival))), ("signers", Signers(vote))),
+                ("text", Loc.GetString(text, ("minutes", arrival), ("seconds", (int) delay.TotalSeconds))),
+                ("signers", Signers(vote))),
+            // makes the announcement come from the station's name instead of defaulting to "Central Command Announcement" like the others
+            sender: proto.EscapePods ? Name(station) : null,
             playSound: proto.Effect != CommandRequestEffect.AlertLevel,
+            announcementSound: proto.AnnouncementSound,
             colorOverride: proto.Color);
     }
 
@@ -563,7 +582,7 @@ public sealed class CommandConsoleSystem : EntitySystem
         station.Comp.Vote = null;
         Execute(station, proto, vote.Ending);
         if (proto.Effect == CommandRequestEffect.AlertLevel)
-            Announce(proto, vote);
+            Announce(station, proto, vote);
 
         var now = _timing.CurTime;
         if (vote.Ending)
@@ -630,6 +649,9 @@ public sealed class CommandConsoleSystem : EntitySystem
                 break;
             case CommandRequestEffect.EmergencyAccess:
                 SetDoorAccess(station, proto, !ending);
+                break;
+            case CommandRequestEffect.Evacuation when proto.EscapePods:
+                _escapePods.Unlock(station);
                 break;
         }
     }
@@ -713,6 +735,13 @@ public sealed class CommandConsoleSystem : EntitySystem
         var comp = station.Comp;
         if (comp.Vote is { } vote && vote.Id == proto.ID)
             return new CommandRequestEntry(proto.ID, vote.Status, vote.Until);
+
+        // before used, so it still shows as locked if it was already approved
+        if (proto.EscapePods && _escapePods.InLockdown(station))
+            return new CommandRequestEntry(proto.ID, CommandRequestStatus.Locked, null);
+
+        if (proto.EscapePods && _escapePods.EvacBlocked())
+            return new CommandRequestEntry(proto.ID, CommandRequestStatus.Blocked, null);
 
         if (comp.Used.Contains(proto.ID))
             return new CommandRequestEntry(proto.ID, CommandRequestStatus.Used, null);
