@@ -880,10 +880,12 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:ModifyBloodLevel #omustation used to not have any blood restoration
+        amount: 12 
       - !type:HealthChange
         damage:
           groups:
-            Brute: -3.5
+            Brute: -10.5 #Omustation used to be 3.5
           types:
             Asphyxiation: -2.5
       - !type:HealthChange
