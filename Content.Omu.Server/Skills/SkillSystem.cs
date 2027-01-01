@@ -35,7 +35,8 @@ public sealed class SkillSystem : SharedSkillSystem
 
     private bool _skill_system_effect_toggle = true;
     private static readonly ProtoId<SkillPrototype> AntagSkill = "Combat";
-    private const int AntagSkillBonus = 2;
+    private static readonly ProtoId<SkillPrototype> AntagEnduranceSkill = "Endurance";
+    private const int AntagSkillBonus = 4;
     private const string HaulingFixture = "skill-hauling";
 
     public override void Initialize()
@@ -51,6 +52,7 @@ public sealed class SkillSystem : SharedSkillSystem
         SubscribeLocalEvent<SkillHaulingComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<SkillHaulingComponent, PullStoppedMessage>(OnPullStopped);
         SubscribeLocalEvent<SkillBodyComponent, ExaminedEvent>(OnBodyExamined);
+        SubscribeLocalEvent<SkillHyperspecialisationTraitComponent, ComponentStartup>(OnHyperSpecialisationStartup);
 
         Subs.CVar(_cfg, OmuCVars.SkillSystemEffectToggle, value => _skill_system_effect_toggle = true, false);
     }
@@ -78,6 +80,7 @@ public sealed class SkillSystem : SharedSkillSystem
         {
             foreach (var skill in PrototypeManager.EnumeratePrototypes<SkillPrototype>())
             {
+                if (jobSkills.IgnoredHyperspecialisation.Contains(skill.ID)) continue;//we skip ignore cases
                 var adjustment = jobSkills.Specialties.Contains(skill.ID) ? species.Specialty : species.Other;
                 TryAdjustSkill(ev.MindId, skill, adjustment, batchOverride: true);//active batch override as we call the Update Skill function ourselves
             }
@@ -90,7 +93,13 @@ public sealed class SkillSystem : SharedSkillSystem
     {
         if (ev.Profile.SkillAllocation.Count == 0 || !MindSystem.TryGetMind(ev.Mob, out var mind, out _))
             return;
-
+        if (!_jobs.MindTryGetJobId(mind, out var job)
+            || job is not { } jobId)
+            return;
+        var jobSkills = PrototypeManager.EnumeratePrototypes<JobSkillsPrototype>()
+            .FirstOrDefault(proto => proto.Jobs.Contains(jobId));
+        if (jobSkills == null || jobSkills.NoBackgroundSkillBonus)//no skills for you in case your roll states so
+            return;
         foreach (var (skill, points) in ev.Profile.SkillAllocation)
         {
             EnsureAdjustSkill(mind, skill, points, batchOverride: true);
@@ -106,6 +115,28 @@ public sealed class SkillSystem : SharedSkillSystem
 
         var holder = EnsureComp<SkillHolderComponent>(mind);
         holder.Skills[AntagSkill] = holder.Skills.GetValueOrDefault(AntagSkill) + AntagSkillBonus;
+        holder.Skills[AntagEnduranceSkill] = holder.Skills.GetValueOrDefault(AntagEnduranceSkill) + AntagSkillBonus;
+        UpdateSkills((mind, holder));
+    }
+    private void OnHyperSpecialisationStartup(Entity<SkillHyperspecialisationTraitComponent> ent, ref ComponentStartup args)
+    {
+        if (!MindSystem.TryGetMind(ent, out var mind, out _)) return;
+
+        if (!_jobs.MindTryGetJobId(mind, out var job)
+            || job is not { } jobId)
+            return;
+
+        var jobSkills = PrototypeManager.EnumeratePrototypes<JobSkillsPrototype>()
+            .FirstOrDefault(proto => proto.Jobs.Contains(jobId));
+        if (jobSkills == null)
+            return;
+        var holder = EnsureComp<SkillHolderComponent>(mind);
+        foreach (var skill in PrototypeManager.EnumeratePrototypes<SkillPrototype>())
+        {
+            if (jobSkills.IgnoredHyperspecialisation.Contains(skill.ID)) continue;//we skip ignore cases
+            var adjustment = jobSkills.Specialties.Contains(skill.ID) ? ent.Comp.Specialty : ent.Comp.Other;
+            TryAdjustSkill(mind, skill, adjustment, batchOverride: true);//active batch override as we call the Update Skill function ourselves
+        }
         UpdateSkills((mind, holder));
     }
 
