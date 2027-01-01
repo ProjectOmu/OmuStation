@@ -530,7 +530,7 @@
       collection: Trill
   - type: EmitSoundOnThrow
     sound:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: EmitSoundOnCollide
     sound: /Audio/Effects/hit_kick.ogg
   - type: Edible
@@ -538,9 +538,9 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
     soundNoDamage:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
 
 - type: entity
   parent: BasePlushie

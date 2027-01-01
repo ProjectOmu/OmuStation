@@ -132,7 +132,7 @@ public sealed partial class VoodooDollComponent : Component
     public ProtoId<TagPrototype> PenTag = "Pen";
 
     [DataField]
-    public EntProtoId MuteStatusEffect = "Muted";
+    public ProtoId<StatusEffectPrototype> MuteStatusEffect = "Muted";
 
     [DataField(required: true)]
     public TimeSpan MuteTime;

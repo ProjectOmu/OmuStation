@@ -1130,7 +1130,7 @@
     whitelist:
     - UplinkAutosurgeonRightMantisBlade
     - UplinkAutosurgeonLeftMantisBlade
-    - UplinkAutosurgeonSandevistan
+  #  - UplinkAutosurgeonSandevistan # Omu
   - !type:BuyerWhitelistCondition
     blacklist:
       components:

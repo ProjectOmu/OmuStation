@@ -271,7 +271,7 @@
 # Tail Markings
 - type: marking
   id: VulpTail
-  wagging: VulpTailWag # Goob
+  wagging: VulpTailAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Human]
@@ -283,7 +283,7 @@
 
 - type: marking
   id: VulpTailTip
-  wagging: VulpTailWagTip # Goob
+  wagging: VulpTailTipAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -292,6 +292,7 @@
       state: vulp
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: vulp-tip
+
 
 - type: marking
   id: VulpTailAnimated # Omu, Tailwag
@@ -362,7 +363,7 @@
 
 - type: marking
   id: VulpTailFox
-  wagging: VulpTailFoxWag # Goob
+  wagging: VulpTailFoxAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -374,7 +375,7 @@
 
 - type: marking
   id: VulpTailFoxTip
-  wagging: VulpTailFoxWagTip # Goob
+  wagging: VulpTailFoxTipAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -408,7 +409,7 @@
 
 - type: marking
   id: VulpTailBushy
-  wagging: VulpTailBushyWag # Goob
+  wagging: VulpTailBushyAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -427,7 +428,7 @@
 
 - type: marking
   id: VulpTailCoyote
-  wagging: VulpTailCoyoteWag # Goob
+  wagging: VulpTailCoyoteAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -446,7 +447,7 @@
 
 - type: marking # Goob
   id: VulpTailCorgi
-  wagging: VulpTailCorgiWag
+  wagging: VulpTailCorgiAnimated # Omu
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
@@ -593,6 +594,16 @@
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: dalmatian
+
+
+- type: marking
+  id: VulpTailDalmatianWag
+  bodyPart: Tail
+  markingCategory: Tail
+  speciesRestriction: [Vulpkanin]
+  sprites:
+    - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
+      state: dalmatian_wag
 
 - type: marking #omu
   id: VulpTailFluffyTip

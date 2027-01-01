@@ -186,3 +186,11 @@
   id: PhotocopierMachineCircuitboard
   icon: { sprite: _Goobstation/Structures/Machines/photocopier.rsi, state: icon }
   result: PhotocopierMachineCircuitboard
+
+
+# Omu why the fuck is this here.
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseSupplyMachineRecipeCategory ]
+  id: GoodsPackerCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/goods_packer.rsi, state: base } # Goobstation
+  result: GoodsPackerCircuitboard
