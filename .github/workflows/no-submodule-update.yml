@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'RobustToolbox'
+    types:
+      - edited
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
