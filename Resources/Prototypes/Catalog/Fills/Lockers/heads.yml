@@ -181,7 +181,8 @@
       prob: 0.15
     - id: ClothingBeltChiefEngineerFilled
     - id: ClothingEyesGlassesMeson
-    - id: ClothingHandsGlovesColorYellow
+    - id: ClothingHandsGlovesChiefEngineerInsulated # Omu - CE insuls
+    #- id: ClothingHandsGlovesColorYellow # Omu
     - id: ClothingHeadsetAltEngineering
     - id: DoorRemoteEngineering
     - id: BoxCECircuitboards
@@ -357,9 +358,9 @@
     - id: Multitool # Omu
     - id: BookSecureTerminalManual # Starlight
     - id: BaseHandheldScienceConsoleRD # Omu
-    - id: EngineeringSkilltrainer #omuskills
-    - id: EngineeringSkilltrainer #omuskills
-    - id: EngineeringSkilltrainer #omuskills
+    - id: ScienceSkilltrainer #omuskills
+    - id: ScienceSkilltrainer #omuskills
+    - id: ScienceSkilltrainer #omuskills
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -431,6 +432,7 @@
     - id: BookCorporateSecrets # Omu
     - id: ClothingHandsGlovesGorilla # Omu
     - id: BoxArmbands # Omu
+    - id: HandheldCameraMonitor # Omu
     - id: CombatSkilltrainer #omuskills
     - id: CombatSkilltrainer #omuskills
     - id: CombatSkilltrainer #omuskills

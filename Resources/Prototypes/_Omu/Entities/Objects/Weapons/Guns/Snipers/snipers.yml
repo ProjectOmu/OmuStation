@@ -245,3 +245,35 @@
     magState: mag
     steps: 1
     zeroVisible: true
+
+- type: entity
+  name: Frolovka-Mosin
+  parent: [BaseWeaponSniper, BaseGunWieldable, BaseMajorContraband]
+  id: WeaponSniperLaserMosin
+  description: Once an untainted relic of the past, this rifle has been heavily converted and modified to be able to load and fire energy cartridges. The bolt-action of the rifle remains virtually identical to its original design, however the barrel and part of the internals were swapped out for an exorbitantly expensive directional-laser system. Can hold 10 energy cartridges.
+  components:
+  - type: Sprite
+    sprite: _Omu/Objects/Weapons/Guns/Snipers/laser_mosin.rsi
+    layers:
+    - state: base
+  - type: Gun
+    projectileSpeed: 40
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: Appearance
+  - type: GunRequiresWield
+  - type: StaticPrice
+    price: 500
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 5
+    pvsIncrease: 0.5
+  - type: Item  
+    size: Large
+    storedRotation: 45
+  - type: BallisticAmmoProvider 
+    capacity: 10
+    proto: CartridgeBatteryHeavyLaser
+    whitelist:
+      tags:
+        - CartridgeBattery
