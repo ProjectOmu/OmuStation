@@ -41,6 +41,81 @@
       - id: ChairHewSpawnFolded
 
 - type: entity
+  parent: [ CrateSyndicateSurplusBundle ]
+  id: CrateSyndicateQualitySurplusBundle
+  name: Syndicate quality surplus crate
+  description: A crate that contains 300tc of random Syndicate items, with the less useful or sneaky items removed. It's still questionably useful, at best.
+  components:
+    - type: SurplusBundle
+      totalPrice: 300
+      blacklist: #basically all of the items in Pointless + job items that aren't generically useful
+        - RevolverCapGun #also blacklist things that aren't very useful for off-station valid antags
+        - WeaponPistolCHIMPUpgradeKit
+        - ClothingHeadHatCatEars
+        - ClothingBackpackDuffelSyndicateFilledCandy
+        - NukeDiskFake
+        - ClothingEyesGlassesOutlawGlasses
+        - UplinkLighterBox
+        - JVNECdDiskSyndicate
+        - JVNECdDiskNumber
+        - ClothingUniformJumpskirtOperative
+        - BalloonSyn
+        - ClothingUniformJumpsuitOperative
+        - ClothingHeadHatOutlawHat
+        - ClothingNeckScarfStripedSyndieRed
+        - ClothingNeckScarfStripedSyndieGreen
+        - BloodredCassette
+        - CardBoxSyndicate
+        - HappyHonkNukieSnacks
+        - ClothingBackpackDuffelSyndicatePyjamaBundle
+        - RubberStampSyndicate
+        - ClothingBackpackDuffelSyndicateCarpSuit
+        - VendingMachineSyndieDrobe
+        - MagazineNailgunArmorPiercing
+        - PKAUpgradePressure
+        - XenoCompatibilityImplanterSyndi
+        - GatfruitSeeds
+        - CrateCybersunBloodredVimBundle
+        - ClothingMultipleBloodredHeadphones
+        - BriefcaseSyndieLobbyingBundleFilled #this is basically useless
+        - OmnimedToolSyndie
+        - SyndicateSpongeBox
+        - ClothingBackpackDuffelSyndicateEVABundle
+        - ClothingBackpackDuffelSyndicateFilledMedical #this is the surgical one
+        - BlueprintExosuitFabricatorSyndieModuleAssault
+        - BlueprintExplosivePayload
+        - BlueprintExosuitFabricatorSyndieModuleBasic
+        - BlueprintExosuitFabricatorSyndieModuleAdvanced
+        - BlueprintExoSuitFabricatorSyndieBorgChassis
+        - SyndicateShuttleConsoleCircuitboard #you get one
+        - CrateSyndicateShuttleBundle
+        - ComputerIFFSyndicateCircuitboard
+        - BorgModuleMartyr
+        - BorgModuleSyndicateWeapon
+        - BorgModuleSyndicateWeaponAdvanced
+        - SingularityBeacon
+        - SyndicateIDCard # you spawn with one
+        - HandheldStationMapRecordsTablet
+        - EncryptionKeySyndie
+        - SyndicateBombFake
+        - ClothingHandsGlovesExplosiveShock
+        - ClothingBackpackSatchelSmugglerUnanchored
+        - ClothingBackpackDuffelSyndicateDecoyKitFilled
+        - BombCollarKit
+        - ClothingBeltMilitaryWebbing
+        - BoxReverseBearTrap
+        - SyndicateLollypopBundle
+        - BarberScissors
+        - SyringePistol # no syringes
+        - FakeMindShieldImplanter #basically useless without chameleon
+        - DartGun # no reagent
+        - UtilityKnifeReagent # no reagent
+        - EngineeringSkilltrainerSyndicate #you get this for free
+        - MedicalSkilltrainerSyndicate
+        - CombatSkilltrainerSyndicate
+        - DnaScramblerImplanter # this is kind of useless
+
+- type: entity
   id: CrateWehHewChairMultiBundle
   suffix: Filled
   parent: CrateSyndicate

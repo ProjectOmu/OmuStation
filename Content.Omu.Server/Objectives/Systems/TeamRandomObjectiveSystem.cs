@@ -1,0 +1,39 @@
+using Content.Server.Antag;
+using Content.Omu.Server.Objectives.Components;
+using Content.Server.Mind;
+using Robust.Shared.Random;
+using Content.Shared.Random.Helpers;
+
+namespace Content.Omu.Server.Objectives.Systems;
+
+public sealed class TeamRandomObjectiveSystem : EntitySystem
+{
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly MindSystem _mind = default!;
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<TeamRandomObjectiveComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
+    }
+
+    private void OnAntagSelected(EntityUid uid, TeamRandomObjectiveComponent component, ref AfterAntagEntitySelectedEvent args)
+    {
+        if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
+            return;
+
+        if (component.Objective == null) //There might be a better way to do this but I can't think of one right now
+        {
+            var objectives = component.Objectives;
+
+            if (objectives.Count == 0)
+            {
+                Log.Debug($"No objectives set on {ToPrettyString(uid):rule}");
+                return;
+            }
+
+            component.Objective = _random.Pick(objectives);
+        }
+
+        _mind.TryAddObjective(mindId, mind, component.Objective);
+    }
+}

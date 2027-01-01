@@ -1,0 +1,21 @@
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSyndieStrikeSoldier
+  name: Syndicate Strike Soldier Role
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    subtype: role-subtype-striketeam
+    exclusiveAntag: true
+    antagPrototype: StriketeamSoldier
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSyndieStrikeLeader
+  name: Syndicate Strike Leader Role
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    subtype: role-subtype-striketeam
+    exclusiveAntag: true
+    antagPrototype: StriketeamLeader

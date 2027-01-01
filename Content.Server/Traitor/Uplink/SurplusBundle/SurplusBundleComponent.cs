@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Shared.Whitelist;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Traitor.Uplink.SurplusBundle;
 
@@ -13,4 +14,12 @@ public sealed partial class SurplusBundleComponent : Component
     /// </summary>
     [DataField]
     public int TotalPrice = 20;
+
+    // omu start
+    /// <summary>
+    ///     Items to exclude from the bundle.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId>? Blacklist;
+    // omu end
 }

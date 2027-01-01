@@ -54,6 +54,9 @@ public sealed class SurplusBundleSystem : EntitySystem
         if (listings.Count == 0)
             return ret;
 
+        if (ent.Comp1.Blacklist != null) //omu - blacklist for crate variants
+            listings.RemoveAll(l => l.ProductEntity is { } p && ent.Comp1.Blacklist.Contains(p));
+
         var totalCost = FixedPoint2.Zero;
         var index = 0;
         while (totalCost < ent.Comp1.TotalPrice)
