@@ -106,18 +106,18 @@
   id: DuoOpsSpawn
   components:
   - type: StationEvent
-    earliestStart: 60 # TBD
-    latestStart: 100 # TBD
-    weight: 5.5       # TBD
-    minimumPlayers: 20 # TBD
-    duration: 720 # TBD
+    earliestStart: 60
+    latestStart: 100
+    weight: 3
+    minimumPlayers: 20
+    duration: 720
     chaos: 
-      Hostile: 200 # TBD
-      Medical: 200 # TBD
-      Death: 200 # TBD
+      Hostile: 200
+      Medical: 200
+      Death: 200
     eventType: HostilesSpawn 
   - type: GameRule 
-    chaosScore: 900 # TBD
+    chaosScore: 1080
   - type: RuleGrids
   - type: LoadMapRule
     gridPath: /Maps/_Omu/Shuttles/ShuttleEvent/Orthrus.yml
