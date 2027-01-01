@@ -3,6 +3,7 @@ using Content.Shared.Chat.Prototypes;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
+using Content.Shared.Speech;
 
 namespace Content.Shared.Speech.Muting;
 

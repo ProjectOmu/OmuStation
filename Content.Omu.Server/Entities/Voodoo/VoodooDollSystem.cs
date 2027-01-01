@@ -528,10 +528,7 @@ public sealed partial class VoodooDollSystem : EntitySystem
 
     private void Mute(Entity<VoodooDollComponent> ent, EntityUid target, EntityUid user)
     {
-#pragma warning disable CS0618
-        _statusEffects.TryUpdateStatusEffectDuration(target, ent.Comp.MuteStatusEffect,
-            ent.Comp.MuteTime);
-#pragma warning restore CS0618
+        _statusEffects.TryUpdateStatusEffectDuration(target, ent.Comp.MuteStatusEffect, ent.Comp.MuteTime);
         Afflict(ent, target, user, "voodoo-user-poke", "voodoo-victim-mute", "mute");
     }
 
