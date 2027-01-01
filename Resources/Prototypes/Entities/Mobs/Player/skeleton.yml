@@ -4,12 +4,14 @@
   save: false
   parent: BaseMobSkeletonPerson
   id: MobSkeletonPerson
-  components:
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+  # <Omu> - Species inherits Patting InteractionPopup from BaseMobSpecies parent
+  # components:
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  # </Omu>
 
 - type: entity
   name: skeleton pirate

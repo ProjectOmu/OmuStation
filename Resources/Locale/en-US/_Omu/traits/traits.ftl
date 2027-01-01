@@ -138,3 +138,5 @@ trait-font-yuyu-short-desc = Thin and casual.
 
 trait-plantigrade-name = Plantigrade
 trait-plantigrade-desc = You walk on your feet like humans do. (Note: This does not show up in the character customization editor)
+
+trait-social-anxiety-patting-disc = You have crippling social anxiety, you're freaked out by affectionate things, such as hugs or being patted on the back.

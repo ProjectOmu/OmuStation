@@ -3,7 +3,7 @@
 - type: entity
   save: false
   id: PlayerSiliconHumanoidBase
-  parent: [BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable]
+  parent: [BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable, InteractionPopupPatting] # Omu - Added parent for InteractionPopup
   abstract: true
   components:
     - type: VoiceChatEffect # Goobstation - Voice chat

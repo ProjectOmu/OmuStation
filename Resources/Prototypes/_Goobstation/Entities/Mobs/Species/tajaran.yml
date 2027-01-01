@@ -57,7 +57,7 @@
     successChance: 1
     interactSuccessString: petting-success-soft-floofy
     interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+    messagePerceivedByOthers: petting-success-soft-floofy-others # Omu - petting InteractionPopup for others
   - type: Input
     context: "human"
   - type: Speech
