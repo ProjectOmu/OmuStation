@@ -354,13 +354,13 @@
   parent: BaseAction
   id: ActionDragonRoar
   name: Wing flap
-  description: Flap your wings to stun all enemies around you!
+  description: Flap your wings to blow away all enemies around you! # Omu
   components:
   - type: Action
     icon:
       sprite: _Goobstation/Actions/dragon.rsi
       state: wing_flap
-    useDelay: 45
+    useDelay: 30 # Omu
     priority: 5
   - type: InstantAction
     event: !type:DragonRoarActionEvent

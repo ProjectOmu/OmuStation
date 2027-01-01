@@ -24,6 +24,8 @@ using Content.Shared.NPC.Components; // Goobstation
 using Robust.Shared.Serialization.Manager; // Goobstation
 using Content.Server.Body.Systems;
 using Content.Shared.Damage; // Goobstation
+using Content.Shared.Throwing; // Omu
+using System.Numerics; // Omu
 
 namespace Content.Server.Dragon;
 
@@ -44,6 +46,7 @@ public sealed partial class DragonSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damage = default!; // Goobstation
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly BodySystem _body = default!; // OmuStation
+    [Dependency] private readonly ThrowingSystem _throw = default!; // Omu
 
     private EntityQuery<CarpRiftsConditionComponent> _objQuery;
 
@@ -331,16 +334,22 @@ public sealed partial class DragonSystem : EntitySystem
 
         Roar(uid, component);
 
-        // TODO: add pushing (like from push horn but stronger) after upstream is merged
-
         var xform = Transform(uid);
+        Spawn(component.RoarEffect, xform.Coordinates); // Omu
+        var dragonPos = _transform.GetWorldPosition(xform); // Omu
         var nearMobs = _lookup.GetEntitiesInRange<NpcFactionMemberComponent>(xform.Coordinates, component.RoarRange, LookupFlags.Uncontained);
         foreach (var mob in nearMobs)
         {
             if (_faction.IsEntityFriendly(uid, (mob.Owner, mob.Comp)))
                 continue;
 
-            _stun.TryUpdateStunDuration (mob, TimeSpan.FromSeconds(component.RoarStunTime));
+            // Omu start
+            _stun.TryKnockdown(mob.Owner, TimeSpan.FromSeconds(component.RoarKnockdownTime), drop: false);
+
+            var direction = _transform.GetWorldPosition(mob) - dragonPos;
+            if (direction != Vector2.Zero)
+                _throw.TryThrow(mob, direction.Normalized() * component.RoarThrowDistance, component.RoarThrowSpeed, uid, recoil: false, compensateFriction: true);
+            // Omu end
         }
 
         args.Handled = true;

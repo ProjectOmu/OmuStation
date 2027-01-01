@@ -93,7 +93,16 @@ namespace Content.Server.Dragon
         public float RoarRange = 3f;
 
         [DataField]
-        public float RoarStunTime = 2f;
+        public float RoarKnockdownTime = 1f; // Omu
+
+        [DataField]
+        public float RoarThrowDistance = 3f; // Omu
+
+        [DataField]
+        public float RoarThrowSpeed = 10f; // Omu
+
+        [DataField]
+        public EntProtoId RoarEffect = "EffectGravityPulse"; // Omu
 
         [DataField]
         public float CarpRiftHealingRange = 3f;
