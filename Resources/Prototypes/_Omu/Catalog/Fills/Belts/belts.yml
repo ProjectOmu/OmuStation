@@ -72,3 +72,22 @@
       amount: 5
     - id: MagazinePistolCaselessRifle
       amount: 3
+
+- type: entity
+  parent: ClothingBeltChemBagSyndi
+  id: ClothingBeltChemBagSyndiFilledDuoOps
+  suffix: Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: LargeBeaker
+    - id: Jug
+      amount: 2
+    - id: ChemistryBottleEphedrine
+    - id: ChemistryBottleOmnizine
+    - id: ChemistryBottleEpinephrine
+    - id: MedicalPatchTherapeutic
+    - id: OmnimedToolSyndie
+      amount: 1
+    - id: MedicalPatchRapid
+      amount: 2

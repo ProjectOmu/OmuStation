@@ -207,6 +207,22 @@
   - type: MindRole
     roleType: SoloAntagonist
 
+- type: entity
+  parent: MindRoleNukeops
+  id: MindRoleDuoops
+  name: Duoops Operative Role
+  components:
+  - type: MindRole
+    roleType: SoloAntagonist
+
+- type: entity
+  parent: MindRoleNukeops
+  id: MindRoleDuoopsCorps
+  name: Duoops Corpsman Role
+  components:
+  - type: MindRole
+    roleType: SoloAntagonist
+
 # Revolutionaries
 - type: entity
   parent: BaseMindRoleAntag

@@ -5,3 +5,16 @@
   components:
   - type: Stack
     count: 100
+
+- type: entity
+  parent: BaseUplinkRadio
+  id: BaseUplinkRadio200TCDuoOp
+  suffix: 200 TC, NukeOps
+  components:
+  - type: Store
+    balance:
+      Telecrystal: 200
+  - type: Tag
+    tags:
+    - NukeOpsUplink
+  

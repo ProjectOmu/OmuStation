@@ -170,3 +170,31 @@
   equipment:
     # Goobstation - Telecrystal rework
     pocket2: LoneOpsUplink350TC #Goobstation
+
+- type: startingGear
+  id: SyndicateDuoOperativeGearFull
+  parent: SyndicateOperativeGearFull
+  equipment:
+    pocket2: BaseUplinkRadio200TCDuoOp 
+
+- type: startingGear
+  id: SyndicateDuoCorpsmanOperativeGearFull
+  parent: SyndicateOperativeGearFullNoUplink
+  equipment:
+    back: ClothingBackpackDuffelSyndicateMedical
+    eyes: ClothingEyesHudSyndicateAgent
+    shoes: ClothingShoesBootsCombatFilled
+    id: SyndiCorpsmanPDA
+    ears: ClothingHeadsetAltSyndicateAgent
+    belt: ClothingBeltChemBagSyndiFilledDuoOps
+    pocket2: BaseUplinkRadio200TCDuoOp
+  storage:
+    back:
+    - SyndiHypo
+    - WeaponPistolViper
+    - PinpointerSyndicateNuclear
+    - CombatMedipen
+    - DeathAcidifierImplanter
+    - EngineeringSkilltrainerSyndicate
+    - MedicalSkilltrainerSyndicateNuclear
+    - CombatSkilltrainerSyndicate
