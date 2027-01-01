@@ -23,6 +23,8 @@
       fireCost: 50
     - proto: BulletDeclone
       fireCost: 125
+  - type: BatterySelfRecharger #OMU
+    autoRechargeRate: 25
   - type: Appearance
   - type: MagazineVisuals
     magState: mag
@@ -54,6 +56,8 @@
   - type: Battery
     maxCharge: 2000
     startingCharge: 2000
+  - type: BatterySelfRecharger #OMU
+    autoRechargeRate: 50
   - type: Appearance
   - type: MagazineVisuals
     magState: mag
