@@ -135,6 +135,31 @@ namespace Content.Server.Atmos.EntitySystems
             return gas;
         }
 
+        /// <summary>
+        /// Omu start: Calculates the pressure a gas tank can deliver for a requested breath volume
+        /// without removing gas from the tank.
+        /// </summary>
+        public float GetTankPressure(Entity<GasTankComponent> gasTank, float volume)
+        {
+            var component = gasTank.Comp;
+
+            if (component.Air == null || volume <= 0f)
+                return 0f;
+
+            var air = component.Air;
+
+            if (air.Temperature <= 0f || air.TotalMoles <= 0f)
+                return 0f;
+
+            var molesNeeded = component.OutputPressure * volume
+            / (Atmospherics.R * air.Temperature);
+
+            var availableMoles = Math.Min(air.TotalMoles, Math.Max(0f, molesNeeded));
+
+            return availableMoles * Atmospherics.R * air.Temperature / volume;
+        }
+        /// Omu end
+
         public GasMixture RemoveAirVolume(Entity<GasTankComponent> gasTank, float volume)
         {
             var component = gasTank.Comp;
