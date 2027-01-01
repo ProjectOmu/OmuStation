@@ -1,0 +1,12 @@
+- type: entity
+  id: PuddleBloodOcean
+  parent: PuddleTemporary
+  suffix: Blood (500u)
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      puddle:
+        maxVol: 1000
+        reagents:
+        - ReagentId: Blood
+          Quantity: 500

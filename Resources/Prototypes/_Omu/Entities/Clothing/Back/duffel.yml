@@ -23,3 +23,19 @@
   components:
   - type: Tag
     tags: [] # ignore "WhitelistChameleon" tag
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicateBundle
+  id: ClothingBackpackDuffelSyndicateUnholyRitual
+  name: rite of the red chapel duffel bag
+  description: A Syndicate duffel containing four Unholy Hand Grenades, three jugs of blood, and a vial that summons a Slaughter Demon when broken.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: UnholyHandGrenade
+          amount: 4
+        - id: JugBlood
+          amount: 3
+        - id: BottleOfBloodRedChapel
