@@ -230,6 +230,109 @@
       - SpaceMedipen
   - type: Sprite
     state: box_extend
+    # Omu start
+  - type: ItemSlots # redefines the extended box's spritesheet and whitelist to allow any gas mask without conflicting with other survboxes, theres probably a better way to do this
+    slots:
+      water:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - DrinkBottle
+      nutriblock:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - FoodSnack
+          - BreadEmergency
+          - FoodTinMRE
+          - Wheat
+      flare:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - Flare
+      tank:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - EmergencyOxygenTank
+          - ExtendedEmergencyOxygenTank
+          - ClownEmergencyOxygenTank
+          - EmergencyNitrogenTank
+          - ExtendedEmergencyNitrogenTank
+          - EmergencyPlasmaTank
+          - ExtendedEmergencyPlasmaTank
+          - EmergencyWaterVaporTank
+      mask:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - BreathMask
+          - GasMask
+      emergencypen:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - EmergencyMedipen
+      spacepen:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - SpaceMedipen
+  - type: ItemMapper
+    mapLayers:
+      nutriblock:
+        whitelist:
+          tags:
+          - FoodSnack
+          - BreadEmergency
+          - FoodTinMRE
+          - Wheat
+      flare:
+        whitelist:
+          tags:
+          - Flare
+      emergencypen:
+        whitelist:
+          tags:
+          - EmergencyMedipen
+      spacepen:
+        whitelist:
+          tags:
+          - SpaceMedipen
+      water:
+        whitelist:
+          tags:
+          - DrinkBottle
+      mask:
+        whitelist:
+          tags:
+          - BreathMask
+      basicgasmask:
+        whitelist:
+          tags:
+          - GasMask
+      oxy:
+        whitelist:
+          tags:
+          - EmergencyOxygenTank
+      oxyextend:
+        whitelist:
+          tags:
+          - ExtendedEmergencyOxygenTank
+      oxyclown:
+        whitelist:
+          tags:
+          - ClownEmergencyOxygenTank
+      nit:
+        whitelist:
+          tags:
+          - EmergencyNitrogenTank
+      vapor:
+        whitelist:
+          tags:
+          - EmergencyWaterVaporTank
+    # Omu end
 
 - type: entity
   parent: BoxSurvivalSlotsEngineering
