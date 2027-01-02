@@ -1,0 +1,13 @@
+﻿- type: trait
+  id: Hyperfixation
+  name: trait-skill-hyperfixation-name
+  description: trait-skill-hyperfixation-desc
+  category: MentalTraits
+  components:
+  - type: SkillHyperspecialisationTrait
+  globalCost: 0
+  requirements:
+    - !type:SpeciesRequirement
+      species: # a list of species which already have them sharp chompers.
+        - Harpy
+      inverted: true

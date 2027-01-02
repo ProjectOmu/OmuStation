@@ -179,3 +179,51 @@
       reagents:
       - ReagentId: JuiceThatMakesYouWeh
         Quantity: 10
+
+- type: entity
+  name: antichimaeric autoinjector
+  parent: AmbuzolPlusMedipen
+  id: MesophenerolMedipen
+  suffix: DO NOT MAP
+  description: An autoinjector capable of reverting chimera transformations.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 40
+        reagents:
+        - ReagentId: Mesophenerol
+          Quantity: 40
+
+- type: entity
+  name: advanced poison autoinjector
+  parent: AntiPoisonMedipen
+  id: AdvancedPoisonMedipen
+  suffix: DO NOT MAP
+  description: A medipen capable of quickly healing poison.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 20
+        reagents:
+        - ReagentId: Diphenhydramine
+          Quantity: 10
+        - ReagentId: Stellibinin
+          Quantity: 10
+
+- type: entity
+  name: Cellular autoinjector
+  parent: ChemicalMedipen
+  id: CellularMedipen
+  description: An autoinjector capable of healing some cellular damage.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 10
+        reagents:
+        - ReagentId: Rhymatine
+          Quantity: 5
+        - ReagentId: Dermaline # to heal the dmg from rhyma
+          Quantity: 5
