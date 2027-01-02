@@ -56,3 +56,62 @@
     - item: FoodBag
   - type: BorgModuleIcon
     icon: { sprite: _Omu/Interface/Actions/actions-borg.rsi, state: chef-module }
+
+- type: entity
+  id: BorgModuleArtifactAdvanced
+  parent: [ BaseBorgModuleScience, BaseProviderBorgModule ]
+  name: advanced artifact cyborg module
+  description: An advanced module that allows borgs to handle artifacts with greater ease.
+  components:
+  - type: Sprite
+    layers:
+    - state: science
+    - state: icon-artifact-advanced
+  - type: ItemBorgModule
+    hands:
+    - item: Dropper
+    - item: Syringe
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - hand:
+        emptyLabel: borg-slot-artifact-empty
+        emptyRepresentative: ComplexXenoArtifactItem
+        whitelist:
+          components:
+          - XenoArtifact
+    - item: SpearUranium
+    - item: ClothingShoesBootsMagSci
+      hand:
+        emptyLabel: borg-slot-magboots-empty
+        emptyRepresentative: ClothingShoesBootsMagSci
+        whitelist:
+          components:
+          - Magboots
+    - item: PinpointerArtifact
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-artifact-module }
