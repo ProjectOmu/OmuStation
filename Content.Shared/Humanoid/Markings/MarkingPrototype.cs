@@ -79,6 +79,39 @@ namespace Content.Shared.Humanoid.Markings
         [DataField("colorLinks")]
         public Dictionary<string, string>? ColorLinks { get; private set; }
 
+        /// <summary>
+        /// Omu add
+        /// This is a shortcut for the systems above.
+        /// The code will look for any sprite whose name ends in this suffix, and automatically treat it like it's color linked.
+        /// This also forces all sprites to the TailBehind layer, and suffixed sprites to the TailOversuit layer.
+        ///
+        /// Something that took
+        /// sprites:
+        /// - sprite: /fork/mobs/customization/reptilian.rsi
+        ///   state: flat
+        /// - sprite: /fork/mobs/customization/reptilian.rsi
+        ///   state: flat_front
+        /// layering:
+        /// - flat: TailBehind
+        /// - flat_front: TailOversuit
+        /// colorLinks:
+        /// - flat_front: flat
+        ///
+        /// can now be done with
+        /// sprites:
+        /// - sprite: /fork/mobs/customization/reptilian.rsi
+        ///   state: flat
+        /// - sprite: /fork/mobs/customization/reptilian.rsi
+        ///   state: flat_front
+        /// linkSuffix: _front
+        ///
+        /// which feels so much nicer
+        /// If you had a flat_front but didn't have a flat to link to, then tail_front will get its own slider back, and flat_front will still get pushed to TailOversuit
+        /// Note that Layering and ColorLinks still work, and will overwrite this automated setup if it doesn't work to your liking.
+        /// </summary>
+        [DataField("linkSuffix")]
+        public string? LinkSuffix { get; private set; }
+
         public Marking AsMarking()
         {
             return new Marking(ID, Sprites.Count);

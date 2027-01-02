@@ -408,21 +408,41 @@ public sealed partial class MarkingPicker : Control
         _currentMarkingColors.Clear();
         CMarkingColors.RemoveAllChildren();
         List<ColorSelectorSliders> colorSliders = new();
+
+        // Omu - Auto linked layers
+        var MarkSpriteNames = prototype.Sprites.Select(spr => spr switch {
+            SpriteSpecifier.Rsi r => r.RsiState,
+            SpriteSpecifier.Texture t => t.TexturePath.Filename,
+            _ => null
+        }).Where(str => str is not null).Cast<string>();
+        // Omu end
+
         for (int i = 0; i < prototype.Sprites.Count; i++)
         {
             // first, check if the coloration is parented to another marking
             // and if so, just kinda sorta dont display it
             var skipdraw = false;
-            if (prototype.ColorLinks?.Count > 0)
-            {
-                var name = prototype.Sprites[i] switch
-                {
-                    SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                    SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                    _ => null
-                };
 
-                if (name != null && prototype.ColorLinks.ContainsKey(name))
+            // Omu - Auto linked layers
+            var name = prototype.Sprites[i] switch
+            {
+                SpriteSpecifier.Rsi rsi => rsi.RsiState,
+                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
+                _ => null
+            };
+            if (name != null)
+            {
+                if (prototype.LinkSuffix != null)
+                {
+                    // Look to see if this name contains the link suffix and, if it does, if a non-suffixed copy exists
+                    if (name.EndsWith(prototype.LinkSuffix) && MarkSpriteNames.Contains(name[..^prototype.LinkSuffix.Length]))
+                    {
+                        // If it does, hide this one and link it to the nonsuffixed copy
+                        skipdraw = true;
+                    }
+                }
+                if (prototype.ColorLinks?.Count > 0 && prototype.ColorLinks.ContainsKey(name))
+            // Omu end
                 {
                     // dont show it, cus its parented to another marking
                     skipdraw = true;
@@ -494,7 +514,8 @@ public sealed partial class MarkingPicker : Control
                 OnMarkingColorChange?.Invoke(_currentMarkings);
             };
 
-            CMarkingColors.AddChild(glowyToggle);
+            if (!skipdraw)
+                CMarkingColors.AddChild(glowyToggle);
             // Omu end
         }
 

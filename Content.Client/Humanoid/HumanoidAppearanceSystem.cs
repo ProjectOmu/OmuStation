@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Numerics;
 using Content.Client.DisplacementMap;
 using Content.Shared.CCVar;
@@ -394,7 +395,11 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         // make a handy dict of filename -> colors
         // cus we might need to access it by filename to link
         // one sprite's colors to another
+        // Omu: and glowy bits too
         var colorDict = new Dictionary<string, Color>();
+        var glowyDict = new Dictionary<string, bool>(); // Omu - GlowyBits
+        var mainMarks = new List<string>(); // Omu - Automatic layer linking
+        var autoPairs = new Dictionary<string, bool>(); // Omu - Automatic layer linking
         for (var i = 0; i < markingPrototype.Sprites.Count; i++)
         {
             var spriteName = markingPrototype.Sprites[i] switch
@@ -410,8 +415,62 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                     colorDict.Add(spriteName, colors[i]);
                 else
                     colorDict.Add(spriteName, Color.White);
+
+                // Omu begin
+                if (glowyBits > 0)
+                {
+                    var isGlowy = (glowyBits & (1u << i)) != 0;
+                    glowyDict.Add(spriteName, isGlowy);
+                }
+                if (markingPrototype.LinkSuffix != null)
+                {
+                    int index = spriteName.Length - Math.Min(spriteName.Length, markingPrototype.LinkSuffix.Length);
+
+                    // Check the name of the marking
+                    string prefix = spriteName;
+                    if (spriteName.EndsWith(markingPrototype.LinkSuffix))
+                    {
+                        prefix = spriteName[..^index];
+                    }
+                    else
+                    {
+                        mainMarks.Add(spriteName);
+                    }
+
+                    // Add to the pair dictionary. False = 1 pair, True = 2+ pairs
+                    if (autoPairs.ContainsKey(prefix))
+                    {
+                        // The prefix already exists in the table.
+                        autoPairs[prefix] = true;
+                    }
+                    else
+                    {
+                        autoPairs.Add(prefix, false);
+                    }
+                }
+                // Omu end
             }
         }
+
+        // Omu - Sprite auto linking
+        if (markingPrototype.LinkSuffix != null)
+        {
+            // Filter the sprite list to anything with a suffix that also has a suffix-less counterpart
+            foreach(var spriteName in mainMarks.Where(s => s.EndsWith(markingPrototype.LinkSuffix) && mainMarks.Contains(s[..^markingPrototype.LinkSuffix.Length])))
+            {
+                // Copy the suffix-less data
+                if (colorDict.TryGetValue(spriteName[..^markingPrototype.LinkSuffix.Length], out var color))
+                {
+                    colorDict[spriteName] = color;
+                }
+                if (glowyDict.TryGetValue(spriteName[..^markingPrototype.LinkSuffix.Length], out var glowy))
+                {
+                    glowyDict[spriteName] = glowy;
+                }
+            }
+        }
+        // Omu end
+
         // now, rearrange them, copying any parented colors to children set to
         // inherit them
         if (markingPrototype.ColorLinks != null)
@@ -422,6 +481,13 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                 {
                     colorDict[child] = color;
                 }
+
+                // Omu begin
+                if (glowyDict.TryGetValue(parent, out var glowy))
+                {
+                    glowyDict[child] = glowy;
+                }
+                // Omu end
             }
         }
         // and, since we can't rely on the iterator knowing where the heck to put
@@ -439,7 +505,18 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             }
 
             var layerSlot = markingPrototype.BodyPart;
+
             // first, try to see if there are any custom layers for this marking
+            // (omu) first-er, try to autofill using suffix
+            if (markingPrototype.LinkSuffix != null)
+            {
+                // If the sprite name ends in our suffix, push it to TailOversuit
+                // Otherwise, force every layer to TailBehind
+                layerSlot = rsi.RsiState.EndsWith(markingPrototype.LinkSuffix)
+                    ? HumanoidVisualLayers.TailOversuit
+                    : HumanoidVisualLayers.TailBehind;
+            }
+            // Omu end
             if (markingPrototype.Layering != null)
             {
                 var name = rsi.RsiState;
@@ -507,8 +584,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
 
             // Omu begin
             // Gets the current glowy bit from the loop
-            var isGlowy = (glowyBits & (1u << j)) != 0;
-            if (isGlowy)
+            if (glowyDict.TryGetValue(rsi.RsiState, out var isGlowy) && isGlowy)
                 sprite.LayerSetShader(layerId, "unshaded");
             // Omu end
 
