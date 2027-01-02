@@ -54,7 +54,7 @@
 
 - type: entity
   id: Defibrillator
-  parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
+  parent: [ BaseDefibrillator, PowerCellSlotMediumItem, BaseMedicalSkill ] #omuskill
   components:
   - type: MultiHandedItem
   - type: ToggleCellDraw
@@ -78,7 +78,7 @@
 
 - type: entity
   id: DefibrillatorCompact # This should be a research item at some point # Goobstation - it is.
-  parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
+  parent: [ BaseDefibrillator, PowerCellSlotMediumItem, BaseMedicalSkillHard ] #omu skill
   name: compact defibrillator
   description: Now in fun size!
   components:
@@ -108,7 +108,7 @@
 
 - type: entity
   id: DefibrillatorSyndicate
-  parent: [ DefibrillatorCompact, BaseSyndicateContraband ]
+  parent: [ DefibrillatorCompact, BaseSyndicateContraband, BaseMedicalSkill ] #omu skill
   name: interdyne defibrillator
   description: Doubles as a self-defense weapon against war-crime inclined tiders.
   components:

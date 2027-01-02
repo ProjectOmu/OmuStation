@@ -1,0 +1,25 @@
+- type: entity
+  parent: BaseAction
+  id: ActionHiddenMicrophoneToggle
+  name: Radio Toggle
+  description: Toggle your hidden microphone
+  components:
+  - type: Action
+    icon:
+      sprite: Clothing/Ears/Headsets/base.rsi
+      state: icon
+    iconOn: Interface/Actions/ghostHearingToggled.png
+  - type: InstantAction
+    event: !type:ToggleHiddenMicrophoneEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionPingRadioChannel
+  name: Ping!
+  description: Let the others on your radio channel know you are here!
+  components:
+  - type: Action
+    useDelay: 45
+    icon: Interface/Emotes/ping.png
+  - type: InstantAction
+    event: !type:RadioPingEvent
