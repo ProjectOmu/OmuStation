@@ -462,7 +462,7 @@
             components:
             - type: BoogeymanShadow
             - type: SprintDisabled
-            - type: Muted
+            - type: MutedStatusEffect # Omu
             - type: MovementSpeedModifier
               baseSprintSpeed: 5.0
         postSelectionComponents:

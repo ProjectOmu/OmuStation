@@ -13,7 +13,7 @@
     - type: LegsParalyzed
     - type: LegsStartParalyzed
     - type: MovementImpaired
-    - type: Muted
+    - type: MutedStatusEffect # Omu also marty this is probably bad
     - type: Narcolepsy
       maxTimeBetweenIncidents: 600
       minTimeBetweenIncidents: 300
