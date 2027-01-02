@@ -3,11 +3,15 @@
 using System.Linq;
 using Content.Omu.Common.DoAfter;
 using Content.Omu.Shared.Skills.Components;
+using Content.Omu.Shared.Skills.Prototypes;
 using Content.Shared._DV.Weapons.Ranged.Systems;
 using Content.Shared._Omu.Skills;
 using Content.Shared.Examine;
+using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Wieldable;
@@ -173,14 +177,24 @@ public abstract class SharedSkillSystem : EntitySystem
 
         var coordinates = Transform(user).Coordinates;
         var bonus = 1f;
-        using var query = EntityQueryEnumerator<SkillCommandComponent, TransformComponent>();
-        while (query.MoveNext(out var commandUid, out var command, out var xform))
+        using var query = EntityQueryEnumerator<SkillHolderComponent>();
+        var commandSkillModifiers = PrototypeManager.EnumeratePrototypes<CommandSkillBonusPrototype>();
+        while (query.MoveNext(out var commandUid, out var skillHolder))
         {
-            if (command.Multiplier > bonus
-                && command.Departments.Overlaps(holder.Departments)
-                && _transform.InRange(coordinates, xform.Coordinates, command.Range)
-                && user != commandUid)
-                bonus = command.Multiplier;
+            if (commandUid == mind) continue; //dont effect yourself
+            if (!skillHolder.Commands.Overlaps(holder.Departments)) continue;//no shared departments throw out
+            if (!TryComp<MindComponent>(commandUid, out var commandMindComp)) continue;//if this fails something has gone seriously wrong or a admin is doing a stupid
+            if (commandMindComp.OwnedEntity == null) continue;
+            if (HasComp<GhostComponent>(commandMindComp.OwnedEntity)) continue;
+            if (!TryComp<MobStateComponent>(commandMindComp.OwnedEntity, out var commandStatusComp)) continue;//everything that is a command or person should have this (sorry AI)
+            if (commandStatusComp.CurrentState != MobState.Alive) continue;
+            var commandCoordinates = Transform((EntityUid) commandMindComp.OwnedEntity).Coordinates;//we know that this aint null
+            foreach (var commandSKillMofidier in commandSkillModifiers)
+            {
+                if (!_transform.InRange(coordinates, commandCoordinates, commandSKillMofidier.Range)) continue;
+                var modifier = GetModifier(commandSKillMofidier.Modifiers, GetLevel(commandUid, commandSKillMofidier.CommandSkills));
+                if (bonus < modifier) bonus = modifier;
+            }
         }
 
         return bonus;
