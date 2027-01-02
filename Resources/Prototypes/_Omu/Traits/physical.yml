@@ -308,7 +308,9 @@
   name: trait-sad-trombone-implant-name
   description: trait-sad-trombone-implant-desc
   category: PhysicalTraits
-  traitGear: SadTromboneImplanter
+  specials:
+  - !type:AddImplantSpecial
+    implants: [ SadTromboneImplant ]
   globalCost: 2
   requirements:
     - !type:TraitsRequirement
