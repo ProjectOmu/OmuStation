@@ -19,8 +19,8 @@
     slots:
     - Snout
   - type: IdentityBlocker
-  - type: AddAccentClothing
-    accent: PigAccent
+  - type: PigAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -41,8 +41,8 @@
     slots:
     - Snout
   - type: IdentityBlocker
-  - type: AddAccentClothing
-    accent: FrogAccent
+  - type: FrogAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -63,8 +63,8 @@
     slots:
     - Snout
   - type: IdentityBlocker
-  - type: AddAccentClothing
-    accent: CowAccent
+  - type: CowAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -85,5 +85,5 @@
     slots:
     - Snout
   - type: IdentityBlocker
-  - type: AddAccentClothing
-    accent: HorseAccent
+  - type: HorseAccent # Goob
+    relayAccent: true # Goobstation

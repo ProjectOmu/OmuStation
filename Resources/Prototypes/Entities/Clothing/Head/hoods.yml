@@ -238,9 +238,8 @@
   - type: HideLayerClothing
     slots:
     - Hair
-  - type: AddAccentClothing
-    accent: ReplacementAccent
-    replacement: dog
+  #- type: DogAccent # todo marty2
+  #  relayAccent: true
   - type: Tag
     tags:
     - CorgiWearable
