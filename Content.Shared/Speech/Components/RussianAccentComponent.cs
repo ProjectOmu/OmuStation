@@ -7,5 +7,5 @@ namespace Content.Shared.Speech.Components;
 /// ЯussiДи! Becomes incomprehensible to read for anyone who actually knows cyrillic.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[Access(typeof(RussianAccentSystem))]
+//[Access(typeof(RussianAccentSystem))] // Omu
 public sealed partial class RussianAccentComponent : BaseAccentComponent;

@@ -6,7 +6,6 @@ using Content.Server.Anomaly;
 using Content.Server.Anomaly.Components;
 using Content.Server.Anomaly.Effects;
 using Content.Server.Power.EntitySystems;
-using Content.Server.Speech.Components;
 using Content.Shared.Anomaly;
 using Content.Shared.Anomaly.Components;
 using Content.Shared.Anomaly.Effects.Components;

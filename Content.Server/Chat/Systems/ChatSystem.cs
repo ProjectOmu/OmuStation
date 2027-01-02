@@ -15,7 +15,6 @@ using Content.Server._EinsteinEngines.Language; // Einstein Engines - Language
 using Content.Server.Speech; // Einstein Engines - Language
 using Content.Server.Players.RateLimiting;
 using Content.Shared.Speech.Prototypes;
-using Content.Server.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared._Goobstation.Wizard.Chuuni;

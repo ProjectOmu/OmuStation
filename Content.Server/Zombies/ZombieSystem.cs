@@ -54,7 +54,6 @@ using Content.Shared.Hands.Components;
 using Content.Shared.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared.CombatMode.Pacification;
-using Content.Server.Speech.Components;
 using Content.Goobstation.Shared.Sprinting;
 using Content.Shared.Prying.Components;
 using Content.Shared.Temperature.Components;
