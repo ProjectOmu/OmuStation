@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using Content.Omu.Common.Changeling;
 using Content.Omu.Server.Speech.Components;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech;
+using Content.Shared.Speech.EntitySystems;
 using Content.Server.VoiceMask;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;

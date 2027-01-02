@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Omu.Server.Speech.Components;
-using Content.Server.Speech;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Chat;
 
 namespace Content.Omu.Server.Speech.EntitySystems;

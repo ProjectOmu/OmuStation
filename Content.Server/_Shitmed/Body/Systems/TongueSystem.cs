@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using Content.Server.Body.Systems;
 using Content.Shared.Speech.EntitySystems;
-using Content.Server.Speech.Muting;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
@@ -33,7 +32,7 @@ public sealed class TongueSystem : EntitySystem
         SubscribeLocalEvent<TonguelessComponent, EmoteEvent>(OnEmote,
             before: [typeof(VocalSystem), typeof(MumbleAccentSystem)]);
         SubscribeLocalEvent<TonguelessComponent, EmoteActionEvent>(OnScreamAction,
-            before: [typeof(VocalSystem)], after: [typeof(MutingSystem)]);
+            before: [typeof(VocalSystem)]);
     }
 
     private void OnAccent(Entity<TonguelessComponent> ent, ref AccentGetEvent args)

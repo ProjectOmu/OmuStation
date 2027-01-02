@@ -13,7 +13,7 @@ namespace Content.Shared.Speech.Components;
 ///     Component required for entities to be able to do vocal emotions.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(VocalSystem))]
+//[Access(typeof(VocalSystem))] // Omu nuke access cause some serverside needs it
 public sealed partial class VocalComponent : Component
 {
     /// <summary>

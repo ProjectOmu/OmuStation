@@ -1,5 +1,5 @@
 using Content.Goobstation.Common.Speech;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech;
 using Robust.Shared.Random;
 

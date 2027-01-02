@@ -1,5 +1,5 @@
 using Content.Omu.Server.Speech.Components;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech;
 
 namespace Content.Omu.Server.Speech.EntitySystems;

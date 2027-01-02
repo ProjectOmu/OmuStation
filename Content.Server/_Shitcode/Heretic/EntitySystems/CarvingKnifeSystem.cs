@@ -130,11 +130,11 @@ public sealed class CarvingKnifeSystem : EntitySystem
             true,
             status);
 
-        _status.TryAddStatusEffect<MutedComponent>(args.Victim,
+        /*_status.TryAddStatusEffect<MutedComponent>(args.Victim,
             "Muted",
             ent.Comp.MuteTime,
             true,
-            status);
+            status); todo marty2*/
     }
 
     private void OnAlertTriggered(Entity<AlertCarvingComponent> ent, ref TrapTriggeredEvent args)

@@ -59,6 +59,7 @@ using Content.Server.Mech.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
+using Content.Server.Ghost.Roles.Components;
 
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -90,6 +91,8 @@ public sealed partial class ZombieSystem
     [Dependency] private readonly NPCSystem _npc = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
+    
+    [Dependency] private readonly ReplacementAccentSystem _replacementAccent = default!;
 
     // <Goobstation>
     [Dependency] private readonly MechSystem _mech = default!;
