@@ -138,3 +138,6 @@ trait-font-yuyu-short-desc = Thin and casual.
 
 trait-plantigrade-name = Plantigrade
 trait-plantigrade-desc = You walk on your feet like humans do. (Note: This does not show up in the character customization editor)
+
+trait-sad-trombone-implant-name = Sad Trombone Implant
+trait-sad-trombone-implant-desc = You produce a miserable, clownly tune when you die.
