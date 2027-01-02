@@ -100,3 +100,79 @@
   - type: GameRule
     chaosScore: 20
   - type: CrewletOmenRule
+
+- type: entity
+  parent: BaseNukeopsRule
+  id: DuoOpsSpawn
+  components:
+  - type: StationEvent
+    earliestStart: 60
+    latestStart: 100
+    weight: 3
+    minimumPlayers: 20
+    duration: 720
+    chaos: 
+      Hostile: 200
+      Medical: 200
+      Death: 200
+    eventType: HostilesSpawn 
+  - type: GameRule 
+    chaosScore: 1080
+  - type: RuleGrids
+  - type: LoadMapRule
+    gridPath: /Maps/_Omu/Shuttles/ShuttleEvent/Orthrus.yml
+  - type: NukeopsRule
+    localePrefix: "duoop-"
+    roundEndBehavior: Nothing
+  - type: AntagSelection
+    definitions:
+    - spawnerPrototype: SpawnPointDuoNukeOperative
+      min: 1
+      max: 1
+      pickPlayer: false
+      startingGear: SyndicateDuoOperativeGearFull
+      unequipOldGear: true
+      roleLoadout:
+      - RoleSurvivalNukie
+      components:
+      - type: NukeOperative
+      - type: TargetObjectiveImmune
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSyndicatePrefix
+        - NamesSyndicateNormal
+        nameFormat: name-format-nukie-generic
+      - type: NpcFactionMember
+        factions:
+        - Syndicate
+      mindRoles:
+      - MindRoleDuoops
+    - spawnerPrototype: SpawnPointDuoNukeCorpsman
+      min: 1
+      max: 1
+      pickPlayer: false
+      startingGear: SyndicateDuoCorpsmanOperativeGearFull
+      unequipOldGear: true
+      roleLoadout:
+      - RoleSurvivalNukie
+      components:
+      - type: NukeOperative
+      - type: TargetObjectiveImmune
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSyndicatePrefix
+        - NamesSyndicateNormal
+        nameFormat: name-format-nukie-generic
+      - type: NpcFactionMember
+        factions:
+        - Syndicate
+      mindRoles:
+      - MindRoleDuoopsCorps
+  - type: DynamicRuleCost
+    cost: 75
+  - type: AntagLoadProfileRule 
+    speciesOverride: Human
+    speciesOverrideBlacklist:
+    - Abductor
+    - Plasmaman
+    - Yowie # no bro

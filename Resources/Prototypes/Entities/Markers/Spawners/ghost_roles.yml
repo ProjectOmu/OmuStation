@@ -126,6 +126,42 @@
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointDuoNukeOperative
+  components:
+  - type: GhostRole
+    name: ghost-role-information-duoop-name
+    description: ghost-role-information-duoop-description
+    rules: ghost-role-information-duoop-rules
+    mindRoles:
+    - MindRoleDuoops
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: Structures/Wallmounts/signs.rsi
+        state: radiation
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointDuoNukeCorpsman
+  components:
+  - type: GhostRole
+    name: ghost-role-information-duoopcorp-name
+    description: ghost-role-information-duoopcorp-description
+    rules: ghost-role-information-duoopcorp-rules
+    mindRoles:
+    - MindRoleDuoopsCorps
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: Structures/Wallmounts/signs.rsi
+        state: radiation
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
   parent: SpawnPointLoneNukeOperative
   id: SpawnPointNukeopsCommander
   components:
