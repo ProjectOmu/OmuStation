@@ -18,19 +18,19 @@ namespace Content.Omu.Server.CrewManifest;
 /// <summary>
 /// Omu-specific manifest additions for silicon crew that do not create normal station records.
 /// </summary>
-public sealed class OmuCrewManifestSystem : EntitySystem
+public sealed partial class OmuCrewManifestSystem : EntitySystem
 {
     private static readonly ProtoId<JobPrototype> BorgJobId = "Borg";
     private static readonly ProtoId<JobPrototype> StationAiJobId = "StationAi";
     private static readonly ProtoId<NpcFactionPrototype> NanoTrasenFactionId = "NanoTrasen";
 
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly StationAiSystem _stationAiSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFactionSystem = default!;
-    [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-    [Dependency] private readonly JobSystem _jobSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private StationSystem _stationSystem = default!;
+    [Dependency] private StationAiSystem _stationAiSystem = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private NpcFactionSystem _npcFactionSystem = default!;
+    [Dependency] private SharedRoleSystem _roleSystem = default!;
+    [Dependency] private JobSystem _jobSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {

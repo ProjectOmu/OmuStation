@@ -16,6 +16,7 @@ using Content.Shared.Speech;
 using Content.Shared.Verbs;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.Crewlet;
 

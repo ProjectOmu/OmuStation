@@ -9,7 +9,7 @@ namespace Content.Omu.Client.Administration.UI.AdminObjectives.Components;
 [GenerateTypedNameReferences]
 public sealed partial class AdminObjectiveItem : Control
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     public AdminObjectiveItem(Model model) : this()
     {

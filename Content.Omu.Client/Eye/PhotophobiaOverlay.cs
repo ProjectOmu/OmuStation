@@ -7,11 +7,11 @@ using System.Numerics;
 
 namespace Content.Omu.Client.Eye
 {
-    public sealed class PhotophobiaOverlay : Overlay
+    public sealed partial class PhotophobiaOverlay : Overlay
     {
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
 
         private const float Max_Strength_Multiplier = 1.25f; // So that an admin or particularly sneaky yamlmaxxer couldn't just, up the effect tenfold and flashbang somebody. The effect is decently strong as it is.
         private const float Min_Strength_Multiplier = 0f;

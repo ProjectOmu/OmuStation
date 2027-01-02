@@ -4,9 +4,9 @@ using Content.Shared.Eye.Blinding.Systems;
 
 namespace Content.Omu.Shared.Arcade;
 
-public sealed class PolybiusBlurSystem : EntitySystem
+public sealed partial class PolybiusBlurSystem : EntitySystem
 {
-    [Dependency] private readonly BlurryVisionSystem _blurryVision = default!;
+    [Dependency] private BlurryVisionSystem _blurryVision = default!;
 
     public override void Initialize()
     {

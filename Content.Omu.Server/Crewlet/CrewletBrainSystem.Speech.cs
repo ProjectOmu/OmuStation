@@ -226,7 +226,7 @@ public sealed partial class CrewletBrainSystem
             return;
 
         _rotate.TryFaceCoordinates(ent, _transform.GetWorldPosition(target));
-        var arrow = Spawn(ent.Comp.PointingArrow, Transform(target).Coordinates);
+        var arrow = SpawnAtPosition(ent.Comp.PointingArrow, Transform(target).Coordinates);
         if (TryComp<PointingArrowComponent>(arrow, out var pointing))
         {
             var start = _transform.ToCoordinates((arrow, Transform(arrow)), _transform.GetMapCoordinates(ent));

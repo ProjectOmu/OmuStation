@@ -13,16 +13,17 @@ using Content.Shared.Station.Components;
 using Content.Shared.Pinpointer;
 using Robust.Shared.Timing;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.StationEvents.Events;
 
 public sealed partial class LightsOutMinorRule : LightsOutRule<LightsOutMinorRuleComponent>
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private GhostSystem _ghost = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     protected override void Started(EntityUid uid, LightsOutMinorRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

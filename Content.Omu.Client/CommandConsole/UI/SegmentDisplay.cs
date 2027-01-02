@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class SegmentDisplay : Control
+public sealed partial class SegmentDisplay : Control
 {
     private const float SegmentThickness = 2f;
     private const float SegmentLength = 6f;
@@ -48,8 +48,8 @@ public sealed class SegmentDisplay : Control
         ['-'] = "g",
     };
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly ShaderInstance _shader;
     private readonly Font _font;

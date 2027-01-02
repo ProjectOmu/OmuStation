@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Instruments;
-using Content.Server.Speech.Components;
 using Content.Shared.Instruments;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
 using Content.Shared.Damage.ForceSay;
 using Content.Shared._DV.Harpy;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs;
@@ -22,6 +21,7 @@ using Content.Shared._DV.Harpy.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.Harpy
 {
@@ -39,7 +39,7 @@ namespace Content.Server._DV.Harpy
             base.Initialize();
 
             SubscribeLocalEvent<InstrumentComponent, MobStateChangedEvent>(OnMobStateChangedEvent);
-            SubscribeLocalEvent<GotEquippedEvent>(OnEquip);
+            //SubscribeLocalEvent<GotEquippedEvent>(OnEquip);
             SubscribeLocalEvent<EntityZombifiedEvent>(OnZombified);
             SubscribeLocalEvent<InstrumentComponent, StunnedEvent>(OnStunned);
             SubscribeLocalEvent<InstrumentComponent, SleepStateChangedEvent>(OnSleep);
@@ -53,7 +53,8 @@ namespace Content.Server._DV.Harpy
             SubscribeLocalEvent<HarpySingerComponent, OpenUiActionEvent>(OnInstrumentOpen, before: new[] { typeof(ActivatableUISystem) });
         }
 
-        private void OnEquip(GotEquippedEvent args)
+	/* todo marty2
+	  private void OnEquip(GotEquippedEvent args)
         {
             // Check if an item that makes the singer mumble is equipped to their face
             // (not their pockets!). As of writing, this should just be the muzzle.
@@ -63,7 +64,7 @@ namespace Content.Server._DV.Harpy
             {
                 CloseMidiUi(args.Equipee);
             }
-        }
+	    }*/ 
 
         private void OnMobStateChangedEvent(EntityUid uid, InstrumentComponent component, MobStateChangedEvent args)
         {
@@ -141,13 +142,13 @@ namespace Content.Server._DV.Harpy
             // (crit/dead), asleep, or for any reason mute inclding glimmer or a mime's vow.
             var canNotSpeak = !_blocker.CanSpeak(uid);
             var zombified = TryComp<ZombieComponent>(uid, out var _);
-            var muzzled = _inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-                TryComp<AddAccentClothingComponent>(maskUid, out var accent) &&
-                (accent.ReplacementPrototype == "mumble" || accent.Accent == "MumbleAccent");
+            //var muzzled = _inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
+		/* TryComp<AddAccentClothingComponent>(maskUid, out var accent) &&
+		   (accent.ReplacementPrototype == "mumble" || accent.Accent == "MumbleAccent"); todo marty2*/
 
             // Set this event as handled when the singer should be incapable of singing in order
             // to stop the ActivatableUISystem event from opening the MIDI UI.
-            args.Handled = canNotSpeak || muzzled || zombified;
+		// args.Handled = canNotSpeak || muzzled || zombified; uncomment this too marty
 
             // Tell the user that they can not sing.
             if (args.Handled)

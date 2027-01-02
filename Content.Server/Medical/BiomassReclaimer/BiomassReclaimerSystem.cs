@@ -138,7 +138,7 @@ namespace Content.Server.Medical.BiomassReclaimer
             _ambientSoundSystem.SetAmbience(uid, true);
         }
 
-        private void OnShutdown(EntityUid uid, ActiveBiomassReclaimerComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, ActiveBiomassReclaimerComponent component, ref ComponentShutdown args)
         {
             RemComp<JitteringComponent>(uid);
             _ambientSoundSystem.SetAmbience(uid, false);
@@ -180,7 +180,7 @@ namespace Content.Server.Medical.BiomassReclaimer
 
             if (storage != null)
                 foreach (var (item, _location) in storage.StoredItems)
-                    if (CanGib(reclaimer, item) && TryComp<PhysicsComponent>(args.Used, out var itemPhysics))
+                    if (CanGib(reclaimer, item) && TryComp<PhysicsComponent>(item, out var itemPhysics))
                         massToInsert += itemPhysics.FixturesMass;
 
             var delay = reclaimer.Comp.BaseInsertionDelay * massToInsert;
@@ -281,8 +281,8 @@ namespace Content.Server.Medical.BiomassReclaimer
             var component = ent.Comp;
 
             if (TryComp<BloodstreamComponent>(toProcess, out var stream) &&
-                stream.BloodSolutionName != null && stream.BloodSolution != null && //omu
-                _solution.ResolveSolution(toProcess, stream.BloodSolutionName, ref stream.BloodSolution, out var solution))
+                _solution.ResolveSolution(toProcess, stream.BloodSolutionName, ref stream.BloodSolution, out var solution) &&
+                solution.Volume > 0)
             {
                 component.BloodReagents = solution.Clone();
                 component.BloodReagents.ScaleSolution(50 / Math.Max((double) component.BloodReagents.Volume, 1));//omu

@@ -186,7 +186,17 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
 
                     component.HasRevAnnouncementPlayed = true;
 
-                    component.RevVictoryEndTime = _timing.CurTime + component.RevVictoryEndDelay;
+                foreach (var ms in EntityQuery<MindShieldComponent, MobStateComponent>())
+                {
+                    var entity = ms.Item1.Owner;
+
+                    // assign eotrs
+                    if (HasComp<RevolutionEnemyComponent>(entity)
+                        || HasComp<RevolutionaryComponent>(entity)
+                        || HasComp<HeadRevolutionaryComponent>(entity))
+                        continue;
+                    var revenemy = EnsureComp<RevolutionEnemyComponent>(entity);
+                    _antag.SendBriefing(entity, Loc.GetString("rev-eotr-gain"), Color.Red, revenemy.RevStartSound);
                 }
             }
 
@@ -313,7 +323,8 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         var convEv = new BeforeConversionEvent(ev.Target);
         RaiseLocalEvent(ev.Target, ref convEv, true);
 
-        if (HasComp<RevolutionaryComponent>(ev.Target) ||
+        if (convEv.Blocked || // Goob
+            HasComp<RevolutionaryComponent>(ev.Target) ||
             HasComp<MindShieldComponent>(ev.Target) ||
             !HasComp<HumanoidAppearanceComponent>(ev.Target) &&
             !alwaysConvertible ||

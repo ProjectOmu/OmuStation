@@ -53,6 +53,9 @@ public sealed class RespawnRuleSystem : GameRuleSystem<RespawnDeadRuleComponent>
                 if (!_playerManager.TryGetSessionById(player, out var session))
                     continue;
 
+                //if (HasComp<TemporaryMindComponent>(session.AttachedEntity)) // Goob - wait until they leave the thunderdome // omu we dont have this.
+		//  continue;
+
                 if (session.GetMind() is { } mind && TryComp<MindComponent>(mind, out var mindComp) && mindComp.OwnedEntity.HasValue)
                     QueueDel(mindComp.OwnedEntity.Value);
                 GameTicker.MakeJoinGame(session, station, silent: true);

@@ -35,6 +35,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: WiresPanel
+  - type: ESForcedFacingUi # Goob
   - type: ActivatableUI
     key: enum.LatheUiKey.Key
   - type: ActivatableUIRequiresPower
@@ -239,7 +240,7 @@
     #- ChemistryStatic
     #- SurgeryStatic
     dynamicPacks:
-    - AdvancedTools
+    #- AdvancedTools - Goobstation - Moved to Sci/engifab
     #- ScienceEquipment - Goobstation - Moved to Scifab
     #- ScienceExplosives - Goobstation - Moved to Scifab
     - ScienceClothing

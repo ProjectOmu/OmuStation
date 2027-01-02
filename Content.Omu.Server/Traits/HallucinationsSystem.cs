@@ -6,11 +6,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Traits;
 
-public sealed class HallucinationsSystem : EntitySystem
+public sealed partial class HallucinationsSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Traits;
 
-public sealed class SubtleMessagesSystem : EntitySystem
+public sealed partial class SubtleMessagesSystem : EntitySystem
 {
-    [Dependency] private readonly PolybiusAttackEffectsSystem _attackEffects = default!;
-    [Dependency] private readonly StationAiEyePopupSystem _eyePopup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private PolybiusAttackEffectsSystem _attackEffects = default!;
+    [Dependency] private StationAiEyePopupSystem _eyePopup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

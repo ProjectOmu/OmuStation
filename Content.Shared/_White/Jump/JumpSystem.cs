@@ -34,7 +34,7 @@ public sealed class JumpSystem : EntitySystem
             _actions.AddAction(uid, ref component.JumpActionEntity, component.JumpAction);
     }
 
-    private void OnJumpShutdown(EntityUid uid, JumpComponent component, ComponentShutdown args) =>
+    private void OnJumpShutdown(EntityUid uid, JumpComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.JumpActionEntity);
 
     private void OnJump(EntityUid uid, JumpComponent component, JumpActionEvent args)
@@ -42,7 +42,7 @@ public sealed class JumpSystem : EntitySystem
         if (args.Handled || _container.IsEntityInContainer(uid))
             return;
 
-        _throwing.TryThrow(uid, args.Target, component.JumpSpeed, uid, 10F);
+        _throwing.TryThrow(uid, args.Target, component.JumpSpeed, uid, pushbackRatio: 0f);
 
         _audio.PlayPvs(component.JumpSound, uid, component.JumpSound?.Params);
 

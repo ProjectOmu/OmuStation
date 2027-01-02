@@ -11,7 +11,7 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class LcdScreen : Control
+public sealed partial class LcdScreen : Control
 {
     public const int DotsWide = 160;
     public const int DotsHigh = 200;
@@ -28,8 +28,8 @@ public sealed class LcdScreen : Control
     private static readonly (Rgba32 Back, Rgba32 Ink) Reflective = (new Rgba32(163, 176, 138), new Rgba32(26, 36, 24));
     private static readonly (Rgba32 Back, Rgba32 Ink) Backlit = (new Rgba32(132, 214, 170), new Rgba32(14, 40, 28));
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly bool[] _dots = new bool[DotsWide * DotsHigh];
     private readonly float[] _shown = new float[DotsWide * DotsHigh];

@@ -5,7 +5,7 @@ namespace Content.Omu.Server.StationEvents.SecretDoublePlus.ChaosFactors;
 [ImplicitDataDefinitionForInheritors]
 public abstract partial class ChaosFactor
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private TimeSpan _lastRun = TimeSpan.Zero;
 

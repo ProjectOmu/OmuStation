@@ -3,7 +3,7 @@ using Content.Server.Kitchen.Components;
 using Content.Server.Power.Components;
 using Content.Shared._NF.Kitchen.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Kitchen;
 using Content.Server.Kitchen.EntitySystems;
 using Content.Server.Popups;

@@ -8,10 +8,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Objectives.Systems;
 
-public sealed class GravityOffConditionSystem : EntitySystem
+public sealed partial class GravityOffConditionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

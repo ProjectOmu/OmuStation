@@ -17,10 +17,10 @@ namespace Content.Omu.Server.Administration.Systems;
 
 public sealed partial class OmuAdminVerbSystem
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private void AddSmiteVerbs(GetVerbsEvent<Verb> args)
     {

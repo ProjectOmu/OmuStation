@@ -8,9 +8,9 @@ using Content.Shared.UserInterface;
 
 namespace Content.Omu.Shared.CommandConsole;
 
-public sealed class CommandConsolePowerSystem : EntitySystem
+public sealed partial class CommandConsolePowerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
 
     public override void Initialize()
     {

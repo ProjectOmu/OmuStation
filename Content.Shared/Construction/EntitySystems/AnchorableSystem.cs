@@ -27,7 +27,7 @@ namespace Content.Shared.Construction.EntitySystems;
 
 public sealed partial class AnchorableSystem : EntitySystem
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
@@ -122,18 +122,24 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (args.Cancelled || args.Used is not { } used)
             return;
 
+        UnanchorEntity((uid, component), args.User, used); // Goob
+    }
+
+    public void UnanchorEntity(Entity<AnchorableComponent> ent, EntityUid user, EntityUid used) // Goob
+    {
+        var uid = ent.Owner; // Goob
         var xform = Transform(uid);
 
-        RaiseLocalEvent(uid, new BeforeUnanchoredEvent(args.User, used));
+        RaiseLocalEvent(uid, new BeforeUnanchoredEvent(user, used)); // Goob
         _transformSystem.Unanchor(uid, xform);
-        RaiseLocalEvent(uid, new UserUnanchoredEvent(args.User, used));
+        RaiseLocalEvent(uid, new UserUnanchoredEvent(user, used)); // Goob
 
-        _popup.PopupClient(Loc.GetString("anchorable-unanchored"), uid, args.User);
+        _popup.PopupClient(Loc.GetString("anchorable-unanchored"), uid, user); // Goob
 
         _adminLogger.Add(
             LogType.Unanchor,
             LogImpact.Low,
-            $"{ToPrettyString(args.User):user} unanchored {ToPrettyString(uid):anchored} using {ToPrettyString(used):using}"
+            $"{ToPrettyString(user):user} unanchored {ToPrettyString(uid):anchored} using {ToPrettyString(used):using}" // Goob
         );
     }
 
@@ -142,18 +148,24 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (args.Cancelled || args.Used is not { } used)
             return;
 
+        AnchorEntity((uid, component), args.User, used); // Goob
+    }
+
+    public void AnchorEntity(Entity<AnchorableComponent> ent, EntityUid user, EntityUid used) // Goob
+    {
+        var (uid, component) = ent; // Goob
         var xform = Transform(uid);
         if (TryComp<PhysicsComponent>(uid, out var anchorBody) &&
             !TileFree(xform.Coordinates, anchorBody))
         {
-            _popup.PopupClient(Loc.GetString("anchorable-occupied"), uid, args.User);
+            _popup.PopupClient(Loc.GetString("anchorable-occupied"), uid, user); // Goob
             return;
         }
 
         // Omu start -- make sure that the item is not in a container or hand
         if (_containerSystem.IsEntityInContainer(uid) || xform.GridUid == null)
         {
-            _popup.PopupClient(Loc.GetString("anchorable-inventory"), uid, args.User);
+            _popup.PopupClient(Loc.GetString("anchorable-inventory"), uid, user);
             return;
         }
         //Omu end -- Screams
@@ -170,30 +182,30 @@ public sealed partial class AnchorableSystem : EntitySystem
         // TODO: Anchoring snaps rn anyway!
         if (component.Snap)
         {
-            var coordinates = xform.Coordinates.SnapToGrid(EntityManager, _mapManager);
+            var coordinates = xform.Coordinates.SnapToGrid(EntityManager);
 
             if (AnyUnstackable(uid, coordinates))
             {
-                _popup.PopupClient(Loc.GetString("construction-step-condition-no-unstackable-in-tile"), uid, args.User);
+                _popup.PopupClient(Loc.GetString("construction-step-condition-no-unstackable-in-tile"), uid, user); // Goob
                 return;
             }
 
             _transformSystem.SetCoordinates(uid, coordinates);
         }
 
-        RaiseLocalEvent(uid, new BeforeAnchoredEvent(args.User, used));
+        RaiseLocalEvent(uid, new BeforeAnchoredEvent(user, used)); // Goob
 
         if (!xform.Anchored)
             _transformSystem.AnchorEntity(uid, xform);
 
-        RaiseLocalEvent(uid, new UserAnchoredEvent(args.User, used));
+        RaiseLocalEvent(uid, new UserAnchoredEvent(user, used)); // Goob
 
-        _popup.PopupClient(Loc.GetString("anchorable-anchored"), uid, args.User);
+        _popup.PopupClient(Loc.GetString("anchorable-anchored"), uid, user); // Goob
 
         _adminLogger.Add(
             LogType.Anchor,
             LogImpact.Low,
-            $"{ToPrettyString(args.User):user} anchored {ToPrettyString(uid):anchored} using {ToPrettyString(used):using}"
+            $"{ToPrettyString(user):user} anchored {ToPrettyString(uid):anchored} using {ToPrettyString(used):using}" // Goob
         );
     }
 
@@ -307,7 +319,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var tileIndices = grid.TileIndicesFor(coordinates);
+        var tileIndices = _mapSystem.TileIndicesFor(gridUid.Value, grid, coordinates);
         return TileFree(grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask);
     }
 
@@ -317,7 +329,7 @@ public sealed partial class AnchorableSystem : EntitySystem
     /// <param name="grid"></param>
     public bool TileFree(MapGridComponent grid, Vector2i gridIndices, int collisionLayer = 0, int collisionMask = 0)
     {
-        var enumerator = grid.GetAnchoredEntitiesEnumerator(gridIndices);
+        var enumerator = _mapSystem.GetAnchoredEntities(grid.Owner, grid, gridIndices);
 
         while (enumerator.MoveNext(out var ent))
         {
@@ -356,7 +368,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var enumerator = grid.GetAnchoredEntitiesEnumerator(grid.LocalToTile(location));
+        var enumerator = _mapSystem.GetAnchoredEntities(gridUid.Value, grid, _mapSystem.LocalToTile(gridUid.Value, grid, location));
 
         while (enumerator.MoveNext(out var entity))
         {

@@ -18,15 +18,15 @@
     slots: [mask]
   - type: IngestionBlocker
   - type: Blindfold
-  - type: AddAccentClothing
-    accent: ReplacementAccent
-    replacement: mumble
+  - type: MumbleAccent # Goob
+    relayAccent: true # Goobstation
   - type: FaceHugger
     blacklist:
       components:
       - Ghost
     knockdownTime: 0
     infectionPrototype: null
+    sleepChemAmount: 0
     damageOnImpact:
       types:
         Blunt: 0

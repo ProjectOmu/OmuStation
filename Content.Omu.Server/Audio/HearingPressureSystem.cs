@@ -9,10 +9,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Audio;
 
-public sealed class HearingPressureSystem : EntitySystem
+public sealed partial class HearingPressureSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private const float PressureStep = 5f;
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(0.5);

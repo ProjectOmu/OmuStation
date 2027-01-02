@@ -2,7 +2,8 @@
 
 using Content.Server.Spreader;
 using Content.Shared.Anomaly.Components;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
+using Content.Shared.Xenoarchaeology.Artifact.Components;
 using Prometheus;
 
 namespace Content.Goobstation.Server.StationEvents.Metric;

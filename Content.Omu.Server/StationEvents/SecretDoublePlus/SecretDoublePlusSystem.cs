@@ -26,22 +26,22 @@ using Robust.Shared.Timing;
 namespace Content.Omu.Server.StationEvents.SecretDoublePlus;
 
 [UsedImplicitly]
-public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComponent>
+public sealed partial class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComponent>
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly AntagSelectionSystem _antagSelection = default!;
-    [Dependency] private readonly EventManagerSystem _event = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
+    [Dependency] private AntagSelectionSystem _antagSelection = default!;
+    [Dependency] private EventManagerSystem _event = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private GameTicker _ticker = default!;
 
     // cvars
     private float _minimumTimeUntilFirstEvent;
@@ -244,7 +244,7 @@ public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComp
             if (!_prototypeManager.TryIndex(name, out var entProto))
                 continue;
 
-            if (!entProto.TryGetComponent<GameRuleComponent>(out var ruleComp, _factory))
+            if (!entProto.TryComp<GameRuleComponent>(out var ruleComp, _factory))
                 continue;
 
             var chaos = GetChaosScore(entProto, ruleComp.ChaosScore);
@@ -283,7 +283,7 @@ public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComp
             if (scheduler.DisallowedEvents.Contains(eventComp.EventType))
                 continue;
 
-            if (!proto.TryGetComponent<GameRuleComponent>(out var ruleComp, _factory))
+            if (!proto.TryComp<GameRuleComponent>(out var ruleComp, _factory))
                 continue;
 
             var chaos = GetChaosScore(proto, ruleComp.ChaosScore);
@@ -365,7 +365,7 @@ public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComp
 
     private float GetChaosScore(EntityPrototype ruleProto, float? defaultChaos, float playerCountScale=1)
     {
-        if (!ruleProto.TryGetComponent<AntagSelectionComponent>(out var selection, _factory))
+        if (!ruleProto.TryComp<AntagSelectionComponent>(out var selection, _factory))
             return defaultChaos ?? 0;
 
         var score = 0f;
@@ -403,7 +403,7 @@ public sealed class SecretDoublePlusSystem : GameRuleSystem<SecretDoublePlusComp
         if (scheduler.IgnoreIncompatible)
             return false;
 
-        if (!selected.Proto.TryGetComponent<TagComponent>(out var tag, _factory))
+        if (!selected.Proto.TryComp<TagComponent>(out var tag, _factory))
             return false;
 
         ProtoId<TagPrototype> loneSpawnTag = "LoneRunRule";

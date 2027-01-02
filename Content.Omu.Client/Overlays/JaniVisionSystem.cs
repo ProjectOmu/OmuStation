@@ -10,9 +10,9 @@ using Robust.Client.Graphics;
 
 namespace Content.Omu.Client.Overlays;
 
-public sealed class JaniVisionSystem : EquipmentHudSystem<JaniVisionComponent>
+public sealed partial class JaniVisionSystem : EquipmentHudSystem<JaniVisionComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
 
     private JaniVisionOverlay _janiOverlay = default!;
     private BaseSwitchableOverlay<JaniVisionComponent> _overlay = default!;

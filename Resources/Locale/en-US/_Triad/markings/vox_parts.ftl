@@ -1,4 +1,3 @@
-marking-VoxThirdEye = Third Eye
 marking-VoxCrestTop = Crest Top
 marking-VoxCrestMid = Crest Mid
 marking-VoxCheekFeathers = Cheek Feathers

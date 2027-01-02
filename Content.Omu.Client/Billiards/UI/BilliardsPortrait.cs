@@ -7,14 +7,14 @@ using Robust.Client.UserInterface;
 
 namespace Content.Omu.Client.Billiards.UI;
 
-public sealed class BilliardsPortrait : Control
+public sealed partial class BilliardsPortrait : Control
 {
     private const float FrameSize = 44f;
     private const float CompactFrameSize = 22f;
     private const float Zoom = 2.5f;
     private const float HeadLift = 8f;
 
-    [Dependency] private readonly IEntityManager _entity = default!;
+    [Dependency] private IEntityManager _entity = default!;
 
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;

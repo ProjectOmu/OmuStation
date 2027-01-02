@@ -17,9 +17,9 @@ public readonly record struct BilliardsItemSprite(
     Angle Heading,
     float Scale);
 
-public sealed class BilliardsItemOverlay : Overlay
+public sealed partial class BilliardsItemOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
+    [Dependency] private IEntityManager _entity = default!;
 
     private readonly SpriteSystem _sprite;
 

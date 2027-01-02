@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.MartialArts; // Omu
-using Content.Goobstation.Maths.FixedPoint; // Omu
+using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
 using Content.Shared._Shitmed.Targeting;
@@ -13,6 +12,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee; // Omu
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
+using Content.Shared.FixedPoint;
 
 namespace Content.Goobstation.Shared.MartialArts;
 

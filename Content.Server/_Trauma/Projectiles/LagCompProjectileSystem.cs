@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Omu.Common.CCVar;
+using Content.Goobstation.Common.CCVar;
 using Content.Server.Movement.Components;
 using Content.Server.Movement.Systems;
 using Content.Shared._Trauma.Projectiles;

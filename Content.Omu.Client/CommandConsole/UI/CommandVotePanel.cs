@@ -12,11 +12,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class CommandVotePanel : BoxContainer
+public sealed partial class CommandVotePanel : BoxContainer
 {
-    [Dependency] private readonly ILocalizationManager _loc = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly ConsoleLamp[] _stages = [new(), new(), new(), new()];
     private BoxContainer _reviewStage = default!;

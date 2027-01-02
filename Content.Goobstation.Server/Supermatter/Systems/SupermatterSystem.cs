@@ -3,6 +3,7 @@
 using System.Linq;
 using System.Text;
 using Content.Goobstation.Shared.Supermatter.Components;
+using Content.Goobstation.Shared.Supermatter.Events;
 using Content.Goobstation.Shared.Supermatter.Systems;
 using Content.Server.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
@@ -50,28 +51,28 @@ using Content.Shared._Omu.Supermatter;
 
 namespace Content.Goobstation.Server.Supermatter.Systems;
 
-public sealed class SupermatterSystem : SharedSupermatterSystem
+public sealed partial class SupermatterSystem : SharedSupermatterSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly LightningSystem _lightning = default!;
-    [Dependency] private readonly AlertLevelSystem _alert = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;    //omu
-    [Dependency] private readonly IRobustRandom _random = default!;        //omu
-    [Dependency] private readonly RadioSystem _radioSystem = default!;    //omu
-    [Dependency] private readonly IChatManager _achat = default!; // omu
-    [Dependency] private readonly TagSystem _tag = default!;    //omu
-    [Dependency] private readonly ThunderstrikeSystem _thunderstrikeSystem = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private TransformSystem _xform = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private AmbientSoundSystem _ambient = default!;
+    [Dependency] private LightningSystem _lightning = default!;
+    [Dependency] private AlertLevelSystem _alert = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private ThunderstrikeSystem _thunderstrikeSystem = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RadioSystem _radioSystem = default!;
+    [Dependency] private IChatManager _chatmanager = default!;
+    [Dependency] private TagSystem _tag = default!;
 
     private const string LTGSM = "/Textures/_Goobstation/MisandryBox/LTGSM.png";
 
@@ -138,7 +139,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
         if (sm.Timelocked < (_gameTiming.CurTime.TotalMinutes - sm.Timetounlock) && sm.Varlocked == true)        //omu start; sm.Varlocked is called sm.Surge on Goobcode, they are the same variable with two different names
         {
             sm.Varlocked = false;
-            _achat.SendAdminAlert($"SM variables unlocked at time {_gameTiming.CurTime.TotalMinutes}");
+            _chatmanager.SendAdminAlert($"SM variables unlocked at time {_gameTiming.CurTime.TotalMinutes}");
         }                                                                                                        //omu end
         sm.ZapAccumulator++;
         sm.YellAccumulator++;
@@ -174,7 +175,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
             {
                 sm.HazardGas = false;
                 sm.TimeSinceHazardGas = 0f;
-                _achat.SendAdminAlert($"Hazardardous gas production turned off at time {_gameTiming.CurTime.TotalMinutes}");
+                _chatmanager.SendAdminAlert($"Hazardardous gas production turned off at time {_gameTiming.CurTime.TotalMinutes}");
             }
         }
         // Omu end
@@ -195,7 +196,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
             {
                 var message = Loc.GetString(eventtorun.Announcement);
                 _radioSystem.SendRadioMessage(uid, message, _proto.Index<RadioChannelPrototype>(sm.RadioChannel), uid);
-                _achat.SendAdminAlert($"{eventtorun.ID} run by supermatter {uid}");
+                _chatmanager.SendAdminAlert($"{eventtorun.ID} run by supermatter {uid}");
             }
             if (eventtorun.EventType == "Gas")   //If its a gas event - create the gas
             {
@@ -218,7 +219,7 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
             else if (eventtorun.EventType == "Surge")
             {
                 sm.Varlocked = true; // Omu: sm.Varlocked is called sm.Surge on Goob see SupermatterComponent's comment for more details
-                _achat.SendAdminAlert($"{sm.Varlocked} = supermatter surge begun at time: {_gameTiming.CurTime.TotalMinutes}");
+                _chatmanager.SendAdminAlert($"{sm.Varlocked} = supermatter surge begun at time: {_gameTiming.CurTime.TotalMinutes}");
                 sm.Timelocked = _gameTiming.CurTime.TotalMinutes;
                 sm.GasEfficiencyFactorChanged = true;
                 sm.GasEfficiency = 0.30f;
@@ -628,6 +629,8 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
         if (sm.DelamTimer > sm.DelamTimerAccumulator)
             return;
 
+        RaiseLocalEvent(new SupermatterDelaminatedEvent(uid));
+
         switch (_delamType)
         {
             case DelamType.Explosion:
@@ -700,13 +703,13 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
             // Original log entry
             _adminLog.Add(LogType.Supermatter, impact,
                 $"{activator:actor} activated Supermatter {ToPrettyString(uid):subject}");
-            _achat.SendAdminAlert(
+            _chatmanager.SendAdminAlert(
                 $"{activator:actor} activated Supermatter {ToPrettyString(uid):subject}");  //omu added admin alert
 
             // New admin alert
             _adminLog.Add(LogType.AdminMessage, LogImpact.Extreme,
                 $"SUPERMATTER ACTIVATED BY {activator} AT {Transform(uid).Coordinates}");
-            _achat.SendAdminAlert(
+            _chatmanager.SendAdminAlert(
                 $"SUPERMATTER ACTIVATED BY {activator} AT {Transform(uid).Coordinates}");  //omu added admin alert
 
             sm.Activated = true;
@@ -784,9 +787,13 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
         {
             _adminLog.Add(LogType.Supermatter, LogImpact.Medium, $"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");
             if (HasComp<HumanoidAppearanceComponent>(target) || HasComp<ActorComponent>(target) || HasComp<StealTargetComponent>(target))     //omu - alert for humanoids, controld entities, and steal targets
-                _achat.SendAdminAlert($"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");      //omu admin alert
+                _chatmanager.SendAdminAlert($"Supermatter {ToPrettyString(uid)} has consumed {ToPrettyString(target)}");      //omu admin alert
             if (HasComp<ActorComponent>(target))
+            {
+                var consumedEv = new SupermatterConsumedEvent(uid);
+                RaiseLocalEvent(target, ref consumedEv);
                 _thunderstrikeSystem.Smite(target, true, null, LTGSM); // funny :3
+            }
             else
             {
                 EntityManager.SpawnEntity("Ash", Transform(target).Coordinates);
@@ -808,7 +815,10 @@ public sealed class SupermatterSystem : SharedSupermatterSystem
 
         sm.MatterPower += 200;
 
-        EntityManager.SpawnEntity("Ash", Transform(target).Coordinates);
+        var touchedEv = new SupermatterConsumedEvent(uid);
+        RaiseLocalEvent(target, ref touchedEv);
+
+        SpawnNextToOrDrop("Ash", target);
         _audio.PlayPvs(sm.DustSound, uid);
         QueueDel(target);              //omu changed on advice
     }

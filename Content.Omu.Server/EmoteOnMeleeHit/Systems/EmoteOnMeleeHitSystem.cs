@@ -13,12 +13,12 @@ using Content.Server.Chat.Systems;
 
 namespace Content.Omu.Server.EmoteOnMeleeHit.Systems;
 
-public sealed class EmoteOnMeleeHitSystem : EntitySystem
+public sealed partial class EmoteOnMeleeHitSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
 
     public override void Initialize()
     {
@@ -51,7 +51,7 @@ public sealed class EmoteOnMeleeHitSystem : EntitySystem
             if (emoteOnMeleeHit.WithChat)
                 _chatSystem.TryEmoteWithChat(hit, emote, emoteOnMeleeHit.HiddenFromChatWindow ? ChatTransmitRange.HideChat : ChatTransmitRange.Normal);
             else
-                _chatSystem.TryEmoteWithoutChat(hit, emote, voluntary: false);
+                _chatSystem.TryEmoteWithoutChat(hit, emote);
 
             emoteOnMeleeHit.LastEmoteTime = _gameTiming.CurTime;
         }

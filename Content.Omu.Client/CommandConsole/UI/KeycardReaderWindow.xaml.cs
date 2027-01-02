@@ -13,8 +13,8 @@ namespace Content.Omu.Client.CommandConsole.UI;
 [GenerateTypedNameReferences]
 public sealed partial class KeycardReaderWindow : ConsoleWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private string? _shownKey;
     private CommandConsoleStateMessage? _state;

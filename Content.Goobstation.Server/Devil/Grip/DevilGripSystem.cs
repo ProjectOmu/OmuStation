@@ -3,7 +3,7 @@
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Religion;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
@@ -15,16 +15,16 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Goobstation.Server.Devil.Grip;
 
-public sealed class DevilGripSystem : EntitySystem
+public sealed partial class DevilGripSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly RatvarianLanguageSystem _language = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private RatvarianLanguageSystem _language = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private DivineInterventionSystem _divineIntervention = default!;
 
     public override void Initialize()
     {
@@ -56,7 +56,7 @@ public sealed class DevilGripSystem : EntitySystem
         {
             _stun.KnockdownOrStun(target, ent.Comp.KnockdownTime, true);
             _stamina.TakeStaminaDamage(target, ent.Comp.StaminaDamage);
-            _language.DoRatvarian(target, ent.Comp.SpeechTime, true, status);
+            _language.DoRatvarian(target, ent.Comp.SpeechTime, true);
         }
 
         _actions.SetCooldown(devilComp.DevilGrip, ent.Comp.CooldownAfterUse);

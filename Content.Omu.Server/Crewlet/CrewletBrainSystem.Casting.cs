@@ -105,7 +105,7 @@ public sealed partial class CrewletBrainSystem
     private float CastReach(CrewletBrainComponent brain, EntProtoId ability)
     {
         if (!_proto.TryIndex(ability, out var prototype)
-            || !prototype.TryGetComponent<TargetActionComponent>(out var aim, EntityManager.ComponentFactory)
+            || !prototype.TryComp<TargetActionComponent>(out var aim, EntityManager.ComponentFactory)
             || aim.Range <= 0f)
             return brain.CastRange;
 

@@ -11,7 +11,7 @@ namespace Content.Omu.Client.Administration.UI.AdminObjectives;
 [GenerateTypedNameReferences]
 public sealed partial class AdminObjectivesWindow : FancyWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public AdminObjectivesWindow(AdminObjectivesWindowModel model) : this()
     {

@@ -9,13 +9,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Shared.Entities.Voodoo;
 
-public abstract class SharedVoodooDollChameleonSystem : EntitySystem
+public abstract partial class SharedVoodooDollChameleonSystem : EntitySystem
 {
-    [Dependency] private readonly ContrabandSystem _contraband = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] protected readonly SharedUserInterfaceSystem UI = default!;
+    [Dependency] private ContrabandSystem _contraband = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] protected SharedUserInterfaceSystem UI = default!;
 
     private readonly Dictionary<EntProtoId, List<EntProtoId>> _targets = new();
 
@@ -84,10 +84,9 @@ public abstract class SharedVoodooDollChameleonSystem : EntitySystem
         _metaData.SetEntityName(ent, proto.Name, meta);
         _metaData.SetEntityDescription(ent, proto.Description, meta);
 
-        if (TryComp<ItemComponent>(ent, out var item) && proto.TryGetComponent(out ItemComponent? otherItem, Factory))
+        if (TryComp<ItemComponent>(ent, out var item) && proto.TryComp<ItemComponent>(out var otherItem, Factory))
             _item.CopyVisuals(ent, otherItem, item);
-
-        if (proto.TryGetComponent(out ContrabandComponent? otherContraband, Factory))
+        if (proto.TryComp<ContrabandComponent>(out var otherContraband, Factory))
             _contraband.CopyDetails(ent, otherContraband, EnsureComp<ContrabandComponent>(ent));
         else
             RemComp<ContrabandComponent>(ent);

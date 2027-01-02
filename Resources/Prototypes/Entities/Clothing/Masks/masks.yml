@@ -481,8 +481,8 @@
     equipDelay: 3
     unequipDelay: 3
   - type: IngestionBlocker
-  - type: AddAccentClothing
-    accent: MumbleAccent
+  - type: MumbleAccent
+    relayAccent: true
   - type: EmoteBlocker
     blocksCategories:
     - Vocal
@@ -536,8 +536,8 @@
   - type: Clothing
     sprite: Clothing/Mask/cluwne.rsi
   - type: Unremoveable
-  - type: AddAccentClothing
-    accent: StutteringAccent
+  - type: StutteringAccent
+    relayAccent: true
 
 - type: entity
   parent: [ ClothingMaskGas, BaseSecurityContraband ]
@@ -695,8 +695,8 @@
     slots:
     - Snout
   - type: IdentityBlocker
-  - type: AddAccentClothing # Goobstation
-    accent: RatAccent
+  - type: RatAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -717,8 +717,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: FoxAccent
+  - type: FoxAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -739,8 +739,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: BeeAccent
+  - type: BeeAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -761,8 +761,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: BearAccent
+  - type: BearAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -783,8 +783,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: RavenAccent
+  - type: RavenAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -805,8 +805,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: JackalAccent
+  - type: JackalAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -827,8 +827,8 @@
     - CursedAnimalMask # Goobstation
     - WhitelistChameleon # Goobstation
     - IPCMaskWearable # EE - IPCs
-  - type: AddAccentClothing # Goobstation
-    accent: BatAccent
+  - type: BatAccent # Goob
+    relayAccent: true # Goobstation
 
 - type: entity
   parent: ClothingMaskBase
@@ -931,9 +931,8 @@
     sprite: Clothing/Mask/italian_moustache.rsi
   - type: Item
     storedRotation: -90
-  - type: AddAccentClothing
-    accent: ReplacementAccent
-    replacement: italian
+  #- type: ItalianAccent # whatever todo marty2
+  #  relayAccent: true
   - type: HandheldTranslator # Goob - Magic Moustache
     spoken:
     - SpaceItalian
@@ -978,6 +977,8 @@
   - type: IdentityBlocker
   - type: FlashImmunity
   - type: EyeProtection
+  - type: WeldingMaskOverlay # Goob
+    texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlayWeak.png # Goob
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Steel: 150

@@ -6,9 +6,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.Entities.Voodoo;
 
-public sealed class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
+public sealed partial class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -25,7 +25,7 @@ public sealed class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
     protected override void UpdateSprite(EntityUid uid, EntityPrototype proto)
     {
         if (TryComp<SpriteComponent>(uid, out var sprite)
-            && proto.TryGetComponent(out SpriteComponent? otherSprite, Factory))
+            && proto.TryComp(out SpriteComponent? otherSprite, Factory))
             _sprite.CopySprite((EntityUid.Invalid, otherSprite), (uid, sprite));
     }
 }

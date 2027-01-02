@@ -723,11 +723,11 @@
         reagents:
         - ReagentId: Butter
           Quantity: 15
-  - type: Extractable # Omu
-    grindableSolutionName: food # Omu
   - type: SliceableFood
     count: 3
     slice: FoodButterSlice
+  - type: Extractable # Goob
+    grindableSolutionName: food
 
 - type: entity
   parent: FoodBakingBase
@@ -746,11 +746,11 @@
         reagents:
         - ReagentId: Butter
           Quantity: 5
-  - type: Extractable # Omu
-    grindableSolutionName: food # Omu
   - type: Tag
     tags:
     - Slice
+  - type: Extractable # Goob
+    grindableSolutionName: food
 
 - type: entity
   name: stick of cannabis butter

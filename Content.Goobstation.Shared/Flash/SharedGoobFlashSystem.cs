@@ -6,7 +6,7 @@ using Content.Shared.Inventory;
 
 namespace Content.Goobstation.Shared.Flash;
 
-public sealed class SharedGoobFlashSystem : EntitySystem
+public sealed partial class SharedGoobFlashSystem : EntitySystem
 {
     public override void Initialize()
     {
@@ -28,8 +28,8 @@ public sealed class SharedGoobFlashSystem : EntitySystem
     }
 
     // Omu begin
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private bool CheckFlashVulnerabilityWithNvGoggles(Entity<FlashVulnerableComponent> ent, CheckFlashVulnerable args)
     {

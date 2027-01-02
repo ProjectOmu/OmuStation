@@ -7,9 +7,9 @@ using Robust.Shared.Serialization.Manager;
 
 namespace Content.Omu.Server.Entities.Voodoo;
 
-public sealed class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
+public sealed partial class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
 {
-    [Dependency] private readonly ISerializationManager _serialization = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
 
     public override void Initialize()
     {
@@ -60,7 +60,7 @@ public sealed class VoodooDollChameleonSystem : SharedVoodooDollChameleonSystem
     private void CopySound<T>(EntityUid uid, EntityPrototype proto) where T : Component, new()
     {
         RemComp<T>(uid);
-        if (!proto.TryGetComponent(out T? source, Factory))
+        if (!proto.TryComp(out T? source, Factory))
             return;
 
         var sound = AddComp<T>(uid);

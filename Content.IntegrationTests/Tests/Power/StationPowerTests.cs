@@ -14,6 +14,7 @@ using Robust.Shared.EntitySerialization;
 namespace Content.IntegrationTests.Tests.Power;
 
 [Explicit] // Goobstation we are not readyto unexplicit this.
+[Category("MapTests")]
 public sealed class StationPowerTests
 {
     /// <summary>
@@ -40,6 +41,7 @@ public sealed class StationPowerTests
         "Delta",
         //"Chloris", // Omu, not in rotation
         "Cog",
+	"Submarine", // AAAAAAA
         "Snowball",
         "Exo",
         "Tram2", // Omu - Port tramstation from wizden

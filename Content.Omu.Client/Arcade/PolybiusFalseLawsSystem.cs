@@ -14,13 +14,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Omu.Client.Arcade;
 
-public sealed class PolybiusFalseLawsSystem : EntitySystem
+public sealed partial class PolybiusFalseLawsSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private readonly List<(RichTextLabel Label, FormattedMessage RealLaw)> _falseLaws = new();
     private TimeSpan _restoreTime;

@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 namespace Content.Omu.Client.CommandConsole.UI;
 
 // things the desk console and handheld share, so they're always a big agreeable happy family
-public sealed class CommandRequestBoard
+public sealed partial class CommandRequestBoard
 {
     public const int WallScreenLetters = 10;
     private const string GreenAlert = "green";
@@ -31,10 +31,10 @@ public sealed class CommandRequestBoard
 
     private static readonly string[] WheelOrder = [GreenAlert, "blue", "red", "violet", "yellow", "cyan"];
 
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private List<string> _levels = new();
     private string? _pickedFor;

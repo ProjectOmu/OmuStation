@@ -11,7 +11,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class DotStrip : Control
+public sealed partial class DotStrip : Control
 {
     private const int Rows = 2;
     private const int Columns = 5;
@@ -22,7 +22,7 @@ public sealed class DotStrip : Control
 
     private static readonly ProtoId<ShaderPrototype> LetterShader = "SegmentLetters";
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly Font _font;
     private readonly ShaderInstance _shader;

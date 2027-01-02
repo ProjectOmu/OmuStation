@@ -164,7 +164,7 @@
   id: voice
   clauseWeight: 20
   addedComponents:
-  - type: Muted
+  - type: MutedStatusEffect # Omu
 
 - type: clause
   id: aleg

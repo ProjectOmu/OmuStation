@@ -1,5 +1,4 @@
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.Components;
 using Content.Shared._DV.AACTablet;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement;
@@ -8,6 +7,7 @@ using Robust.Shared.Timing;
 using Content.Server.Popups; // imp
 using Content.Shared.Abilities.Mime; // imp
 using Content.Shared.Mind; // imp
+using Content.Shared.Speech.Components;
 
 namespace Content.Server._DV.AACTablet;
 

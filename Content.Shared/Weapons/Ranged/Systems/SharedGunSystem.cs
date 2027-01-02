@@ -9,9 +9,11 @@ using Content.Shared.Audio;
 using Content.Shared.CombatMode;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Mech.Components; // Goobstation
+using Content.Shared._Goobstation.Weapons.Ranged; // Goob
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -56,7 +58,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] protected readonly DamageableSystem Damageable = default!;
     [Dependency] protected readonly ExamineSystemShared Examine = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly IMapManager MapManager = default!;
+    [Dependency] protected readonly SharedMapSystem MapSystem = default!;
     [Dependency] protected readonly IPrototypeManager ProtoManager = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
     [Dependency] protected readonly ISharedAdminLogManager Logs = default!;
@@ -182,6 +184,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.Comp.Target = potentialTarget;
         // Goob edit end
         AttemptShoot(user.Value, gun);
+        if (msg.Continuous)
+            gun.Comp.ShotCounter = 0;
     }
 
     private void OnStopShootRequest(RequestStopShootEvent ev, EntitySessionEventArgs args)
@@ -473,12 +477,19 @@ public abstract partial class SharedGunSystem : EntitySystem
             }
         }
 
+        // Goob
+        var overrideEv = new GunShootOverrideEvent(user, ev.Ammo, fromCoordinates, toCoordinates.Value);
+        RaiseLocalEvent(gun, ref overrideEv);
+        if (overrideEv.Handled)
+            return true;
+
         // Shoot confirmed - sounds also played here in case it's invalid (e.g. cartridge already spent).
         Shoot(gun, ev.Ammo, fromCoordinates, toCoordinates.Value, out var userImpulse, user, throwItems: attemptEv.ThrowItems);
         var shotEv = new GunShotEvent(user, ev.Ammo);
         RaiseLocalEvent(gun, ref shotEv);
         var shotBodyEv = new GunShotBodyEvent(gun, gun); // Shitmed Change
         RaiseLocalEvent(user, shotBodyEv); // Shitmed Change
+        GunScreenshake(user, gun); // Goob
 
         if (!userImpulse || !TryComp<PhysicsComponent>(user, out var userPhysics))
             return true;
@@ -538,6 +549,14 @@ public abstract partial class SharedGunSystem : EntitySystem
         // <Trauma>
         if (user is {} userUid)
         {
+            // so you can't shoot yourself if you are moving fast enough to catch up with it
+            // Goob - unless you are aiming at yourself on purpose, IgnoredEntities is checked before GunCanAimShooter
+            if (!TryComp<TargetedProjectileComponent>(uid, out var targeted) || targeted.Target != userUid)
+            {
+                projectile.IgnoredEntities.Add(userUid);
+                Dirty(uid, projectile);
+            }
+
             var ev = new PlayerShotProjectileEvent(uid, userUid);
             RaiseLocalEvent(ref ev);
         }

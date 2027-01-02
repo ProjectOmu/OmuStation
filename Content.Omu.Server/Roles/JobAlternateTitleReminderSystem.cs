@@ -9,11 +9,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Roles;
 
-public sealed class JobAlternateTitleReminderSystem : EntitySystem
+public sealed partial class JobAlternateTitleReminderSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly JobAlternateTitleSystem _alternateTitles = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private JobAlternateTitleSystem _alternateTitles = default!;
 
     public override void Initialize()
     {

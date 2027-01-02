@@ -3,8 +3,8 @@
 using System.Text;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Content.Server._Funkystation.Speech.Components;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech;
 using Robust.Shared.Random;
 

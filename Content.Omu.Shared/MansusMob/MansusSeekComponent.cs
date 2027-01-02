@@ -34,7 +34,7 @@ public sealed partial class MansusSeekComponent : Component
 
 public sealed partial class ToggleMansusSeek : InstantActionEvent;
 
-public sealed partial class MaidenSpawnEvent : HandledEntityEventArgs
+public sealed partial class MaidenSpawnEvent : EntityEventArgs
 {
     public EntityUid SpawnedEntity;
     public EntityUid TrackedEntity;

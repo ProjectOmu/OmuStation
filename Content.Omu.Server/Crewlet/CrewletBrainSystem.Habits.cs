@@ -2,7 +2,7 @@
 
 using System.Linq;
 using System.Reflection;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Access.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Clothing.Components;
@@ -80,7 +80,7 @@ public sealed partial class CrewletBrainSystem
         return false;
     }
 
-    private void OnOwnerPress(BoundUserInterfaceMessageAttempt args)
+    private void OnOwnerPress(ref BoundUserInterfaceMessageAttempt args)
     {
         if (args.Actor != args.Target
             && _ownerQuery.TryComp(args.Actor, out var owner)

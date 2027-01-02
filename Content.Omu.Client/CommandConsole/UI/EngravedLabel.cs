@@ -10,11 +10,11 @@ using Robust.Client.UserInterface;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class EngravedLabel : Control
+public sealed partial class EngravedLabel : Control
 {
     internal const string FontPath = "/Fonts/NotoSans/NotoSans-Bold.ttf";
 
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] private IResourceCache _cache = default!;
 
     private Font _font;
     private int _fontSize = 8;

@@ -6,6 +6,7 @@ using Content.Shared.Damage;
 using Content.Shared.Station.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.StationEvents.Events;
 

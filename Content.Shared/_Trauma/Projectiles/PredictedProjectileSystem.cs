@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Projectiles;
+using Content.Shared._ES.Camera;
 using Content.Goobstation.Common.Weapons.Penetration;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Effects;
@@ -28,15 +31,18 @@ namespace Content.Shared._Trauma.Projectiles;
 /// </summary>
 public sealed class PredictedProjectileSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedProjectileSystem _projectile = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] private SharedColorFlashEffectSystem _color = default!;
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
+    [Dependency] private SharedProjectileSystem _projectile = default!;
+    [Dependency] private ESScreenshakeSystem _shake = default!;
+
+    private static readonly ESScreenshakeParameters HitShake = new(0.45f, 1.1f, 0.04f);
 
     private EntityQuery<ProjectileComponent> _query;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -173,42 +179,39 @@ public sealed class PredictedProjectileSystem : EntitySystem
         if (TryComp(uid, out ProjectileMissTargetPartChanceComponent? missComp) &&
             !missComp.PerfectHitEntities.Contains(target))
             targetPart = TargetBodyPart.Chest;
-        var modifiedDamage = _damageable.TryChangeDamage(target,
-            ev.Damage,
-            component.IgnoreResistances,
-            damageable: damageableComponent,
-            origin: component.Shooter,
-            targetPart: targetPart);
-        // Goob edit end
-        var deleted = Deleted(target);
+        // Goob end
 
-        if (modifiedDamage is not null && Exists(component.Shooter))
+        var damaged = _damageable.TryChangeDamage((target, damageableComponent), ev.Damage, out var damage, component.IgnoreResistances, origin: component.Shooter, targetPart: targetPart); // Goob - add shitmed targeting targetPart
+        var deleted = Deleted(target);
+        DamageSpecifier? modifiedDamage = damaged ? damage : null;
+
+        if (damaged && Exists(component.Shooter))
         {
             // intentionally not predicting so you know if color flashes its 100% a hit
-            if (modifiedDamage.AnyPositive() && !deleted && _net.IsServer)
+            if (!deleted && _net.IsServer)
             {
                 _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
             }
+
+	    if (modifiedDamage == null)
+                modifiedDamage = damage;
 
             _adminLogger.Add(LogType.BulletHit,
                 LogImpact.Medium,
                 $"Projectile {ToPrettyString(uid):projectile} shot by {ToPrettyString(component.Shooter!.Value):user} hit {otherName:target} and dealt {modifiedDamage.GetTotal():damage} damage");
 
-            component.ProjectileSpent = !TryPenetrate((uid, component), modifiedDamage, damageRequired,
+            component.ProjectileSpent = !TryPenetrate((uid, component), damage, damageRequired,
                 target); // Goob, also modifieddamage
 
-            // Omu start - required for hardlight bow to work properly
-            if (component.Penetrate)
-            {
-                component.ProjectileSpent = false;
-            }
-            // Omu end
         }
         else
         {
             component.ProjectileSpent = true;
         }
-
+	
+        if (component.Penetrate) // Goob
+            component.ProjectileSpent = false;
+	
         Dirty(uid, component); // Omu
 
         // Trauma - don't hit the same thing twice if it keeps going, e.g. from lag compensation then actually colliding

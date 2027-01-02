@@ -9,10 +9,10 @@ namespace Content.Omu.Shared.Item.ItemToggle;
 /// <summary>
 ///     Causes items to cast a ray when toggled. The specifications of the ray are determined by ItemToggleCastRayComponent.
 /// </summary>
-public sealed class ItemToggleCastRaySystem : EntitySystem
+public sealed partial class ItemToggleCastRaySystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
+    [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] private SharedTransformSystem _xformSystem = default!;
 
     public override void Initialize()
     {

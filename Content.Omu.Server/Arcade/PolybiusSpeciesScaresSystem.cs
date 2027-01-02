@@ -9,14 +9,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Server.Arcade;
 
-public sealed class PolybiusSpeciesScaresSystem : EntitySystem
+public sealed partial class PolybiusSpeciesScaresSystem : EntitySystem
 {
-    [Dependency] private readonly PolybiusAttackEffectsSystem _attackEffects = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedChatSystem _chat = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private PolybiusAttackEffectsSystem _attackEffects = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedChatSystem _chat = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -48,7 +48,7 @@ public sealed class PolybiusSpeciesScaresSystem : EntitySystem
         _audio.PlayStatic(scare.Sound, uid, coordinates.Offset(_random.NextVector2(scare.SoundDistance)));
 
         if (scare.Spawn is { } spawn)
-            Spawn(spawn, coordinates);
+            SpawnAttachedTo(spawn, coordinates);
     }
 
     public override void Update(float frameTime)

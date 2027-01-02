@@ -6,12 +6,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.Arcade;
 
-public sealed class PolybiusLightFlickerSystem : EntitySystem
+public sealed partial class PolybiusLightFlickerSystem : EntitySystem
 {
     private const double FlickerSlotSeconds = 0.07;
 
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

@@ -6,9 +6,9 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Omu.Server.Objectives.Systems;
 
-public sealed class StationShrinkConditionSystem : EntitySystem
+public sealed partial class StationShrinkConditionSystem : EntitySystem
 {
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

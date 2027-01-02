@@ -103,7 +103,7 @@ public abstract class SharedStasisFrozenSystem : EntitySystem
             _pulling.TryStopPull(uid, pullable);
         }
 
-        UpdateCanMove(uid, component, args);
+	//        UpdateCanMove(uid, component, args);
     }
 
     /// <summary>
@@ -120,7 +120,7 @@ public abstract class SharedStasisFrozenSystem : EntitySystem
     /// <summary>
     /// Updates the entity's movement state.
     /// </summary>
-    private void UpdateCanMove(EntityUid uid, StasisFrozenComponent component, EntityEventArgs args)
+    private void UpdateCanMove(EntityUid uid, StasisFrozenComponent component, ComponentShutdown args)
     {
         _blocker.UpdateCanMove(uid);
     }

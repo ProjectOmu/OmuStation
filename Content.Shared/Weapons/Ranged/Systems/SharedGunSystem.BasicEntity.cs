@@ -4,6 +4,7 @@ using Content.Shared.Random;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -46,7 +47,7 @@ public abstract partial class SharedGunSystem
                 ent.Comp.Count--;
 
             // Goob edit start
-            var proto = ent.Comp.Proto ?? prototypes!.Pick(rand); // Trauma - predicted random
+	    EntProtoId proto = ent.Comp.Proto ?? prototypes!.Pick(rand).Id; // Trauma - predicted random
             var ammoEnt = PredictedSpawnAtPosition(proto, args.Coordinates); // Trauma - predicted
             // Goob edit end
             args.Ammo.Add((ammoEnt, EnsureShootable(ammoEnt)));

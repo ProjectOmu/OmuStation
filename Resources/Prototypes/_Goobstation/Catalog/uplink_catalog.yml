@@ -1113,16 +1113,47 @@
 #      components:
 #      - SurplusBundle
 
-# - type: listing #omu disabled
-#   id: UplinkAutosurgeonSmartLink
-#   name: uplink-autosurgeon-smartlink-name
-#   description: uplink-autosurgeon-smartlink-desc
-#   icon: { sprite: _Goobstation/Objects/Weapons/Guns/SMGs/smartgun.rsi, state: base }
-#   productEntity: AutosurgeonSmartLink
-#   cost:
-#     Telecrystal: 30
-#   categories:
-#   - UplinkImplants
+- type: listing
+  id: UplinkClothingOuterDavidsJacketValid
+  name: uplink-davids-jacket-name
+  description: uplink-davids-jacket-desc
+  icon: { sprite: _Goobstation/Clothing/OuterClothing/Coats/david_jacket.rsi, state: icon }
+  productEntity: ClothingOuterDavidsJacketValid
+  cost:
+    Telecrystal: 0
+  categories:
+  - UplinkImplants
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyBeforeCondition
+    whitelist:
+    - UplinkAutosurgeonRightMantisBlade
+    - UplinkAutosurgeonLeftMantisBlade
+  #  - UplinkAutosurgeonSandevistan # Omu
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+
+#- type: listing
+#  id: UplinkAutosurgeonSmartLink
+#  name: uplink-autosurgeon-smartlink-name
+#  description: uplink-autosurgeon-smartlink-desc
+#  icon: { sprite: _Goobstation/Objects/Weapons/Guns/SMGs/smartgun.rsi, state: base }
+#  productEntity: AutosurgeonSmartLink
+#  cost:
+#    Telecrystal: 30
+#  categories:
+#  - UplinkImplants
+#  conditions:
+#  - !type:StoreWhitelistCondition
+#    blacklist:
+#      tags:
+#      - NukeOpsUplink
+#      - LoneOpsUplink
+#      - ContractorUplink
+#      - ContravendUplink
 
 - type: listing
   id: UplinkAutosurgeonRecoilAbsorber

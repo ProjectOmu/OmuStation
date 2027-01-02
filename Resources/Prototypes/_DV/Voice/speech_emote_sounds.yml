@@ -10,59 +10,19 @@
     Laugh:
       collection: HarpyLaugh
     Sneeze:
-      collection: MaleSneezes
+      collection: FemaleSneezes # Goob - harpy emotes fix
     Cough:
-      collection: MaleCoughs
+      collection: FemaleCoughs # Goob - harpy emotes fix
     Sigh:
-      collection: HarpySigh # Omu
+      collection: HarpySigh # Goob - harpy emotes fix
     Crying:
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-    Click:
-      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Coo: #Floofstation
@@ -77,62 +37,68 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Trill:
       collection: Trill
-    Yip:
-      collection: Yip
     Warble:
       collection: Warble
     Wurble:
       collection: Wurble
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-    Mars: # Omu, fix harpy emotes
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
+    # Goobstation start
+    Mars:
       collection: Mars
-    Yawn: # Omu, fix harpy emotes
-      collection: FemaleYawn
-    Boop: # Omu, give harpy more emotes
-      path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
-    Buzz: # Omu, give harpy more emotes
-      path: /Audio/Machines/buzz-sigh.ogg
-    Chime: # Omu, give harpy more emotes
-      path: /Audio/Effects/Cargo/ping.ogg
-    Buzz-Two: # Omu, give harpy more emotes
-      path: /Audio/Machines/buzz-two.ogg
-    Ping: # Omu, give harpy more emotes
-      path: /Audio/Effects/beep1.ogg
-      params: # to prevent it from being definitively read by players as "OH SHIT A GRENADE"
-        variation: 0.125
-    Whirr: # Omu, give harpy more emotes
-      collection: IPCWhirrs
-    Hew: # Omu, give harpy more emotes
-      collection: Hew
-    Awebo: #Omu
-      collection: AllulaloAwebo
-    Flap: # Omu, give harpy more emotes
+    Yawn:
+      collection: HarpyYawn
+    Bagawk:
+      path: /Audio/_Mono/Voice/bagawk.ogg
+    Flap:
       path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
-    Scree: # Omu, give harpy more emotes
-      collection: CombinedScrees
-    Call: # Omu, give harpy more emotes
-      collection: ResomiCalls
-    Squawk: # Omu, give harpy more emotes
-      collection: ResomiSquawk
-    Squish: # Omu, give harpy more emotes
-      collection: Squishes
-    Bubble: # Omu, give harpy more emotes
-      collection: Bubbles
-    Pop: # Omu, give harpy more emotes
-      collection: Pops
-    Gnash: # Omu, give harpy more emotes
+    Gnash:
       collection: FeroxiGnashes
-    Yap: # Omu
+    Chime:
+      path: /Audio/Machines/chime.ogg
+    Buzz:
+      path: /Audio/Machines/buzz-sigh.ogg
+    Buzz-Two:
+      path: /Audio/Machines/buzz-two.ogg
+    Ping:
+      path: /Audio/Effects/Cargo/ping.ogg
+    Boop:
+      path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
+    Whirr:
+      collection: IPCWhirrs
+    Squish:
+      collection: Squishes
+    Bubble:
+      collection: Bubbles
+    Pop:
+      collection: Pops
+    Hew:
+      collection: Hew
+    Squawk:
+      collection: HarpySquawks
+    Quack:
+      collection: HarpyQuacks
+    Snore:
+      collection: Snores
+    # Goobstation end
+    # Omu start
+    Awebo:
+      collection: AllulaloAwebo
+    Scree:
+      collection: CombinedScrees
+    Call:
+      collection: ResomiCalls
+    Yap:
       collection: VulpYaps
-    Squee: # Omu
+    Squee:
       collection: RodentiaSquees
-    Snort: # Omu
+    Snort:
       collection: RodentiaSnorts
-    Gekker: # Omu
+    Gekker:
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
-    Bagawk: # Omu
-      collection: Bagawk
+    # Omu end
 
 - type: emoteSounds
   id: SoundsHarpyMale
@@ -148,55 +114,15 @@
     Cough:
       collection: MaleCoughs
     Sigh:
-      collection: HarpySigh # Omu
+      collection: HarpySigh # Goob - harpy emotes fix
     Crying:
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-    Click:
-      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Coo: #Floofstation
@@ -211,62 +137,66 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Trill:
       collection: Trill
-    Yip:
-      collection: Yip
     Warble:
       collection: Warble
     Wurble:
       collection: Wurble
-    Mars:
-      collection: Mars
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-    Yawn: # Omu, fix harpy emotes
-      collection: MaleYawn
-    Boop: # Omu, give harpy more emotes
-      path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
-    Buzz: # Omu, give harpy more emotes
-      path: /Audio/Machines/buzz-sigh.ogg
-    Chime: # Omu, give harpy more emotes
-      path: /Audio/Effects/Cargo/ping.ogg
-    Buzz-Two: # Omu, give harpy more emotes
-      path: /Audio/Machines/buzz-two.ogg
-    Ping: # Omu, give harpy more emotes
-      path: /Audio/Effects/beep1.ogg
-      params: # to prevent it from being definitively read by players as "OH SHIT A GRENADE"
-        variation: 0.125
-    Whirr: # Omu, give harpy more emotes
-      collection: IPCWhirrs
-    Hew: # Omu, give harpy more emotes
-      collection: Hew
-    Flap: # Omu, give harpy more emotes
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
+    # Goobstation start
+    Yawn:
+      collection: HarpyYawn
+    Bagawk:
+      path: /Audio/_Mono/Voice/bagawk.ogg
+    Flap:
       path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
-    Scree: # Omu, give harpy more emotes (this was the wrong one before)
-      collection: CombinedScrees
-    Call: # Omu, give harpy more emotes
-      collection: ResomiCalls
-    Squawk: # Omu, give harpy more emotes
-      collection: ResomiSquawk
-    Squish: # Omu, give harpy more emotes
-      collection: Squishes
-    Bubble: # Omu, give harpy more emotes
-      collection: Bubbles
-    Pop: # Omu, give harpy more emotes
-      collection: Pops
-    Gnash: # Omu, give harpy more emotes
+    Gnash:
       collection: FeroxiGnashes
-    Yap: # Omu, big emote expansion
+    Chime:
+      path: /Audio/Machines/chime.ogg
+    Buzz:
+      path: /Audio/Machines/buzz-sigh.ogg
+    Buzz-Two:
+      path: /Audio/Machines/buzz-two.ogg
+    Ping:
+      path: /Audio/Effects/Cargo/ping.ogg
+    Boop:
+      path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
+    Whirr:
+      collection: IPCWhirrs
+    Squish:
+      collection: Squishes
+    Bubble:
+      collection: Bubbles
+    Pop:
+      collection: Pops
+    Hew:
+      collection: Hew
+    Quack: # Goob
+      collection: HarpyQuacks
+    Snore: # Goob
+      collection: Snores
+    # Goobstation end
+    # Omu start
+    Scree:
+      collection: CombinedScrees
+    Call:
+      collection: ResomiCalls
+    Squawk:
+      collection: ResomiSquawks
+    Yap:
       collection: VulpYaps
-    Squee: # Omu
+    Squee:
       collection: RodentiaSquees
-    Snort: # Omu
+    Snort:
       collection: RodentiaSnorts
-    Gekker: # Omu
+    Gekker:
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
-    Awebo: #Omu
+    Awebo:
       collection: AllulaloAwebo
-    Bagawk: # Omu
-      collection: Bagawk
+    # Omu end
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -327,6 +257,10 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+    # Belch: # Frontier # Omu don't haave this
+    #   collection: Belch # Frontier
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MaleVulpkanin
@@ -387,6 +321,10 @@
       collection: VulpYaps
     Gekker: # Omu
       path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+    # Belch: # Frontier # Omu dont got it
+    #   collection: Belch # Frontier
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MobDog
@@ -455,6 +393,8 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
 
 - type: emoteSounds
   id: FemaleRodentia
@@ -505,6 +445,8 @@
       collection: RodentiaSquees
     Snort: # Omu
       collection: RodentiaSnorts
+    #Belch: # Frontier # Omu
+    #  collection: Belch # Frontier
 
 - type: emoteSounds
   id: UnisexChitinid
@@ -605,7 +547,6 @@
     ClapSingle:
       collection: ClapSingle
     # Omu End
-
 
 - type: emoteSounds
   id: MaleFeroxi

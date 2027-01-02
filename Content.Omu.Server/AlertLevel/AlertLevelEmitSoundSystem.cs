@@ -6,9 +6,9 @@ using Content.Shared.Sound.Components;
 
 namespace Content.Omu.Server.AlertLevel;
 
-public sealed class AlertLevelEmitSoundSystem : EntitySystem
+public sealed partial class AlertLevelEmitSoundSystem : EntitySystem
 {
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

@@ -83,6 +83,9 @@
   parent: UnsensoredClothingUniformBase
   id: UnsensoredClothingUniformEnvirosuitBase
   components:
+  - type: PressureProtection # Goob
+    highPressureMultiplier: 0.6
+    lowPressureMultiplier: 1000
   - type: IgniteFromGasImmunity
     parts:
     - Chest
@@ -114,18 +117,20 @@
     - PlasmamanSafe
   - type: GuideHelp # While the playerbase is getting introduced to Plasmamen, add their guidebook here
     guides: [ Plasmaman ]
+  - type: GlowShielding # Goobstation - envirosuit strongly dims the plasmaman body glow
+    reduction: 0.6
   - type: AllowSuitStorage # Goobstation - plasmamen can use the envirosuit as gasholder
 #    whitelist:   OMU change - Allows them to have anything in backslot
 #      tags:
 #      - GasTank
-   # Omu Start
+# Omu Start
   - type: DiseaseProtection #same protection as a biosuit
     incoming:
-      powerModifiers:
-        Blood: -1
-      chanceMultipliers:
-        Blood: 0.5
-   # Omu End
+     powerModifiers:
+       Blood: -1
+     chanceMultipliers:
+       Blood: 0.5
+# Omu End 
 
 - type: entity
   abstract: true

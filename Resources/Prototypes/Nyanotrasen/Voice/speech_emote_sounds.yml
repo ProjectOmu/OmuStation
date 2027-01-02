@@ -53,8 +53,12 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-    Trill: # Omu
-      collection: Trill
+#    Belch: # Goob # Omu commentout cause we dont have these i assume
+#      collection: Belch
+#    Hew: # Goob
+#      collection: Hew
+    Trill: # Goob
+      collection: CatTrills
 
 - type: emoteSounds
   id: FemaleFelinid
@@ -109,5 +113,9 @@
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
     Surprised: # Goob
       path: /Audio/_Goobstation/Voice/surprised.ogg
-    Trill: # Omu
-      collection: Trill
+#    Belch: # Goob # Omu we dont have this
+#      collection: Belch
+#    Hew: # Goob
+#      collection: Hew
+    Trill: # Goob
+      collection: CatTrills

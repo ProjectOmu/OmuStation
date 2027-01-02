@@ -16,14 +16,14 @@ using Content.Shared.Mind;
 
 namespace Content.Omu.Server.Entities.Hypnoflash;
 
-public sealed class HypnoflashSystem : EntitySystem
+public sealed partial class HypnoflashSystem : EntitySystem
 {
-    [Dependency] private readonly MindcontrolSystem _mindcontrol = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] private MindcontrolSystem _mindcontrol = default!;
+    [Dependency] private StatusEffectsSystem _statusEffect = default!;
+    [Dependency] private SharedChargesSystem _sharedCharges = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public static readonly ProtoId<TagPrototype> IgnoreResistancesTag = "FlashIgnoreResistances";
 

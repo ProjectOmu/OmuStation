@@ -25,12 +25,12 @@ using Robust.Shared.Random;
 
 namespace Content.Omu.Server.StationEvents.Events;
 
-public sealed class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
+public sealed partial class PolybiusRule : StationEventSystem<PolybiusRuleComponent>
 {
-    [Dependency] private readonly CargoSystem _cargo = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private CargoSystem _cargo = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     private static readonly Direction[] VendingMachineSides =
         [Direction.North, Direction.East, Direction.South, Direction.West];

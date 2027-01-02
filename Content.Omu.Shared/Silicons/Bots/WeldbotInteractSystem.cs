@@ -3,23 +3,24 @@
 using System.Linq;
 using Content.Goobstation.Shared.Silicon.Bots;
 using Content.Goobstation.Shared.Tools;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Emag.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Repairable;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Content.Shared.Damage.Components;
 
 namespace Content.Omu.Shared.Silicons.Bots;
 
-public sealed class WeldbotInteractSystem : EntitySystem
+public sealed partial class WeldbotInteractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly RepairableSystem _repairable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private RepairableSystem _repairable = default!;
 
     public override void Initialize()
     {
@@ -45,9 +46,9 @@ public sealed class WeldbotInteractSystem : EntitySystem
             return;
 
         args.Handled = true;
-
+	/* todo marty2
         if (_net.IsServer && TryComp<WeldingSparksComponent>(ent, out var sparks))
-            sparks.SpawnedEffects[id.Value] = Spawn(sparks.EffectProto, Transform(args.Target).Coordinates);
+	sparks.SpawnedEffects[id.Value] = Spawn(sparks.EffectProto, Transform(args.Target).Coordinates);*/
     }
 
     private void OnWeld(Entity<WeldbotComponent> ent, ref WeldbotWeldDoAfterEvent args)
@@ -65,7 +66,11 @@ public sealed class WeldbotInteractSystem : EntitySystem
         if (HasComp<EmaggedComponent>(ent))
             _damageable.TryChangeDamage(target, -ent.Comp.DamageAmount, true, false, origin: ent);
         else
-            _repairable.ApplyRepairs((target, repairable), ent);
+        {
+	    if (!TryComp<DamageableComponent>(ent, out var damageable))
+                return;
+            _repairable.RepairAllDamage((target, damageable), ent);
+	}
 
         if (_net.IsServer)
             _audio.PlayPvs(ent.Comp.WeldSound, target);

@@ -104,8 +104,8 @@
     equipDelay: 3
     unequipDelay: 10
   - type: IngestionBlocker
-  - type: AddAccentClothing
-    accent: MumbleAccent
+  - type: MumbleAccent # Goob
+    relayAccent: true # Goobstation
   - type: Tag
     tags:
     - Muzzle

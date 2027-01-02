@@ -12,7 +12,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Physics.Components;
-using Content.Goobstation.Maths.FixedPoint; //omu
+using Content.Shared.FixedPoint;
 using Content.Shared.Clothing; //omu
 using Content.Shared.Clothing.Components; //omu
 using Content.Shared.Damage; // omu
@@ -167,11 +167,8 @@ public abstract partial class SharedMartialArtsSystem
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * power, out _);
         ApplyMultiplier(ent, args.AttackSpeedMultiplier, 0f, args.AttackSpeedMultiplierTime);
 
-        if (args.Emote != null && TryComp(ent, out AnimatedEmotesComponent? emotes))
-        {
-            emotes.Emote = args.Emote.Value;
-            Dirty(ent, emotes);
-        }
+        if (args.Emote != null)
+            _animatedEmotes.SetEmote(ent.Owner, args.Emote.Value);
 
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();

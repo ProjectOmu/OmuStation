@@ -13,13 +13,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.Clothing.EntitySystems;
 
-public sealed class CyberneticMantleSystem : EntitySystem
+public sealed partial class CyberneticMantleSystem : EntitySystem
 {
-    [Dependency] private readonly ItemToggleSystem _itemToggleSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedPointLightSystem _lightSystem = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
+    [Dependency] private ItemToggleSystem _itemToggleSystem = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedPointLightSystem _lightSystem = default!;
+    [Dependency] private INetManager _netManager = default!;
 
     public override void Initialize()
     {

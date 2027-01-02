@@ -19,7 +19,7 @@ namespace Content.Shared._DV.Movement;
 public sealed class NewTileMovementSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _map = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedMoverController _mover = default!;
@@ -391,7 +391,7 @@ public sealed class NewTileMovementSystem : EntitySystem
     /// </summary>
     private void ForceSnapToTile(Entity<PhysicsComponent, TransformComponent> target)
     {
-        var coords = target.Comp2.Coordinates.SnapToGrid(EntityManager, _map);
+        var coords = target.Comp2.Coordinates.SnapToGrid(EntityManager);
         _transform.SetCoordinates(target, target.Comp2, coords);
         _physics.WakeBody(target, body: target.Comp1);
     }

@@ -9,10 +9,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Debug)]
-    public sealed class SetSkillCommand : LocalizedEntityCommands
+    public sealed partial class SetSkillCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SkillSystem _skillSystem = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private SkillSystem _skillSystem = default!;
 
         public override string Command => "setskill";
 

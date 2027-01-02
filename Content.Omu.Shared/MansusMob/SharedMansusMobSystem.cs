@@ -8,17 +8,19 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.MansusMob;
 
-public sealed class SharedMansusMobSystem : EntitySystem
+public sealed partial class SharedMansusMobSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedAudioSystem _aud = default!;
-    [Dependency] private readonly SharedPoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedAudioSystem _aud = default!;
+    [Dependency] private SharedPoweredLightSystem _poweredLight = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IGameTiming GameTiming = default!;
 
     public override void Initialize()
     {
@@ -102,13 +104,11 @@ public sealed class SharedMansusMobSystem : EntitySystem
         {
             if (TryComp<PoweredLightComponent>(lookupUid, out var light))
             {
-                _poweredLight.ToggleBlinkingLight(lookupUid, light, true);
-#pragma warning disable CS0618
-                lookupUid.Owner.SpawnTimer(light.GhostBlinkingTime, () =>
-                {
-                    _poweredLight.ToggleBlinkingLight(lookupUid, light, false);
-                });
-#pragma warning restore CS0618
+		var curTime = GameTiming.CurTime;
+                var blinkingComp = EnsureComp<BlinkingPoweredLightComponent>(lookupUid);
+
+		blinkingComp.StopBlinkingTime = curTime + light.GhostBlinkingTime;
+		Dirty(lookupUid, blinkingComp);
             }
         }
         args.Handled = true;

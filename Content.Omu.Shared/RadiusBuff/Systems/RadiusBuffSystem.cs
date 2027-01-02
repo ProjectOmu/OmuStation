@@ -6,13 +6,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Shared.RadiusBuff.Systems;
 
-public sealed class RadiusBuffSystem : EntitySystem
+public sealed partial class RadiusBuffSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Update(float frameTime)
     {

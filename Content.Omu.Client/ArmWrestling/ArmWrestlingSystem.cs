@@ -16,15 +16,15 @@ using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 
 namespace Content.Omu.Client.ArmWrestling;
 
-public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
+public sealed partial class ArmWrestlingSystem : SharedArmWrestlingSystem
 {
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly RotationVisualizerSystem _rotation = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private RotationVisualizerSystem _rotation = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const string RotateAnimation = "rotate";
 
@@ -118,7 +118,7 @@ public sealed class ArmWrestlingSystem : SharedArmWrestlingSystem
             return false;
         }
 
-        EntityManager.RaisePredictiveEvent(new ArmWrestlingLeaveEvent());
+        RaisePredictiveEvent(new ArmWrestlingLeaveEvent());
         return true;
     }
 

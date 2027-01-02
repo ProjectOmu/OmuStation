@@ -8,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Construction;
 
-public sealed class ConstructionReachSystem : EntitySystem
+public sealed partial class ConstructionReachSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

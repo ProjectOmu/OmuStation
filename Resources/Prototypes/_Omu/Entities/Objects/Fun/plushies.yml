@@ -311,7 +311,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: TileFrictionModifier
     modifier: 0.005
 
@@ -350,7 +350,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: TileFrictionModifier
     modifier: 0.005
   - type: ClothingSpeedModifier
@@ -393,7 +393,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: TileFrictionModifier
     modifier: 0.005
 
@@ -532,7 +532,7 @@
     - HEAD
   - type: EmitSoundOnPickup
     sound:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Floofstation/Voice/Avali/avali_cry.ogg
@@ -550,7 +550,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
 
 - type: entity
   parent: BasePlushie
@@ -1142,7 +1142,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
-      collection: ResomiSquawk
+      collection: ResomiSquawks
   - type: TileFrictionModifier
     modifier: 0.005
 

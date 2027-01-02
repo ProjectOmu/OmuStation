@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Fax;
 
-public sealed class FaxCardPrinterSystem : EntitySystem
+public sealed partial class FaxCardPrinterSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {
@@ -38,7 +38,7 @@ public sealed class FaxCardPrinterSystem : EntitySystem
             return;
 
         var proto = _prototype.Index(card);
-        var content = proto.TryGetComponent<PaperComponent>(out var paper, EntityManager.ComponentFactory)
+        var content = proto.TryComp<PaperComponent>(out var paper, EntityManager.ComponentFactory)
             ? Loc.GetString(paper.Content)
             : string.Empty;
 

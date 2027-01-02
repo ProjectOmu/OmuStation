@@ -3,11 +3,11 @@ using Content.Shared.Popups;
 
 namespace Content.Omu.Server.Entities.Heretic;
 
-public sealed class LodestoneSystem : EntitySystem
+public sealed partial class LodestoneSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IEntityManager _entManager = null!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private IEntityManager _entManager = null!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

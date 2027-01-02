@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.CommandConsole.UI;
 
-public sealed class SplitFlapDisplay : Control
+public sealed partial class SplitFlapDisplay : Control
 {
     private const string SheetPath = "/Textures/_Omu/Interface/CommandConsole/flap_glyphs.png";
     private const string Characters = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-";
@@ -26,7 +26,7 @@ public sealed class SplitFlapDisplay : Control
     private static int _nextClatter;
     private static TimeSpan _clatterUntil;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Texture _sheet;
     private int[] _shown = [];

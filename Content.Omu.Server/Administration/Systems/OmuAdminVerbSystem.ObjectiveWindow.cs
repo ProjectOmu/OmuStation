@@ -23,8 +23,8 @@ namespace Content.Omu.Server.Administration.Systems;
 
 public sealed partial class OmuAdminVerbSystem
 {
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly ShowObjectivesWindowSystem _showObjectivesWindowSystem = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private ShowObjectivesWindowSystem _showObjectivesWindowSystem = default!;
 
     private void AddObjectiveWindowVerb(GetVerbsEvent<Verb> args)
     {

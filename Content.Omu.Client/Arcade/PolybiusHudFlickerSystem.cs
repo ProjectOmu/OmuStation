@@ -13,7 +13,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.Arcade;
 
-public sealed class PolybiusHudFlickerSystem : EntitySystem
+public sealed partial class PolybiusHudFlickerSystem : EntitySystem
 {
     private const double FlickerSlotSeconds = 0.5;
     private const double FlickerChance = 0.04;
@@ -21,9 +21,9 @@ public sealed class PolybiusHudFlickerSystem : EntitySystem
     private static readonly ProtoId<SecurityIconPrototype> MindShieldIcon = "MindShieldIcon";
     private static readonly ProtoId<SecurityIconPrototype> BrokenMindShieldIcon = "MindShieldBrokenIcon";
 
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

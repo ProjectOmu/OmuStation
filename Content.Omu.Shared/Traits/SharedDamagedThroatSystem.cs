@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Medical;
@@ -12,13 +12,13 @@ using Robust.Shared.Network;
 
 namespace Content.Omu.Shared.Traits;
 
-public abstract class SharedDamagedThroatSystem : EntitySystem
+public abstract partial class SharedDamagedThroatSystem : EntitySystem
 {
     private const string StethoscopeDamageType = "Asphyxiation";
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

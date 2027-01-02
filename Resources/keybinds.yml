@@ -67,6 +67,9 @@ binds:
   type: State
   key: Space
 # Omu end
+- function: NamePeek # Goob
+  type: State
+  key: Alt
 # Shuttle
 - function: ShuttleStrafeUp
   type: State

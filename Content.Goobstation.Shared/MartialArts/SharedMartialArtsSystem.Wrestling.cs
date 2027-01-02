@@ -4,7 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.GrabIntent;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
@@ -30,6 +30,7 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
 
 namespace Content.Goobstation.Shared.MartialArts;
 
@@ -41,10 +42,10 @@ public abstract partial class SharedMartialArtsSystem
     private static readonly ProtoId<TraumaTypePrototype>[] WrestlingSafeTraumas =
         ["BoneDamage", "OrganDamage", "NerveDamage", "VeinsDamage"];
 
-    [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!; // Omu
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!; // Omu
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
     // Omu end
 
     private void InitializeWrestling()

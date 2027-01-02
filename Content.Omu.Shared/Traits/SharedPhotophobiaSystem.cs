@@ -6,10 +6,10 @@ namespace Content.Omu.Shared.Traits;
 /// <summary>
 ///     Handles flashing the player when an item-toggle raycast is recieved.
 /// </summary>
-public abstract class SharedPhotophobiaSystem : EntitySystem
+public abstract partial class SharedPhotophobiaSystem : EntitySystem
 {
 
-    [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
+    [Dependency] private SharedFlashSystem _flashSystem = default!;
 
     public override void Initialize()
     {

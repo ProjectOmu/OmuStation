@@ -59,6 +59,8 @@ public sealed partial class CloningSystem : SharedCloningSystem
     [Dependency] private readonly HardlightUpdatedTraitSystem _hardlightUpdatedTraitSystem = default!; // Omu & Hardlight
     [Dependency] private readonly OmuCloneHelperSystem _omuCloneHelperSystem = default!; // Omu
 
+    [Dependency] private readonly EntityQuery<CloneableStatusEffectComponent> _cloneableEffectQuery = default!;
+
     /// <summary>
     ///     Spawns a clone of the given humanoid mob at the specified location or in nullspace.
     /// </summary>
@@ -110,12 +112,11 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         // Add equipment first so that SetEntityName also renames the ID card.
         if (settings.CopyEquipment != null)
-        {
-            CopyEquipment(original, clone.Value, settings.CopyEquipment.Value, settings.Whitelist, settings.Blacklist, settings.MakeEquipmentUnremoveable, settings.CopyStorage, settings.InternalContentsUnremoveable); // Goob edit
-            if (settings.CopyHands) // Omu - sometimes copying hands is bad
-                _omuCloneHelperSystem.CopyHands(original, clone.Value, settings.Whitelist, settings.Blacklist, settings.CopyStorage); // Omu
-        }
+            CopyEquipment(original, clone.Value, settings.CopyEquipment.Value, settings.Whitelist, settings.Blacklist, settings.MakeEquipmentUnremoveable, settings.CopyStorage, settings.InternalContentsUnremoveable);
 
+	if (settings.CopyHands) // Omu - sometimes copying hands is bad
+                _omuCloneHelperSystem.CopyHands(original, clone.Value, settings.Whitelist, settings.Blacklist, settings.CopyStorage); // Omu
+	
         // Copy storage on the mob itself as well.
         // This is needed for slime storage.
         if (settings.CopyInternalStorage)
@@ -252,7 +253,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         var slotEnumerator = _inventory.GetSlotEnumerator(original, slotFlags);
         while (slotEnumerator.NextItem(out var item, out var slot))
         {
-            var cloneItem = CopyItem(item, coords, whitelist, blacklist);
+            var cloneItem = CopyItem(item, coords, whitelist, blacklist, copyStorage);
 
             // Goob edit start
             if (cloneItem == null)
@@ -450,19 +451,10 @@ public sealed partial class CloningSystem : SharedCloningSystem
     /// </summary>
     public void CopyStatusEffects(Entity<StatusEffectContainerComponent?> original, Entity<StatusEffectContainerComponent?> target)
     {
-        if (!Resolve(original, ref original.Comp, false))
-            return;
-
-        if (original.Comp.ActiveStatusEffects is null)
-            return;
-
-        foreach (var effect in original.Comp.ActiveStatusEffects.ContainedEntities)
+        foreach (var effect in _statusEffects.EnumerateStatusEffects(original, _cloneableEffectQuery))
         {
-            if (!TryComp<StatusEffectComponent>(effect, out var effectComp))
-                continue;
-
             //We are not interested in temporary effects, only permanent ones.
-            if (effectComp.EndEffectTime is not null)
+            if (effect.Comp1.EndEffectTime is not null)
                 continue;
 
             var effectProto = Prototype(effect);

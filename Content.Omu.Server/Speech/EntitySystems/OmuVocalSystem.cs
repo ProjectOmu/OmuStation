@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Emoting;
@@ -10,12 +10,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Omu.Server.Speech.EntitySystems;
 
-public sealed class OmuVocalSystem : EntitySystem
+public sealed partial class OmuVocalSystem : EntitySystem
 {
     private static readonly ProtoId<EmoteSoundsPrototype> FallbackSounds = "VocalFallback";
 
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {

@@ -17,15 +17,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Omu.Client.ArmWrestling;
 
-public sealed class ArmWrestlingOverlay : Overlay
+public sealed partial class ArmWrestlingOverlay : Overlay
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IResourceCache _resource = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IResourceCache _resource = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private const string LargeSheet = "/Textures/_Omu/Interface/ArmWrestling/keys.png";
     private const string SmallSheet = "/Textures/_Omu/Interface/ArmWrestling/keys_small.png";

@@ -13,7 +13,7 @@ namespace Content.Omu.Server.Administration.Systems;
 
 public sealed partial class OmuAdminVerbSystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
     public override void Initialize()
     {
         base.Initialize();

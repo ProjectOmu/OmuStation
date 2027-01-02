@@ -10,12 +10,12 @@ namespace Content.Omu.Shared.Clothing.EntitySystems;
 /// <summary>
 ///     info.
 /// </summary>
-public sealed class ClothingTakesUpExtraSlotsSystem : EntitySystem
+public sealed partial class ClothingTakesUpExtraSlotsSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItemSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
+    [Dependency] private InventorySystem _inventorySystem = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItemSystem = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private INetManager _netManager = default!;
 
     public override void Initialize()
     {

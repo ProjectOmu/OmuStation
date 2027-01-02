@@ -1,12 +1,12 @@
 using Content.Omu.Server.Speech.Components;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech;
 
 namespace Content.Omu.Server.Speech.EntitySystems;
 
-public sealed class NoContractionsAccentSystem : EntitySystem
+public sealed partial class NoContractionsAccentSystem : EntitySystem
 {
-    [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
+    [Dependency] private ReplacementAccentSystem _replacement = default!;
 
     public override void Initialize()
     {

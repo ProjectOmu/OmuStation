@@ -173477,8 +173477,6 @@ entities:
       pos: 4.5,37.5
       parent: 2
     - type: DeviceNetwork
-      configurators:
-      - invalid
 - proto: WeaponEnergyTurretSecurityControlPanel
   entities:
   - uid: 27274

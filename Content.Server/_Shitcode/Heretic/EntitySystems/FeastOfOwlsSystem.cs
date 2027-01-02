@@ -1,7 +1,7 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Jittering;
 using Content.Server.Popups;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Server.Stunnable;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Mind.Components;
@@ -16,7 +16,8 @@ public sealed class FeastOfOwlsSystem : EntitySystem
 {
     [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly StutteringSystem _stutter = default!;
+    // todo marty2
+    //[Dependency] private readonly StutteringSystem _stutter = default!;
     [Dependency] private readonly StunSystem _stun = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -52,7 +53,7 @@ public sealed class FeastOfOwlsSystem : EntitySystem
             }
 
             _jitter.DoJitter(uid, comp.JitterStutterTime, true, 10f, 10f,  true, status);
-            _stutter.DoStutter(uid, comp.JitterStutterTime, true);
+            // todo marty2 _stutter.DoStutter(uid, comp.JitterStutterTime, true);
 
             if (vocalQuery.TryGetComponent(uid, out var vocal))
                 _chat.TryEmoteWithChat(uid, vocal.ScreamId);

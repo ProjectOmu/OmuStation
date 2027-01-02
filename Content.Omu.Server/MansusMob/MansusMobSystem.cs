@@ -16,20 +16,21 @@ using Content.Shared.Popups;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Omu.Server.MansusMob;
 
-public sealed class MansusMobSystem : EntitySystem
+public sealed partial class MansusMobSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {

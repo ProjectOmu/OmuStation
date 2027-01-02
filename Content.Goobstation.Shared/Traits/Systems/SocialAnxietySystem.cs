@@ -14,12 +14,12 @@ namespace Content.Goobstation.Shared.Traits.Systems;
 
 public sealed partial class SocialAnxietySystem : EntitySystem
 {
-    [Dependency] private readonly StandingStateSystem _standingSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedStunSystem _stunSystem = default!;
+    [Dependency] private StandingStateSystem _standingSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedStunSystem _stunSystem = default!;
 
     // Omu Station
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private INetManager _net = default!;
     public ProtoId<InteractionVerbPrototype>[] PrototypeHug { get; } =
     [
         "Hug",

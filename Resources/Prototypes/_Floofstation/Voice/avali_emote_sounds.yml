@@ -10,6 +10,7 @@
   files:
     - /Audio/_Floofstation/Voice/Avali/avali_laugh.ogg
 
+# todo marty2 there was a fuckass mergeflict here im not touching this rn just look at goob and fix later.
 - type: soundCollection # Omu start
   id: ResomiCry
   files:
@@ -70,7 +71,7 @@
 #     Call:
 #       collection: ResomiCalls
 #     Squawk:
-#       collection: ResomiSquawk
+#       collection: ResomiSquawks
 
 # - type: emoteSounds
 #   id: FemaleResomiEmote  # Omu, rename to Resomi
@@ -126,5 +127,5 @@
 #    Call:
 #      collection: ResomiCalls
 #    Squawk:
-#      collection: ResomiSquawk
+#      collection: ResomiSquawks
 # Omu end

@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 namespace Content.Omu.Client.CommandConsole.UI;
 
 [Virtual]
-public class ConsoleWindow : BaseWindow
+public partial class ConsoleWindow : BaseWindow
 {
     private const float HeaderHeight = 40f;
     private const float WarpFade = 12f;
@@ -28,8 +28,8 @@ public class ConsoleWindow : BaseWindow
         VerticalAlignment = VAlignment.Center,
     };
 
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Control _badge;
     private readonly Control _blocker = new() { MouseFilter = MouseFilterMode.Stop, Visible = false };
