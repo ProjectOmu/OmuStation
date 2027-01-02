@@ -302,3 +302,15 @@
       LFoot: MobVulpkaninLFoot
       RFoot: MobVulpkaninRFoot
       Groin: MobVulpkaninGroin
+
+- type: trait
+  id: SadTromboneImplant
+  name: trait-sad-trombone-implant-name
+  description: trait-sad-trombone-implant-desc
+  category: PhysicalTraits
+  traitGear: SadTromboneImplanter
+  globalCost: 2
+  requirements:
+    - !type:TraitsRequirement
+      traits:
+        - Redshirt
