@@ -568,7 +568,7 @@
     Narcotic:
       effects:
       - !type:ModifyStatusEffect # Omu, out of order upstream
-      	conditions:
+        conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
